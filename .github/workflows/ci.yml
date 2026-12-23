@@ -136,7 +136,7 @@ jobs:
           python -m pytest -q tests/e2e --junitxml="${{ runner.temp }}/t2.junit.xml"
       - name: Upload CI test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: ci-junit-${{ matrix.os }}-py${{ matrix.python-version }}
           path: "${{ runner.temp }}/*.junit.xml"
