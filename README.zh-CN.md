@@ -82,7 +82,7 @@ architect-runtime install --harness dsh
 
 ## 2. HealthGrid 示例
 
-[![HealthGrid 文档树演示视频预览](examples/healthgrid_portfolio/healthgrid-video-preview.jpg)](examples/healthgrid_portfolio/healthgrid_aaf_launch_16x9.mp4)
+https://github.com/user-attachments/assets/5406019e-5f52-4da6-ad55-a06b42536b86
 
 **[观看 HealthGrid 演示视频](examples/healthgrid_portfolio/healthgrid_aaf_launch_16x9.mp4)**（5 分 33 秒，1920×1080，16:9，约 27.7 MB）
 

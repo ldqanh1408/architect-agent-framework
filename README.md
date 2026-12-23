@@ -84,7 +84,7 @@ In a configured host, open your project and run `/architect-onboard`, then `/arc
 
 ## 2. HealthGrid example
 
-[![Preview of the HealthGrid document-tree walkthrough](examples/healthgrid_portfolio/healthgrid-video-preview.jpg)](examples/healthgrid_portfolio/healthgrid_aaf_launch_16x9.mp4)
+https://github.com/user-attachments/assets/5406019e-5f52-4da6-ad55-a06b42536b86
 
 **[Watch the HealthGrid launch video](examples/healthgrid_portfolio/healthgrid_aaf_launch_16x9.mp4)** (5 min 33 sec, 1920×1080, 16:9, ~27.7 MB)
 

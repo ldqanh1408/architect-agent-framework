@@ -73,7 +73,7 @@ Trong host đã cấu hình, mở dự án và chạy `/architect-onboard`, sau 
 
 ## 2. Ví dụ HealthGrid
 
-[![Xem trước video giới thiệu HealthGrid](examples/healthgrid_portfolio/healthgrid-video-preview.jpg)](examples/healthgrid_portfolio/healthgrid_aaf_launch_16x9.mp4)
+https://github.com/user-attachments/assets/5406019e-5f52-4da6-ad55-a06b42536b86
 
 **[Xem video giới thiệu HealthGrid](examples/healthgrid_portfolio/healthgrid_aaf_launch_16x9.mp4)** (5 phút 33 giây, 1920×1080, 16:9, ~27,7 MB)
 

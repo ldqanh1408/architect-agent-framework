@@ -2,7 +2,7 @@
 
 Explore how Architect Agent Framework (AAF) plans architecture documentation for HealthGrid, a multi-hospital clinical operations and health information exchange platform.
 
-[![Preview of the HealthGrid document-tree walkthrough](healthgrid-video-preview.jpg)](healthgrid_aaf_launch_16x9.mp4)
+https://github.com/user-attachments/assets/5406019e-5f52-4da6-ad55-a06b42536b86
 
 **[Watch the HealthGrid launch video](healthgrid_aaf_launch_16x9.mp4)** — 5 min 33 sec · 1920×1080 (16:9) · H.264/AAC · ~27.7 MB
 
