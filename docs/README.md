@@ -24,4 +24,3 @@ Documentation for operators, skill authors, and contributors using the public Ar
 - [Frame & Skill Root Authoring Guide](reference/AUTHORING.md) — Agent Skills Contract `2.2`, scaffolding custom domains/tasks, variants, frame interactions, and local validation.
 - [Compatibility Promise (SemVer from 1.0.0)](reference/COMPATIBILITY.md) — public MCP tools, CLI verbs/exit codes, workspace & frame schemas, deprecation policy, and snapshot testing.
 - [Architecture Overview](contributor/ARCHITECTURE.md) — clean 4-layer runtime architecture, `start -> step -> dispatch -> job_complete -> finalize` loop, and repository map.
-- [Releasing Architect Agent Framework](contributor/RELEASING.md) — local reproducible build checks, SBOM/provenance generation, artifact audit, and release tagging steps.
