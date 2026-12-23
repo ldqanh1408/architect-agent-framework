@@ -1,0 +1,62 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: operational-view-modeling
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [activity-diagram, viewpoint-correspondence-governance]
+family_id: 07-system-modeling
+profile_pack: core
+role: Models ISO 42010 operational viewpoint, telemetry, SLOs, and recovery bounds.
+fast_exit_criteria: [all services mapped to runtime nodes, RTO/RPO and telemetry verified]
+negative_triggers: [workflow swimlanes -> activity-diagram, view governance -> viewpoint-correspondence-governance, law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 20000-1:2018"]
+concerns: [Reliability, Operability]
+compatible_domain_clusters: [01-business, 02-domain]
+procedure: [Verify active core pack, Model operational-viewpoint.md, Run check_output_docs --strict]
+ssot_authority:
+  canonical_topics: [operational-view-modeling]
+  delta_only_topics: []
+triggers: [model ISO 42010 operational viewpoint]
+inputs:
+  - name: logical_and_slo_inputs
+    type: markdown_doc
+    required: true
+    source: workspace_or_user
+owns:
+  - architecture/00-system-views/08-operational/operational-viewpoint.md
+required_outputs:
+  - path: architecture/00-system-views/08-operational/operational-viewpoint.md
+    page_class: viewpoint
+    diataxis_quadrant: reference
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+pinned_upstream_versions: []
+typed_handoffs:
+  consumes:
+    - type: context
+      from: [enterprise-architect]
+      stale_policy: warn
+  produces:
+    - type: deliverable
+      to: [review-architect]
+      schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+  - code: MISSING-AUTHORITY
+    when: Logical service inventory or SLO charter missing
+  - code: OWNERSHIP-VIOLATION
+    when: Write escapes operational-viewpoint.md
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: ad3ce166fa62de2ed24616f3b7041f1b0f1c71c8be90b538b6c4467bda10072b
+    references/domain-rules.md: 46f77ca1d32a77471fd429ff79cb52cc3791793d8565e94321f0f02c679ecbd4
+    references/output-contract.md: 6721b1acc2f241816d230ab7b0fd319831a7b2fba04b867547dc96fde62b6bc8
+    references/research-basis.md: 58381bf922f19401a815dbd72e1fe17fcb047a3a66e8300ff47f95e494bf2bc1
+    references/workflow-deep.md: 5b0d3069dbc1e1cdd6df53c622888b34c41d4f4f8402270d307c6e956fbb2a59
+token_budget:
+  level1_max_tokens: 2200
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"

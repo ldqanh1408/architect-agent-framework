@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cloud-security-architect
+kind: domain
+domain_role: specialist
+disambiguation_peers: [security-architect, zero-trust-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+role: Multi-account cloud guardrail CSA-FIT seams.
+fitness_prefix: CSA-FIT
+archetype: cloud-runtime-sec
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: iso-iec-27017, version_or_statute: "2015", effective_date: "2015-12-15"}]
+concern_priority_tier: C2
+fast_exit_criteria: [single account/IAM -> out of scope, "guardrails, exposure, CSA-FIT pass"]
+negative_triggers: [enterprise sec -> security-architect, WAF/DDoS -> network-security-architect]
+standards_refs: ["ISO/IEC 27017:2015"]
+concerns: [org-guardrails, posture]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [CSA-FIT-seams], delta_only_topics: []}
+triggers: [multi-account cloud guardrails]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/", "architecture/02-domains/07-security/{submodule}/cloud-security-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-org-scp-guardrails.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: 12-workload-identity.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: 13-cspm-cnapp-posture.md, page_class: audit_report, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Cloud hierarchy or responsibility missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 3c576802bfcd52379569ab0f25c6079c9cea698b491acdadbfb80c19dfa4d5c7
+  references/domain-rules.md: facf032d67564c9e0cb576cd877dd6f4ca9fbc12a6eeeecf5bd79c4f5d71e1b2
+  references/output-contract.md: c95e432a80a719983a76c257b05e695635ef011720de445899e4f2be1a660ff2
+  references/research-basis.md: ba7911bc5c27a62fff11daf13dd81aa3782331d14fa8d695a52d17a44341ecb2
+  references/workflow-deep.md: f977527c060ea316301fa8f142850a3ace68fa584df031bc204a732781d8ed52
+human_approval_gate: {required: true, risk_tier: L2, approval_evidence_fields: [reviewer_id, decision_timestamp]}
+jurisdiction_overlay_binding: {required_when_regulated: true}

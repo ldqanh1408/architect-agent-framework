@@ -1,0 +1,53 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: business-process-modeling
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [capability-mapping, value-stream-mapping]
+family_id: 02-business-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: OMG BPMN, version_or_statute: "2.0.2", effective_date: "2014-01-03"}]
+concern_priority_tier: C4
+role: Model operational workflows, swimlanes, and gateways in BPMN 2.0.
+fast_exit_criteria: [pools have valid start/end events and resolved gateways, bpmn-2-0-process-diagram.md passes schema with lane owners]
+negative_triggers: ["value flow waste -> value-stream-mapping", "capability taxonomy -> capability-mapping", "notation-only BPMN -> bpmn-diagram"]
+standards_refs: [OMG BPMN 2.0.2, "ISO/IEC 19510:2013"]
+concerns: [Process Traceability, Operational Semantics]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm process triggers and actor lanes, "Model pools, gateways, and exceptions per BPMN 2.0.2", Author bpmn-2-0-process-diagram.md and run strict check]
+ssot_authority: {canonical_topics: [business-process-modeling], delta_only_topics: []}
+triggers: [model operational business process in BPMN 2.0]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - "architecture/00-system-views/02-functional/processes/{process}/bpmn-2-0-process-diagram.md"
+required_outputs:
+  - {path: "architecture/00-system-views/02-functional/processes/{process}/bpmn-2-0-process-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [business-process-architect, enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: process trigger or actor owner missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: ad2f79cb5042842726523dc779ea5904333054eaff105f1b06e52593461c5424
+    references/domain-rules.md: 2e1d3448dc94b4ea04a2ad91d755999b06d6d10b3b696f50f8e5c9b890b47338
+    references/output-contract.md: 4c6e54099f3059b2809539643a5e3fc929675aae6957c0f1e70b71c854fd5688
+    references/research-basis.md: d0e127fde769f8b475f1a746bce177a478b23fb729f31fdd39a26933c9db6fd2
+    references/workflow-deep.md: de20317c46a79198d65cf70724e94c624f1c0c0d95f1157339ecf56c82a038be
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-BPMN-PROCESS
+  band: 00-system-views
+  path: "02-functional/processes/{process}/bpmn-2-0-process-diagram.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('use_case')"
+  from_level: maximal
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_process

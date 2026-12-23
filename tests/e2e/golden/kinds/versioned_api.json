@@ -1,0 +1,33 @@
+{
+  "kind": "versioned_api",
+  "primary_skill": "aggregate-architect",
+  "selected_domains": [
+    "aggregate-architect"
+  ],
+  "page_count": 43,
+  "page_counts_by_class": {
+    "adr": 1,
+    "api_contract": 1,
+    "artifact": 1,
+    "data_entity": 1,
+    "decision": 1,
+    "diagram": 6,
+    "glossary": 1,
+    "governance_record": 2,
+    "mechanism": 2,
+    "overview": 12,
+    "planning": 1,
+    "requirement": 6,
+    "standard_entry": 2,
+    "test_strategy": 1,
+    "verification": 2,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "1": 18,
+    "2": 4,
+    "4": 6,
+    "5": 2,
+    "6": 13
+  }
+}

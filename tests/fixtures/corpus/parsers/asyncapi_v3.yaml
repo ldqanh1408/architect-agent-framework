@@ -1,0 +1,18 @@
+asyncapi: 3.0.0
+info:
+  title: Orders Events
+  version: 1.0.0
+channels:
+  userSignedup:
+    address: user/signedup
+  orderPaid:
+    description: Paid order channel without explicit address
+operations:
+  sendUserSignedup:
+    action: send
+    channel:
+      $ref: '#/channels/userSignedup'
+  receiveOrderPaid:
+    action: receive
+    channel:
+      $ref: '#/channels/orderPaid'

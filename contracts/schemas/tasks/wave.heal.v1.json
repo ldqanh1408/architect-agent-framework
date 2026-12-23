@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WaveHealResult",
+  "description": "Stage 4 Wave Healing task output schema (WaveHealResult/v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "page_path",
+    "repair_round",
+    "findings_addressed"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "WaveHealResult/v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["HEALED", "UNRESOLVED"]
+    },
+    "page_path": {
+      "type": "string"
+    },
+    "repair_round": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "findings_addressed": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "diff_summary": {
+      "type": "string"
+    }
+  }
+}

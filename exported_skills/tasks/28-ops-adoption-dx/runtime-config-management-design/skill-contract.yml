@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: runtime-config-management-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [secret-management-architect, gitops-architect, change-rollout-enablement-plan]
+family_id: 28-ops-adoption-dx
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Design dynamic runtime config schemas, canary delivery, and rollback.
+fast_exit_criteria: [JSON Schema and canary rollback bound, config spec passes strict check]
+negative_triggers: ["secrets -> secret-management-architect", "GitOps -> gitops-architect", "rollout -> change-rollout-enablement-plan"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO/IEC/IEEE 15288:2023, JSON Schema Draft 2020-12]
+concerns: [Runtime Configurability]
+compatible_domain_clusters: [03-application, 06-infrastructure, 09-delivery]
+procedure: [Confirm services and secret boundary, Specify JSON Schema and canary rings, Bind owner rollback SLA and verify]
+ssot_authority: {canonical_topics: [runtime-config-management-design], delta_only_topics: []}
+triggers: [design runtime configuration management mechanism spec]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/runtime-config-management-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/runtime-config-management-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [platform-engineering-architect, secret-management-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: platform owner or service scope missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: fa6d6de0e617a5efd27153cf777f1169582f46f04228601ff0c8aa7f1e8a24b2
+    references/domain-rules.md: 711a8ad80943a9129fa30b4def8c9e38e63314a54f18f3de7e05216698693046
+    references/output-contract.md: a7afa43fe2303b52ec696c17bb10c2db421a37a298b4c55601eb6b4555075918
+    references/research-basis.md: 1ee35032e3b8673d6b4abc09160382ec7fce61e751adb5434a4f574b0a54a623
+    references/workflow-deep.md: 85f9bc9af5056b5d5b9c1838ce6146578fddc5bc5c303cd5a91b008d44a4ee28
+token_budget: {level1_max_tokens: 2200}

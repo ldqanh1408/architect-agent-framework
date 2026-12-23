@@ -1,0 +1,67 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: context-diagram
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C4
+role: Project focal system boundary into C4 Level 1 view.
+disambiguation_peers: [container-diagram, component-diagram]
+fast_exit_criteria: ["System, actors, and external flows match model revision", Diagram source and boundary spec note all omissions]
+negative_triggers: ["C4 Level 2 runtime containers -> container-diagram", "initial boundary discovery -> scope-definition"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", C4 Model Level 1]
+concerns: [System Boundary, Traceability]
+compatible_domain_clusters: [03-application]
+procedure: [Verify pack and accepted focal system revision, "Author C4 context diagram and spec in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [context-diagram], delta_only_topics: []}
+triggers: [requested work is C4 Context Diagram Modeling]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/00-system-views/01-context/c4-context-diagram-mermaid-plantuml.md
+  - architecture/00-system-views/01-context/system-boundary-specification.md
+required_outputs:
+  - {path: architecture/00-system-views/01-context/c4-context-diagram-mermaid-plantuml.md, page_class: diagram, diataxis_quadrant: reference}
+  - {path: architecture/00-system-views/01-context/system-boundary-specification.md, page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: accepted focal system boundary missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1cfbdac3422b20236c4f9281ea90b5b9ba24e03574f41c8dd50e161958c5e336
+    references/domain-rules.md: 26482280617c3e8a7feb7c27d713248b43975c163ff04b0e3124e53962bbcc6f
+    references/output-contract.md: 4b6076c60708c4626cfd03f5451cc6a360990c8399dfe70df1000e5825804890
+    references/research-basis.md: 4fd8b34099cc37b51f5953d85c77f5171a1656796c96b43327a632cee6d7500c
+    references/workflow-deep.md: aaf8946edd797c1b5263d152cef7003c7c44bde007173ec94c9c46f43a806161
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-C1-CONTEXT
+  band: 00-system-views
+  path: 01-context/c1-system-context.md
+  page_class: diagram
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  aliases:
+  - architecture/00-system-views/01-context/c1-context.md
+  - architecture/00-system-views/01-context/c4-context-diagram-mermaid-plantuml.md
+- id: VIEW-SYSTEM-BOUNDARY
+  band: 00-system-views
+  path: 01-context/system-boundary-specification.md
+  page_class: overview
+  obligation: C
+  when: always
+  from_level: minimal
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

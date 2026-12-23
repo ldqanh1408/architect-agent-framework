@@ -1,0 +1,11 @@
+{
+  "schema_version": "aaf-pipeline-state/v0-dev",
+  "authority": "RunFSM",
+  "run_id": "run-20251201T000000Z-deadbeef",
+  "state": "UNINITIALIZED",
+  "current_state": "UNINITIALIZED",
+  "previous_state": "UNINITIALIZED",
+  "state_revision": 1,
+  "updated_at": "2025-12-01T00:00:00+00:00",
+  "last_reason": "pre-release 5.0.0-dev schema"
+}

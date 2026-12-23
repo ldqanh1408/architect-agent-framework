@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: reliability-architect
+cluster: 08-quality-attribute
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/08-quality-attribute/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: quality-assurance
+  basis: named-archetype
+  basis_note: reliability-architect resolved against named archetype `quality-assurance` with 0 fallback.
+slots:
+  - slot_id: reliability-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: REL
+    obligation: required
+    when: always
+    title: reliability-architect Overview
+    authority_role: canonical
+  - slot_id: test-levels
+    path: 11-test-levels.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: FIT
+    obligation: conditional
+    when: evidence.has('test_levels') or evidence.has('domain_fact')
+    title: Test Levels
+    authority_role: canonical
+  - slot_id: performance
+    path: 12-performance.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('performance') or evidence.has('domain_fact')
+    title: Performance
+    authority_role: canonical
+  - slot_id: resilience-drills
+    path: 13-resilience-drills.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('resilience_drills') or evidence.has('domain_fact')
+    title: Resilience Drills
+    authority_role: canonical
+  - slot_id: quality-gates
+    path: 20-quality-gates.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('quality_gates') or evidence.has('domain_fact')
+    title: Quality Gates
+    authority_role: canonical
+  - slot_id: reliability-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: REL-FIT
+    obligation: required
+    when: always
+    title: REL-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: test-levels
+    stem: test-levels
+    path: 11-test-levels.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: FIT
+    obligation: conditional
+    when: evidence.has('test_levels') or evidence.has('domain_fact')
+    title: Test Levels
+    authority_role: canonical
+  - module_id: performance
+    stem: performance
+    path: 12-performance.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('performance') or evidence.has('domain_fact')
+    title: Performance
+    authority_role: canonical
+  - module_id: resilience-drills
+    stem: resilience-drills
+    path: 13-resilience-drills.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('resilience_drills') or evidence.has('domain_fact')
+    title: Resilience Drills
+    authority_role: canonical
+  - module_id: quality-gates
+    stem: quality-gates
+    path: 20-quality-gates.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('quality_gates') or evidence.has('domain_fact')
+    title: Quality Gates
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 08-quality-attribute
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `REL-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

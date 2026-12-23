@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: serverless-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect, container-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: CloudEvents, version_or_statute: "1.0", effective_date: "2019-10-24"}]
+role: "Designs serverless workloads, triggers, and SV-FIT seams."
+fitness_prefix: SV-FIT
+archetype: serverless-edge-compute
+concern_priority_tier: C3
+fast_exit_criteria: [triggers cap concurrency and recursion, idempotent retries and DLQs verify]
+negative_triggers: [style compare -> serverless-style, containers -> container-architect, shared infra -> infra-platform-architect]
+standards_refs: [CloudEvents 1.0, "ISO/IEC 25010:2023"]
+concerns: [concurrency-bounds, event-idempotency]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [SV-FIT-seams], delta_only_topics: []}
+triggers: [design SV-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/", "architecture/02-domains/06-infrastructure/{submodule}/serverless-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-event-triggers.md, page_class: event_message, diataxis_quadrant: reference}
+- {path: 12-coldstart-cap.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: 13-edge-routing.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Workload context or quotas missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: c6c7fb63fcaa61e0a2e65be183588369da87ee07a405d6275127c04a6b3483e3
+  references/domain-rules.md: b833d1592b59ecb908fac572fc6a521e8ab06108a2a64108cac3dcd1fa9c4f4c
+  references/output-contract.md: ffca9bfccc5fde43ec575c63b2ed43ce33c5e9202338086bf8a184d42170aea6
+  references/research-basis.md: 64e35864ce1a2b927c9a8765ab9be5599a5d1d1a6de2bdc8bc2fdb16abfc06dc
+  references/workflow-deep.md: 9e649d7d2333169c24bf99f0a49ee2ce52d3021e63ad8bebe851eafbf88791ab
+jurisdiction_overlay_binding: {required_when_regulated: true}

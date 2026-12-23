@@ -1,0 +1,68 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: review-architect
+kind: domain
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [documentation-architect,architecture-decision-architect]
+cluster_id: 10-documentation
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C5
+role: "Architects peer review governance, independence, and REV-FIT seams."
+fitness_prefix: REV-FIT
+archetype: architecture-review
+fast_exit_criteria: ["admission,independence,and baseline snapshots reproducible","severity,disposition authority,and closure bounded"]
+negative_triggers: [one architecture review -> arch-review-task,docs publishing -> documentation-architect,single ADR -> architecture-decision-architect]
+standards_refs: [ISO/IEC/IEEE 42010,IEEE 1028]
+concerns: [review-independence,finding-closure]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [REV-FIT-seams],delta_only_topics: []}
+triggers: [design REV-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/","architecture/02-domains/10-documentation/{submodule}/review-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-review-charter.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 12-review-rubric.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 13-finding-triage.md,page_class: artifact,diataxis_quadrant: how-to}
+- {path: 20-signoff-trail.md,page_class: audit_report,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [documentation-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Review mandate or decider absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 725f08d9dd545f0421aa7e7b7914684800f7d75c34c1c673f763c673eab2c0bb
+  references/domain-rules.md: 211300f774d6b18ed0369d3c8a26ab94ea37455f3ffb922656a22961352eb92e
+  references/output-contract.md: 0991c0b7dd693f5ae6e87ed31b21e95ef8c189054fb89925500e03e584075bf9
+  references/research-basis.md: d83fc613be1f1fbcd8817af2eca7d685d28178283a6fd7f67bc72ec85a137ae3
+  references/workflow-deep.md: a3ba33088e6b2c5fef751aba8a011b1351ff153a911d53baedb8bcc111cefc5f
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: STRAT-REVIEWS
+  band: 01-global-strategy
+  path: "05-governance/reviews/{review}.md"
+  page_class: audit_report
+  obligation: C
+  when: "evidence.has('domain_fact')"
+  from_level: standard
+  wave: w1
+  owner: "{stage4_default_owner}"
+- id: DELIV-REMEDIATION-REGISTER
+  band: 04-delivery
+  path: defect-and-remediation-register.md
+  page_class: audit_report
+  obligation: C
+  when: "evidence.has('audit_mode')"
+  from_level: standard
+  wave: w5
+  owner: "{stage4_default_owner}"

@@ -1,0 +1,12 @@
+{
+  "schema_version": "aaf-pipeline-state/v1",
+  "authority": "RunFSM",
+  "run_id": "run-20260101T000000Z-5d000001",
+  "state": "UNINITIALIZED",
+  "current_state": "UNINITIALIZED",
+  "previous_state": "UNINITIALIZED",
+  "state_revision": 1,
+  "updated_at": "2026-01-01T00:00:00+00:00",
+  "last_reason": "5.0.0-dev fixture bootstrap",
+  "transition_log": []
+}

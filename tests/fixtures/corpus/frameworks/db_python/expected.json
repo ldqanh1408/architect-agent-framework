@@ -1,0 +1,290 @@
+{
+  "flask_models.py": {
+    "target_path": "app/models.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "flask",
+        "flask_sqlalchemy"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "users",
+        "line_start": 8,
+        "line_end": 11,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "login"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "name": "BlogPost",
+        "line_start": 14,
+        "line_end": 17,
+        "tokens": [
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "title"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "BlogPost",
+        "line_start": 14,
+        "line_end": 17,
+        "tokens": [
+          "persistence_requirement"
+        ],
+        "members": [
+          "id",
+          "title"
+        ],
+        "undecided": true
+      },
+      {
+        "kind": "entity",
+        "name": "Comment",
+        "line_start": 20,
+        "line_end": 21,
+        "tokens": [
+          "domain_entity"
+        ],
+        "members": [
+          "id"
+        ],
+        "undecided": true
+      },
+      {
+        "kind": "table",
+        "name": "Comment",
+        "line_start": 20,
+        "line_end": 21,
+        "tokens": [
+          "persistence_requirement"
+        ],
+        "members": [
+          "id"
+        ],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "sqlalchemy.table",
+      "sqlalchemy.declarative",
+      "sqlmodel.table",
+      "sqlmodel.default_table",
+      "django.table",
+      "django.entity",
+      "django.app_label_table"
+    ]
+  },
+  "no_orm.py": {
+    "target_path": "app/no_orm.py",
+    "index": {
+      "language": "python",
+      "imports": []
+    },
+    "items": [],
+    "negative_for": [
+      "sqlalchemy.table",
+      "sqlalchemy.declarative",
+      "sqlmodel.table",
+      "sqlmodel.default_table",
+      "flask_sqlalchemy.table",
+      "flask_sqlalchemy.entity",
+      "flask_sqlalchemy.snake_case_table",
+      "django.table",
+      "django.entity",
+      "django.app_label_table"
+    ]
+  },
+  "sa_core.py": {
+    "target_path": "app/db/tables.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "sqlalchemy",
+        "sqlalchemy.orm"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "orders",
+        "line_start": 7,
+        "line_end": 12,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "customer_name"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "audit_log",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "event"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "TABLE_NAME",
+        "line_start": 17,
+        "line_end": 17,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id"
+        ],
+        "undecided": true
+      },
+      {
+        "kind": "table",
+        "name": "customers",
+        "line_start": 24,
+        "line_end": 30,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "full_name",
+          "email_address",
+          "nickname"
+        ],
+        "undecided": false
+      }
+    ]
+  },
+  "shop_models.py": {
+    "target_path": "shop/models.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "django.db"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "shop_product",
+        "line_start": 4,
+        "line_end": 11,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "sku",
+          "unit_price"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "name": "Order",
+        "line_start": 14,
+        "line_end": 16,
+        "tokens": [
+          "domain_entity"
+        ],
+        "members": [
+          "product",
+          "quantity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "Order",
+        "line_start": 14,
+        "line_end": 16,
+        "tokens": [
+          "persistence_requirement"
+        ],
+        "members": [
+          "product",
+          "quantity"
+        ],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "sqlalchemy.table",
+      "sqlalchemy.declarative",
+      "sqlmodel.table",
+      "sqlmodel.default_table",
+      "flask_sqlalchemy.table",
+      "flask_sqlalchemy.entity",
+      "flask_sqlalchemy.snake_case_table"
+    ]
+  },
+  "sqlmodel_app.py": {
+    "target_path": "app/models.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "sqlalchemy",
+        "sqlmodel",
+        "typing"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "Team",
+        "line_start": 7,
+        "line_end": 10,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "name"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "super_heroes",
+        "line_start": 13,
+        "line_end": 17,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "secret"
+        ],
+        "undecided": false
+      }
+    ]
+  }
+}

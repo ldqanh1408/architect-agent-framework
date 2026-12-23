@@ -1,0 +1,158 @@
+schema_version: "2026.11"
+skill: cloud-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: cloud-network-compute
+  basis: named-archetype
+  basis_note: cloud-architect resolved against named archetype `cloud-network-compute` with 0 fallback.
+slots:
+  - slot_id: cloud-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: CL
+    obligation: required
+    when: always
+    title: cloud-architect Overview
+    authority_role: canonical
+  - slot_id: region-az-plan
+    path: 11-region-az-plan.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('region_az_plan') or evidence.has('domain_fact')
+    title: Region Az Plan
+    authority_role: canonical
+  - slot_id: subnet-cidr
+    path: 12-subnet-cidr.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('subnet_cidr') or evidence.has('domain_fact')
+    title: Subnet Cidr
+    authority_role: canonical
+  - slot_id: nat-egress-map
+    path: 13-nat-egress-map.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: FIN
+    obligation: conditional
+    when: evidence.has('nat_egress_map') or evidence.has('domain_fact')
+    title: Nat Egress Map
+    authority_role: canonical
+  - slot_id: compute-rights
+    path: 20-compute-rights.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: COST
+    obligation: conditional
+    when: evidence.has('compute_rights') or evidence.has('domain_fact')
+    title: Compute Rights
+    authority_role: canonical
+  - slot_id: transit-gw-map
+    path: 21-transit-gw-map.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('transit_gw_map') or evidence.has('domain_fact')
+    title: Transit Gw Map
+    authority_role: canonical
+  - slot_id: cloud-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: CL-FIT
+    obligation: required
+    when: always
+    title: CL-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: region-az-plan
+    stem: region-az-plan
+    path: 11-region-az-plan.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('region_az_plan') or evidence.has('domain_fact')
+    title: Region Az Plan
+    authority_role: canonical
+    guide_ref: references/guide-1-region-az-plan.md
+  - module_id: subnet-cidr
+    stem: subnet-cidr
+    path: 12-subnet-cidr.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('subnet_cidr') or evidence.has('domain_fact')
+    title: Subnet Cidr
+    authority_role: canonical
+    guide_ref: references/guide-2-subnet-cidr.md
+  - module_id: nat-egress-map
+    stem: nat-egress-map
+    path: 13-nat-egress-map.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: FIN
+    obligation: conditional
+    when: evidence.has('nat_egress_map') or evidence.has('domain_fact')
+    title: Nat Egress Map
+    authority_role: canonical
+    guide_ref: references/guide-3-nat-egress-map.md
+  - module_id: compute-rights
+    stem: compute-rights
+    path: 20-compute-rights.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: COST
+    obligation: conditional
+    when: evidence.has('compute_rights') or evidence.has('domain_fact')
+    title: Compute Rights
+    authority_role: canonical
+    guide_ref: references/guide-4-compute-rights.md
+  - module_id: transit-gw-map
+    stem: transit-gw-map
+    path: 21-transit-gw-map.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('transit_gw_map') or evidence.has('domain_fact')
+    title: Transit Gw Map
+    authority_role: canonical
+    guide_ref: references/guide-5-transit-gw-map.md
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `CL-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

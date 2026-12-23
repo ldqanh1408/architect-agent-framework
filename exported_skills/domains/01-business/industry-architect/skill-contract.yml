@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "industry-architect"
+kind: domain
+domain_role: specialist
+disambiguation_peers: ["enterprise-architect","reference-architect"]
+cluster_id: "01-business"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010,version_or_statute: "2022",effective_date: "2022-11-01"}]
+role: Maps international sector models to governed local seams.
+fitness_prefix: "IND-FIT"
+archetype: "industry-sector-models"
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: ["sector standards pin publisher, version, scope, and owner","mandatory rules, conventions, and overlays stay separated"]
+negative_triggers: ["enterprise portfolio roadmap -> enterprise-architect","national statute schedule -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE-42010-2022","BIAN-12","TM-Forum-ODA"]
+concerns: ["sector-model-mapping","standard-applicability"]
+compatible_task_families: ["01-discovery"]
+ssot_authority: {canonical_topics: ["IND-FIT-seams"],delta_only_topics: []}
+triggers: ["design IND-FIT seams"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/","architecture/02-domains/01-business/{submodule}/industry-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["enterprise-architect","business-goal-analysis","vendor-rfp-exit-analysis"],stale_policy: warn}
+ produces:
+  - {type: "industry-overlay",to: ["solution-architect","review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+  - {type: deliverable,to: ["business-goal-analysis","vendor-rfp-exit-analysis"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Sector scope or publisher edition absent}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: a262c85f0e33d3cdbc050bbb15e36c83ff79c063be39ba6e73e0aaa3b46e611b
+  references/domain-rules.md: bc5d8ff24ce57aca15a14a57aafe00b92adcf5c019f24f3ea06b2de141923082
+  references/output-contract.md: f656ee2b3f0a2d69bedd08fce98bb8930c3850fae133b1f8ec139c8990b74b01
+  references/research-basis.md: 18d00af6a2cabfff403ab5987a4dca7c166066a31396cf4a2854e9224e7c5f79
+  references/workflow-deep.md: d30a1187da93779a6567ffa7aa6975b8e626c110e36afea9a30ae5981153240e

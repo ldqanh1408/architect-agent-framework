@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: developer-onboarding-authoring
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [traceability-ledger-synthesis, workspace-bootstrap-manifest]
+family_id: 00-workspace-spine
+profile_pack: core
+role: Authors Diataxis contributor onboarding guides under ISO 26514.
+fast_exit_criteria: [4 guides match bootstrap digests, 0 broken links]
+negative_triggers: ["checklist -> workspace-bootstrap-manifest", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 26514:2022"]
+concerns: [Learnability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack, Author 4 guides, Run strict check]
+ssot_authority: {canonical_topics: [developer-onboarding-authoring], delta_only_topics: []}
+triggers: [author onboarding guides]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/_onboarding/how-to/repository-readme-guide.md, architecture/_onboarding/explanation/architecture-reading-guide.md, architecture/_onboarding/tutorials/01-local-quickstart.md, architecture/_onboarding/tutorials/02-first-change-walkthrough.md]
+required_outputs:
+- {path: architecture/_onboarding/how-to/repository-readme-guide.md, page_class: overview, diataxis_quadrant: how-to}
+- {path: architecture/_onboarding/explanation/architecture-reading-guide.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: architecture/_onboarding/tutorials/01-local-quickstart.md, page_class: overview, diataxis_quadrant: tutorial}
+- {path: architecture/_onboarding/tutorials/02-first-change-walkthrough.md, page_class: overview, diataxis_quadrant: tutorial}
+pinned_upstream_versions: []
+typed_handoffs:
+ consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+ produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Bootstrap digest missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 26381c3f43a9fb0116b2ea84d359f4ca67ed31ff17c51a7d0893b9e873c77d95
+  references/domain-rules.md: 33234da5aa12efcd71b6b4609648abab10c5c20ae80628398392250945ca11d6
+  references/output-contract.md: 00712c45cf536a77ba387a1e9bdd173fff0a82c4b341986a0829b17b3de61049
+  references/workflow-deep.md: f894e0d32711e58dfc33fb4e6cc94c4c7d9b4bebcce6ef8d054a13114f09025e
+  references/research-basis.md: 4b990dea34a3be919576098869489be455e6164577f64ea485718e9b0a17eee6
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"

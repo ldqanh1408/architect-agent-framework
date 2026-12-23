@@ -1,0 +1,99 @@
+Architect Agent Framework
+Copyright (c) 2026 Kyanor Team
+
+This product is licensed under the MIT License (see LICENSE).
+
+1. Framework Code, Descriptors, Templates, and Plugin Surfaces (MIT)
+------------------------------------------------------------------
+The Architect Agent Framework runtime package (`architect_framework/`), contracts
+(`contracts/`), scripts (`scripts/`), plugin surfaces (`agents/`, `commands/`,
+`hooks/`, `.claude-plugin/`, `.codex-plugin/`, `.dsh/`), DSH Cordis integration
+(`integrations/dsh/`), and bundled skill frame descriptors, runtime skill, and
+shared assets under `exported_skills/` are released under the MIT License, except
+where a separate third-party license is explicitly noted below.
+
+2. Separation of Framework Code and External Skill Content (SPEC_12 S12.1 #15, #19; SPEC_20 S20.2)
+--------------------------------------------------------------------------------------------------
+The bundled `exported_skills/` directory ships descriptors (`skill-contract.yml`,
+`workspace-template.yml` for 95 domain frames and `skill-contract.yml` for 249 task
+frames) and shared templates, references, and validators (`exported_skills/_shared/`).
+No external third-party skill content (`SKILL.md` or `references/` from separate skill
+packs) is bundled in this repository.
+
+User-supplied skill roots configured via `AAF_SKILL_ROOTS` or `~/.aaf/config.json`
+(`skill_roots[]`) are governed by their own authors' or sellers' licenses. The runtime
+reads user skill roots in place, treats skill package text as untrusted input, records
+root paths/digests and leaf origins in `.aaf/derived/<digest>/manifest.json`, and
+never copies external skill packages into distribution artifacts. Bundled frame
+descriptors and shared assets under `exported_skills/` ship under the root MIT `LICENSE`
+(SPEC_12 S12.1 #15).
+
+3. Third-Party Runtime Python Dependencies (`requirements.lock.txt` / `BOM.json`)
+---------------------------------------------------------------------------------
+Architect Agent Framework depends on the following third-party Python packages pinned
+in `requirements.lock.txt` and recorded in `BOM.json` (verified against PyPI via
+`python scripts/pin_dependencies.py --check`; none of these packages are vendored in
+source form inside this repository):
+
+MIT / MIT License (21 packages):
+- annotated-types 0.8.0 (MIT) - https://github.com/annotated-types/annotated-types
+- anyio 4.16.0 (MIT)
+- ast-grep-py 0.51.3 (MIT)
+- attrs 26.1.0 (MIT)
+- charset-normalizer 3.5.3 (MIT)
+- filelock 4.3.2 (MIT) - https://github.com/tox-dev/filelock
+- graphql-core 3.3.2 (MIT) - https://github.com/graphql-python/graphql-core
+- h11 0.16.0 (MIT) - https://github.com/python-hyper/h11
+- jsonschema 4.26.0 (MIT) - https://github.com/python-jsonschema/jsonschema
+- jsonschema-specifications 2025.9.1 (MIT) - https://github.com/python-jsonschema/jsonschema-specifications
+- markdown-it-py 4.3.0 (MIT License) - https://github.com/executablebooks/markdown-it-py
+- mdit-py-plugins 0.7.0 (MIT License) - https://github.com/executablebooks/mdit-py-plugins
+- mdurl 0.1.2 (MIT License) - https://github.com/executablebooks/mdurl
+- proto-schema-parser 2.1.0 (MIT)
+- pydantic 2.14.3 (MIT) - https://github.com/pydantic/pydantic
+- pydantic-core 2.50.4 (MIT) - https://github.com/pydantic/pydantic
+- pyyaml 6.0.3 (MIT) - https://pyyaml.org/
+- referencing 0.37.0 (MIT) - https://github.com/python-jsonschema/referencing
+- rpds-py 2026.9.1 (MIT) - https://github.com/crate-py/rpds
+- sqlglot 30.35.0 (MIT) - https://sqlglot.com/
+- typing-inspection 0.4.5 (MIT) - https://github.com/pydantic/typing-inspection
+
+MIT-0 (1 package):
+- cffi 2.1.1 (MIT-0; environment marker: platform_python_implementation != 'PyPy')
+
+BSD / BSD-3-Clause (6 packages):
+- antlr4-python3-runtime 4.13.2 (BSD) - http://www.antlr.org
+- dockerfile-parse 2.0.1 (BSD) - https://github.com/containerbuildsystem/dockerfile-parse
+- httpcore 1.0.9 (BSD-3-Clause) - https://www.encode.io/httpcore/
+- httpx 0.28.1 (BSD-3-Clause) - https://github.com/encode/httpx
+- idna 3.20 (BSD-3-Clause)
+- pycparser 3.12 (BSD-3-Clause; environment marker: implementation_name != 'PyPy' and platform_python_implementation != 'PyPy') - https://github.com/eliben/pycparser
+
+Dual Permissive Apache-2.0 OR BSD (2 packages):
+- cryptography 50.0.2 (Apache-2.0 OR BSD-3-Clause)
+- packaging 26.3 (Apache-2.0 OR BSD-2-Clause)
+
+Python Software Foundation License (2 packages):
+- defusedxml 0.7.1 (PSFL) - https://github.com/tiran/defusedxml
+- typing-extensions 4.16.0 (PSF-2.0)
+
+Mozilla Public License 2.0 (file-level weak copyleft) (2 packages):
+- certifi 2026.10.23 (MPL-2.0) - https://github.com/certifi/python-certifi
+- pathspec 1.1.1 (Mozilla Public License 2.0 (MPL 2.0))
+Note: MPL-2.0 packages are used unmodified as external dependencies. Under MPL-2.0
+Section 3.3, an unmodified MPL-2.0 library may be combined with an MIT-licensed larger
+work; source files belonging to those dependencies remain under MPL-2.0.
+
+4. Optional, Peer, and External Tooling Dependencies (Not Bundled)
+------------------------------------------------------------------
+- Optional `dev` extra (`pyproject.toml` `[project.optional-dependencies]`): `pytest`, `pytest-cov`, `ruff`, `mypy`, `pytest-timeout`. Not bundled in the core wheel or plugin zip.
+- DSH Cordis peer dependencies (`integrations/dsh/package.json` `peerDependencies`): `@deepseek-ai/cordis` (~4.0.5), `@deepseek-ai/dsh-agent` (0.2.1-rc.4), `@deepseek-ai/dsh-session` (0.2.1-rc.4), `@deepseek-ai/dsh-system-prompt` (0.2.1-rc.4), `@deepseek-ai/dsh-tools` (0.2.1-rc.4). Supplied by the host DSH installation at runtime; never vendored or redistributed in this repository.
+- External CLI tool (required for source-code indexing): CodeGraph v1.6.5 (https://github.com/colbymchenry/codegraph, MIT License). User-installed separately and invoked via `AAF_CODEGRAPH_BIN`, `codegraph_bin`, or `PATH`; never bundled.
+
+5. Open-Source Design Provenance (Conceptual Adaptation Only)
+------------------------------------------------------------
+Design concepts adapted in `exported_skills/` are documented in
+`exported_skills/_shared/references/open-source-provenance.md` (Agent Skills
+specification, Anthropic skills, OpenAI plugins, Microsoft Agent Framework,
+Inspect AI, Promptfoo, LangGraph, DeepEval). No third-party skill text or
+upstream code is copied into `exported_skills/`.

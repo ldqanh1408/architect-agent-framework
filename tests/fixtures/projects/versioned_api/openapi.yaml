@@ -1,0 +1,33 @@
+openapi: 3.0.3
+info:
+  title: Library API
+  version: 2.1.0
+  description: Lists books. Version 1 of the routes is deprecated; use version 2.
+paths:
+  /v1/books:
+    get:
+      deprecated: true
+      summary: List all books (plain list)
+      responses:
+        "200":
+          description: A JSON list of books.
+  /v2/books:
+    get:
+      summary: List books one page at a time
+      parameters:
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: A page with items, total and next_cursor.
+  /v2/books/{id}:
+    get:
+      summary: Get one book
+      responses:
+        "200":
+          description: The book.
+        "404":
+          description: No such book.

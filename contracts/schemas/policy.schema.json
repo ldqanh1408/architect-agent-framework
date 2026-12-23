@@ -1,0 +1,701 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$comment": "Contract validation schemas and the source bindings for the generated S17.2 contract index.",
+  "x-contract-schema-bindings": {
+    "dp/DP-*.yml": "schemas/policy.schema.json#/$defs/dp-contract",
+    "harnesses/*.yml": "schemas/harness_descriptor.schema.json",
+    "pipeline-fsm.yml": "schemas/policy.schema.json#/$defs/pipeline-fsm"
+  },
+  "$defs": {
+    "pipeline-fsm": {
+      "title": "contracts/pipeline-fsm.yml",
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "aaf-pipeline-fsm/v18.1"
+        },
+        "description": {
+          "type": "string"
+        },
+        "states": {
+          "type": "array"
+        },
+        "allowed_transitions": {
+          "type": "object"
+        },
+        "dispatch": {
+          "type": "object"
+        },
+        "state_dispatch": {
+          "type": "object"
+        },
+        "producer_states": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "stage_of_state": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "advance_events": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z_]+$"
+          },
+          "uniqueItems": true
+        },
+        "advance": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[A-Z_]+(\\.[a-z_]+)?$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "control": {
+          "type": "object",
+          "required": [
+            "block",
+            "stop",
+            "reopen"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "block": {
+              "type": "string"
+            },
+            "stop": {
+              "type": "string"
+            },
+            "reopen": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "transition_log_max_entries": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "prompts": {
+          "type": "object",
+          "required": [
+            "clarify",
+            "approve_tree",
+            "approve_tree_reason"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "clarify": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approve_tree": {
+              "type": "string",
+              "minLength": 1
+            },
+            "approve_tree_reason": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "pending": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "kind",
+              "summary",
+              "command"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "enum": [
+                  "question",
+                  "plan_approval",
+                  "blocked_recovery",
+                  "rework",
+                  "attestation"
+                ]
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "command": {
+                "type": "string",
+                "minLength": 1
+              },
+              "plain": {
+                "type": "string",
+                "minLength": 1
+              },
+              "why": {
+                "type": "string",
+                "minLength": 1
+              },
+              "progress": {
+                "type": "string",
+                "minLength": 1
+              },
+              "next": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "plain_states": {
+          "type": "object",
+          "description": "P02-17 (SPEC_18 S18.2): what the person is told in a state that does not wait on them; plain words, no state id.",
+          "additionalProperties": {
+            "type": "object",
+            "required": [
+              "headline",
+              "progress",
+              "next"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "headline": {
+                "type": "string",
+                "minLength": 1
+              },
+              "progress": {
+                "type": "string",
+                "minLength": 1
+              },
+              "next": {
+                "type": "string",
+                "minLength": 1
+              },
+              "slash": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      },
+      "required": [
+        "allowed_transitions",
+        "description",
+        "schema_version",
+        "states"
+      ],
+      "additionalProperties": false
+    },
+    "dp-contract": {
+      "title": "contracts/dp/DP-*.yml",
+      "type": "object",
+      "properties": {
+        "abstain_option": {
+          "type": "string"
+        },
+        "class": {
+          "type": "string"
+        },
+        "contract_hash": {
+          "type": "string"
+        },
+        "decision_point_id": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "gold_path": {
+          "type": "string"
+        },
+        "min_confidence": {
+          "type": "number"
+        },
+        "module": {
+          "type": "string"
+        },
+        "on_unavailable": {
+          "type": "string"
+        },
+        "options": {
+          "type": "array"
+        },
+        "owner": {
+          "type": "string"
+        },
+        "rollout": {
+          "type": "string"
+        },
+        "schema_version": {
+          "type": "string"
+        },
+        "slug": {
+          "type": "string"
+        },
+        "stage": {
+          "type": "string"
+        },
+        "stage_code": {
+          "type": "string"
+        },
+        "task_kind": {
+          "type": "string"
+        },
+        "clarification_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_questions"
+          ],
+          "properties": {
+            "max_questions": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "context_policy": {
+          "type": "object"
+        },
+        "selection_policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "minimum_evidence_kinds",
+            "minimum_margin"
+          ],
+          "properties": {
+            "minimum_evidence_kinds": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minimum_margin": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "ignored_trigger_terms": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "fact_vocabulary": {
+          "type": "object",
+          "required": [
+            "names",
+            "suffixes"
+          ]
+        }
+      },
+      "required": [
+        "abstain_option",
+        "class",
+        "contract_hash",
+        "decision_point_id",
+        "description",
+        "gold_path",
+        "min_confidence",
+        "module",
+        "on_unavailable",
+        "options",
+        "owner",
+        "rollout",
+        "schema_version",
+        "slug",
+        "stage",
+        "stage_code",
+        "task_kind"
+      ],
+      "additionalProperties": false
+    },
+    "project-passport": {
+      "title": "ProjectPassport",
+      "description": "Stage 0 output: a ranked set of skills with an optional primary (decision O-01).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "generated_at",
+        "workspace",
+        "project_slug",
+        "project_title",
+        "skills",
+        "primary",
+        "decision",
+        "catalog",
+        "candidates",
+        "source_snapshot_sha256"
+      ],
+      "properties": {
+        "schema": {
+          "type": "string",
+          "const": "aaf-project-passport/v3"
+        },
+        "generated_at": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workspace": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_slug": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_title": {
+          "type": "string"
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "skill_id",
+              "rank",
+              "role",
+              "cluster",
+              "origin",
+              "evidence"
+            ],
+            "properties": {
+              "skill_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "primary",
+                  "supporting"
+                ]
+              },
+              "cluster": {
+                "type": "string"
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "rule",
+                  "reviewer",
+                  "human"
+                ]
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        },
+        "primary": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "decision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "choice",
+            "verified",
+            "origin",
+            "confidence",
+            "rail"
+          ],
+          "properties": {
+            "choice": {
+              "type": "string",
+              "minLength": 1
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "origin": {
+              "type": "string",
+              "enum": [
+                "rule",
+                "reviewer",
+                "human",
+                "abstained"
+              ]
+            },
+            "confidence": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "rail": {
+              "type": "string",
+              "minLength": 1
+            },
+            "rail_fallback_reason": {
+              "description": "Why Rail A did not settle the decision and Rail B was asked (SPEC_04 S04.3); absent when Rail A was not asked or settled it.",
+              "enum": [
+                "timeout",
+                "http_4xx",
+                "http_5xx",
+                "malformed",
+                "key_missing",
+                "abstain"
+              ]
+            }
+          }
+        },
+        "catalog": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "count",
+            "sha256"
+          ],
+          "properties": {
+            "source": {
+              "type": "string"
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "sha256": {
+              "type": "string"
+            }
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "skill_id",
+              "score"
+            ],
+            "properties": {
+              "skill_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "score": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        "source_snapshot_sha256": {
+          "type": "string"
+        },
+        "facts_ref": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "schema_version",
+            "fact_count",
+            "facts_sha256",
+            "provenance"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "schema_version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "fact_count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "facts_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "provenance": {
+              "type": "object"
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "unknown_id",
+              "summary",
+              "value",
+              "recorded_by",
+              "reason",
+              "provenance"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "unknown_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "summary": {
+                "type": "string",
+                "minLength": 1
+              },
+              "value": {
+                "type": "string"
+              },
+              "recorded_by": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "provenance": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "unknowns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "subject",
+              "question",
+              "reason",
+              "load_bearing",
+              "resolved",
+              "searched",
+              "provenance"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "subject": {
+                "type": "string",
+                "minLength": 1
+              },
+              "question": {
+                "type": "string",
+                "minLength": 1
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "load_bearing": {
+                "type": "boolean"
+              },
+              "resolved": {
+                "type": "boolean"
+              },
+              "searched": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "provenance": {
+                "type": "object"
+              },
+              "resolution_assumption_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decision_point",
+              "choice",
+              "verified",
+              "origin",
+              "confidence",
+              "rail",
+              "provenance"
+            ],
+            "properties": {
+              "decision_point": {
+                "type": "string",
+                "minLength": 1
+              },
+              "choice": {
+                "type": "string",
+                "minLength": 1
+              },
+              "verified": {
+                "type": "boolean"
+              },
+              "origin": {
+                "type": "string",
+                "enum": [
+                  "rule",
+                  "reviewer",
+                  "human",
+                  "abstained"
+                ]
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "rail": {
+                "type": "string",
+                "minLength": 1
+              },
+              "provenance": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

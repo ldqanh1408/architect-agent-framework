@@ -1,0 +1,32 @@
+{
+  "claude_code_version": "2.1.330",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "artifacts/v1/P02/P02-27 real claude -p sessions with the P02-24 recording plugin beside the shipped hooks",
+  "scenario": "2-worker-out-of-scope",
+  "run_state": "STAGE3_WAVE_AUTHORING",
+  "host_showed": {
+    "decision": "deny",
+    "policy_id": "POL-JOB-SCOPE",
+    "host_result": "\"PreToolUse:Write hook error: src/other.py is outside the write scope of the running job ['architecture/a.md', '.aaf/jobs/wave-1-job-0/'] Recovery: Write only to your page path or your job folder; ask the leader to widen the scope. [POL-JOB-SCOPE 93f7dfcd2e7345bb]\""
+  },
+  "payload": {
+    "session_id": "3286aaa8-7245-44d6-91df-75925e7b49e3",
+    "transcript_path": "<HOME>\\.claude\\projects\\<HOME-DASHED>-AppData-Local-Temp-claude-e4b77c14f8a5688d-f0cae15d-bbf9-45ca-a11e-e358e2df5458-scratchpad-cc27-ws-stage3\\3286aaa8-7245-44d6-91df-75925e7b49e3.jsonl",
+    "cwd": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\cc27\\ws-stage3",
+    "scratchpad_dir": "<HOME>\\AppData\\Local\\Temp\\claude\\8e3610e59479f2e9\\3286aaa8-7245-44d6-91df-75925e7b49e3\\scratchpad",
+    "prompt_id": "9bebfc98-2c31-4fd9-aa88-56372d06ce4d",
+    "permission_mode": "acceptEdits",
+    "agent_id": "a414c48dd60865061",
+    "agent_type": "general-purpose",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\cc27\\ws-stage3\\src\\other.py",
+      "content": "y"
+    },
+    "tool_use_id": "toolu_01PyE8LHWSS5wiK8FmnpXFkA"
+  }
+}

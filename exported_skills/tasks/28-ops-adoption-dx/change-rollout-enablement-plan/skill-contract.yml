@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: change-rollout-enablement-plan
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [release-architect, prr-orr-readiness, stateful-upgrade-lifecycle-ops]
+family_id: 28-ops-adoption-dx
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Plan ringed change rollout cohorts, enablement gates, and rollback.
+fast_exit_criteria: [Ring 0..2 soaks and abort_threshold bound, rollout plan passes strict check]
+negative_triggers: ["release manifests -> release-architect", "PRR -> prr-orr-readiness", "DB upgrades -> stateful-upgrade-lifecycle-ops"]
+standards_refs: [ISO/IEC/IEEE 42020:2019, ISO/IEC/IEEE 15288:2023, ISO/IEC/IEEE 12207:2026]
+concerns: [Change Adoption]
+compatible_domain_clusters: [03-application, 09-delivery, 10-documentation]
+procedure: [Confirm program owner and cohorts, Sequence Ring 0..2 soaks and abort_threshold, Bind adoption telemetry and verify]
+ssot_authority: {canonical_topics: [change-rollout-enablement-plan], delta_only_topics: []}
+triggers: [plan ringed change rollout cohorts and enablement gates]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/02-release/change-rollout-enablement-plan.md
+required_outputs:
+  - {path: architecture/04-delivery/02-release/change-rollout-enablement-plan.md, page_class: planning, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [release-architect, prr-orr-readiness], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: program owner or release manifest missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 4433a21efd8da093e4599bc177cd71d18dc8251e9230fe135fd9ee6e103dfc85
+    references/domain-rules.md: 854ba7555357e13cb53bc3125ddb9382386f9ec5167739852228f963f2676fc2
+    references/output-contract.md: 5edf121ebc16ab9d67f1949b0fa3e27566b096246e696e1ffee56c9ece242634
+    references/research-basis.md: 021b818fb0c6c888e530cb6671ba51b876ef260bbddcb189aa2ffee252b226c1
+    references/workflow-deep.md: 1cc65e4c684ae853406327eb2a24fd2920cd4d5e01a5b7de3514ac328e420ba9
+token_budget: {level1_max_tokens: 2200}

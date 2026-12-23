@@ -1,0 +1,20 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: probe.initial
+stage: 0
+contract_version: 1.0.0
+description: Stage 0 Socratic requirement probe and source baseline classification into CanonicalProbeReport/v1.
+output_schema_ref: contracts/schemas/tasks/probe.initial.v1.json
+prompt_ref: contracts/tasks/probe.initial/prompt.md
+required_fields:
+- schema_version
+- source_roles
+- project_passport
+- discovered_id_grammar
+- candidate_bounded_contexts
+- dimension_probes
+limits:
+  max_output_bytes: 131072
+examples:
+  valid: contracts/tasks/probe.initial/examples/valid.json
+  invalid_schema: contracts/tasks/probe.initial/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/probe.initial/examples/invalid_anchoring.json

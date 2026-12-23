@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: risk-analysis
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 06-tradeoff-analysis
+profile_pack: core
+concern_priority_tier: C4
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Quantify technical and architectural risks into a traceable register.
+disambiguation_peers: [architecture-comparison, decision-matrix, scalability-analysis]
+fast_exit_criteria: ["Every RISK-NNN binds trigger, impact, owner, mitigation", Residual exposure and acceptance owner explicit]
+negative_triggers: ["security threats -> threat-modeling-task", "option scoring -> architecture-comparison"]
+standards_refs: ["ISO 31000:2018", "ISO/IEC/IEEE 42010:2022"]
+pinned_upstream_versions: [{name: ISO 31000, version_or_statute: "31000:2018", effective_date: "2018-02-15"}]
+concerns: [Architectural Risk Exposure, Mitigation Ownership]
+compatible_domain_clusters: [01-business]
+procedure: ["Verify core pack, scope, and risk policy", Map cause-effect chains in risk-mitigation-report.md, Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [risk-analysis], delta_only_topics: []}
+triggers: [requested work is Architectural Risk Analysis]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/06-risks/risk-mitigation-report.md
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/risk-mitigation-report.md, page_class: planning, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Risk appetite thresholds or decision scope missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: a5479e49b7ff12ecbc876f4bbf5531e642e947aa63276b0edb52f5b9e2aef46e
+    references/domain-rules.md: f11fbc73b14d18247d54b2c5716e0f99899701ab5b668a78cbabab0d7d607a13
+    references/output-contract.md: 549d24694d3ff49d9f4e1e742a483eb2b6fa065591a51c471282e57143f2dc7b
+    references/research-basis.md: ce22d4b75f6cba7c65c6b8a824a88f72347c2e00249956b50d141fc09f9d7418
+    references/workflow-deep.md: a4d138e09c1adfd637eb9967762266bbdb70bee7268e37d2e56c8589e09646fc
+token_budget: {level1_max_tokens: 2200}

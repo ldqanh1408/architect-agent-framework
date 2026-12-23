@@ -1,0 +1,22 @@
+syntax = "proto3";
+package orders.v1;
+
+enum OrderState {
+  ORDER_STATE_UNSPECIFIED = 0;
+  CREATED = 1;
+  PAID = 2;
+}
+
+message CreateReq {
+  string order_id = 1;
+  repeated string item_skus = 2;
+}
+
+message OrderReply {
+  string order_id = 1;
+  OrderState state = 2;
+}
+
+service OrderService {
+  rpc CreateOrder(CreateReq) returns (OrderReply);
+}

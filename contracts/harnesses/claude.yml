@@ -1,0 +1,190 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: claude
+display_name: Claude Code
+provenance: documented
+rationale: Declarative descriptor for Claude Code plugin host environment.
+plugin_manifest_rel: .claude-plugin/plugin.json
+config_dirs:
+  - .claude
+  - .claude-plugin
+workspace_doc_ignore_files:
+  - claude.md
+plugin_root_env_vars:
+  - CLAUDE_PLUGIN_ROOT
+# Measured on Claude Code 2.1.330: the MCP process and the hooks get CLAUDE_PROJECT_DIR; the client offers MCP roots; the process cwd is the project folder.
+project_dir_env_vars:
+  - CLAUDE_PROJECT_DIR
+plugin_data_env_vars:
+  - CLAUDE_PLUGIN_DATA
+detect_env_vars:
+  - CLAUDE_PLUGIN_ROOT
+  - CLAUDE_PROJECT_DIR
+  - CLAUDE_PLUGIN_DATA
+skill_dirs:
+  workspace_relative:
+    - .claude/skills
+  home_relative:
+    - .claude/skills
+  commands_home_relative:
+    - .claude/commands
+  marketplace_home_relative: .claude/plugins/marketplaces
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: Task
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no stored T3 run (live host run pending)"
+  call_shape: per_job
+  call_args: {"subagent_type": "general-purpose", "description": "{label}", "prompt": "{prompt}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In Claude Code, spawn `Task` (or `Agent`) calls in parallel as the host allows (`run_in_background: false`)."
+session_log:
+  home_glob_patterns: []
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool_name
+    tool_input: tool_input
+mcp_install: manifest
+enforcement_tier: partial
+# Calls a decision before execution must see (file writes and shell commands).
+write_tools:
+- Write
+- Edit
+- MultiEdit
+- NotebookEdit
+- Bash
+- PowerShell
+# Named agents via agents/*.md (.claude-plugin/plugin.json), Task dispatch, and hook payload marker `agent_id` (2.1.330).
+subagents:
+  dispatch: native_parallel
+  named_agents: true
+  marker:
+    kind: hook_field
+    name: agent_id
+  max_parallel: null
+hook_events:
+  PreToolUse: declared
+  SessionStart: declared
+  UserPromptSubmit: declared
+  SubagentStart: declared
+  SubagentStop: declared
+  PreCompact: declared
+  Stop: declared
+hook_entrypoint: runtime
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: claude
+  provider: anthropic
+truth_table_exceptions:
+- check: hook-registered-not-verified
+  reason: PreToolUse guard is shipped in the plugin manifest and stays registered (removing it would drop the write guard) until a stored real-host T3 session capture verifies it.
+# Claude Code exposes AskUserQuestion with up to 4 options per question.
+interaction:
+  mode: ask_tool
+  tool_name: AskUserQuestion
+  max_options: 4
+  notes: "Claude Code exposes AskUserQuestion with up to 4 options per question; requests with more options are split into pages of 4 by the presentation rule with option ids unchanged."
+# Host capability profile. Every row starts unknown with no evidence: a row becomes hard only when each id in `evidence` names a passed
+# case of a conformance record from a run on the real host, inside host_versions. Rows are this host's own; none is copied from another harness.
+capabilities:
+- id: session.context
+  support: unknown
+  enforcement: none
+  native: 'SessionStart and UserPromptSubmit hookSpecificOutput.additionalContext'
+  coverage: 'bounded run context, within the 10000-character cap measured on 2.1.330'
+  failure: n/a
+  limits: 'Measured on 2.1.330; planned T3 check verifies bounded session context injection.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: tool.pre.block_write
+  support: unknown
+  enforcement: none
+  native: 'PreToolUse command hook, deny with exit 2 and hookSpecificOutput.permissionDecision'
+  coverage: 'Write, Edit, MultiEdit, NotebookEdit; Bash and PowerShell judged by hook_scope'
+  failure: fail_closed
+  limits: 'Advisory for shell writes; requires a working AAF_PYTHON; planned T3 check verifies file-tool write blocking and scope enforcement.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: tool.pre.block_leader_job
+  support: unknown
+  enforcement: none
+  native: 'PreToolUse on the plugin MCP tool name mcp__plugin_architect-agent-framework_architect-runtime__architect_job_complete, with the agent_id field'
+  coverage: 'leader calls; a subagent call carries agent_id'
+  failure: fail_closed
+  limits: 'Verified denied when invoked without agent_id and .mcp.json expands ${CLAUDE_PLUGIN_ROOT}; planned T3 check verifies leader vs subagent gating.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: agent.identity
+  support: unknown
+  enforcement: none
+  native: 'hook payload field agent_id (and agent_type) on a call made inside a subagent'
+  coverage: 'tool calls of subagents'
+  failure: n/a
+  limits: 'No parent agent id is sent; planned T3 check verifies subagent identity marking on live calls.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: interaction.ask
+  support: unknown
+  enforcement: none
+  native: 'AskUserQuestion'
+  coverage: 'structured questions to the person'
+  failure: n/a
+  limits: 'Not measured on Claude Code yet; planned T3 check verifies structured approval stops via AskUserQuestion.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: session.observe
+  support: unknown
+  enforcement: none
+  native: 'SessionStart, Stop, SubagentStop command hooks'
+  coverage: 'session and subagent lifecycle'
+  failure: n/a
+  limits: 'Journal lines only; never blocks; SubagentStart/SubagentStop are declared and registered in hooks/hooks.json; planned T3 check verifies lifecycle event recording.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: compact.keep_loop
+  support: unknown
+  enforcement: none
+  native: 'SessionStart with source compact, and PreCompact (journal only)'
+  coverage: 'run loop instructions after compaction'
+  failure: n/a
+  limits: 'Event observed on 2.1.330; planned T3 check verifies run-loop instructions survive /compact.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: plugin.dispose
+  support: unknown
+  enforcement: none
+  native: 'none: one process per hook call'
+  coverage: 'not applicable'
+  failure: n/a
+  limits: 'Disabling the plugin removes the hook; planned T3 check verifies clean removal when disabled.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: file_mention.intercept
+  support: unknown
+  enforcement: none
+  native: 'none: an @ file mention enters the context without a tool call'
+  coverage: 'not applicable'
+  failure: n/a
+  limits: 'Documented unsupported gap; planned T3 check confirms @ file mentions remain outside tool hooks.'
+  host_versions: '>=2.1.330 <3'
+  evidence: []
+- id: approval.native_grant
+  support: unknown
+  enforcement: none
+  native: 'none: Architect does not answer a PermissionRequest'
+  coverage: 'not used'
+  failure: n/a
+  limits: "Architect denies what it must; the host's permission prompts stay the person's; planned T3 check confirms PermissionRequest stays unregistered."
+  host_versions: '>=2.1.330 <3'
+  evidence: []

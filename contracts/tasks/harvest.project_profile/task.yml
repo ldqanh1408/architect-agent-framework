@@ -1,0 +1,20 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: harvest.project_profile
+stage: 1B
+contract_version: 1.0.0
+contract_hash: sha256:29dcfd753f8bb1163027d25f
+description: Extract project stack, primary datastore, wire protocol, and deployment
+  topology (allowing unknown when unstated).
+output_schema_ref: contracts/schemas/tasks/harvest.project_profile.v1.json
+prompt_ref: contracts/tasks/harvest.project_profile/prompt.md
+required_fields:
+- stack
+- primary_datastore
+- wire_protocol
+- deployment_topology
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/harvest.project_profile/examples/valid.json
+  invalid_schema: contracts/tasks/harvest.project_profile/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/harvest.project_profile/examples/invalid_anchoring.json

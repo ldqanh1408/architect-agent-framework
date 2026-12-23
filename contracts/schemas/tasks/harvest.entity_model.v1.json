@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "harvest.entity_model.v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "entities",
+    "ddl_aligned"
+  ],
+  "properties": {
+    "ids": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/$defs/ClaimWithQuote"
+        },
+        {
+          "$ref": "#/$defs/UnknownClaim"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-requires-evidence": false
+    },
+    "normative_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-requires-evidence": false
+    },
+    "explicit_omissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "x-requires-evidence": false
+    },
+    "entities": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "$ref": "#/$defs/ClaimWithQuote"
+        },
+        {
+          "$ref": "#/$defs/UnknownClaim"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "x-requires-evidence": true
+    },
+    "ddl_aligned": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "integer"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "boolean"
+        }
+      ],
+      "x-requires-evidence": false
+    }
+  },
+  "$defs": {
+    "EvidenceQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_path",
+        "quote"
+      ],
+      "properties": {
+        "doc_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "ClaimWithQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "evidence_quotes"
+      ],
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/EvidenceQuote"
+          }
+        }
+      }
+    },
+    "UnknownClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reason",
+        "searched_in"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "const": "unknown"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        },
+        "searched_in": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

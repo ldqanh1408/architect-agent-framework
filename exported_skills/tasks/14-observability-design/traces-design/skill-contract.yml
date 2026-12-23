@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: traces-design
+kind: task
+domain_role: null
+family_id: 14-observability-design
+profile_pack: core
+concern_priority_tier: C5
+disambiguation_peers: [logging-design, metrics-design, alerting-design]
+role: "Specify OTel spans, W3C propagation, and sampling."
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: w3c-trace-context, version_or_statute: "1.0", effective_date: "2021-11-23"}]
+fast_exit_criteria: [Spans/W3C traceparent/baggage bound, Sampling/cardinality/PII pass]
+negative_triggers: [log schema -> logging-design, RED/USE metrics -> metrics-design]
+standards_refs: [W3C Trace Context 1, OpenTelemetry 1.x]
+concerns: [Observability, Causality]
+compatible_domain_clusters: [08-quality-attribute]
+procedure: [Bind spans and W3C carriers, Author tracing/sampling docs, Run --strict]
+ssot_authority: {canonical_topics: [traces-design], delta_only_topics: []}
+triggers: [author traces-design]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/01-mechanisms/distributed-tracing-spec.md, architecture/04-delivery/03-ops/otel-instrumentation-guide.md, architecture/03-cross-cutting/01-mechanisms/sampling-strategy-doc.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/01-mechanisms/distributed-tracing-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: architecture/04-delivery/03-ops/otel-instrumentation-guide.md, page_class: repository_documentation, diataxis_quadrant: reference}
+- {path: architecture/03-cross-cutting/01-mechanisms/sampling-strategy-doc.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, observability-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, observability-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Topology/trust/privacy absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 7b41037fd535f988e223283096f40a531ecb60ff002de0ed9f8be87d6533f77c
+  references/domain-rules.md: df4092e9b758cfb92f8469a096bfe5af2de36896568817169197bb4fd1d32db8
+  references/output-contract.md: 2bcfc7e2b6196edb13743a51090c3238f05ad07b4ee76ea7b793eb6dab8daabe
+  references/research-basis.md: 8dba268db575ddd00b69c021781ce9a1f45b0bf555700916d1d052e60f175a1d
+  references/workflow-deep.md: 095189cf5eaca72c3c522fb68bc3d32c354124ac13ad368efb8975e0ab34fdb2
+token_budget: {level1_max_tokens: 2200}

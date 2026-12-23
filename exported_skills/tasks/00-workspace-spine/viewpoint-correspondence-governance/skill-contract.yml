@@ -1,0 +1,62 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: viewpoint-correspondence-governance
+kind: task
+disambiguation_peers: [operational-view-modeling]
+family_id: 00-workspace-spine
+profile_pack: core
+role: Governs ISO 42010 viewpoints.
+fast_exit_criteria: [0 unmapped views, valid hashes]
+negative_triggers: ["ops -> operational-view-modeling", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Consistency]
+compatible_domain_clusters: [01-business]
+procedure: [Verify, Author slots, Check]
+ssot_authority: {canonical_topics: [views], delta_only_topics: []}
+triggers: [govern views]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/00-system-views/00-viewpoint-correspondence.md, architecture/00-system-views/00-viewpoints/architecture-description-42010.md, architecture/00-system-views/00-viewpoints/perspectives-aspects-catalog.md, architecture/01-global-strategy/07-governance/architecture-processes-42020.md, architecture/01-global-strategy/07-governance/architecture-evaluation-42030.md]
+required_outputs:
+- {path: architecture/00-system-views/00-viewpoint-correspondence.md, page_class: viewpoint, diataxis_quadrant: reference}
+- {path: architecture/00-system-views/00-viewpoints/architecture-description-42010.md, page_class: viewpoint, diataxis_quadrant: reference}
+- {path: architecture/00-system-views/00-viewpoints/perspectives-aspects-catalog.md, page_class: viewpoint, diataxis_quadrant: reference}
+- {path: architecture/01-global-strategy/07-governance/architecture-processes-42020.md, page_class: artifact, diataxis_quadrant: reference}
+- {path: architecture/01-global-strategy/07-governance/architecture-evaluation-42030.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+ produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Input missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 9e973f60ed55767cc4b237188feea193c7d345d1585282f860f9861471e24537
+  references/domain-rules.md: b15f7f576e7eb83967e6027fcd5ecba6a45b6bbd6351c54cbccdb5e4c97c55dc
+  references/output-contract.md: ca870a72ae88cd1e17a5b73a4ac2409218950781389e047f36622979143f37f5
+  references/workflow-deep.md: c3847dafc3f690596104ee5debae58d2e3d09c62f78be5e11461a0207128793d
+  references/research-basis.md: 896b817687cbef985c29b633c8d891829f559efb935b90920fdd0eacfb68ba6c
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+document_tree_slots:
+- id: VIEW-VIEWPOINTS
+  band: 00-system-views
+  path: 00-viewpoints/viewpoint-catalogue.md
+  page_class: viewpoint
+  obligation: M
+  when: always
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-viewpoint.md
+  aliases:
+  - architecture/00-system-views/00-viewpoints/viewpoint-catalog.md
+- id: VIEW-CORRESPONDENCE
+  band: 00-system-views
+  path: 00-viewpoints/correspondence-rules.md
+  page_class: viewpoint
+  obligation: M
+  when: always
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-viewpoint.md

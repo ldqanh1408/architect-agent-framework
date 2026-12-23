@@ -1,0 +1,69 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: traceability-ledger-synthesis
+kind: task
+disambiguation_peers: [developer-onboarding-authoring]
+family_id: 00-workspace-spine
+profile_pack: core
+role: Synthesizes ISO 29148 REQ ledgers, graph, and source-map.
+fast_exit_criteria: [100% URD coverage,digests match]
+negative_triggers: [guides->developer-onboarding-authoring,law->slot521]
+standards_refs: ["ISO/IEC/IEEE 29148:2018"]
+concerns: [Correctness]
+compatible_domain_clusters: [01-business]
+procedure: [Verify pack,Author ledgers,Run check]
+ssot_authority: {canonical_topics: [traceability],delta_only_topics: []}
+triggers: [synthesize traceability]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: [architecture/01-global-strategy/02-requirements/atomic-requirements-register.md,architecture/01-global-strategy/02-requirements/urd-coverage-ledger.md,architecture/01-global-strategy/02-requirements/traceability-matrix.md,architecture/01-global-strategy/02-requirements/traceability-graph.json,architecture/00-system-views/03-structure/visual-source-map.md,architecture/source-map.yml]
+required_outputs:
+- {path: architecture/01-global-strategy/02-requirements/atomic-requirements-register.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: architecture/01-global-strategy/02-requirements/urd-coverage-ledger.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: architecture/01-global-strategy/02-requirements/traceability-matrix.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: architecture/00-system-views/03-structure/visual-source-map.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: architecture/source-map.yml,page_class: artifact,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context,from: [enterprise-architect,roi-analysis],stale_policy: warn}]
+ produces: [{type: deliverable,to: [review-architect,enterprise-architect,roi-analysis],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Required URD or source digest missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: bdd845d7b908e80a9483f6717a969ccbd351ed478568b81f593fea3fecb45a8f
+  references/domain-rules.md: 4836bc831a3bbdb2318d6c4904722cdaa95fd38459f2f471dcf97382fc1025a6
+  references/output-contract.md: 6c93347faff4390c52360f4bfa469ee88f397199d2e0bcadb5b8ac2243214a48
+  references/research-basis.md: 0e8a655e45bfbf924877b0d165b18a6a51d1e40f46335f0d6c8e4653def7c1d2
+  references/workflow-deep.md: 074c56f3f745c108db20b25c9af2f8daf2700dde6667e36fdda4a68e34408fb0
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+document_tree_slots:
+- id: VIEW-VISUAL-SOURCE-MAP
+  band: 00-system-views
+  path: visual-source-map.md
+  page_class: diagram
+  obligation: C
+  when: always
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+- id: STRAT-TRACEABILITY
+  band: 01-global-strategy
+  path: 01-requirements/traceability-matrix.md
+  page_class: requirement
+  obligation: D
+  when: always
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-requirement.md
+- id: DELIV-AUDIT
+  band: 04-delivery
+  path: 04-audit/traceability-and-gap-audit.md
+  page_class: audit_report
+  obligation: M
+  when: "evidence.has('deployable_unit')"
+  from_level: maximal
+  wave: w5
+  owner: "{stage3_default_owner}"

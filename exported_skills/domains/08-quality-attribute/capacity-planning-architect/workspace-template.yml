@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: capacity-planning-architect
+cluster: 08-quality-attribute
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/08-quality-attribute/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: capacity-headroom
+  basis: named-archetype
+  basis_note: capacity-planning-architect resolved against named archetype `capacity-headroom` with 0 fallback.
+slots:
+  - slot_id: capacity-planning-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: CPA
+    obligation: required
+    when: always
+    title: capacity-planning-architect Overview
+    authority_role: canonical
+  - slot_id: demand-fcst
+    path: 11-demand-fcst.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('demand_fcst') or evidence.has('domain_fact')
+    title: Demand Fcst
+    authority_role: canonical
+  - slot_id: headroom-cap
+    path: 12-headroom-cap.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('headroom_cap') or evidence.has('domain_fact')
+    title: Headroom Cap
+    authority_role: canonical
+  - slot_id: saturation
+    path: 13-saturation.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('saturation') or evidence.has('domain_fact')
+    title: Saturation
+    authority_role: canonical
+  - slot_id: elastic-cap
+    path: 20-elastic-cap.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: COST
+    obligation: conditional
+    when: evidence.has('elastic_cap') or evidence.has('domain_fact')
+    title: Elastic Cap
+    authority_role: canonical
+  - slot_id: capacity-planning-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: CPA-FIT
+    obligation: required
+    when: always
+    title: CPA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: demand-fcst
+    stem: demand-fcst
+    path: 11-demand-fcst.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('demand_fcst') or evidence.has('domain_fact')
+    title: Demand Fcst
+    authority_role: canonical
+  - module_id: headroom-cap
+    stem: headroom-cap
+    path: 12-headroom-cap.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('headroom_cap') or evidence.has('domain_fact')
+    title: Headroom Cap
+    authority_role: canonical
+  - module_id: saturation
+    stem: saturation
+    path: 13-saturation.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('saturation') or evidence.has('domain_fact')
+    title: Saturation
+    authority_role: canonical
+  - module_id: elastic-cap
+    stem: elastic-cap
+    path: 20-elastic-cap.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: COST
+    obligation: conditional
+    when: evidence.has('elastic_cap') or evidence.has('domain_fact')
+    title: Elastic Cap
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 08-quality-attribute
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `CPA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

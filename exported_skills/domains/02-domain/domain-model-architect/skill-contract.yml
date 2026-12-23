@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "domain-model-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["ddd-architect","aggregate-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 19505-2",version_or_statute: "UML-2.4.1",effective_date: "2012-04-01"}]
+role: "Models Ubiquitous Language, entities, and invariants."
+fitness_prefix: "DMA-FIT"
+archetype: "tactical-domain-model"
+concern_priority_tier: C3
+fast_exit_criteria: [terms/IDs/values/transitions bound,behavior decoupled from DB/API]
+negative_triggers: ["aggregate roots -> aggregate-architect","subdomains -> domain-capability-architect"]
+standards_refs: ["ISO/IEC/IEEE-42010-2022","ISO/IEC-19505-2-2012"]
+concerns: ["ubiquitous-language","entity-lifecycle"]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["DMA-FIT-seams"],delta_only_topics: []}
+triggers: ["design DMA-FIT seams"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/domain-model-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-entity-value-obj.md",page_class: data_entity,diataxis_quadrant: reference}
+- {path: "12-domain-services.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "13-state-lifecycle.md",page_class: mechanism,diataxis_quadrant: "how-to"}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: "context-scope",from: ["bounded-context-architect"],stale_policy: warn}
+ produces:
+  - {type: "domain-model",to: ["aggregate-architect","review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Bounded context charter or domain terms missing}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: b02e706340a050b62c0aae291cca72f9fe145eb897a965e696ccef97040380a9
+  references/domain-rules.md: 1bc0e351a45c92fc19b15c123fc5b0bc2f063a51f58b8bcaac1d8dd795136836
+  references/output-contract.md: a67c6c707c1d884cefc8d2f2cbe4e37ae3a4c745a73010715e6e2fc1b3573777
+  references/research-basis.md: 9307a3743c1316ced64b045f23824a971ac5622f357356788cc42091f7309250
+  references/workflow-deep.md: b9b3ae39d1fd7b4460f23b2b85fb6ac4f12d3f6d0734e25bef776bc3466d5700
+jurisdiction_overlay_binding: {required_when_regulated: true}

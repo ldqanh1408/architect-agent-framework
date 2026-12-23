@@ -1,0 +1,33 @@
+{
+  "claude_code_version": "2.1.330",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "artifacts/v1/P02/P02-24/probe-plugin (records the hook's stdin and nothing else)",
+  "event": "PostToolUse",
+  "payload": {
+    "session_id": "1bcd149c-6474-4577-b114-bd33b97a948d",
+    "transcript_path": "<HOME>\\.claude\\projects\\<HOME-DASHED>-AppData-Local-Temp-claude-e4b77c14f8a5688d-f0cae15d-bbf9-45ca-a11e-e358e2df5458-scratchpad-p24-work\\1bcd149c-6474-4577-b114-bd33b97a948d.jsonl",
+    "cwd": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\p24\\work",
+    "scratchpad_dir": "<HOME>\\AppData\\Local\\Temp\\claude\\d72281bb74dd3308\\1bcd149c-6474-4577-b114-bd33b97a948d\\scratchpad",
+    "prompt_id": "bc504a04-8892-463f-8785-89dc1cd3371e",
+    "permission_mode": "acceptEdits",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Write",
+    "tool_input": {
+      "file_path": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\p24\\work\\deny-exit1.txt",
+      "content": "x"
+    },
+    "tool_response": {
+      "type": "create",
+      "filePath": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\p24\\work\\deny-exit1.txt",
+      "content": "x",
+      "structuredPatch": [],
+      "originalFile": null,
+      "userModified": false
+    },
+    "tool_use_id": "toolu_01TnVWWvutpL4stt2YriftZQ",
+    "duration_ms": 24
+  }
+}

@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "rule-engine-architect"
+kind: domain
+domain_role: specialist
+disambiguation_peers: ["ddd-architect","workflow-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C3
+role: "Architects governed business rule engines and REA-FIT seams."
+fitness_prefix: "REA-FIT"
+archetype: "decision-rule-engine"
+fast_exit_criteria: ["rule precedence, conflict resolution, and versioning are deterministic",decision outputs preserve explainability trace and governance gates]
+negative_triggers: ["process orchestration -> workflow-architect","single aggregate invariant -> aggregate-architect","policy prose wording -> policy-definition"]
+standards_refs: [OMG DMN 1.5,ISO/IEC/IEEE 42010]
+concerns: ["rule-precedence",explainability]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["REA-FIT-seams"],delta_only_topics: []}
+triggers: ["design REA-FIT seams"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/rule-engine-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-dmn-decision-tbl.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "12-rule-precedence.md",page_class: requirement,diataxis_quadrant: reference}
+- {path: "13-explain-trace.md",page_class: audit_report,diataxis_quadrant: reference}
+- {path: "20-rule-release-sim.md",page_class: test_strategy,diataxis_quadrant: "how-to"}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: ["review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: 547db38d4c6106e0482cede867f6bfab545772f1f3ccdbf664db86f5474af80a
+  references/domain-rules.md: e019d9186e9ffaccf403b2976af4258636aea108d38715b8dd3261046cba39ca
+  references/output-contract.md: 3780ff0ccd5d2ac08fdd7fc0ff0adbc517137855965df1259d31b2072c759e41
+  references/research-basis.md: 0efe6fea8a8dabc39b2b5ac6ed529acbf24e5834b938731ab46f2ae62f0fbea9
+  references/workflow-deep.md: 32d079467b34d9197f8bafce262254a1d8fcd7e2697ae9fa80a1ca6f56ef7e3a
+jurisdiction_overlay_binding: {required_when_regulated: true}

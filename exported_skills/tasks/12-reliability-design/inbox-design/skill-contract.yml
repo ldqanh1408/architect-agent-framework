@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: inbox-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 12-reliability-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C5
+role: Design transactional inbox ledgers for idempotent consumers.
+disambiguation_peers: [outbox-design, dlq-design]
+fast_exit_criteria: ["Dedup key, atomic transaction order, and locking defined", "Ack order, TTL, and side-effect reconciliation bounded"]
+negative_triggers: ["producer outbox publication -> outbox-design", "dead-letter quarantine replay -> dlq-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Idempotency, Transactional Integrity]
+compatible_domain_clusters: [03-application]
+procedure: [Verify pack and message identity delivery contract, Author transactional-inbox-spec.md with crash matrix, Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [inbox-design], delta_only_topics: []}
+triggers: [requested work is Transactional Inbox Pattern Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/transactional-inbox-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/transactional-inbox-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [event-driven-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: message identity or local transaction scope missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 10bf178b0b1e672861d073413bdddda7b5442eaca09f7948931b0c41a224d692
+    references/domain-rules.md: 9540efbf82ef4ddd7e25c0f980384bce763c0e2b56491fedd581522fa5ae9fc6
+    references/output-contract.md: f7d6928a9566fa7ce3dbfcf74418375ee182f88a36d873ea4862ed22eb63894c
+    references/research-basis.md: 15b9b2735f088512f19f591fac7aeaf13f8044fedde8c87b604206025b33e18e
+    references/workflow-deep.md: 51600fe1f4061a20ee5903e0164d7666878d2830fd418ca7e569c519dea86217
+token_budget: {level1_max_tokens: 2200}

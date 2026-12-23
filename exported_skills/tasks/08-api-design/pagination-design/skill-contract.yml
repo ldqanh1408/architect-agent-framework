@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: pagination-design
+kind: task
+domain_role: null
+disambiguation_peers: [api-filtering-design, rest-api-design]
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "IETF RFC 9110", version_or_statute: "HTTP Semantics", effective_date: "2022-06-01"}]
+role: "Specify cursor/offset API pagination with total ordering and bounds."
+concern_priority_tier: C4
+fast_exit_criteria: ["Lists declare cursor/offset, tiebreaker, max limit", pagination-standard-spec.md passes --strict]
+negative_triggers: ["Filter DSL -> api-filtering-design", "Schema or DB indexes -> rest-api-design, indexing-design"]
+standards_refs: [IETF RFC 9110, OpenAPI 3.1.1]
+concerns: [CollectionConsistency, APICompatibility]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify pack and collection ordering contract, Author pagination-standard-spec.md, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [pagination-design], delta_only_topics: []}
+triggers: ["specify API pagination, opaque cursor, and page limits"]
+inputs: [{name: collection_contract, type: md, required: true, source: workspace}]
+owns: [architecture/02-domains/_shared-contracts/02-apis/pagination-standard-spec.md]
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/02-apis/pagination-standard-spec.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: api_resource, from: [api-architect], stale_policy: warn}]
+  produces: [{type: pagination_contract, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Approved collection identity or order absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Missing tiebreaker permits duplicates"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 476e2d80b35ab86784a4ec3296417d9a41bf9fa1f440e29d3c506b6f4c947d57
+    references/domain-rules.md: c236e6b709ac37e3cf0fdf20b582abf1274c7df8fd807e4f0134a68a6a0585fb
+    references/output-contract.md: da1ca2651dfff57ed48c423fb953a709345a4f2195b9ab5f4969e049d63cbd4c
+    references/research-basis.md: 4bc475744993a6bea9161eb3ead75f067b8c6c46aad9bc45a237e8dd3e648e6e
+    references/workflow-deep.md: f780f4f932680bd0c8df6e3f39da894a0ed75b6642fefaec5c8e05c71fa266a9
+token_budget: {level1_max_tokens: 2200}

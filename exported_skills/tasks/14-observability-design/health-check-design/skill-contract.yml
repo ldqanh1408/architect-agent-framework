@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: health-check-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [alerting-design, sli-slo-design]
+family_id: 14-observability-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: "ISO/IEC 20000-1", version_or_statute: "2018", effective_date: "2018-09-01"}]
+role: "Specify startup, readiness, and liveness probe oracles and restart actions."
+concern_priority_tier: C5
+fast_exit_criteria: ["Startup, readiness, and liveness isolate external faults from restarts", health-check-spec.md passes --strict with timeouts and actions bound]
+negative_triggers: ["Alert routing or SLO budgets -> alerting-design, sli-slo-design", "Metrics, logs, or LB policy -> metrics-design, logging-design, load-balancing-design"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC 20000-1:2018"]
+concerns: [RestartSafety, TrafficEligibility]
+compatible_domain_clusters: [03-application]
+procedure: [Verify core pack and boot/dependency map, Author health-check-spec.md separating probes, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [health-check-design], delta_only_topics: []}
+triggers: ["design liveness, readiness, and startup probe oracles"]
+inputs: [{name: lifecycle_baseline, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/04-fitness-functions/health-check-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/04-fitness-functions/health-check-spec.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: observability_context, from: [observability-architect], stale_policy: warn}]
+  produces: [{type: health_oracle_spec, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Boot timing or dependency criticality absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Conflated probes cause restart storms"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 2a6fd5511a7e6ed2eb7fad9d13e19d9d65d36077b087359a24bd1d17831ab368
+    references/domain-rules.md: 4ee66ebaafe36869ed08ecee2aa421c96e910e2e7ae5f5c351161e347389b16f
+    references/output-contract.md: f2621e39f06eed5c1ef7dc80ac45f6b23f50abc29ec7d618f8225b2dc9452ebd
+    references/research-basis.md: 0e5dce22fae43f65d68e688dc3641572f2a7f1b3610a7bc33078e706db6c6346
+    references/workflow-deep.md: 5de949593ad9a17b583ca2d9d067e314de912a49daee367be4c1120078a0089e
+token_budget: {level1_max_tokens: 2200}

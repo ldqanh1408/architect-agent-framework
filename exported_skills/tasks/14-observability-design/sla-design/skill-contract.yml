@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: sla-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [sli-slo-design, alerting-design, dashboard-design]
+family_id: 14-observability-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C5
+role: "Formulate external customer SLAs, exclusions, and credit remedies."
+pinned_upstream_versions: [{name: ISO/IEC 19086-2, version_or_statute: "2018", effective_date: "2018-12-01"}]
+fast_exit_criteria: ["Availability tiers, formula, exclusions defined", Credit schedule inside internal SLO margin]
+negative_triggers: ["internal SLO -> sli-slo-design", "paging -> alerting-design", "remedy law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC 19086-2:2018", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Availability, Accountability]
+compatible_domain_clusters: [08-quality-attribute]
+procedure: ["Verify pack, SLOs, commercial terms", "Define availability formula, exclusions, credits", "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [sla-design], delta_only_topics: []}
+triggers: [Customer SLA Design]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/02-requirements/customer-sla-document.md
+required_outputs:
+  - {path: architecture/01-global-strategy/02-requirements/customer-sla-document.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: SLO baseline or legal owner missing}, {code: ASSUMPTION-LOAD-BEARING, when: SLA exceeds internal SLO}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 546726193b09a59c2b879487770ee5cbe53436b096619e109c56ee8cc1129819
+    references/domain-rules.md: 7eedee2cfce2f11f81a838d988bea0933bcfa4a819f3d17aa7c15c75b5c4fdaa
+    references/output-contract.md: 8fef6ea0dc779db8a2c5cb86f46b570b96bbaa613618072412018a2dd5a2755a
+    references/research-basis.md: 865884c6ae563b90012f0d05e704a261f2e0d88ce109b4d7f400653a68226d19
+    references/workflow-deep.md: acd0cdea0482bc185aba5360251345694bea0873e435d0d6702a29556d2bee0b
+token_budget: {level1_max_tokens: 2200}

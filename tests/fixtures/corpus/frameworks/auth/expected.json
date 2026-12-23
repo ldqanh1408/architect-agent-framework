@@ -1,0 +1,668 @@
+{
+  "AdminController.cs": {
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "Microsoft.AspNetCore.Authorization",
+        "Microsoft.AspNetCore.Mvc"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /admin/users",
+        "line_start": 8,
+        "line_end": 9,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /admin/health",
+        "line_start": 11,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /items",
+        "line_start": 19,
+        "line_end": 21,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /items/public",
+        "line_start": 23,
+        "line_end": 24,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "PlainController.java": {
+    "index": {
+      "language": "java",
+      "imports": [
+        "org.springframework.security.access.prepost.PreAuthorize",
+        "org.springframework.web.bind.annotation.GetMapping"
+      ]
+    },
+    "negative_for": [
+      "spring_security.method"
+    ],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /plain",
+        "line_start": 5,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "PlainController.kt": {
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "org.springframework.security.access.prepost.PreAuthorize",
+        "org.springframework.web.bind.annotation.GetMapping"
+      ]
+    },
+    "negative_for": [
+      "spring_security.method.kotlin"
+    ],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /plain-kt",
+        "line_start": 5,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "Program.cs": {
+    "index": {
+      "language": "csharp"
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /admin/users",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /admin/health",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /secret",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /open",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "PublicController.cs": {
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "Microsoft.AspNetCore.Authorization",
+        "Microsoft.AspNetCore.Mvc"
+      ]
+    },
+    "negative_for": [
+      "aspnetcore.authorize",
+      "aspnetcore.allow_anonymous"
+    ],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /public/info",
+        "line_start": 7,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "PublicProgram.cs": {
+    "target_path": "public/Program.cs",
+    "index": {
+      "language": "csharp"
+    },
+    "negative_for": [
+      "aspnetcore.require_authorization",
+      "aspnetcore.minimal_allow_anonymous"
+    ],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /ping",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "SecuredController.java": {
+    "index": {
+      "language": "java",
+      "imports": [
+        "jakarta.annotation.security.RolesAllowed",
+        "org.springframework.security.access.annotation.Secured",
+        "org.springframework.security.access.prepost.PostAuthorize",
+        "org.springframework.security.access.prepost.PreAuthorize",
+        "org.springframework.web.bind.annotation.GetMapping",
+        "org.springframework.web.bind.annotation.PostMapping",
+        "org.springframework.web.bind.annotation.RequestMapping"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /admin/users",
+        "line_start": 12,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /items",
+        "line_start": 20,
+        "line_end": 24,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /items/audit",
+        "line_start": 26,
+        "line_end": 30,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /items/detail",
+        "line_start": 32,
+        "line_end": 36,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /items/public",
+        "line_start": 38,
+        "line_end": 41,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "SecuredController.kt": {
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "org.springframework.security.access.prepost.PreAuthorize",
+        "org.springframework.web.bind.annotation.GetMapping",
+        "org.springframework.web.bind.annotation.RequestMapping"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /kt-admin/stats",
+        "line_start": 8,
+        "line_end": 9,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /kt-items/mine",
+        "line_start": 14,
+        "line_end": 16,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /kt-items/public",
+        "line_start": 18,
+        "line_end": 19,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "cats.controller.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "@nestjs/common"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /cats",
+        "line_start": 7,
+        "line_end": 9,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /public/secret",
+        "line_start": 16,
+        "line_end": 18,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /public/open",
+        "line_start": 21,
+        "line_end": 23,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "fake_auth.py": {
+    "index": {
+      "language": "python",
+      "imports": [
+        "fastapi",
+        "fastapi.security"
+      ]
+    },
+    "negative_for": [
+      "fastapi.security"
+    ],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /public",
+        "line_start": 12,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "public.controller.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "@nestjs/common"
+      ]
+    },
+    "negative_for": [
+      "nestjs.guards"
+    ],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /health",
+        "line_start": 6,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "public.php": {
+    "target_path": "routes/public.php",
+    "index": {
+      "language": "php",
+      "imports": [
+        "Illuminate\\Support\\Facades\\Route"
+      ]
+    },
+    "negative_for": [
+      "laravel.auth_middleware"
+    ],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /about",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /status",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "secure_api.py": {
+    "index": {
+      "language": "python",
+      "imports": [
+        "typing",
+        "fastapi",
+        "fastapi.security"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /me",
+        "line_start": 14,
+        "line_end": 16,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /orders",
+        "line_start": 19,
+        "line_end": 21,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /reports",
+        "line_start": 24,
+        "line_end": 26,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /scoped",
+        "line_start": 29,
+        "line_end": 31,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /public",
+        "line_start": 34,
+        "line_end": 36,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /admin/users",
+        "line_start": 42,
+        "line_end": 44,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "web.php": {
+    "target_path": "routes/web.php",
+    "index": {
+      "language": "php",
+      "imports": [
+        "Illuminate\\Support\\Facades\\Route"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /dashboard",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /settings",
+        "line_start": 7,
+        "line_end": 7,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /profile",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /posts",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /basic",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /public",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /throttled",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  }
+}

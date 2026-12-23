@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CanonicalHarvestShard",
+  "description": "Stage 1 Harvest Shard output schema across 7 canonical compartments (CanonicalHarvestShard/v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "shard_slug",
+    "bounded_context",
+    "normative_clauses",
+    "entities_and_tables",
+    "behaviors",
+    "adrs",
+    "integrations_and_seams",
+    "code_and_test_mappings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "CanonicalHarvestShard/v1"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["context", "global", "surface", "evidence"]
+    },
+    "shard_slug": {
+      "type": "string"
+    },
+    "bounded_context": {
+      "type": "object",
+      "required": ["context_slug", "name"],
+      "properties": {
+        "context_slug": { "type": "string" },
+        "name": { "type": "string" },
+        "cluster_id": { "type": "string" },
+        "archetype_hint": { "type": "string" },
+        "tech_stack_summary": { "type": "object" },
+        "responsibilities": { "type": "array", "items": { "type": "string" } },
+        "owned_id_prefixes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "normative_clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["clause_id", "category", "statement_normalized"],
+        "properties": {
+          "clause_id": { "type": "string" },
+          "category": { "type": "string" },
+          "title": { "type": "string" },
+          "statement_normalized": { "type": "string" },
+          "owning_context_slug": { "type": "string" },
+          "evidence_tags": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "object" }
+        }
+      }
+    },
+    "entities_and_tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_name"],
+        "properties": {
+          "entity_name": { "type": "string" },
+          "table_name": { "type": "string" },
+          "source_kind": { "type": "string" },
+          "owning_context_slug": { "type": "string" },
+          "primary_key": { "type": "string" },
+          "partition_key": { "type": "string" },
+          "columns": { "type": "array", "items": { "type": "object" } },
+          "indexes_and_rls": { "type": "array", "items": { "type": "object" } },
+          "domain_invariants": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "object" }
+        }
+      }
+    },
+    "behaviors": {
+      "type": "object",
+      "properties": {
+        "use_cases": { "type": "array", "items": { "type": "object" } },
+        "state_machines": { "type": "array", "items": { "type": "object" } },
+        "runtime_scenarios": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "adrs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["adr_id", "title", "decision_summary"],
+        "properties": {
+          "adr_id": { "type": "string" },
+          "slug": { "type": "string" },
+          "title": { "type": "string" },
+          "status": { "type": "string" },
+          "context_and_problem": { "type": "string" },
+          "decision_summary": { "type": "string" },
+          "consequences_positive": { "type": "array", "items": { "type": "string" } },
+          "consequences_tradeoffs": { "type": "array", "items": { "type": "string" } },
+          "hard_bans": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "object" }
+        }
+      }
+    },
+    "integrations_and_seams": {
+      "type": "object",
+      "properties": {
+        "externals": { "type": "array", "items": { "type": "object" } },
+        "internal_seams": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "code_and_test_mappings": {
+      "type": "object",
+      "properties": {
+        "code_surfaces": { "type": "array", "items": { "type": "object" } },
+        "test_mappings": { "type": "array", "items": { "type": "object" } }
+      }
+    }
+  }
+}

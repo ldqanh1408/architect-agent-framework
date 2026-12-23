@@ -1,0 +1,65 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: readme-authoring
+kind: task
+discovery_role: specialist_leaf
+family_id: 17-documentation
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C6
+role: Author verified repository onboarding README docs.
+disambiguation_peers: [arch-spec-authoring, runbook-authoring]
+fast_exit_criteria:
+  - "Identity, verified quickstart, and doc links resolve"
+  - Scope stays within onboarding without spec duplication
+negative_triggers:
+  - architecture decision records -> adr-authoring
+  - incident response runbooks -> runbook-authoring
+standards_refs: [ISO/IEC/IEEE 26514:2022, ISO/IEC/IEEE 42010:2022]
+concerns: [Developer Onboarding, Accuracy]
+compatible_domain_clusters: [01-business]
+procedure:
+  - Verify pack and repository prerequisites
+  - "Author verified onboarding README in owns[]"
+  - Run check_output_docs.py --strict
+ssot_authority:
+  canonical_topics: [readme-authoring]
+  delta_only_topics: []
+triggers: [requested work is Repository README Authoring]
+inputs:
+  - name: workspace
+    type: markdown_doc
+    required: true
+    source: workspace_or_user
+owns:
+  - architecture/04-delivery/03-ops/readme-md-document.md
+required_outputs:
+  - path: architecture/04-delivery/03-ops/readme-md-document.md
+    page_class: repository_documentation
+    diataxis_quadrant: reference
+typed_handoffs:
+  consumes:
+    - type: context
+      from: [documentation-architect]
+      stale_policy: warn
+  produces:
+    - type: deliverable
+      to: [review-architect]
+      schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+  - code: MISSING-AUTHORITY
+    when: repository identity or verified commands missing
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: 71f219047be40130fd15184719fbb54c7f85efc038d069e36ced96ffe5c50693
+    references/domain-rules.md: fc4f8afcb707fd6fa62288e07e2440599f0db681a21352b10c2a2557bea78871
+    references/output-contract.md: cd70d5d7a82c519dff343cd511a75cd90e0b4adbe274cfbee6b2a3acc8a6affd
+    references/research-basis.md: ad54d5d4edd30e3e0b06a246193a3e9a512ce27436a14d70393765ec0efd00e3
+    references/workflow-deep.md: 2fe1328db6993e4aaa1e614f939114d1c702b4229352d652ccecbbeff07ecd02
+token_budget:
+  level1_max_tokens: 2200

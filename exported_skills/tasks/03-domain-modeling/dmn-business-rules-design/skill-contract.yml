@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: dmn-business-rules-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, workflow-design]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Author OMG DMN 1.5 decision tables, DRDs, and FEEL logic with hit-policy proofs.
+fast_exit_criteria: ["tables bind hit policies and pass overlap/gap", "DMN spec passes check_output_docs --strict"]
+negative_triggers: ["process flows -> workflow-design", "aggregates -> aggregate-design", "statutory rates -> jurisdictional-regulatory-research"]
+standards_refs: [OMG DMN 1.5, ISO/IEC/IEEE 42010:2022, ISO/IEC 27001:2022]
+concerns: [Correctness]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Confirm policy owners and DRD DAG, "Author DMN 1.5 tables, FEEL, vectors", Render spec and verify]
+ssot_authority: {canonical_topics: [dmn-business-rules-design], delta_only_topics: []}
+triggers: [author DMN 1.5 decision tables]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/05-state-machines/dmn-decision-tables-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/05-state-machines/dmn-decision-tables-spec.md, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [rule-engine-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: policy owner or input schema missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 420792d74fa3c752bbae2eb5b413c88eebef5869861721872174e51f23886b14
+    references/domain-rules.md: 1fdfd272334b81655274f4a7c569b981c61853547029ffbf7f8e40dc79654089
+    references/output-contract.md: 61a438665af66f5e64eff4640c91017d441f13cc66d39bcc66a2078dfc5a35ea
+    references/research-basis.md: 12c860f74364822155433cf1a0ff8cf29fb342a66ae5a4ef9422a7abc2269679
+    references/workflow-deep.md: fa418f830dfb0c5085da7cc8ca7d795fba408f8c838e468e140dc92f56c6d530
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

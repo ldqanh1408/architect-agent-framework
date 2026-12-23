@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: idp-iac-platform-selection
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [ai-agent-framework-selection, cloud-selection]
+family_id: 05-tech-selection
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Evaluate IDP portals and IaC engines across state locking, drift, and licensing.
+fast_exit_criteria: ["IDP & IaC scored separately with reversals", "matrix passes check_output_docs --strict"]
+negative_triggers: ["cloud vendor -> cloud-selection", "containers -> container-selection", "cloud laws -> jurisdictional-regulatory-research"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO/IEC 27001:2022, SLSA v1.0]
+concerns: [Portability]
+compatible_domain_clusters: [01-business, 06-infrastructure]
+procedure: [Confirm cloud scope and weights, "Score IDP & IaC on locking, drift, exit cost", Render matrix and verify]
+ssot_authority: {canonical_topics: [idp-iac-platform-selection], delta_only_topics: []}
+triggers: [evaluate IDP portals and IaC engines]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/idp-iac-selection-matrix.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/idp-iac-selection-matrix.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [infra-platform-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: cloud scope or weights missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 86968e2cdf61b96c8fe47158c4d46790d85d7709a21541736726f6dc63526590
+    references/domain-rules.md: 9a8f55e7b25cb099ed90cb9b83ce3bba49a3f90fbc0ca60a63054a01ebbe47f4
+    references/output-contract.md: da88c11cc5756b3b2aea30de2c7eee586b6812d857952d9478739281e8401071
+    references/research-basis.md: 5f0f2ee34e70daacf8d509eaea4c401dd10dcb2d604735e5ad0d93a4872a7370
+    references/workflow-deep.md: be4846b2974324eb938aa38f023c4c0867be45b7ff1bda38900e93a76f963829
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

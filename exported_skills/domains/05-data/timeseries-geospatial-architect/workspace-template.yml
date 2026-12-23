@@ -1,0 +1,129 @@
+schema_version: "2026.11"
+skill: timeseries-geospatial-architect
+cluster: 05-data
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/05-data/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: timeseries-geospatial
+  basis: named-archetype
+  basis_note: timeseries-geospatial-architect resolved against named archetype `timeseries-geospatial` with 0 fallback.
+slots:
+  - slot_id: timeseries-geospatial-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: TSG
+    obligation: required
+    when: always
+    title: timeseries-geospatial-architect Overview
+    authority_role: canonical
+  - slot_id: hypertable-chunks
+    path: 11-hypertable-chunks.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('hypertable_chunks') or evidence.has('domain_fact')
+    title: Hypertable Chunks
+    authority_role: canonical
+  - slot_id: spatial-crs-srid
+    path: 12-spatial-crs-srid.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('spatial_crs_srid') or evidence.has('domain_fact')
+    title: Spatial CRS SRID
+    authority_role: canonical
+  - slot_id: downsample-roll
+    path: 13-downsample-roll.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPT
+    obligation: conditional
+    when: evidence.has('downsample_roll') or evidence.has('domain_fact')
+    title: Downsample Roll
+    authority_role: canonical
+  - slot_id: geo-index-rtree
+    path: 20-geo-index-rtree.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('geo_index_rtree') or evidence.has('domain_fact')
+    title: Geo Index Rtree
+    authority_role: canonical
+  - slot_id: timeseries-geospatial-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: TSG-FIT
+    obligation: required
+    when: always
+    title: TSG-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: hypertable-chunks
+    stem: hypertable-chunks
+    path: 11-hypertable-chunks.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('hypertable_chunks') or evidence.has('domain_fact')
+    title: Hypertable Chunks
+    authority_role: canonical
+  - module_id: spatial-crs-srid
+    stem: spatial-crs-srid
+    path: 12-spatial-crs-srid.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('spatial_crs_srid') or evidence.has('domain_fact')
+    title: Spatial CRS SRID
+    authority_role: canonical
+  - module_id: downsample-roll
+    stem: downsample-roll
+    path: 13-downsample-roll.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPT
+    obligation: conditional
+    when: evidence.has('downsample_roll') or evidence.has('domain_fact')
+    title: Downsample Roll
+    authority_role: canonical
+  - module_id: geo-index-rtree
+    stem: geo-index-rtree
+    path: 20-geo-index-rtree.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('geo_index_rtree') or evidence.has('domain_fact')
+    title: Geo Index Rtree
+    authority_role: canonical
+forbidden_slots:
+  - domains outside assigned owns_root
+  - hardcoded regional statutory law
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `TSG-FIT`
+    severity: error

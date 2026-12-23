@@ -1,0 +1,90 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: requirement-analysis
+kind: task
+discovery_role: specialist_leaf
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Normalize supplied functional and NFR obligations.
+disambiguation_peers: [stakeholder-analysis, nfr-discovery]
+fast_exit_criteria:
+  - All REQ-NNN IDs have modality and source trace.
+  - Compound/ambiguous clauses split or flagged.
+negative_triggers:
+  - "stakeholder interviews -> stakeholder-analysis"
+  - "initial NFR discovery -> nfr-discovery"
+standards_refs: ["ISO/IEC/IEEE 29148:2018"]
+pinned_upstream_versions:
+  - {name: ISO 29148, version_or_statute: "29148:2018", effective_date: "2018-11-30"}
+concerns: [Traceability, Modality]
+compatible_domain_clusters: [01-business]
+procedure:
+  - Verify core pack and source authority
+  - "Normalize obligations into owns[] matrices"
+  - Run check_output_docs.py --strict
+ssot_authority: {canonical_topics: [requirement-analysis], delta_only_topics: []}
+triggers: [Requirement Analysis]
+inputs:
+  - {name: workspace, type: markdown_doc, required: true, source: workspace_or_user}
+owns:
+  - architecture/01-global-strategy/02-requirements/requirement-specification-matrix.md
+  - architecture/01-global-strategy/02-requirements/nfr-traceability-map.md
+required_outputs:
+  - {path: architecture/01-global-strategy/02-requirements/requirement-specification-matrix.md, page_class: requirement, diataxis_quadrant: reference}
+  - {path: architecture/01-global-strategy/02-requirements/nfr-traceability-map.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes:
+    - {type: context, from: [enterprise-architect], stale_policy: warn}
+  produces:
+    - {type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: Obligations lack source owner}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: e1c0e506f1f0a8e192019ac9d907850ef3179839b1d9ac30f73be54d4de9d6c4
+    references/domain-rules.md: e8868660de4bf5cb4da5990b828549b65e9fb238a711e2199c524dbad34fb1a0
+    references/output-contract.md: 6b47b58278c3e758f245ec57a50d33a701e3abdea65b63fbc660922cd7fb6e31
+    references/research-basis.md: 91c648dc98aaeaac9cf7b33015f5094f223a505f073745322427951a99badc95
+    references/workflow-deep.md: becbf6b07b3456ddc9a437dbb9f029cfe5f241b22e5ee95c41565359933462ea
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-USE-CASES
+  band: 00-system-views
+  path: 02-functional/use-case-map.md
+  page_class: overview
+  obligation: D
+  when: always
+  from_level: seed
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+  aliases:
+  - architecture/00-system-views/02-functional/use-case-matrix.md
+- id: VIEW-USE-CASE-ITEM
+  band: 00-system-views
+  path: "02-functional/use-cases/UC-{NNN}-{slug}.md"
+  page_class: use_case
+  obligation: C
+  when: "evidence.has('use_case')"
+  from_level: seed
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-use-case.md
+  cardinality: per_use_case
+- id: STRAT-REQUIREMENTS
+  band: 01-global-strategy
+  path: 01-requirements/requirements-baseline.md
+  page_class: requirement
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-requirement.md
+  aliases:
+  - architecture/01-global-strategy/01-requirements/requirements.md
+  - architecture/01-global-strategy/01-requirements/atomic-requirements-register.md

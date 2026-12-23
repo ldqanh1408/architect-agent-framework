@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: async-design
+kind: task
+family_id: 11-performance-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+concern_priority_tier: C5
+disambiguation_peers: [queue-performance-design, concurrency-design, autoscaling-design]
+role: "Specify async job lifecycle, dispatch, idempotency, and backpressure."
+fast_exit_criteria: ["Job states, polling, dedup, cancel, overload bound", "Intake vs worker effect consistency verified"]
+negative_triggers: ["Queue tuning or locks -> queue-performance-design, concurrency-design", "Event buses or sagas -> event-driven-architect, saga-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Latency, Backpressure, Throughput]
+compatible_domain_clusters: [03-application]
+procedure: ["Verify operation SLOs, consistency, failure bounds", "Define job states, idempotency, cancel, backpressure", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [async-design], delta_only_topics: []}
+triggers: [requested work is Asynchronous Execution Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/async-worker-architecture-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/async-worker-architecture-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [performance-architect, backend-service-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [performance-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Operation SLOs, consistency, or failure owner missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1b60ca7d2000ef50e382f411d2d4da10bf9c1bf1e0f37b741409a4bb4a64b1e0
+    references/domain-rules.md: 24f5e5566edfc068be8a9352135dd014c680861f9e8b835a58c5ee81845fdb74
+    references/output-contract.md: 818eab497e16dd2c51459c6024793c1acc3be8692f99b8005041dc7d6c2b57a5
+    references/research-basis.md: 112769d0ef2d264690cd43d74c07e83eb0084ad6f9aefa3c93038f75ae90ff94
+    references/workflow-deep.md: 786842005a47bb369e77fa7bdfeb155de4abb2b8003b4b5f24ed1c635818dce4
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,89 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: backend-service-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [microservice-architect,modular-monolith-architect]
+cluster_id: 03-application
+profile_pack: core
+role: "Backend service boundaries, domain layers, and BSA-FIT seams."
+fitness_prefix: BSA-FIT
+archetype: backend-service
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: [single-endpoint->api-contract-design, BSA-FIT pass]
+negative_triggers: [mesh->microservice-architect,API->rest-api-design]
+standards_refs: [OpenAPI 3.1]
+concerns: [ServiceLayering]
+compatible_task_families: [04-arch-style-selection, 08-api-design, 11-performance-design]
+ssot_authority: {canonical_topics: [BSA-FIT],delta_only_topics: []}
+triggers: [design backend service boundaries]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/","architecture/02-domains/03-application/{submodule}/backend-service-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Owner absent}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 7873768b51f175f957b3a2e9588aff678f27d8da5c21ed5b71fd5738a1526c64
+  references/domain-rules.md: 756d395e5b27edb2107586c1a7a29a8cb917d44ed86c9267170b84255ababbf6
+  references/guide-1-api.md: f86af672254a0a42b664a8906f6590a95228e91a5ba8c647b71f61052560bdcc
+  references/guide-2-events.md: f23d709479f1da45cebd28bc70bbc6a33b8cbe94f0dea3058f80713013f24b6d
+  references/guide-3-clients.md: 51d3b272e1cdff921ba8d3420b25c958ef9a8e79efb8fce8f11e5bde6f0e85af
+  references/guide-4-data.md: 8f0fd9ccecdaee33cd89651d32687a1cbf46030224fd70f33411bec28529eb1f
+  references/output-contract.md: 27c13ac5455ad8a313347c0ac9f6e46af0b12f4316a6fde8c2fe0fe936ad56fa
+  references/research-basis.md: 7198a7d78994952d2c2fffc97c5aacbd8103db6b6cfb394d23e3b58482d10607
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+selection:
+  conditions:
+  - id: web-framework-dependency
+    kind: dependency
+    any_of:
+    - fastapi
+    - flask
+    - express
+    - django
+    - djangorestframework
+    - spring-boot-starter-web
+    - '@nestjs/core'
+    - koa
+    - hono
+    - aiohttp
+    - starlette
+  - id: web-framework-import
+    kind: import
+    any_of:
+    - fastapi
+    - flask
+    - express
+    - django
+    - rest_framework
+    - aiohttp
+    - starlette
+    - koa
+  - id: database-driver-dependency
+    kind: dependency
+    any_of:
+    - sqlalchemy
+    - psycopg2
+    - psycopg
+    - asyncpg
+    - pg
+    - mysql2
+    - mysqlclient
+    - pymongo
+    - mongoose
+    - prisma
+    - '@prisma/client'
+    - typeorm
+    - hibernate-core

@@ -1,0 +1,78 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: event-driven-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [backend-service-architect, domain-event-architect]
+cluster_id: 03-application
+profile_pack: core
+role: "Async event-driven brokers, outbox, and EDA-FIT seams."
+fitness_prefix: EDA-FIT
+archetype: distributed-event-mesh
+concern_priority_tier: C3
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+fast_exit_criteria: [single-event->domain-event-architect, EDA-FIT pass]
+negative_triggers: [1 event -> domain-event-architect, stream -> streaming-architect]
+standards_refs: [CloudEvents 1.0.2]
+concerns: [outbox]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [EDA-FIT], delta_only_topics: []}
+triggers: [design EDA broker and outbox seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/", "architecture/02-domains/03-application/{submodule}/event-driven-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-asyncapi-contracts.md, page_class: event_message, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: seam, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Broker or event owner missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: a201f633aabb7aa158963770b6b162a0414f6aa460b0b1e501f940f2f36e5d20
+  references/domain-rules.md: b358511d13851ef4628e26cc7c86cb4751bf9e741ebd24b03d30f3ffca375b12
+  references/guide-1-asyncapi-contracts.md: 531fd568711d750f46c3e3f18a4aa98a9633080e05b1f3996a51017dba3d5449
+  references/guide-2-part-key-order.md: 4d84b2493eb00daaca4b146dcf2967c9ba65bbf2c1be98cac0b847e20a6dcf62
+  references/guide-3-saga-compensations.md: 9aca3832860ab25dcaccc0ac6a1d35bf14ca88ba07be0d6f9748f848461fac0a
+  references/guide-4-idempotent-inbox.md: fe1b4a60259e5118fc31289059300650719e6c4cee033706d6a1caeeb6ce39a0
+  references/guide-5-dlq-poison-triage.md: c75cf56f4d4c95ae75991b672a0bddf8784dc6bcc27291525bc750ea3f0e02d1
+  references/output-contract.md: 3f1108b7767b19cd13d96cfe6175f0379500420cb3a91a7ee094c753afef4b13
+  references/research-basis.md: b597be286478a181b188f0b468c3a0b91b43f527fbccd62f4c9ee766de261893
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+selection:
+  conditions:
+  - id: broker-dependency
+    kind: dependency
+    any_of:
+    - kafka-python
+    - confluent-kafka
+    - aiokafka
+    - kafkajs
+    - pika
+    - aio-pika
+    - nats-py
+    - '@aws-sdk/client-sns'
+    - '@aws-sdk/client-sqs'
+  - id: broker-import
+    kind: import
+    any_of:
+    - kafka
+    - confluent_kafka
+    - aiokafka
+    - kafkajs
+    - pika
+    - aio_pika
+    - nats
+    - boto3
+  - id: event-schema
+    kind: schema_object
+    any_of:
+    - avro:record

@@ -1,0 +1,160 @@
+schema_version: '2026.11'
+skill: game-architect
+cluster: 11-game-architecture
+kind: domain
+profile_pack: core
+domain_role: specialist
+owns_root: architecture/02-domains/11-game-architecture/{submodule}/game-architect/
+slots:
+- slot_id: slot-01
+  path: README.md
+  page_class: repository_documentation
+  diataxis_quadrant: explanation
+  template: _shared/assets/output-template-overview.md
+  id_prefix: DOC
+  obligation: required
+  when: always
+  kind: structural
+- slot_id: slot-02
+  path: source-map.yml
+  page_class: diagram
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-diagram.md
+  id_prefix: DOC
+  obligation: required
+  when: module_count >= 1
+  kind: graph
+- slot_id: slot-03
+  path: 00-overview/game-architect-overview.md
+  page_class: overview
+  diataxis_quadrant: explanation
+  template: _shared/assets/output-template-domain.md
+  id_prefix: DOC
+  obligation: required
+  when: always
+  kind: content
+- slot_id: slot-04
+  path: 01-{module}/
+  page_class: diagram
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-diagram.md
+  id_prefix: DOC
+  obligation: required
+  when: module_count >= 1
+  kind: folder
+  repeat: per_module
+- slot_id: slot-05
+  path: 01-{module}/{module}-design.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: DOC
+  obligation: required
+  when: module_count >= 1
+  kind: content
+  repeat: per_module
+- slot_id: slot-06
+  path: tests/submodule.feature
+  page_class: test_strategy
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-test-strategy.md
+  id_prefix: DOC
+  obligation: required
+  when: workspace.level in ['maximal', 'portfolio']
+  kind: test
+- slot_id: slot-07
+  path: 01-{module}/11-capabilities/{module}-capabilities.md
+  page_class: overview
+  diataxis_quadrant: explanation
+  template: _shared/assets/output-template-overview.md
+  id_prefix: CAP
+  obligation: required
+  when: evidence.has('business_rule') or evidence.has('domain_fact')
+  kind: content
+  repeat: per_module
+- slot_id: slot-08
+  path: 01-{module}/12-value-streams/{module}-value-streams.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: STREAM
+  obligation: required
+  when: evidence.has('user_journey') or evidence.has('feature_cluster')
+  kind: content
+  repeat: per_module
+- slot_id: slot-09
+  path: 01-{module}/13-org-topology/{module}-org-topology.md
+  page_class: artifact
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-artifact.md
+  id_prefix: DEP
+  obligation: required
+  when: evidence.has('external_dependency')
+  kind: content
+  repeat: per_module
+- slot_id: slot-10
+  path: verification/fitness-self-check.md
+  page_class: verification
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-fitness.md
+  id_prefix: DOC
+  obligation: required
+  when: always
+  kind: content
+- slot_id: slot-11
+  path: self-audit.md
+  page_class: verification
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-fitness.md
+  id_prefix: DOC
+  obligation: required
+  when: workspace.level in ['maximal', 'portfolio']
+  kind: content
+output_module_resolution:
+  archetype: business-capability
+  basis: named-archetype
+  basis_note: 'Provides capabilities and value-streams: what the business can do and
+    where value waits, from the business-capability archetype.'
+output_modules:
+- module_id: capabilities
+  path: 01-{module}/11-capabilities/{module}-capabilities.md
+  page_class: overview
+  diataxis_quadrant: explanation
+  template: _shared/assets/output-template-overview.md
+  id_prefix: CAP
+  obligation: conditional
+  when: evidence.has('business_rule') or evidence.has('domain_fact')
+- module_id: value-streams
+  path: 01-{module}/12-value-streams/{module}-value-streams.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: STREAM
+  obligation: conditional
+  when: evidence.has('user_journey') or evidence.has('feature_cluster')
+- module_id: org-topology
+  path: 01-{module}/13-org-topology/{module}-org-topology.md
+  page_class: artifact
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-artifact.md
+  id_prefix: DEP
+  obligation: conditional
+  when: evidence.has('external_dependency')
+forbidden_slots:
+- architecture/00-system-views/**
+- architecture/01-global-strategy/**
+- architecture/02-domains/11-game-architecture/*/
+- architecture/02-domains/_shared-contracts/**
+- architecture/03-cross-cutting/**
+checklist_gates:
+- gate: WT-01
+  check: 'Every `when: always` slot exists under owns_root'
+- gate: WT-02
+  check: Every slot this manifest declares stays inside owns_root and clear of every
+    forbidden slot
+- gate: WT-03
+  check: Every created page validates against its page class
+- gate: WT-04
+  check: source-map.yml declares at least one typed relation
+- gate: WT-05
+  check: Conditional slots that were skipped have a one-line reason in the overview

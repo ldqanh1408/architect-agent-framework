@@ -1,0 +1,18 @@
+{
+  "title": "Checkout",
+  "$defs": {
+    "Base": {"type": "object", "properties": {"id": {"type": "string"}}},
+    "Order": {
+      "allOf": [
+        {"$ref": "#/$defs/Base"},
+        {"type": "object", "properties": {"total": {"type": "number"}}}
+      ]
+    },
+    "Pay": {"oneOf": [{"$ref": "#/$defs/Card"}, {"$ref": "#/$defs/Wire"}]},
+    "Card": {"type": "object", "properties": {"pan": {"type": "string"}}},
+    "Wire": {"type": "object", "properties": {"iban": {"type": "string"}}},
+    "Ext": {"$ref": "other.json#/X"},
+    "Loop": {"allOf": [{"$ref": "#/$defs/Pool"}]},
+    "Pool": {"allOf": [{"$ref": "#/$defs/Loop"}]}
+  }
+}

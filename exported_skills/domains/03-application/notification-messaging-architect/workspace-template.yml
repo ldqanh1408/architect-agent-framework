@@ -1,0 +1,150 @@
+schema_version: "2026.11"
+skill: notification-messaging-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: event-gateway-edge
+  basis: named-archetype
+  basis_note: notification-messaging-architect resolved against named archetype `event-gateway-edge` with 0 fallback.
+slots:
+  - slot_id: notification-messaging-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: NMA
+    obligation: required
+    when: always
+    title: notification-messaging-architect Overview
+    authority_role: canonical
+  - slot_id: broker-ingress
+    path: 11-broker-ingress.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('broker_ingress') or evidence.has('domain_fact')
+    title: Broker Ingress
+    authority_role: canonical
+  - slot_id: routing-ratelimit
+    path: 12-routing-ratelimit.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('routing_ratelimit') or evidence.has('domain_fact')
+    title: Routing Ratelimit
+    authority_role: canonical
+  - slot_id: dlq-replay
+    path: 13-dlq-replay.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('dlq_replay') or evidence.has('domain_fact')
+    title: Dlq Replay
+    authority_role: canonical
+  - slot_id: delivery-semantics
+    path: 20-delivery-semantics.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('delivery_semantics') or evidence.has('domain_fact')
+    title: Delivery Semantics
+    authority_role: canonical
+  - slot_id: schema-governance
+    path: 21-schema-governance.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-odcs-contract.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('schema_governance') or evidence.has('domain_fact')
+    title: Schema Governance
+    authority_role: canonical
+  - slot_id: notification-messaging-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: NMA-FIT
+    obligation: required
+    when: always
+    title: NMA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: broker-ingress
+    stem: broker-ingress
+    path: 11-broker-ingress.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('broker_ingress') or evidence.has('domain_fact')
+    title: Broker Ingress
+    authority_role: canonical
+  - module_id: routing-ratelimit
+    stem: routing-ratelimit
+    path: 12-routing-ratelimit.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('routing_ratelimit') or evidence.has('domain_fact')
+    title: Routing Ratelimit
+    authority_role: canonical
+  - module_id: dlq-replay
+    stem: dlq-replay
+    path: 13-dlq-replay.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('dlq_replay') or evidence.has('domain_fact')
+    title: Dlq Replay
+    authority_role: canonical
+  - module_id: delivery-semantics
+    stem: delivery-semantics
+    path: 20-delivery-semantics.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('delivery_semantics') or evidence.has('domain_fact')
+    title: Delivery Semantics
+    authority_role: canonical
+  - module_id: schema-governance
+    stem: schema-governance
+    path: 21-schema-governance.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-odcs-contract.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('schema_governance') or evidence.has('domain_fact')
+    title: Schema Governance
+    authority_role: canonical
+forbidden_slots:
+  - domains outside assigned owns_root
+  - hardcoded regional statutory law
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `NMA-FIT`
+    severity: error

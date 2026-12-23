@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: replication-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: ISO/IEC 27031, version_or_statute: "2025", effective_date: "2025-01-01"}]
+concern_priority_tier: C3
+disambiguation_peers: [sharding-design, partition-design, backup-design]
+role: "Design database copy propagation, lag, consistency, and failover promotion."
+fast_exit_criteria: ["Specifies sync/async ack, RPO/lag bounds, read routing, and promotion fencing", Split-brain and conflict boundaries verified in db-replication-spec.md]
+negative_triggers: ["Backup or retention policies -> backup-design, retention-design", "Horizontal sharding or read-cache sync -> sharding-design, caching-design"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC 27031:2025"]
+concerns: [Durability, Consistency, Failover]
+compatible_domain_clusters: [05-data]
+procedure: ["Verify database topology, write authority, and RPO/RTO bounds", "Specify propagation, lag routing, and promotion fencing in owns[]", Run check_output_docs.py --strict and emit idempotent_write handoff]
+ssot_authority: {canonical_topics: [replication-design], delta_only_topics: []}
+triggers: [requested work is Replication Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/01-mechanisms/db-replication-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/01-mechanisms/db-replication-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [database-architect, reliability-architect, cdc-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [database-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Accepted database topology, write authority, or RPO missing"}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: accb4cc28d291ea9644b5590aa2499c6b16c01db378bd68aefe5a1be78d4e507
+  references/domain-rules.md: ca6c4c90c7ce4de9f9181350ddb8c728ddacd4a1dced229073885e24c51eb005
+  references/output-contract.md: bdaa30658e8fc9e3cd8a2abffe46fb52a46afc65ef70a14e8939b2a844b38c06
+  references/research-basis.md: f872bdd31a86687f40dfd604e8dfd92713879440ac2393553fda2e3af3971620
+  references/workflow-deep.md: 79fe23350e818a02aa5cd48af8d57202db19b82991bcd4e187f4bea5c212dfd6
+token_budget: {level1_max_tokens: 2200}

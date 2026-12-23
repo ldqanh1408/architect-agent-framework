@@ -1,0 +1,482 @@
+{
+  "astro_data_json.ts": {
+    "target_path": "astro/src/pages/api/data.json.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "astro"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /api/data.json",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/data.json",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "nextjs.pages_api"
+    ]
+  },
+  "astro_hidden.ts": {
+    "target_path": "astro/src/pages/_hidden.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "astro"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "astro.endpoint"
+    ]
+  },
+  "cats.controller.ts": {
+    "target_path": "src/cats/cats.controller.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "@nestjs/common"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /cats",
+        "line_start": 6,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /cats/:id",
+        "line_start": 12,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /cats",
+        "line_start": 17,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /cats/any",
+        "line_start": 20,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "express_app.js": {
+    "target_path": "src/express_app.js",
+    "index": {
+      "language": "javascript",
+      "imports": [],
+      "refs": [
+        [
+          "require",
+          "calls",
+          1
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /api/orders",
+        "line_start": 7,
+        "line_end": 7,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /api/orders",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /api/orders/:id",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /api/orders/:id",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /health",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "node.http_server"
+    ]
+  },
+  "express_router.ts": {
+    "target_path": "src/routes/cart.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "./paths",
+        "express"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "DELETE /carts/:id",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH PATHS.cart",
+        "line_start": 7,
+        "line_end": 7,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /a",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /b",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "express_unbound.js": {
+    "target_path": "src/unbound.js",
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "./lib",
+        "express"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /unbound",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /bound",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "msw_handlers.ts": {
+    "target_path": "src/mocks/handlers.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "msw"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "express.route",
+      "express.route_chain",
+      "node.http_server"
+    ]
+  },
+  "nest_no_import.ts": {
+    "target_path": "src/cats/no_import.controller.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "./decorators"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "nestjs.controller"
+    ]
+  },
+  "next_app_cart_route.ts": {
+    "target_path": "next/app/(shop)/cart/route.ts",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "POST /cart",
+        "line_start": 1,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "next_app_orders_route.ts": {
+    "target_path": "next/app/api/orders/[id]/route.ts",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /api/orders/[id]",
+        "line_start": 1,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /api/orders/[id]",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "next_app_private_route.ts": {
+    "target_path": "next/app/_lib/x/route.ts",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "items": [],
+    "negative_for": [
+      "nextjs.app_route"
+    ]
+  },
+  "next_lib_route.ts": {
+    "target_path": "next/lib/route.ts",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "items": [],
+    "negative_for": [
+      "nextjs.app_route",
+      "nextjs.pages_api"
+    ]
+  },
+  "next_pages_users_index.ts": {
+    "target_path": "next/pages/api/users/index.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "next"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/users",
+        "line_start": 5,
+        "line_end": 7,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "node_server.mjs": {
+    "target_path": "src/node_server.mjs",
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "https",
+        "node:http",
+        "node:net"
+      ]
+    },
+    "items": [
+      {
+        "kind": "listener",
+        "name": "createServer",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "listener",
+        "name": "https.createServer",
+        "line_start": 7,
+        "line_end": 7,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "svelte_items_server.ts": {
+    "target_path": "svelte/src/routes/(app)/api/items/[id]/+server.ts",
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "./$types",
+        "@sveltejs/kit"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /api/items/[id]",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/items/[id]",
+        "line_start": 6,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "svelte_page_server.ts": {
+    "target_path": "svelte/src/routes/(app)/+page.server.ts",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "items": [],
+    "negative_for": [
+      "sveltekit.server"
+    ]
+  }
+}

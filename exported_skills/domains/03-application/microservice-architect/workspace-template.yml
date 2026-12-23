@@ -1,0 +1,158 @@
+schema_version: "2026.11"
+skill: microservice-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: microservice-topology
+  basis: named-archetype
+  basis_note: microservice-architect resolved against named archetype `microservice-topology` with 0 fallback.
+slots:
+  - slot_id: microservice-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: MS
+    obligation: required
+    when: always
+    title: microservice-architect Overview
+    authority_role: canonical
+  - slot_id: bounded-ctx-map
+    path: 11-bounded-ctx-map.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('bounded_ctx_map') or evidence.has('domain_fact')
+    title: Bounded Ctx Map
+    authority_role: canonical
+  - slot_id: sync-async-split
+    path: 12-sync-async-split.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('sync_async_split') or evidence.has('domain_fact')
+    title: Sync Async Split
+    authority_role: canonical
+  - slot_id: service-data-owner
+    path: 13-service-data-owner.md
+    page_class: data_entity
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('service_data_owner') or evidence.has('domain_fact')
+    title: Service Data Owner
+    authority_role: canonical
+  - slot_id: dist-tx-seam
+    path: 20-dist-tx-seam.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('dist_tx_seam') or evidence.has('domain_fact')
+    title: Dist Tx Seam
+    authority_role: canonical
+  - slot_id: sidecar-proxy-mesh
+    path: 21-sidecar-proxy-mesh.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('sidecar_proxy_mesh') or evidence.has('domain_fact')
+    title: Sidecar Proxy Mesh
+    authority_role: canonical
+  - slot_id: microservice-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: MS-FIT
+    obligation: required
+    when: always
+    title: MS-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: bounded-ctx-map
+    stem: bounded-ctx-map
+    path: 11-bounded-ctx-map.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('bounded_ctx_map') or evidence.has('domain_fact')
+    title: Bounded Ctx Map
+    authority_role: canonical
+    guide_ref: references/guide-1-bounded-ctx-map.md
+  - module_id: sync-async-split
+    stem: sync-async-split
+    path: 12-sync-async-split.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('sync_async_split') or evidence.has('domain_fact')
+    title: Sync Async Split
+    authority_role: canonical
+    guide_ref: references/guide-2-sync-async-split.md
+  - module_id: service-data-owner
+    stem: service-data-owner
+    path: 13-service-data-owner.md
+    page_class: data_entity
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('service_data_owner') or evidence.has('domain_fact')
+    title: Service Data Owner
+    authority_role: canonical
+    guide_ref: references/guide-3-service-data-owner.md
+  - module_id: dist-tx-seam
+    stem: dist-tx-seam
+    path: 20-dist-tx-seam.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('dist_tx_seam') or evidence.has('domain_fact')
+    title: Dist Tx Seam
+    authority_role: canonical
+    guide_ref: references/guide-4-dist-tx-seam.md
+  - module_id: sidecar-proxy-mesh
+    stem: sidecar-proxy-mesh
+    path: 21-sidecar-proxy-mesh.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('sidecar_proxy_mesh') or evidence.has('domain_fact')
+    title: Sidecar Proxy Mesh
+    authority_role: canonical
+    guide_ref: references/guide-5-sidecar-proxy-mesh.md
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `MS-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

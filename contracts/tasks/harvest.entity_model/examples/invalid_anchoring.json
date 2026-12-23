@@ -1,0 +1,18 @@
+{
+  "task_id": "ex-harvest.entity_model-valid",
+  "contract_hash": "sha256:99da8ba2228a0cf7fc5bed23",
+  "payload": {
+    "entities": "PostgreSQL 16 normative clause",
+    "ddl_aligned": "sample_ddl_aligned_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.entities",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "FABRICATED QUOTE NOT IN SOURCE"
+    }
+  ],
+  "unknowns": []
+}

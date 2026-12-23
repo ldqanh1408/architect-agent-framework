@@ -1,0 +1,64 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: mobile-architect
+kind: domain
+domain_role: umbrella
+disambiguation_peers: [frontend-architect, bff-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+freshness_tier: volatile_90d
+next_review_date: "2027-02-28"
+role: Mobile sync & MB-FIT.
+fitness_prefix: MB-FIT
+archetype: mobile-client
+concern_priority_tier: C3
+fast_exit_criteria: [web->frontend-architect, MB-FIT]
+negative_triggers: [web->frontend-architect, BFF->bff-architect]
+standards_refs: [OWASP MASVS 2.1.0, WCAG 2.2]
+concerns: [sync]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [MB-FIT], delta_only_topics: []}
+triggers: [MB-FIT]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/", "architecture/02-domains/03-application/{submodule}/mobile-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-mobile-screens-nav.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 12-offline-sync.md, page_class: artifact, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: seam, to: [bff-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: No owner}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: b4c9c7dd6e00f3584e4311a271932da34bce7a7ae1c1d1edc39936312a2b4ce0
+  references/domain-rules.md: 788fb60e8f9ad5bd06e59103ec3b3e425a0e3672bb613ed1b6500496a000b8da
+  references/guide-1-mobile-screens-nav.md: 67382065858cdb14fdb0dfbb0685e91940f3bba5d59d2d362e16503ac49a688a
+  references/guide-2-offline-sync.md: 28ba11db962f21e3359ce79ddc6dfbc55655dfd0b68a0603b74959683dbfcbfd
+  references/guide-3-deeplink-push.md: e0990a0a960b133f6f2d8d28a4cd939993acc63b2ce616c1e8e0aacaa6e59cae
+  references/guide-4-battery-coldstart.md: 0917b4d99e4ba5db0a3f1d9bc3339c7eb73d1753dd7c2749c1d688569a69affa
+  references/guide-5-store-review.md: 8aaa2c9039823a537c8ba357291e1a75fd7b54b809fbd49d3d13052b4b4d2e74
+  references/output-contract.md: cdc9ed78fd3f6dc3c91622641f69924454c1b64620bd0e69f984ddcd4a4afc96
+  references/research-basis.md: 5483d49aeeb548021a89f317b98b1f718cef14cc22088f10f1066aa4351f8b9d
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+selection:
+  conditions:
+  - id: android-manifest
+    kind: file_role
+    any_of:
+    - android_manifest
+  - id: mobile-dependency
+    kind: dependency
+    any_of:
+    - androidx.*
+    - react-native
+    - expo
+    - flutter
+    - com.google.android.*

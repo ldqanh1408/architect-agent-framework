@@ -1,0 +1,45 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cloud-selection
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [container-selection, database-selection]
+family_id: 05-tech-selection
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions:
+  - {name: ISO/IEC 22123-1, version_or_statute: "2023", effective_date: "2023-02-01"}
+role: Evaluate cloud hosting providers on workload, residency, and exit.
+fast_exit_criteria: ["providers scored on weighted workload, SLO, and exit criteria", cloud-selection-matrix.md binds scores to capability evidence]
+negative_triggers: [container platform selection -> container-selection, topology comparison -> architecture-comparison, residency statutes -> jurisdictional-regulatory-research]
+standards_refs: [ISO/IEC 22123-1:2023, ISO/IEC 19941:2017]
+concerns: [Portability, Provider Fit]
+compatible_domain_clusters: [01-business, 06-infrastructure]
+procedure: ["Lock workload placement, residency, and exit constraints", "Score providers on service parity, resilience, and cost", Author cloud-selection-matrix.md and run strict check]
+ssot_authority: {canonical_topics: [cloud-selection], delta_only_topics: []}
+triggers: [evaluate and select cloud hosting provider]
+inputs:
+  - {name: workspace, type: markdown_doc, required: true, source: workspace_or_user}
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/cloud-selection-matrix.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/cloud-selection-matrix.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes:
+    - {type: context, from: [enterprise-architect, cloud-architect], stale_policy: warn}
+  produces:
+    - {type: deliverable, to: [cloud-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: workload placement or exit criteria missing}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1e31b53b57e6a0ce7f63b1344f3d4744aa9be16ab97a49ba0e38a9ec1f0c8638
+    references/domain-rules.md: 19da1aa2c4c98488300f8529f7b9b803b08e52b06f664dee81e4641f49b95fff
+    references/output-contract.md: dff06a64769b5da76ea6672ec94ec573e3ca55bd6dae7146b51350239eb8213c
+    references/research-basis.md: 522d19bfb2c5a575320962602bb42c19baef47322d681476ee23c5e3bb1838e5
+    references/workflow-deep.md: 3c43b5d7b677c0a157995a540624386791ef6dc0beecd8a9c6e5fbfa95d75545
+token_budget: {level1_max_tokens: 2200}

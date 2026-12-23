@@ -1,0 +1,11 @@
+@startuml
+!include <C4/C4_Container>
+Person(user, "Buyer", "Places orders")
+System_Boundary(s, "Shop") {
+  Container(web, "Web App", "TypeScript")
+  Container(api, "Order API", "Python")
+}
+Rel(user, web, "Uses", "HTTPS")
+Lay_R(web, api)
+SHOW_LEGEND()
+@enduml

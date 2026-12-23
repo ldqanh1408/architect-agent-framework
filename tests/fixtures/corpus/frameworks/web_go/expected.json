@@ -1,0 +1,552 @@
+{
+  "mux.go": {
+    "target_path": "cmd/server/main.go",
+    "index": {
+      "language": "go",
+      "imports": [
+        "net/http"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /items/{id}",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /items",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /static/",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY example.com/{$}",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /items/{id}",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /healthz",
+        "line_start": 16,
+        "line_end": 16,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /files/{path...}",
+        "line_start": 17,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY pattern",
+        "line_start": 18,
+        "line_end": 18,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /items/{id}",
+        "line_start": 24,
+        "line_end": 24,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "gin.route",
+      "chi.route",
+      "echo.route",
+      "fiber.route"
+    ]
+  },
+  "gin.go": {
+    "target_path": "cmd/api/gin.go",
+    "index": {
+      "language": "go",
+      "imports": [
+        "net/http",
+        "github.com/gin-gonic/gin"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /health",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /proxy",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH /items/:id",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "OPTIONS /items",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /v1/login",
+        "line_start": 18,
+        "line_end": 18,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /v1/admin/users/:id",
+        "line_start": 20,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET path",
+        "line_start": 23,
+        "line_end": 23,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /orders/:id",
+        "line_start": 28,
+        "line_end": 28,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "nethttp.mux",
+      "nethttp.mux_method",
+      "chi.route",
+      "echo.route",
+      "fiber.route"
+    ]
+  },
+  "chi.go": {
+    "target_path": "cmd/chi/main.go",
+    "index": {
+      "language": "go",
+      "imports": [
+        "net/http",
+        "github.com/go-chi/chi/v5",
+        "github.com/go-chi/chi/v5/middleware"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH /settings",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /upload",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /ws",
+        "line_start": 16,
+        "line_end": 16,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /articles",
+        "line_start": 18,
+        "line_end": 18,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /articles/{articleID}",
+        "line_start": 20,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /admin/cache",
+        "line_start": 24,
+        "line_end": 24,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /plain",
+        "line_start": 27,
+        "line_end": 27,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /reports/daily",
+        "line_start": 33,
+        "line_end": 33,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "nethttp.mux_method",
+      "gin.route",
+      "echo.route",
+      "fiber.route"
+    ]
+  },
+  "echo.go": {
+    "target_path": "cmd/echo/main.go",
+    "index": {
+      "language": "go",
+      "imports": [
+        "net/http",
+        "github.com/labstack/echo/v4"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /users/:id",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /users",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /any",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH /users/:id",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /users/:id",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /admin/users/:id",
+        "line_start": 16,
+        "line_end": 16,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "TRACE /v2/debug",
+        "line_start": 17,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "nethttp.mux",
+      "nethttp.mux_method",
+      "gin.route",
+      "chi.route",
+      "fiber.route"
+    ]
+  },
+  "fiber.go": {
+    "target_path": "cmd/fiber/main.go",
+    "index": {
+      "language": "go",
+      "imports": [
+        "github.com/gofiber/fiber/v2"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /proxy",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "HEAD /ping",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /multi",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /multi",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /api/v1/orders",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /test/foo",
+        "line_start": 17,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "nethttp.mux",
+      "nethttp.mux_method",
+      "gin.route",
+      "chi.route",
+      "echo.route"
+    ]
+  },
+  "not_gin.go": {
+    "target_path": "cmd/other/main.go",
+    "index": {
+      "language": "go",
+      "imports": [
+        "github.com/acme/router"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "nethttp.mux",
+      "nethttp.mux_method",
+      "gin.route",
+      "chi.route",
+      "echo.route",
+      "fiber.route"
+    ]
+  }
+}

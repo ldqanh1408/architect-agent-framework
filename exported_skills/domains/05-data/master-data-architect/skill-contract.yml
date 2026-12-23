@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: master-data-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [data-platform-architect, data-governance-architect]
+cluster_id: 05-data
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO 8000-110, version_or_statute: "2021", effective_date: "2021-12-01"}]
+role: "Governs MDM golden records, matching, and MDA-FIT seams."
+fitness_prefix: MDA-FIT
+archetype: mdm-golden-record
+concern_priority_tier: C3
+fast_exit_criteria: [match bands and survivorship explicit, split/unmerge binds MDA-FIT]
+negative_triggers: [metadata catalog -> metadata-architect, single table -> schema-design]
+standards_refs: ["ISO 8000-110:2021"]
+concerns: [golden-records, entity-resolution]
+compatible_task_families: [09-data-design]
+ssot_authority: {canonical_topics: [MDA-FIT-seams], delta_only_topics: []}
+triggers: [architect MDM golden records and matching]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/05-data/{submodule}/{module}/", "architecture/02-domains/05-data/{submodule}/master-data-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-golden-record-schema.md, page_class: data_entity, diataxis_quadrant: reference}
+- {path: 12-entity-resolution-match.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: 13-survivorship-rules.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: mdm-contract, to: [integration-adapter-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Source owner or steward absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: e86f36e23f34fc9983123cbcd97f6633ac37ab1161289c64ff55735c1c7233cd
+  references/domain-rules.md: 3d1398c4383f3f146b936172b4a6ac9a9fc3e2f2ce277c7d85fe3fbe0038b23f
+  references/output-contract.md: 0212a2734cd8d6f3c579729f4a51952ff6d4d8e357c32938136f9676071d2335
+  references/research-basis.md: 8ade8ad8f777d49f6e1e523c110750bd362cbd9d09da4ca661ce8401a206b221
+  references/workflow-deep.md: d91545183986d5ce1c1c9d9d85a8b26e18c8e1e4cb8440a0328e1792e824589c
+jurisdiction_overlay_binding: {required_when_regulated: true}

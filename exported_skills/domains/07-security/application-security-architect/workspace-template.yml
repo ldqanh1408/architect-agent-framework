@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: application-security-architect
+cluster: 07-security
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/07-security/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: application-threat-security
+  basis: named-archetype
+  basis_note: application-security-architect resolved against named archetype `application-threat-security` with 0 fallback.
+slots:
+  - slot_id: application-security-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: APS
+    obligation: required
+    when: always
+    title: application-security-architect Overview
+    authority_role: canonical
+  - slot_id: stride-attack-surf
+    path: 11-stride-attack-surf.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-threat-model.md
+    id_prefix: THREAT
+    obligation: conditional
+    when: evidence.has('stride_attack_surf') or evidence.has('domain_fact')
+    title: Stride Attack Surf
+    authority_role: canonical
+  - slot_id: input-ssrf-sanitize
+    path: 12-input-ssrf-sanitize.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('input_ssrf_sanitize') or evidence.has('domain_fact')
+    title: Input Ssrf Sanitize
+    authority_role: canonical
+  - slot_id: authz-object-check
+    path: 13-authz-object-check.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('authz_object_check') or evidence.has('domain_fact')
+    title: Authz Object Check
+    authority_role: canonical
+  - slot_id: sast-dast-gate-spec
+    path: 20-sast-dast-gate-spec.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('sast_dast_gate_spec') or evidence.has('domain_fact')
+    title: Sast Dast Gate Spec
+    authority_role: canonical
+  - slot_id: sec-bug-remediate
+    path: 21-sec-bug-remediate.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-risk-register-row.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('sec_bug_remediate') or evidence.has('domain_fact')
+    title: Sec Bug Remediate
+    authority_role: canonical
+  - slot_id: application-security-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: APS-FIT
+    obligation: required
+    when: always
+    title: APS-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: stride-attack-surf
+    stem: stride-attack-surf
+    path: 11-stride-attack-surf.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-threat-model.md
+    id_prefix: THREAT
+    obligation: conditional
+    when: evidence.has('stride_attack_surf') or evidence.has('domain_fact')
+    title: Stride Attack Surf
+    authority_role: canonical
+  - module_id: input-ssrf-sanitize
+    stem: input-ssrf-sanitize
+    path: 12-input-ssrf-sanitize.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('input_ssrf_sanitize') or evidence.has('domain_fact')
+    title: Input Ssrf Sanitize
+    authority_role: canonical
+  - module_id: authz-object-check
+    stem: authz-object-check
+    path: 13-authz-object-check.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('authz_object_check') or evidence.has('domain_fact')
+    title: Authz Object Check
+    authority_role: canonical
+  - module_id: sast-dast-gate-spec
+    stem: sast-dast-gate-spec
+    path: 20-sast-dast-gate-spec.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('sast_dast_gate_spec') or evidence.has('domain_fact')
+    title: Sast Dast Gate Spec
+    authority_role: canonical
+  - module_id: sec-bug-remediate
+    stem: sec-bug-remediate
+    path: 21-sec-bug-remediate.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-risk-register-row.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('sec_bug_remediate') or evidence.has('domain_fact')
+    title: Sec Bug Remediate
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 07-security
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `APS-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

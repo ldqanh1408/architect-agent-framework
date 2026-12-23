@@ -1,0 +1,111 @@
+schema_version: "2026.11"
+skill: organization-architect
+cluster: 01-business
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/01-business/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: org-team-topologies
+  basis: named-archetype
+  basis_note: organization-architect resolved against named archetype `org-team-topologies` with 0 fallback.
+slots:
+  - slot_id: organization-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: ORG
+    obligation: required
+    when: always
+    title: organization-architect Overview
+    authority_role: canonical
+  - slot_id: org-topology
+    path: 11-org-topology.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('org_topology') or evidence.has('domain_fact')
+    title: Org Topology
+    authority_role: canonical
+  - slot_id: team-topologies
+    path: 12-team-topologies.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('team_topologies') or evidence.has('domain_fact')
+    title: Team Topologies
+    authority_role: canonical
+  - slot_id: decision-raci
+    path: 13-decision-raci.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('decision_raci') or evidence.has('domain_fact')
+    title: Decision Raci
+    authority_role: canonical
+  - slot_id: organization-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: ORG-FIT
+    obligation: required
+    when: always
+    title: ORG-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: org-topology
+    stem: org-topology
+    path: 11-org-topology.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('org_topology') or evidence.has('domain_fact')
+    title: Org Topology
+    authority_role: canonical
+  - module_id: team-topologies
+    stem: team-topologies
+    path: 12-team-topologies.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('team_topologies') or evidence.has('domain_fact')
+    title: Team Topologies
+    authority_role: canonical
+  - module_id: decision-raci
+    stem: decision-raci
+    path: 13-decision-raci.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('decision_raci') or evidence.has('domain_fact')
+    title: Decision Raci
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 01-business
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `ORG-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

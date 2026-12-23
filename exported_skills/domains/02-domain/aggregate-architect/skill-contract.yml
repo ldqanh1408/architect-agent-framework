@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "aggregate-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["ddd-architect","domain-model-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010,version_or_statute: "2023",effective_date: "2023-11-01"}]
+role: "Defines DDD aggregate boundaries, root commands, and guards."
+fitness_prefix: "AGG-FIT"
+archetype: "aggregate-boundary"
+concern_priority_tier: C3
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: [invariants map to 1 root with version guards,"cross-aggregate refs use IDs"]
+negative_triggers: ["subdomain split -> ddd-architect","context discovery -> bounded-context-architect"]
+standards_refs: ["ISO/IEC/IEEE-42010-2022","ISO/IEC-25010-2023"]
+concerns: ["atomic-invariants","concurrency-control"]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["AGG-FIT-seams"],delta_only_topics: []}
+triggers: ["design AGG-FIT seams"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/aggregate-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-agg-root-invar.md",page_class: artifact,diataxis_quadrant: reference}
+- {path: "12-cmd-tx-scope.md",page_class: mechanism,diataxis_quadrant: "how-to"}
+- {path: "13-optimistic-lock.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: "domain-model",from: ["domain-model-architect"],stale_policy: warn}
+ produces:
+  - {type: "aggregate-contract",to: ["domain-event-architect","review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Bounded context language or invariant owner is missing}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: 92c9cdb813fdde5523d1f6fa1fe67ac531b73cda618596c90da7942d6917a964
+  references/domain-rules.md: 2acc9c2b1014dbaa623fb378d1daaf81bee1c4e2415a2b065da83cc3f9c75026
+  references/output-contract.md: 7aab5f8bd4f930df85493ce698347a8f5e9f471bbd24ebe354affac80df154c3
+  references/research-basis.md: 2dea7d052a812cecc4e0414d9c73e9d40c4b12a25ea6a0495ab9141d8cdc19b1
+  references/workflow-deep.md: 78eff198cd37208e09ff1335fbce385981fcf398af6936ca2ce8a71b342fdf2d

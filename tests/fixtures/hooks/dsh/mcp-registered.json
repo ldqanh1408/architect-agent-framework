@@ -1,0 +1,12 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "mcp-registered",
+  "payload": {
+    "kind": "mcp-registered",
+    "step": 6,
+    "name": "mcp__probe__probe_echo",
+    "registered": true
+  }
+}

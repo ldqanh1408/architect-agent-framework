@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: capability-mapping
+kind: task
+family_id: 02-business-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-12-02"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+disambiguation_peers: [business-process-modeling, value-stream-mapping]
+role: "Represent authoritative capabilities, owners, and decomposition."
+fast_exit_criteria: ["Map assigns CAP-NNN IDs, owners, and decomposition", Maturity separates verified state from targets]
+negative_triggers: ["Workflow sequencing -> business-process-modeling", "Value streams or orgs -> value-stream-mapping, organization-mapping"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", TOGAF Standard 10th Ed]
+concerns: [Traceability, Capability Decomposition]
+compatible_domain_clusters: [01-business]
+procedure: [Verify capability sources and pack, "Normalize CAP-NNN, owners, and hierarchy", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [capability-mapping], delta_only_topics: []}
+triggers: [requested work is Capability Mapping]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/02-domains/00-overview/business-capability-map.md]
+required_outputs:
+  - {path: architecture/02-domains/00-overview/business-capability-map.md, page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, business-capability-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: Capability scope or owner absent}
+  - {code: STALE-UPSTREAM, when: Capability baseline digest drifted}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 9c6f2b25db2bcc4f5e32422923c7d4144788db080b9a5f3ae6ce98febaed7fba
+    references/domain-rules.md: b9fda9c500f971acd7a9259bf685a5bf94e72b8a4611c67ab84605adf9e2a774
+    references/output-contract.md: 63cc1c73eaaa40ade69c37eb156d9c5dbe89b44fc5d8a8b4158781725442f44e
+    references/research-basis.md: 14a282bfb66dfd9d9ffc23b912f070a0491c5ebbc82efe05cf80b6ad892fb373
+    references/workflow-deep.md: 1da02fe6d42751dd8cf7ed64260569607376f89d54e3a3d5fd77c3334d85c7eb
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-CAPABILITY-MAP
+  band: 00-system-views
+  path: 02-functional/business-capability-map.md
+  page_class: overview
+  obligation: C
+  when: "evidence.has('domain_entity')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

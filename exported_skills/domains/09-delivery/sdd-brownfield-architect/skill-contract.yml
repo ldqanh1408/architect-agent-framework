@@ -1,0 +1,45 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: sdd-brownfield-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [solution-architect]
+cluster_id: 09-delivery
+profile_pack: core
+role: "Brownfield SDD slices & SDB-FIT seams."
+fitness_prefix: SDB-FIT
+archetype: sdd-brownfield-evolution
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: [greenfield -> solution-architect,SDB-FIT]
+negative_triggers: [greenfield -> solution-architect,wave -> migration-architect]
+standards_refs: ["ISO-42010:2022"]
+concerns: [sdd-slices]
+compatible_task_families: [00-workspace-spine]
+ssot_authority: {canonical_topics: [SDB-FIT],delta_only_topics: []}
+triggers: [brownfield SDD seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/09-delivery/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [workspace-bootstrap-manifest,arch-conformance-fitness-rules,codebase-archaeology-discovery,sdd-vertical-slice-blueprint,spec-code-drift-reconciliation,tech-debt-refactoring-plan],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect,arch-conformance-fitness-rules,bdd-example-mapping-spec,codebase-archaeology-discovery,engineering-standards-conventions,sdd-vertical-slice-blueprint,spec-code-drift-reconciliation,system-decommissioning-plan,tech-debt-refactoring-plan],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Repo owner absent}]
+context_loading:
+ load_when: {deep_path: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: c8560b7cc22e5ccabdf2fa39e7c7dc35d44fb440b9c18995d6eb192c03c22d0a
+  references/domain-rules.md: d64afcadd5312484ca36e30be195b8857d7a746dd7d6fd27f2b8d3729ee61fa1
+  references/guide-as-is-archaeology.md: e9093e852bbe8c2f5513f6de8650477ed4a019ce198b7943b2f1c9a514f35d63
+  references/guide-conformance-rules.md: 84556ec9d91a6d7e498372f7860678a00902d99b4094546d629f4f9fe7e65607
+  references/guide-decommission-exit.md: 00c7d20681a9a75d6e2f346b2326409d08765dea719d5cc01d3a55ea4265c4ee
+  references/guide-drift-reconciliation.md: 21c402c5b7509900f4706c92092a20c784007cede84735b5736aaa18fbb3e8ae
+  references/guide-sdd-slice-contracts.md: beae9b797321d4b5f00557c76149432633a5bc98bbf74e3d76aa3253427f6585
+  references/output-contract.md: 745cb850bba8964b991b99b538e28d078afed0415db36aaa691457b34161256b
+  references/research-basis.md: 4be44930bf149999c4052f142f7b305ae1a4d02b2f2d0306cc252e7e61157b30
+jurisdiction_overlay_binding: {required_when_regulated: true}

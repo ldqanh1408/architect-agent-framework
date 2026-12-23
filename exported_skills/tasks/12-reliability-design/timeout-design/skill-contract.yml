@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: timeout-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [retry-design, circuit-breaker-design, fallback-design]
+family_id: 12-reliability-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: Specify end-to-end call deadlines and timeout budgets.
+concern_priority_tier: C5
+fast_exit_criteria: [timeout matrix fits hop budgets inside parent SLO, propagation and cancellation cover every external hop]
+negative_triggers: ["retry schedules -> retry-design", "circuit breakers -> circuit-breaker-design", "degraded fallback -> fallback-design"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Latency Bounds, Failure Containment]
+compatible_domain_clusters: [03-application]
+procedure: [Confirm latency SLO and call graph, Allocate hop deadlines and cancellation, Author timeout matrix and run strict check]
+ssot_authority: {canonical_topics: [timeout-design], delta_only_topics: []}
+triggers: [specify call deadlines and timeout budgets]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/05-exceptions/timeout-matrix.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/05-exceptions/timeout-matrix.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [reliability-architect, resilience-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: parent latency SLO or call graph missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: hop timeout exceeds caller budget}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 3ce7a63870b7063ac80fd635306a2060d33b6768227e67f96ca86241d38cf292
+    references/domain-rules.md: a484e9b33019815db370e4184f412c601489820b3bc02d55cde7d73de47e88cc
+    references/output-contract.md: 807b85c6f168b6b715344f4e61ceef8dfd296e8143c6c217524cba140b7aa760
+    references/research-basis.md: 329f7a0280c294713d5b78780374d28e3fac5414d3b7b3283a67ada0b4411288
+    references/workflow-deep.md: f0ee23ddc71b97ba6366de42bdc72979679ca16a713aca94ae7868f67bc77b28
+token_budget: {level1_max_tokens: 2200}

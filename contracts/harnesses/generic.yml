@@ -1,0 +1,66 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: generic
+display_name: Generic Host Harness
+default_for_detection: true
+provenance: documented
+rationale: Fallback Null-Object harness descriptor when no specific host harness is detected.
+config_dirs:
+  - .agents
+workspace_doc_ignore_files:
+  - agents.md
+  - license.md
+  - readme.md
+plugin_root_env_vars:
+  - PLUGIN_ROOT
+  - ARCHITECT_FRAMEWORK_HOME
+project_dir_env_vars: []
+plugin_data_env_vars: []
+detect_env_vars: []
+skill_dirs:
+  workspace_relative:
+    - .aaf/agent-skills
+    - .agents/skills
+  home_relative:
+    - .agents/skills
+  commands_home_relative: []
+dispatch_strategy:
+  kind: direct
+  tool_name: workflow
+  conformance: supported_unverified
+  conformance_note: "fallback descriptor; no subagent tool is known"
+  call_shape: per_job
+  call_args: {"description": "{label}", "prompt": "{prompt}"}
+  run_in_background: false
+  # Direct dispatch declares a single concurrent batch.
+  max_parallel: 1
+  instruction_summary: "Call `mcp__architect_runtime__architect_job_complete` directly for each batch in `pending_batches`."
+  wave_next_step_hint: "Author each batch and hand it in via `architect_job_complete` (it verifies the batch)."
+session_log:
+  home_glob_patterns: []
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool_name
+    tool_input: tool_input
+mcp_install: manual
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O3
+host_verified: false
+evidence_ref: null
+evidence: []
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: GENERIC HOST ARCHITECT PROMPT
+    role: You are a Principal Software Architect running inside {display_name} at matrix coordinate **{matrix_id}**.
+    rules_heading: GENERIC HOST EXECUTION RULES
+    rules: '{instruction_summary}'

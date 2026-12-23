@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: bcp-bia-drp-drill
+kind: task
+domain_role: null
+disambiguation_peers: [arch-review-task,pentest-retest-cve-sla,prr-orr-readiness]
+family_id: 18-governance
+profile_pack: core
+concern_priority_tier: C5
+role: "Authors BIA RTO/RPO plans, DRP runbooks, drill schedules."
+fast_exit_criteria: [RTO<MTPD and lag<=RPO,3 slots --strict]
+negative_triggers: [PRR -> prr-orr-readiness,law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO 22301:2019","ISO/TS 22317:2021"]
+pinned_upstream_versions: [{name: ISO 22301,version_or_statute: "2019",effective_date: "2019-10-01"}]
+concerns: [Continuity,Resilience]
+compatible_domain_clusters: [01-business,06-infrastructure,08-quality-attribute]
+procedure: [Verify pack,Author BIA/DRP/drill,Run --strict]
+ssot_authority: {canonical_topics: [bcp-bia-continuity-plan,drp-recovery-runbook,bcp-bia-drp-drill-plan],delta_only_topics: []}
+triggers: [author BCP BIA,DRP,drill plan]
+inputs: [{name: criticality_inventory,type: md,required: true,source: workspace}]
+owns: [architecture/04-delivery/03-ops/bcp-bia-continuity-plan.md,architecture/04-delivery/03-ops/drp-recovery-runbook.md,architecture/04-delivery/03-ops/bcp-bia-drp-drill-plan.md]
+required_outputs:
+- {path: architecture/04-delivery/03-ops/bcp-bia-continuity-plan.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: architecture/04-delivery/03-ops/bcp-bia-drp-drill-plan.md,page_class: mechanism,diataxis_quadrant: how-to}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [enterprise-architect,disaster-recovery-architect],stale_policy: warn}
+ produces:
+  - {type: continuity_dossier,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable,to: [disaster-recovery-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Tiers missing},{code: OWNERSHIP-VIOLATION,when: Escape}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 1775c0f09e7b76ffabb4cbef05c2d14fa77908eabe4b8554af33e805659db93c
+  references/domain-rules.md: 96003ef22fcfaa7e8d452402af745b4ff315ad56677f5dc69b21f3cde564357d
+  references/output-contract.md: 69004230545282f75f79b17c32b641082ff0663b7219440711f2c31cfff6125b
+  references/research-basis.md: c77488b40158e90afe5c3d1e5501cde0112b3d475adfc3e09d32543cf77cf0e7
+  references/workflow-deep.md: 017964da7dae9a092cc84b97aa36b2fd57daae18d6050da299961555248bb101
+token_budget: {level1_max_tokens: 2200}
+freshness_tier: volatile_90d
+next_review_date: "2027-02-28"
+jurisdiction_overlay_binding: {required_when_regulated: true}

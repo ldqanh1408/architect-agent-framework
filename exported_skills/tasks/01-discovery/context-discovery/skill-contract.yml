@@ -1,0 +1,51 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: context-discovery
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [assumption-discovery, stakeholder-analysis]
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Discover operating context and bounded user personas.
+fast_exit_criteria: ["Subject, operators, and conditions sourced with zero invented personas", "Unknowns and operational-context-profile.md pass strict schema checks"]
+negative_triggers: ["Stakeholder register elicitation -> stakeholder-analysis", "Capturing project assumptions -> assumption-discovery"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Traceability, Operational Context]
+compatible_domain_clusters: [01-business]
+procedure: ["Confirm decision scope and authoritative sources", "Capture observed operators, environment, workarounds, and unknowns", "Author operational-context-profile.md and run strict check"]
+ssot_authority: {canonical_topics: [context-discovery], delta_only_topics: []}
+triggers: [requested work is Context Discovery]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/00-system-views/01-context/operational-context-profile.md
+required_outputs:
+  - {path: architecture/00-system-views/01-context/operational-context-profile.md, page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: decision_context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: context_profile, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: authoritative subject scope or source evidence is missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 6216a80c8dbf574804e31081ca3c674b4009ddf781f0c3f50e4e50f0ed9ef05d
+    references/domain-rules.md: 3e6c74558306c91e541ae978bb1f26e7467bb3c87148610f3268b70819d0ec9b
+    references/output-contract.md: b5651cb79b0700a47092e3a63d3ae9b85e50325988bcc9db503a567264321fde
+    references/research-basis.md: 732196e4da6eaa85e83eda87a30e8605dd95c08c491d97d692f2f740f4ebacf6
+    references/workflow-deep.md: 578594c0d8c9af33a043e36d0542ec6c80a98b0bbdca648801ea83dd46f20dfd
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-OPERATIONAL-CONTEXT
+  band: 00-system-views
+  path: 01-context/operational-context-profile.md
+  page_class: overview
+  obligation: C
+  when: always
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

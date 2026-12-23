@@ -1,0 +1,99 @@
+# Maintained alongside contracts/. Run scripts/check_contract_ledger.py to check coverage.
+schema_version: aaf-contract-index/v1
+contracts:
+  error-catalog:
+    path: error-catalog.yml
+    consumers: []
+    who_edits: shared by every surface; the user reads its `next_action` words (SPEC_18)
+  index:
+    path: index.yml
+    kind: index
+    consumers:
+    - __init__._bootstrap_ports
+    - hook_protocol._layout
+    - hook_scope.check_write_scope
+    - hook_scope.declared_level
+    - registry.__init__
+    - server.__init__
+    who_edits: framework maintainers when adding or removing contracts
+  pipeline-fsm:
+    path: pipeline-fsm.yml
+    schema: schemas/policy.schema.json#/$defs/pipeline-fsm
+    consumers:
+    - dispatch.__init__
+    - run_fsm.__init__
+    - user_view._contract
+    who_edits: shared by the FSM, stages, matrix test, `user_view` phrases
+  skill-contract-frame-schema:
+    path: schemas/skill-contract-frame.schema.json
+    kind: schema
+    consumers:
+    - frame_catalog_io._schema_bytes
+    who_edits: only schemas of kept files and of frames
+  runtime-defaults:
+    path: runtime-defaults.yml
+    consumers:
+    - runtime_defaults.setting
+    - stage2_clause_alloc
+    who_edits: framework maintainers
+  workspace-layout:
+    path: workspace-layout.yml
+    consumers:
+    - hook_protocol._layout
+    - hook_scope.check_write_scope
+    - user_view._contract
+    - workspace_layout._bound_spec
+    who_edits: 'shared: the only `.aaf` path authority'
+  workspace-template-frame-schema:
+    path: schemas/workspace-template-frame.schema.json
+    kind: schema
+    consumers:
+    - frame_catalog_io._schema_bytes
+    who_edits: only schemas of kept files and of frames
+families:
+- glob: dp/DP-*.yml
+  kind: decision-point
+  schema: schemas/policy.schema.json#/$defs/dp-contract
+  consumers:
+  - stage0_probe.__init__
+  - stage2_decision.contract
+  who_edits: shared by the ladder, rails and eval set (pruned by P08-01)
+- glob: harnesses/*.yml
+  kind: harness-descriptor
+  schema: schemas/harness_descriptor.schema.json
+  consumers:
+  - hook_protocol._descriptor
+  - registry._descriptors
+  - session_audit._load_yaml
+  who_edits: harness integrators
+- glob: tasks/*/task.yml
+  kind: task-contract
+  consumers:
+  - dispatch._task
+  - stage0_decision.reviewer_job
+  - stage1_audit.job
+  who_edits: prompt content sent to workers; only the job kinds the runtime dispatches (P05-11)
+- glob: tasks/*/prompt.md
+  kind: task-prompt
+  consumers:
+  - dispatch._text
+  - stage0_decision.reviewer_job
+  - stage1_audit.job
+  who_edits: prompt content sent to workers; only the job kinds the runtime dispatches (P05-11)
+- glob: tasks/*/examples/*
+  kind: task-example
+  consumers: []
+  who_edits: prompt content sent to workers; only the job kinds the runtime dispatches (P05-11)
+- glob: schemas/*.json
+  kind: schema
+  consumers:
+  - catalog_deriver.load_tree
+  - frame_catalog_io._schema_bytes
+  - stage0_decision.verdict_problems
+  - stage0_probe.to_dict
+  who_edits: only schemas of kept files and of frames
+- glob: schemas/tasks/*.json
+  kind: schema
+  consumers:
+  - stage1_audit.accept
+  who_edits: only schemas of kept files and of frames

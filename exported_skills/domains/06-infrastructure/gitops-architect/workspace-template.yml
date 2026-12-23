@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: gitops-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: gitops-reconcile
+  basis: named-archetype
+  basis_note: gitops-architect resolved against named archetype `gitops-reconcile` with 0 fallback.
+slots:
+  - slot_id: gitops-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: GIT
+    obligation: required
+    when: always
+    title: gitops-architect Overview
+    authority_role: canonical
+  - slot_id: desired-repo
+    path: 11-desired-repo.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('desired_repo') or evidence.has('domain_fact')
+    title: Desired Repo
+    authority_role: canonical
+  - slot_id: sync-ctrl
+    path: 12-sync-ctrl.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('sync_ctrl') or evidence.has('domain_fact')
+    title: Sync Ctrl
+    authority_role: canonical
+  - slot_id: drift-alert
+    path: 13-drift-alert.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('drift_alert') or evidence.has('domain_fact')
+    title: Drift Alert
+    authority_role: canonical
+  - slot_id: gitops-rbac
+    path: 20-gitops-rbac.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('gitops_rbac') or evidence.has('domain_fact')
+    title: Gitops RBAC
+    authority_role: canonical
+  - slot_id: gitops-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: GIT-FIT
+    obligation: required
+    when: always
+    title: GIT-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: desired-repo
+    stem: desired-repo
+    path: 11-desired-repo.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('desired_repo') or evidence.has('domain_fact')
+    title: Desired Repo
+    authority_role: canonical
+  - module_id: sync-ctrl
+    stem: sync-ctrl
+    path: 12-sync-ctrl.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('sync_ctrl') or evidence.has('domain_fact')
+    title: Sync Ctrl
+    authority_role: canonical
+  - module_id: drift-alert
+    stem: drift-alert
+    path: 13-drift-alert.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('drift_alert') or evidence.has('domain_fact')
+    title: Drift Alert
+    authority_role: canonical
+  - module_id: gitops-rbac
+    stem: gitops-rbac
+    path: 20-gitops-rbac.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('gitops_rbac') or evidence.has('domain_fact')
+    title: Gitops RBAC
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `GIT-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

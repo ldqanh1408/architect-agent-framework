@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: content-media-asset-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [frontend-architect,edge-architect,backend-service-architect]
+cluster_id: 03-application
+profile_pack: core
+pack_dependencies: [core]
+edition_tier: paid
+role: "Upload quarantine, DAM transcoding, C2PA v2.5, and CMS-FIT seams."
+fitness_prefix: CMS-FIT
+archetype: content-document-assets
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: C2PA,version_or_statute: "2.5",effective_date: "2025-10-01"}]
+fast_exit_criteria: [web UI state -> frontend-architect,CMS-FIT pass]
+negative_triggers: [edge compute -> edge-architect,takedown law -> jurisdictional-regulatory-research]
+standards_refs: ["C2PA:2.5","ISO-14721:2012","OWASP-ASVS:5.0"]
+concerns: [upload-quarantine,dam-transcoding,cms-workflow]
+compatible_task_families: [00-workspace-spine,09-data-design,10-security-design,26-realtime-client-ux]
+ssot_authority: {canonical_topics: [CMS-FIT-seams],delta_only_topics: []}
+triggers: [upload quarantine,dam transcode,cms workflow]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-upload-scan.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 12-dam-transcode.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [workspace-bootstrap-manifest],stale_policy: warn}
+  - {type: context,from: [jurisdictional-regulatory-research],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect,jurisdictional-regulatory-research],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: MIME allowlist or scanner owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 9b03d983e39e3669d2a41ce70f38ee5611563eefd7e1dd2b4773ab9335cef225
+  references/domain-rules.md: 7b762b7899aa9d959378013a7d6f6f1146ad46c23ef5e5c52e35879256522ce6
+  references/output-contract.md: 71db842c4b9d8b8a646155411bda39695e0595157c7c84a9363da8b8fa9b27c7
+  references/research-basis.md: bcca176b88a649eb266af8b23bae0e98f09c611d8d928d18ddeceebce164f343
+  references/workflow-deep.md: d4b4d37ad6766e41e39db5a5a3bd640f108d86f839462841a9beed68b432248e
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}

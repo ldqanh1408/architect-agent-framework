@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "value-stream-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["enterprise-architect","business-process-architect"]
+cluster_id: "01-business"
+profile_pack: core
+edition_tier: paid
+role: "End-to-end value delivery VST-FIT seams."
+fitness_prefix: "VST-FIT"
+archetype: "value-stream-flow"
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "iso-22468",version_or_statute: "2020",effective_date: "2020-02-01"}]
+concern_priority_tier: C4
+fast_exit_criteria: ["single team -> business-process-architect","recipient, constraint, VST-FIT pass"]
+negative_triggers: ["enterprise roadmap -> enterprise-architect","local BPMN -> business-process-architect"]
+standards_refs: ["ISO 22468:2020"]
+concerns: ["end-to-end-flow",constraints]
+compatible_task_families: ["01-discovery"]
+ssot_authority: {canonical_topics: ["VST-FIT-seams"],delta_only_topics: []}
+triggers: [value stream bounds]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/","architecture/02-domains/01-business/{submodule}/value-stream-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-vsm-stages.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "12-bottleneck-wip.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "13-vsm-service-bp.md",page_class: diagram,diataxis_quadrant: explanation}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["workspace-bootstrap-manifest","roi-analysis"],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: ["review-architect","roi-analysis"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Recipient or flow timestamps missing}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: a19a0bf6c8dc2ada0eeeb9f6bd87f22a627a82c988852b5a6d8320bfa26f42c8
+  references/domain-rules.md: c818caae5e7567d2804172ec6ecf586b5e5a5ef30ff9db502d60764ebb888d97
+  references/output-contract.md: 201a628eabdf0849c71f99abfb9433ac210a2e27b1ae851e73478db190558cbc
+  references/research-basis.md: f2707f2df9b75c729f8e518d31c1ce26a731dc4b81ed2f514dbfef4f1455c10b
+  references/workflow-deep.md: 7f980d02670cdccf87c7c0248952cb62310d1fc728d7f9d7b34225bcc461a914
+jurisdiction_overlay_binding: {required_when_regulated: true}

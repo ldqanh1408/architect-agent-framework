@@ -1,0 +1,136 @@
+{
+  "AppDbContext.cs": {
+    "target_path": "Data/AppDbContext.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "Microsoft.EntityFrameworkCore"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "Orders",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "Customers",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "audit_log",
+        "line_start": 19,
+        "line_end": 19,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "Invoice.cs": {
+    "target_path": "Billing/Invoice.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "System.ComponentModel.DataAnnotations",
+        "System.ComponentModel.DataAnnotations.Schema"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "invoices",
+        "line_start": 6,
+        "line_end": 21,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "Id",
+          "invoice_number",
+          "Total"
+        ],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "efcore.dbset",
+      "efcore.to_table",
+      "ef6.pluralised_table"
+    ]
+  },
+  "LegacyContext.cs": {
+    "target_path": "Data/LegacyContext.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "System.Data.Entity"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "Customer",
+        "line_start": 7,
+        "line_end": 7,
+        "tokens": [
+          "persistence_requirement"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "table",
+        "name": "Product",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "persistence_requirement"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "efcore.dbset",
+      "efcore.to_table",
+      "efcore.table_attribute"
+    ]
+  },
+  "NotEf.cs": {
+    "target_path": "Lookalike/NotEf.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "Shop.Storage"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "efcore.dbset",
+      "efcore.to_table",
+      "efcore.table_attribute",
+      "ef6.pluralised_table"
+    ]
+  }
+}

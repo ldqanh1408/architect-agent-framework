@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: identity-access-architect
+cluster: 07-security
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/07-security/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: iam-identity-federation
+  basis: named-archetype
+  basis_note: identity-access-architect resolved against named archetype `iam-identity-federation` with 0 fallback.
+slots:
+  - slot_id: identity-access-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: IAM
+    obligation: required
+    when: always
+    title: identity-access-architect Overview
+    authority_role: canonical
+  - slot_id: oidc-saml-fed
+    path: 11-oidc-saml-fed.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('oidc_saml_fed') or evidence.has('domain_fact')
+    title: OIDC SAML Fed
+    authority_role: canonical
+  - slot_id: rebac-abac-pol
+    path: 12-rebac-abac-pol.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('rebac_abac_pol') or evidence.has('domain_fact')
+    title: ReBAC ABAC Pol
+    authority_role: canonical
+  - slot_id: scim-iga-prov
+    path: 13-scim-iga-prov.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('scim_iga_prov') or evidence.has('domain_fact')
+    title: SCIM IGA Prov
+    authority_role: canonical
+  - slot_id: pam-jit-grant
+    path: 20-pam-jit-grant.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: CTRL
+    obligation: conditional
+    when: evidence.has('pam_jit_grant') or evidence.has('domain_fact')
+    title: PAM JIT Grant
+    authority_role: canonical
+  - slot_id: identity-access-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: IAM-FIT
+    obligation: required
+    when: always
+    title: IAM-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: oidc-saml-fed
+    stem: oidc-saml-fed
+    path: 11-oidc-saml-fed.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('oidc_saml_fed') or evidence.has('domain_fact')
+    title: OIDC SAML Fed
+    authority_role: canonical
+  - module_id: rebac-abac-pol
+    stem: rebac-abac-pol
+    path: 12-rebac-abac-pol.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('rebac_abac_pol') or evidence.has('domain_fact')
+    title: ReBAC ABAC Pol
+    authority_role: canonical
+  - module_id: scim-iga-prov
+    stem: scim-iga-prov
+    path: 13-scim-iga-prov.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('scim_iga_prov') or evidence.has('domain_fact')
+    title: SCIM IGA Prov
+    authority_role: canonical
+  - module_id: pam-jit-grant
+    stem: pam-jit-grant
+    path: 20-pam-jit-grant.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: CTRL
+    obligation: conditional
+    when: evidence.has('pam_jit_grant') or evidence.has('domain_fact')
+    title: PAM JIT Grant
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 07-security
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `IAM-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

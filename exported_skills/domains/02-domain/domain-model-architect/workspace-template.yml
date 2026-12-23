@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: domain-model-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: tactical-domain-model
+  basis: named-archetype
+  basis_note: domain-model-architect resolved against named archetype `tactical-domain-model` with 0 fallback.
+slots:
+  - slot_id: domain-model-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: DMA
+    obligation: required
+    when: always
+    title: domain-model-architect Overview
+    authority_role: canonical
+  - slot_id: entity-value-obj
+    path: 11-entity-value-obj.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('entity_value_obj') or evidence.has('domain_fact')
+    title: Entity Value Obj
+    authority_role: canonical
+  - slot_id: domain-services
+    path: 12-domain-services.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('domain_services') or evidence.has('domain_fact')
+    title: Domain Services
+    authority_role: canonical
+  - slot_id: state-lifecycle
+    path: 13-state-lifecycle.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('state_lifecycle') or evidence.has('domain_fact')
+    title: State Lifecycle
+    authority_role: canonical
+  - slot_id: model-conformance
+    path: 20-model-conformance.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('model_conformance') or evidence.has('domain_fact')
+    title: Model Conformance
+    authority_role: canonical
+  - slot_id: domain-model-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: DMA-FIT
+    obligation: required
+    when: always
+    title: DMA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: entity-value-obj
+    stem: entity-value-obj
+    path: 11-entity-value-obj.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('entity_value_obj') or evidence.has('domain_fact')
+    title: Entity Value Obj
+    authority_role: canonical
+  - module_id: domain-services
+    stem: domain-services
+    path: 12-domain-services.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('domain_services') or evidence.has('domain_fact')
+    title: Domain Services
+    authority_role: canonical
+  - module_id: state-lifecycle
+    stem: state-lifecycle
+    path: 13-state-lifecycle.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('state_lifecycle') or evidence.has('domain_fact')
+    title: State Lifecycle
+    authority_role: canonical
+  - module_id: model-conformance
+    stem: model-conformance
+    path: 20-model-conformance.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('model_conformance') or evidence.has('domain_fact')
+    title: Model Conformance
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `DMA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

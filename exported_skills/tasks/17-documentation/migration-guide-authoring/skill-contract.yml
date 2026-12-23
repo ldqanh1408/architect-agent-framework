@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: migration-guide-authoring
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [runbook-authoring, playbook-authoring]
+family_id: 17-documentation
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 26514, version_or_statute: "2022", effective_date: "2022-03-01"}]
+role: Author checkpointed operator migration guides from accepted designs.
+concern_priority_tier: C6
+fast_exit_criteria: [version bounds/checkpoints/rollback explicit, migration-guide-document.md passes strict]
+negative_triggers: ["migration strategy -> data-migration-design", "multi-quarter roadmap -> transition-migration-planning"]
+standards_refs: ["ISO/IEC/IEEE 26514:2022"]
+concerns: [Operability, Transition Clarity]
+compatible_domain_clusters: [01-business]
+procedure: [Verify accepted migration design and versions, Author checkpointed guide in owns, Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [migration-guide-authoring], delta_only_topics: []}
+triggers: [requested work is System Migration Guide Authoring]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/03-ops/migration-guide-document.md
+required_outputs:
+  - {path: architecture/04-delivery/03-ops/migration-guide-document.md, page_class: repository_documentation, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: migration_design, from: [data-migration-design], stale_policy: block}]
+  produces: [{type: migration_guide, to: [prr-orr-readiness], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: accepted migration design or versions missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 9a43933932745e6de438743dc0ec47542a4e235214d60a79dfd428d736ab9e0c
+    references/domain-rules.md: a8de6db03d4d640fc696c7a0fe306b4ab475fb8bb61d59a244aa7a0770fd6270
+    references/output-contract.md: 49a91de2fdefd84c6477a0c8887d07f026793a681985b84e932151fb25074ca6
+    references/research-basis.md: 87cc05766a6c114ecbec882b61d292deacc3771c6d479e41f474db2f57a3af45
+    references/workflow-deep.md: 322991dba3dc5543c0a82a06f1ed3be0123848333b550293e34d13cc46799340
+token_budget: {level1_max_tokens: 2200}

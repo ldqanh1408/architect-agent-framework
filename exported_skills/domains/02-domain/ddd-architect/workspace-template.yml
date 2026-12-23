@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: ddd-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: strategic-ddd
+  basis: named-archetype
+  basis_note: ddd-architect resolved against named archetype `strategic-ddd` with 0 fallback.
+slots:
+  - slot_id: ddd-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: DDD
+    obligation: required
+    when: always
+    title: ddd-architect Overview
+    authority_role: canonical
+  - slot_id: subdomain-class
+    path: 11-subdomain-class.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('subdomain_class') or evidence.has('domain_fact')
+    title: Subdomain Class
+    authority_role: canonical
+  - slot_id: ctx-map-graph
+    path: 12-ctx-map-graph.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('ctx_map_graph') or evidence.has('domain_fact')
+    title: Context Map Graph
+    authority_role: canonical
+  - slot_id: distillation
+    path: 13-distillation.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('distillation') or evidence.has('domain_fact')
+    title: Distillation
+    authority_role: canonical
+  - slot_id: anticorrupt-seams
+    path: 20-anticorrupt-seams.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('anticorrupt_seams') or evidence.has('domain_fact')
+    title: Anticorrupt Seams
+    authority_role: canonical
+  - slot_id: ddd-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: DDD-FIT
+    obligation: required
+    when: always
+    title: DDD-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: subdomain-class
+    stem: subdomain-class
+    path: 11-subdomain-class.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('subdomain_class') or evidence.has('domain_fact')
+    title: Subdomain Class
+    authority_role: canonical
+  - module_id: ctx-map-graph
+    stem: ctx-map-graph
+    path: 12-ctx-map-graph.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('ctx_map_graph') or evidence.has('domain_fact')
+    title: Context Map Graph
+    authority_role: canonical
+  - module_id: distillation
+    stem: distillation
+    path: 13-distillation.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('distillation') or evidence.has('domain_fact')
+    title: Distillation
+    authority_role: canonical
+  - module_id: anticorrupt-seams
+    stem: anticorrupt-seams
+    path: 20-anticorrupt-seams.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('anticorrupt_seams') or evidence.has('domain_fact')
+    title: Anticorrupt Seams
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `DDD-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

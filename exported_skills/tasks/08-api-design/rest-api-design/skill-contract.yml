@@ -1,0 +1,67 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: rest-api-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [graphql-api-design, grpc-api-design]
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Design RESTful HTTP endpoints and OpenAPI 3.1 specs.
+fast_exit_criteria: ["endpoints bind RFC 9110, RFC 9457, ETags", "OpenAPI spec, catalog, errors pass check"]
+negative_triggers: ["GraphQL -> graphql-api-design", "gRPC RPC -> grpc-api-design"]
+standards_refs: [OpenAPI 3.1.0, RFC 9110, RFC 9457]
+concerns: [API Interoperability]
+compatible_domain_clusters: [03-application]
+procedure: [Confirm approved resources and auth bounds, "Map RFC 9110, ETags, RFC 9457 errors", Author OpenAPI spec/catalog and verify]
+ssot_authority: {canonical_topics: [rest-api-design], delta_only_topics: []}
+triggers: [design RESTful OpenAPI 3.1 contract]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - "architecture/02-domains/_shared-contracts/02-apis/{api}/openapi-3-1-specification.md"
+  - architecture/02-domains/_shared-contracts/02-apis/api-endpoint-catalog.md
+  - architecture/02-domains/_shared-contracts/02-apis/error-code-registry.md
+required_outputs:
+  - {path: "architecture/02-domains/_shared-contracts/02-apis/{api}/openapi-3-1-specification.md", page_class: api_contract, diataxis_quadrant: reference}
+  - {path: architecture/02-domains/_shared-contracts/02-apis/api-endpoint-catalog.md, page_class: api_contract, diataxis_quadrant: reference}
+  - {path: architecture/02-domains/_shared-contracts/02-apis/error-code-registry.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: resource model missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 895cb06662a964039b8833457180e92836e4ba03528c137a6c7cc121a781dad0
+    references/domain-rules.md: 4c241b08998799e4a208658a18a39dd5b7d325e4f0c147553003db03165a04b3
+    references/output-contract.md: 73343371367c0040d1d724d94564e92e5666ea12606d01c74747c49be61a73fd
+    references/research-basis.md: 9336f7235fec4441c9f06decaee7e79555035fee6803684c5a127792f84e3e4e
+    references/workflow-deep.md: 63b3e27c7d2293db1f03c7771588fb933b236363daacf74bb368d7133032ec5f
+evaluations: {tier: tier-1}
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: SHARED-API-CONTRACTS
+  band: 02-domains
+  path: _shared-contracts/02-apis/cross-domain-api-contracts.md
+  page_class: api_contract
+  obligation: M
+  when: "evidence.has('inbound_port') or evidence.has('outbound_call')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-api-contract.md
+- id: SHARED-API-FOLDER
+  band: 02-domains
+  path: "_shared-contracts/02-apis/{api}/{api}.md"
+  page_class: api_contract
+  obligation: C
+  when: "evidence.has('inbound_port')"
+  from_level: maximal
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-api-contract.md
+  cardinality: per_api

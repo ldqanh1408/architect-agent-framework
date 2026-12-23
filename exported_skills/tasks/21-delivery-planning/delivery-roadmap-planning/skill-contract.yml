@@ -1,0 +1,52 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: delivery-roadmap-planning
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [work-breakdown-decomposition, transition-migration-planning, vendor-rfp-exit-analysis]
+family_id: 21-delivery-planning
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-ieee-15288, version_or_statute: "2023", effective_date: "2023-05-01"}]
+role: Sequence architecture delivery into phased horizons with exit gates.
+fast_exit_criteria: ["Horizons bind REQ-NNN scope, DAG order, exit gates", Exclusions and handoffs trace to approved specs]
+negative_triggers: [ticket sizing -> work-breakdown-decomposition, legacy cutover -> transition-migration-planning]
+standards_refs: ["ISO/IEC/IEEE 15288:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Delivery Sequencing, Milestone Governance]
+compatible_domain_clusters: [01-business, 09-delivery]
+procedure: [Verify approved REQ-NNN and DAG order, Sequence MVP/Integration/Scale exit gates, Author roadmap.md and run strict check]
+ssot_authority: {canonical_topics: [delivery-roadmap-planning], delta_only_topics: []}
+triggers: [sequence delivery horizons with quantitative exit gates]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/04-delivery/00-planning/roadmap.md]
+required_outputs:
+- {path: architecture/04-delivery/00-planning/roadmap.md, page_class: planning, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, roi-analysis], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, work-breakdown-decomposition, roi-analysis], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "scope, release constraints, or milestone owner missing"}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 8d47535afa8e0c5289fb6baa63791e1a1f65f7a4a94664ccdb81bda275d4a08c
+  references/domain-rules.md: 1ffcccf4f3ff37cb80e3917145b23fd1e408eb470db6581ec63cd13de557aa82
+  references/output-contract.md: aea80c699bad097bc17f258dda469eb4f211dd541c106357114bf860020e45d7
+  references/research-basis.md: 634992c986c22d8cfd390c13d9265866ceeeecd8a897861510bdf99aae4525f2
+  references/workflow-deep.md: 491a1c5f891dda0b56d63393504c87ccf89888162ac52752a9de32be4206721b
+evaluations: {tier: tier-1}
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: DELIV-PLANNING
+  band: 04-delivery
+  path: 00-planning/implementation-roadmap-and-wbs.md
+  page_class: planning
+  obligation: M
+  when: "evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"

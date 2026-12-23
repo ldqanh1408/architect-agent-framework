@@ -1,0 +1,32 @@
+{
+  "order.rb": {
+    "target_path": "app/models/order.rb",
+    "index": {"language": "ruby"},
+    "items": [
+      {"kind": "table", "name": "SalesOrders", "line_start": 1, "line_end": 4, "tokens": ["persistence_requirement", "domain_entity"], "members": [], "undecided": false},
+      {"kind": "entity", "name": "Receipt", "line_start": 6, "line_end": 7, "tokens": ["domain_entity"], "members": [], "undecided": false},
+      {"kind": "table", "name": "Receipt", "line_start": 6, "line_end": 7, "tokens": ["persistence_requirement"], "members": [], "undecided": true}
+    ]
+  },
+  "schema.rb": {
+    "target_path": "db/schema.rb",
+    "index": {"language": "ruby"},
+    "items": [
+      {"kind": "table", "name": "Orders", "line_start": 2, "line_end": 7, "tokens": ["persistence_requirement", "domain_entity"], "members": ["order_number", "total", "buyer_id", "buyer_type", "created_at", "updated_at"], "undecided": false},
+      {"kind": "table", "name": "order_labels", "line_start": 8, "line_end": 11, "tokens": ["persistence_requirement", "domain_entity"], "members": ["order_id", "label"], "undecided": false}
+    ]
+  },
+  "create_carts.rb": {
+    "target_path": "db/migrate/20260101_create_carts.rb",
+    "index": {"language": "ruby"},
+    "items": [
+      {"kind": "table", "name": "shopping_carts", "line_start": 3, "line_end": 5, "tokens": ["persistence_requirement", "domain_entity"], "members": ["id", "buyer"], "undecided": false}
+    ]
+  },
+  "lookalike.rb": {
+    "target_path": "lib/lookalike.rb",
+    "index": {"language": "ruby"},
+    "negative_for": ["activerecord.model", "activerecord.entity", "activerecord.pluralised_table", "rails.schema", "rails.migration"],
+    "items": []
+  }
+}

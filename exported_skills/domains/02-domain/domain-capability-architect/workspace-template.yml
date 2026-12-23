@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: domain-capability-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: domain-capability
+  basis: named-archetype
+  basis_note: domain-capability-architect resolved against named archetype `domain-capability` with 0 fallback.
+slots:
+  - slot_id: domain-capability-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: DCA
+    obligation: required
+    when: always
+    title: domain-capability-architect Overview
+    authority_role: canonical
+  - slot_id: aggregates
+    path: 11-aggregates.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('aggregates') or evidence.has('domain_fact')
+    title: Aggregates
+    authority_role: canonical
+  - slot_id: domain-events
+    path: 12-domain-events.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('domain_events') or evidence.has('domain_fact')
+    title: Domain Events
+    authority_role: canonical
+  - slot_id: invariants
+    path: 13-invariants.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('invariants') or evidence.has('domain_fact')
+    title: Invariants
+    authority_role: canonical
+  - slot_id: policies
+    path: 20-policies.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('policies') or evidence.has('domain_fact')
+    title: Policies
+    authority_role: canonical
+  - slot_id: domain-capability-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: DCA-FIT
+    obligation: required
+    when: always
+    title: DCA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: aggregates
+    stem: aggregates
+    path: 11-aggregates.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('aggregates') or evidence.has('domain_fact')
+    title: Aggregates
+    authority_role: canonical
+  - module_id: domain-events
+    stem: domain-events
+    path: 12-domain-events.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('domain_events') or evidence.has('domain_fact')
+    title: Domain Events
+    authority_role: canonical
+  - module_id: invariants
+    stem: invariants
+    path: 13-invariants.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('invariants') or evidence.has('domain_fact')
+    title: Invariants
+    authority_role: canonical
+  - module_id: policies
+    stem: policies
+    path: 20-policies.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('policies') or evidence.has('domain_fact')
+    title: Policies
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `DCA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

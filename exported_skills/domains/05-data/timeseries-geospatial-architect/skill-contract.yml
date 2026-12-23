@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: timeseries-geospatial-architect
+kind: domain
+domain_role: specialist
+disambiguation_peers: [solution-architect, graph-knowledge-architect, streaming-architect]
+cluster_id: 05-data
+profile_pack: core
+pack_dependencies: [core]
+edition_tier: paid
+role: "Hypertables, spatial CRS indexing, and TSG-FIT seams."
+fitness_prefix: TSG-FIT
+archetype: timeseries-geospatial
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C3
+pinned_upstream_versions: [{name: ISO-19111,version_or_statute: "2019",effective_date: "2019-01-01"}]
+fast_exit_criteria: [graphs -> graph-knowledge-architect, TSG-FIT pass]
+negative_triggers: [brokers -> streaming-architect, law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO-19111:2019", "ISO-19125-1:2004"]
+concerns: [hypertables, spatial-crs]
+compatible_task_families: [00-workspace-spine, 09-data-design, 11-performance-design]
+ssot_authority: {canonical_topics: [TSG-FIT],delta_only_topics: []}
+triggers: [time-series hypertable, geospatial CRS]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/05-data/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-hypertable-chunks.md,page_class: data_entity,diataxis_quadrant: reference}
+- {path: 12-spatial-crs-srid.md,page_class: standard_entry,diataxis_quadrant: reference}
+- {path: 13-downsample-roll.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 20-geo-index-rtree.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: ctx,from: [workspace-bootstrap-manifest],stale_policy: warn}]
+ produces: [{type: seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: CRS or schema missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 53e38da2539fb80cfda9574e3e03ab130eda82a4b1e2d39927a2915abfe594c7
+  references/domain-rules.md: 76802d6cb99c2f8e75caaf5bb317f0f5695edfe754620e66a7b5a5ce9d65eb10
+  references/output-contract.md: 317c0658041d88bc3cbc352449f9c68d88ea18269a439da459ed38d6fd4ab4d8
+  references/research-basis.md: 6479c7973d223cab52c2d52f5c98fee60ee23549b442d29c5f62fe006abc34ce
+  references/workflow-deep.md: e256253245aeb360903a9501a168220bf894fee85b3de1354f2ec23dc807df79
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}

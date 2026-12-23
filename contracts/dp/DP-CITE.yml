@@ -1,0 +1,25 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-CITE
+slug: phase4_citation_entailment_audit
+class: C
+stage: phase4_citation_entailment_audit
+stage_code: stage4
+module: architect_framework/domain/specifications/task_specs/entailment.py
+task_kind: verify.citation_entailment
+owner: stage4_verification
+description: Audit HMAC-sampled cited source claims and synthetic canary traps to determine whether the cited source quote entails the page claim.
+contract_hash: sha256:5c7e3dacf362c5715ec33c9b
+min_confidence: 0.65
+abstain_option: abstain
+gold_path: evals/DP-CITE/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: entails
+  description: The cited source quote directly entails and supports the claim.
+- key: contradicts
+  description: The cited source quote contradicts or negates the claim.
+- key: unrelated
+  description: The cited source quote is unrelated to the claim.
+- key: abstain
+  description: Insufficient context to determine entailment; escalate to Rail B.

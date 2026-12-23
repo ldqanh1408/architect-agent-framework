@@ -1,0 +1,7 @@
+{
+  "schema_version": "WaveHealResult/v1",
+  "status": "HEALED",
+  "page_path": "architecture/02-domains/01_business/overview.md",
+  "repair_round": 0,
+  "findings_addressed": []
+}

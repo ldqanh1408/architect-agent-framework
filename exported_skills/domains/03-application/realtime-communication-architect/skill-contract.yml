@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: realtime-communication-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [event-driven-architect, notification-messaging-architect, frontend-architect]
+cluster_id: 03-application
+profile_pack: core
+pack_dependencies: [core]
+edition_tier: paid
+role: "Realtime transport, CRDT sync, SFU media, and RTC-FIT seams."
+fitness_prefix: RTC-FIT
+archetype: realtime-media-collab
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: W3C-WebRTC, version_or_statute: "2025", effective_date: "2025-01-01"}]
+fast_exit_criteria: [async broker -> event-driven-architect, RTC-FIT pass]
+negative_triggers: [async broker -> event-driven-architect, outbound alerts -> notification-messaging-architect]
+standards_refs: ["IETF-RFC-6455:2011", "IETF-RFC-9000:2021", "W3C-WebRTC:2025"]
+concerns: [realtime-transport, crdt-sync, media-sfu]
+compatible_task_families: [00-workspace-spine, 08-api-design, 11-performance-design, 26-realtime-client-ux]
+ssot_authority: {canonical_topics: [RTC-FIT-seams], delta_only_topics: []}
+triggers: [websocket transport, crdt sync, webrtc sfu]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-realtime-transport.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [workspace-bootstrap-manifest], stale_policy: warn}
+  - {type: context, from: [jurisdictional-regulatory-research], stale_policy: warn}
+ produces:
+  - {type: seam, to: [review-architect, jurisdictional-regulatory-research], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Latency SLO or TURN owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: b32edd248a2bc4912c2853fb2855003060a06d1fbd9671401c3838bd71dcdf1b
+  references/domain-rules.md: c357b509ba83b7a8fda64e84608174ba9dbd5edaf0c328c2ebe1ca483ea4b43e
+  references/output-contract.md: b52aef1e0d77ac7db86e001d3ae57618e798a6e0b8948222039b0264fe519a09
+  references/research-basis.md: ad649ccc7d7ee7e6da637c30ae0f6e7ba39b6b11690c33d46795995a7b161f1b
+  references/workflow-deep.md: c9f56030dd34baade20c7a2768e5b4a06e7556548529e9f2ce45fb7b7205b7c9
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}

@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: workflow-design
+kind: task
+routing_tier: leaf
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, saga-design, domain-event-design]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C4
+role: "Specify deterministic domain state machines, guards, and invariants."
+pinned_upstream_versions: [{name: ISO/IEC 19505-2, version_or_statute: "2012", effective_date: "2012-04-01"}]
+fast_exit_criteria: ["States, guards, and terminal invariants deterministic", Transitions match aggregate bounds and --strict passes]
+negative_triggers: ["saga compensation -> saga-design", "enterprise BPMN -> business-process-modeling", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 19505-2:2012"]
+concerns: [Correctness, Traceability]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify pack and domain entity bounds, "Specify states, guards, triggers, invariants", "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [workflow-design], delta_only_topics: []}
+triggers: [Domain Workflow Design]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/domain-state-machine-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/domain-state-machine-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: domain entity owner missing}, {code: ASSUMPTION-LOAD-BEARING, when: guard permits illegal state}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1bdd922efa91623d031caf36ebe0e6dfeb48de88e1eea1e97545fe4d1ad1f3f9
+    references/domain-rules.md: 930661860e5fb0b689b1ec4c5036ae4dbc59ea010b06bbc45720dd822bb39861
+    references/output-contract.md: f66daa02340ad0e402559dfe061fa729df7935956976a4e3bd6d3accb101a99a
+    references/research-basis.md: 0f890279230340d3f3a08a4a24ef9d3f7d981b57f539ed77664045e30aaf2114
+    references/workflow-deep.md: 4e5da7ae4743e7a6098973f645add7204917d81eb432a38ce47e4333b55ba232
+token_budget: {level1_max_tokens: 2200}

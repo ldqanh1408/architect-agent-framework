@@ -1,0 +1,15 @@
+enum OrderPhase {
+  DRAFT
+  SUBMITTED
+  CLOSED
+}
+
+type OrderItem {
+  id: ID!
+  customerId: String!
+  phase: OrderPhase!
+}
+
+type Query {
+  orders: [OrderItem!]!
+}

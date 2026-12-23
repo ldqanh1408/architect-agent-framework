@@ -1,0 +1,19 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: review.critic
+stage: 4
+contract_version: 1.0.0
+description: Stage 4 Fail-closed deterministic verification chain and adversarial audit into ReviewCriticResult/v1.
+output_schema_ref: contracts/schemas/tasks/review.critic.v1.json
+prompt_ref: contracts/tasks/review.critic/prompt.md
+required_fields:
+- schema_version
+- status
+- target_page
+- verdict
+- findings
+limits:
+  max_output_bytes: 131072
+examples:
+  valid: contracts/tasks/review.critic/examples/valid.json
+  invalid_schema: contracts/tasks/review.critic/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/review.critic/examples/invalid_anchoring.json

@@ -1,0 +1,19 @@
+{
+  "task_id": "ex-page.author-valid",
+  "contract_hash": "sha256:f62728abf41372a007beb284",
+  "payload": {
+    "artifact_id": "PostgreSQL 16 normative clause",
+    "sections": "sample_sections_value",
+    "covered_clause_ids": "sample_covered_clause_ids_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.artifact_id",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "PostgreSQL 16 normative clause"
+    }
+  ],
+  "unknowns": []
+}

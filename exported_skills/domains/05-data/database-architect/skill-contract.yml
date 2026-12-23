@@ -1,0 +1,83 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: database-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [data-platform-architect, cache-architect]
+cluster_id: 05-data
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 9075, version_or_statute: "SQL-2023", effective_date: "2023-06-01"}]
+role: "Architects OLTP/NoSQL persistence, isolation, and failover seams."
+fitness_prefix: DBA-FIT
+archetype: oltp-database
+concern_priority_tier: C3
+fast_exit_criteria: [engine isolation and indexes fit invariants, replication lag and PITR failover pass]
+negative_triggers: [data warehouse -> data-warehouse-architect, ephemeral cache -> cache-architect]
+standards_refs: [ISO/IEC-9075-2023, ISO/IEC-25012-2008]
+concerns: [transaction-isolation, replication-durability]
+compatible_task_families: [09-data-design]
+ssot_authority: {canonical_topics: [DBA-FIT-seams], delta_only_topics: []}
+triggers: [design DBA-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/05-data/{submodule}/{module}/", "architecture/02-domains/05-data/{submodule}/database-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-schema-normal-forms.md, page_class: data_entity, diataxis_quadrant: how-to}
+- {path: 12-indexing-partitioning.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 13-tx-isolation-locks.md, page_class: requirement, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: persistence-req, from: [aggregate-architect], stale_policy: warn}
+ produces:
+  - {type: datastore-spec, to: [disaster-recovery-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Workload profile or RPO target missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 85c2312e4b8490972f40ec36519703d67aa60c7d9258a94df78c7b3b03643fc1
+  references/domain-rules.md: 1be274d3407e7c934928b9d4e02037bacb1300e91d7427a028a8fb5f0791b6e3
+  references/output-contract.md: 534a42017cc37705a282798ba29913fd21029112dabe73625429d248545fe4c0
+  references/research-basis.md: 9c0b5f17c12a592c60826e381eca744cbe9d736216102a2ae6ac1d824cf858ce
+  references/workflow-deep.md: 736d3d4bf24f01afa13c82dc1a25a7a05afafcff77807f1a357eb70717a708b1
+jurisdiction_overlay_binding: {required_when_regulated: true}
+selection:
+  conditions:
+  - id: sql-schema-object
+    kind: schema_object
+    any_of:
+    - sql:table
+  - id: database-driver-dependency
+    kind: dependency
+    any_of:
+    - sqlalchemy
+    - psycopg2
+    - psycopg
+    - asyncpg
+    - pg
+    - mysql2
+    - mysqlclient
+    - pymongo
+    - mongoose
+    - prisma
+    - '@prisma/client'
+    - typeorm
+    - hibernate-core
+  - id: database-driver-import
+    kind: import
+    any_of:
+    - sqlalchemy
+    - psycopg2
+    - psycopg
+    - asyncpg
+    - pg
+    - pymongo
+    - mongoose
+    - prisma
+    - typeorm
+    - sqlite3

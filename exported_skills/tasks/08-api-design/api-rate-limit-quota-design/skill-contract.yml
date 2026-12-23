@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: api-rate-limit-quota-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [api-auth-design]
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Specify HTTP API burst rate limits, usage quotas, and 429 retry contracts.
+fast_exit_criteria: ["tiers bind GCRA/quota caps, 429 headers, outage posture", "api-rate-limit-quota-spec.md passes strict checks"]
+negative_triggers: ["OAuth/JWT auth -> api-auth-design", "statutory throttling -> jurisdictional-regulatory-research"]
+standards_refs: [IETF RFC 9110:2022, IETF RFC 9457:2023, IETF RFC 8941:2021]
+concerns: [API Interoperability, Reliability]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Confirm consumer tiers and principal keys, "Map GCRA limits, quotas, 429 headers, failover", Author rate-limit contract and verify]
+ssot_authority: {canonical_topics: [api-rate-limit-quota-design], delta_only_topics: []}
+triggers: [design API rate limit and quota contract]
+inputs: [{name: target_task_scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/02-apis/api-rate-limit-quota-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/02-apis/api-rate-limit-quota-spec.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect, api-auth-design], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, gateway-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Consumer tier ceilings or principal keys missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 21c072a75c1b27a0cc8e99ead8f45291f92a170269a3b4374642471a6e627db9
+    references/domain-rules.md: 11d11d1b58462ce0d3777edb4ff6749ec61a7c63bce4cd55e4a83712e40999e2
+    references/output-contract.md: 644450fc569a340363f2adc07d494cdc87be21c0b3b2718d9f284e9a28e9e077
+    references/research-basis.md: 49628dde8ac39abd3c3b292b4deb7966baa33acfe310c30b85d9ecbc688fc455
+    references/workflow-deep.md: 93dea77fa6eba2dabc6eff5290392a9f8555c36a020a22017d2a537df1e99f06
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding:
+  required_when_regulated: true

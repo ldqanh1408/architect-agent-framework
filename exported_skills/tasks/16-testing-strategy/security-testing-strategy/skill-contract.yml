@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: security-testing-strategy
+kind: task
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: volatile_90d
+next_review_date: "2027-03-02"
+pinned_upstream_versions: [{name: OWASP ASVS, version_or_statute: "4.0.3", effective_date: "2021-10-01"}]
+concern_priority_tier: C2
+jurisdiction_overlay_binding: {required_when_regulated: true}
+disambiguation_peers: [contract-testing-strategy, iso29119-test-lifecycle, threat-modeling-task]
+role: "Design CI/CD security verification across SAST, DAST, SCA, and triage."
+fast_exit_criteria: ["Maps controls to SAST, DAST, SCA with safe targets and SLAs", Gate thresholds and waivers bound in devsecops-test-strategy.md]
+negative_triggers: ["Threat enumeration -> threat-modeling-task", "Contract or load testing -> contract-testing-strategy, load-testing-strategy"]
+standards_refs: ["ISO/IEC/IEEE 29119-1:2022", OWASP ASVS 4.0.3]
+concerns: [Security Verification, Release Gates]
+compatible_domain_clusters: [07-security, 09-delivery]
+procedure: ["Verify threat model, controls, and safe RoE bounds", "Map SAST/DAST/SCA gates, SLAs, retest rules", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [security-testing-strategy], delta_only_topics: []}
+triggers: [requested work is Security Testing Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/01-quality/devsecops-test-strategy.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/devsecops-test-strategy.md, page_class: test_strategy, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [security-architect, testing-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [testing-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Threat model, controls, or safe boundary missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 19cc3ea205192d9631fc2b7ac22b7b62cf551ae7b7d7dcdfe6561037938d1d91
+    references/domain-rules.md: 5a1795c997ec8cb5db7bedeba3189b12f46803434aae72b856f9a800e53e8d0c
+    references/output-contract.md: 410e45c1bdc9fb90295228dc79eec722b74ae7d3cbbf0fcf672c66028c51d77c
+    references/research-basis.md: 08a4dfcf1477527a6844ff626c360118c76d5d78168ee7c1647fdcb279843004
+    references/workflow-deep.md: a2f9cf293c8835f76dfdeff02b574b5720e34cd3ef42f79b46f627e04e4c8d94
+token_budget: {level1_max_tokens: 2200}

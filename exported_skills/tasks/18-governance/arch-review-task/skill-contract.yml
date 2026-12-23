@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: arch-review-task
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [arch-smell-detection, compliance-review, prr-orr-readiness]
+family_id: 18-governance
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+concern_priority_tier: C4
+role: Conduct evidence-bounded ISO 42010 architecture reviews.
+fast_exit_criteria: ["report records criteria coverage, findings, and owners", disposition separates findings from approval authority]
+negative_triggers: ["smell scans -> arch-smell-detection", "compliance audit -> compliance-review", "PRR signoff -> prr-orr-readiness"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Governance Traceability, Evidence Integrity]
+compatible_domain_clusters: [01-business]
+procedure: ["Confirm review subject, baseline, criteria", Record evidence-cited findings and dispositions, Author review report and run strict check]
+ssot_authority: {canonical_topics: [arch-review-task], delta_only_topics: []}
+triggers: [conduct formal ISO 42010 architecture review]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/07-governance/reviews/architecture-review-report.md
+required_outputs:
+  - {path: architecture/01-global-strategy/07-governance/reviews/architecture-review-report.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, architecture-decision-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: review subject baseline or criteria missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: unverified artifact claimed as approved}
+jurisdiction_overlay_binding: {required_when_regulated: true}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 2b17376dae3296a5c1ecebc8c62119e8655853daf32ef390e3a6db044eeda729
+    references/domain-rules.md: 4d81f34c06e85917c49ce3479a17af5d9a4175ca84e5f5b1cc0d386267370254
+    references/output-contract.md: 12a4492e5823147276122969e6372c254d06aefa4b71c2959fb23d54b3dac030
+    references/research-basis.md: 2484d81d1286983275ebcbad15fed2c2690ab2cc04bacb4aa9cc3fddf8e07d1d
+    references/workflow-deep.md: 85b6b7aed7c6ea57c9deaeeae89f60260b39e02a1360d86619c0cb510c976b4e
+token_budget: {level1_max_tokens: 2200}

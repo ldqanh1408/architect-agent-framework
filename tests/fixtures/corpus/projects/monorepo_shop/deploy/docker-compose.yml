@@ -1,0 +1,4 @@
+services:
+  api: {build: ../packages/catalogue-api}
+  web: {build: ../packages/storefront}
+  db: {image: postgres:16}

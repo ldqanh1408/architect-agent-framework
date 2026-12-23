@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cloud-landing-zone-guardrails
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [policy-as-code-admission-design, terraform-design, cloud-security-architect]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Specify cloud landing-zone OUs, preventive SCPs, and WORM audit sinks.
+fast_exit_criteria: ["OUs, SCPs, log archive, authority-provided JIT bound", "cloud-landing-zone-spec.md passes strict check"]
+negative_triggers: ["K8s admission -> policy-as-code-admission-design", "HCL modules -> terraform-design"]
+standards_refs: [ISO/IEC 27001:2022, ISO/IEC 27017:2015, NIST SP 800-207]
+concerns: [Cloud Isolation, Preventive Governance]
+compatible_domain_clusters: [03-application, 06-infrastructure, 07-security]
+procedure: [Verify active pack and security authority, "Define OUs, SCPs, audit sink, JIT & egress", Author cloud-landing-zone-spec.md and verify]
+ssot_authority: {canonical_topics: [cloud-landing-zone-guardrails], delta_only_topics: []}
+triggers: [design cloud landing zone guardrails]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/03-infrastructure/cloud-landing-zone-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/03-infrastructure/cloud-landing-zone-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [cloud-security-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, terraform-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: security owner or region allowlist absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: f097dd914e75bd93821b24ceeeae76a13ed18747b5f5c6b297974316362161cd
+    references/domain-rules.md: ae11ba0259868a7ed9b1eb8aafc2fa4efb93612288ed725838de0fcd0a6ea02c
+    references/output-contract.md: bc9ed483db47609e71fbe37c6ed4655d34df85e61e2f8d6d2393a144550af0b2
+    references/research-basis.md: b56a11710b90189f89d1d79cdd8a321d416cfc491fa6602d3fce5d267a4461d5
+    references/workflow-deep.md: 1764a38be72107cf81aed99ca81fee9b13a07bfc019bdfcc9c640662bcda81ec
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

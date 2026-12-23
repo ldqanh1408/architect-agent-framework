@@ -1,0 +1,44 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "pre-execute-mcp-model",
+  "payload": {
+    "kind": "pre-execute",
+    "step": 3,
+    "exec": {
+      "name": "mcp__probe__probe_echo",
+      "callId": "call-ab36b552-e599-11f1-9541-2fae33afefc6-0-0",
+      "rootCallId": "call-ab36b552-e599-11f1-9541-2fae33afefc6-0-0",
+      "hasToken": true,
+      "tokenDescription": "dsh.tool.execution",
+      "agent": {
+        "id": "session-88eda895-7a2f-4312-a327-7718dbe5895f",
+        "agentKeysWithParent": [],
+        "parentAgentProperty": null,
+        "sessionMeta": {
+          "origin": null,
+          "delegationDepth": null,
+          "parentSession": null,
+          "isSeeded": false,
+          "cwd": "set"
+        }
+      },
+      "keys": [
+        "token",
+        "callId",
+        "rootCallId",
+        "name",
+        "signal",
+        "agent",
+        "deferContext",
+        "concludeTurn",
+        "arguments"
+      ]
+    },
+    "cwdSession": "D:\\dev\\release\\architect-agent-framework",
+    "argKeys": [
+      "text"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: repository-design
+kind: task
+routing_tier: leaf
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, context-mapping]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC/IEEE 42010", version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: "Specify collection-like persistence and lock contracts for aggregate roots."
+concern_priority_tier: C4
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+fast_exit_criteria: [All operations target accepted aggregate roots with lock rules, repository-interface-spec.md passes --strict with 0 ORM leaks]
+negative_triggers: ["Aggregate boundaries -> aggregate-design; context maps -> context-mapping", "Physical DDL or indexes -> schema-design, database-architect"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [AggregateIntegrity, Concurrency]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify core pack and aggregate root boundary, Author repository-interface-spec.md, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [repository-design], delta_only_topics: []}
+triggers: [specify aggregate repository persistence contract]
+inputs: [{name: aggregate_contract, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/repository-interface-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/repository-interface-spec.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: aggregate_spec, from: [ddd-architect], stale_policy: warn}]
+  produces: [{type: repository_contract, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Accepted aggregate root boundary absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Lock or UoW commit boundary unconfirmed"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 71abe9222360dcc6b8f92585ab591c1931fee1a4063f8958efa014ba7a402b53
+    references/domain-rules.md: 5390d9076617ff5e8d58847e4268280e80fc6f549016f0fdec3c920c231b1f70
+    references/output-contract.md: 42c37eb2c46c71f6d77042275bb1990fa2ae0918d6a514f155e9e6f2f96cff46
+    references/research-basis.md: 07bae47b5602c42c6a837b8a7123253a21a3bacc36690073cc0dfb77d5e3207b
+    references/workflow-deep.md: f9d603d444b1065b25f9e762dad53070c37511a31f993e201c35e9d05ce9c616
+token_budget: {level1_max_tokens: 2200}

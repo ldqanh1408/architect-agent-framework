@@ -1,0 +1,91 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: kilocode
+display_name: Kilo Code Agent CLI
+provenance: documented
+rationale: Declarative descriptor for Kilo Code CLI and IDE agent host environment (.kilocode/mcp.json, .kilocode/skills, .kilocode/workflows, new_task orchestration).
+config_dirs:
+  - .kilocode
+workspace_doc_ignore_files:
+  - kilocode.md
+plugin_root_env_vars:
+  - KILOCODE_PLUGIN_ROOT
+project_dir_env_vars:
+  - KILOCODE_PROJECT_DIR
+plugin_data_env_vars:
+  - KILOCODE_DATA_DIR
+detect_env_vars:
+  - KILOCODE_PLUGIN_ROOT
+  - KILOCODE_PROJECT_DIR
+  - KILOCODE_MODE
+subagent_hook_env:
+  session_id_var: KILOCODE_TASK_ID
+  parent_session_id_var: KILOCODE_PARENT_TASK_ID
+  subagent_flag_var: KILOCODE_SUBTASK
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: env
+    name: KILOCODE_SUBTASK
+  max_parallel: null
+skill_dirs:
+  workspace_relative:
+    - .kilocode/skills
+  home_relative:
+    - .kilocode/skills
+  commands_home_relative:
+    - .kilocode/workflows
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: new_task
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no live run recorded"
+  call_shape: per_job
+  call_args: {"mode": "architect", "message": "{prompt}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In Kilo Code (`kilocode`), spawn subtasks via `new_task` (`mode: 'architect'` or `'code'`, `message: batch.subagent_prompt`) so each subtask executes its assigned `.aaf/waves/<batch_id>.json` packet and returns upon `attempt_completion`."
+  wave_next_step_hint: "In Kilo Code (`kilocode`), delegate each wave batch via `new_task(mode='architect', message=batch.subagent_prompt)` or author batches via `architect_job_complete`."
+session_log:
+  home_glob_patterns:
+    - ".kilocode/cli/global/tasks/*/ui_messages.json"
+    - ".kilocode/tasks/*/api_conversation_history.json"
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool
+    tool_input: input
+    command: input.command
+    subagent_prompt: input.message
+mcp_profile:
+  home_patch_rel: ".kilocode/cli/global/settings/mcp_settings.json"
+  client_plugin_key: "mcpServers.architect-runtime"
+mcp_install: home_patch
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Unverified descriptor (no stored T3 run). Kilo Code has no verified structured option-id ask tool contract; list options with their option_id in chat and relay the chosen option_id to architect_ask_user. Free text is never accepted as an approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: KILO CODE ARCHITECT MODE PROMPT
+    role: You are operating in Kilo Code `architect` / `orchestrator` mode at matrix coordinate **{matrix_id}**.
+    rules_heading: KILO CODE EXECUTION RULES
+    rules: 'Use `{tool_name}` (`mode: ''architect''`) for delegation of the assigned `.aaf/waves/<batch_id>.json` wave packet and write pages via `mcp__architect_runtime__architect_job_complete`.'

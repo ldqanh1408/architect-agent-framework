@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: serverless-style
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [eda-style, microservice-style]
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 22123-1", version_or_statute: "2023", effective_date: "2023-09-01"}]
+concern_priority_tier: C4
+role: Evaluate FaaS and managed serverless feasibility.
+fast_exit_criteria: ["Burstiness, limits, cold starts, and state evaluated", "Verdict contrasts containers with exit triggers"]
+negative_triggers: ["event-driven broker style -> eda-style", "cloud vendor selection -> cloud-selection"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 22123-1:2023"]
+concerns: [Elasticity, Latency, Portability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify pack and workload invocation limits, "Assess serverless vs containers in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [serverless-style], delta_only_topics: []}
+triggers: [requested work is Serverless Architecture Evaluation]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/serverless-feasibility-assessment.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/serverless-feasibility-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [cloud-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: workload profile or latency bounds missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 0c492c01d8f8545979fb29b0a8f2c00d29aab2e7666f5396ef3a63b3a3a9b014
+    references/domain-rules.md: 523939aa836ce335a760e78429f5f9a7041612b0d9a858b2e9e9079a3d715849
+    references/output-contract.md: 6169237ce699f14029898d15028f96e285c367653be6f068772658a416fcb58e
+    references/research-basis.md: f8f3977970f6cc3742554d95029a0848ab7ee9f35c314b5fa87c0d08afa7ab2d
+    references/workflow-deep.md: 0539f0135496b217da05c0d52cece5310ef38d3a50e40acad5392d8e91897a71
+token_budget: {level1_max_tokens: 2200}

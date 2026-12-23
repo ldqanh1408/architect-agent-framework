@@ -1,0 +1,46 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: observability-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [reliability-architect, sre-architect]
+cluster_id: 08-quality-attribute
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: W3C Trace Context, version_or_statute: "REC-2021", effective_date: "2021-11-23"}]
+role: Designs cross-system observability contracts and OBS-FIT seams.
+fitness_prefix: OBS-FIT
+archetype: observability
+concern_priority_tier: C3
+fast_exit_criteria: [signal schemas and trace context answer questions, cardinality sampling and retention explicit]
+negative_triggers: [one dashboard -> dashboard-design, fault tolerance -> reliability-architect, error budgets -> sre-architect]
+standards_refs: [W3C Trace Context, ISO/IEC 25010]
+concerns: [context-propagation, signal-quality]
+compatible_task_families: [11-performance-design]
+ssot_authority: {canonical_topics: [OBS-FIT-seams], delta_only_topics: []}
+triggers: [design OBS-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/08-quality-attribute/{submodule}/{module}/", "architecture/02-domains/08-quality-attribute/{submodule}/observability-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-signals.md, page_class: event_message, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest, otel-telemetry-pipeline-governance, traces-design, metrics-design], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, otel-telemetry-pipeline-governance, traces-design, metrics-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Diagnostic question or journey scope absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 57008ee02a2a3672266694373a96ebe1ba045bd36e52c594a11b24bcbc713e98
+  references/domain-rules.md: f59f7154b8cc0c1efd1843c75d1b2cbea3219dcaf4ce0d024899d1a9e071a983
+  references/output-contract.md: f774929ce1a83e0c6291b4b55374065e9e97e1f3708cdc31344980067b4a38cc
+  references/research-basis.md: 9156e58511611e11117ac1b1fbfd357a827559cac974146504ce249970281648
+  references/workflow-deep.md: 5abf5769c1de176888059e5c16e56a7cee695277f1887b53794c4a9a1e2263f8
+jurisdiction_overlay_binding: {required_when_regulated: true}

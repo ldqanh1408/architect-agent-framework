@@ -1,0 +1,54 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "guard-by-subagent-model",
+  "payload": {
+    "kind": "guard",
+    "step": 8,
+    "exec": {
+      "name": "pwsh",
+      "callId": "call-aff7fcac-e599-11f1-a80f-15cbffccfca3-0-0",
+      "rootCallId": "call-aff7fcac-e599-11f1-a80f-15cbffccfca3-0-0",
+      "hasToken": true,
+      "tokenDescription": "dsh.tool.execution",
+      "agent": {
+        "id": "33f78c15-d002-43e8-b530-ea4e6604f294",
+        "agentKeysWithParent": [],
+        "parentAgentProperty": null,
+        "sessionMeta": {
+          "origin": "subagent",
+          "delegationDepth": 1,
+          "parentSession": "session-88eda895-7a2f-4312-a327-7718dbe5895f",
+          "isSeeded": false,
+          "cwd": "set"
+        }
+      },
+      "keys": [
+        "token",
+        "callId",
+        "rootCallId",
+        "name",
+        "signal",
+        "agent",
+        "deferContext",
+        "concludeTurn",
+        "arguments"
+      ]
+    },
+    "found": {
+      "object": true,
+      "token": true,
+      "rootCallId": true,
+      "callId": true
+    },
+    "listenerRanBefore": true,
+    "totals": {
+      "object": 4,
+      "rootCallId": 4,
+      "token": 4,
+      "callId": 4,
+      "calls": 4
+    }
+  }
+}

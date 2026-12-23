@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: reference-architect
+cluster: 01-business
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/01-business/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: reference-blueprint
+  basis: named-archetype
+  basis_note: reference-architect resolved against named archetype `reference-blueprint` with 0 fallback.
+slots:
+  - slot_id: reference-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: REF
+    obligation: required
+    when: always
+    title: reference-architect Overview
+    authority_role: canonical
+  - slot_id: ref-baseline
+    path: 11-ref-baseline.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('ref_baseline') or evidence.has('domain_fact')
+    title: Ref Baseline
+    authority_role: canonical
+  - slot_id: building-blocks
+    path: 12-building-blocks.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('building_blocks') or evidence.has('domain_fact')
+    title: Building Blocks
+    authority_role: canonical
+  - slot_id: conformance-chk
+    path: 13-conformance-chk.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('conformance_chk') or evidence.has('domain_fact')
+    title: Conformance Chk
+    authority_role: canonical
+  - slot_id: deviation-waivers
+    path: 20-deviation-waivers.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('deviation_waivers') or evidence.has('domain_fact')
+    title: Deviation Waivers
+    authority_role: canonical
+  - slot_id: reference-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: REF-FIT
+    obligation: required
+    when: always
+    title: REF-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: ref-baseline
+    stem: ref-baseline
+    path: 11-ref-baseline.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('ref_baseline') or evidence.has('domain_fact')
+    title: Ref Baseline
+    authority_role: canonical
+  - module_id: building-blocks
+    stem: building-blocks
+    path: 12-building-blocks.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('building_blocks') or evidence.has('domain_fact')
+    title: Building Blocks
+    authority_role: canonical
+  - module_id: conformance-chk
+    stem: conformance-chk
+    path: 13-conformance-chk.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('conformance_chk') or evidence.has('domain_fact')
+    title: Conformance Chk
+    authority_role: canonical
+  - module_id: deviation-waivers
+    stem: deviation-waivers
+    path: 20-deviation-waivers.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('deviation_waivers') or evidence.has('domain_fact')
+    title: Deviation Waivers
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 01-business
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `REF-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

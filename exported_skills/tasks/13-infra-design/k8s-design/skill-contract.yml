@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: k8s-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [helm-design, service-mesh-design, ingress-design]
+family_id: 13-infra-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: cncf-kubernetes, version_or_statute: "1.31", effective_date: "2024-08-13"}]
+concern_priority_tier: C4
+role: "Specify Kubernetes workload manifests, probes, PDBs, and RBAC."
+fast_exit_criteria: ["Deployments, Services, probes, limits, PDBs, and Pod Security defined", "Least-privilege RBAC, Secrets, and NetworkPolicies trace to cluster policies"]
+negative_triggers: [Helm chart templating and values packaging -> helm-design, sidecar mTLS/routing mesh control plane -> service-mesh-design]
+standards_refs: [CNCF Kubernetes API, OCI Image Spec 1.1]
+concerns: [Container Orchestration, Runtime Hardening]
+compatible_domain_clusters: [06-infrastructure]
+procedure: [Verify active profile pack and workload authority, "Author controller, probe, QoS, PDB, and RBAC spec in owns[]", Run check_output_docs.py --strict and sync ledger]
+ssot_authority: {canonical_topics: [k8s-design], delta_only_topics: []}
+triggers: [design Kubernetes workload manifest contracts]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/03-infrastructure/kubernetes-yaml-specs.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/03-infrastructure/kubernetes-yaml-specs.md, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, kubernetes-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, kubernetes-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "workload runtime profile, cluster policy, or storage constraints missing"}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 84d80c4806cd8005476703310e487054e8883d8a25090d59fc24cf1312276ba8
+  references/domain-rules.md: 4df3256c0892fbdb4b10c3bede3e0a6ee3a88bd47e87ee271263dc62e20a3024
+  references/output-contract.md: de248da5e75e7cf4940cdaab96d5a646c0d6b40a57634003407c5c22601f2646
+  references/research-basis.md: 77213a906188876e57d55dcdb6c1d1c18406b4a47e9e57eba69e14173df99401
+  references/workflow-deep.md: ecff4e235f7d05222130b2ba041de0de78912ef386ef6a9cdb872b2d24e7a502
+token_budget: {level1_max_tokens: 2200}

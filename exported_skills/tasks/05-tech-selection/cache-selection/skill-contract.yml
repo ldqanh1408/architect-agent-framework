@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cache-selection
+kind: task
+domain_role: null
+disambiguation_peers: [database-selection, storage-selection]
+family_id: 05-tech-selection
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: "ISO/IEC 25010", version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: "Compare and select caching engines for an accepted cache contract."
+concern_priority_tier: C5
+fast_exit_criteria: ["Candidates scored on structures, memory, failover, stampede", cache-selection-matrix.md passes --strict]
+negative_triggers: ["Key or TTL policy -> caching-design, cache-architect", "DBMS or storage -> database-selection, storage-selection"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [LatencySLO, MemoryEfficiency, Failover]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack and cache contract, Author cache-selection-matrix.md, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [cache-selection], delta_only_topics: []}
+triggers: [select caching engine for accepted cache contract]
+inputs: [{name: cache_contract, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/cache-selection-matrix.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/cache-selection-matrix.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: cache_surface, from: [cache-architect], stale_policy: warn}]
+  produces: [{type: selection_matrix, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Cache contract or failover spec absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Eviction risks origin stampede"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 9829097bb9a191e50dd3d3b9649c67240c305c5b4483b9e2f1903b2f5907153a
+    references/domain-rules.md: 7dd78e0691edc102148bdd7e828602797192ac3e63701d9de8fa4b211eb05c9d
+    references/output-contract.md: fe96e9d288024f05dde02bf473284a9d9e51858754a828e263ea45065adc552d
+    references/research-basis.md: 5b55eef8c5f77f7e5aa5f2078ec4a317a8cf039043a32e0032547c34ebe6eb50
+    references/workflow-deep.md: cdf8a949ff152fa661151bf6df20fb7fca5f39a995bdccd98fb0bb56143645cc
+token_budget: {level1_max_tokens: 2200}

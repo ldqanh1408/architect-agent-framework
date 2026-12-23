@@ -1,0 +1,54 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: constraint-analysis
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [requirement-analysis, assumption-discovery, risk-discovery]
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C4
+role: "Trace authoritative technical, budget, and operational constraints."
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 29148, version_or_statute: "2018", effective_date: "2018-11-30"}]
+fast_exit_criteria: ["All constraints cite source, force, horizon, bound", "Option-pruning impacts verified and --strict passes"]
+negative_triggers: ["requirements -> requirement-analysis", "beliefs -> assumption-discovery", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 29148:2018"]
+concerns: [Traceability, Feasibility]
+compatible_domain_clusters: [01-business, 02-domain]
+procedure: [Verify pack and constraint sources, "Classify force, horizon, option exclusions", "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [constraint-analysis], delta_only_topics: []}
+triggers: [Constraint Analysis]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/02-requirements/constraint-matrix.md
+required_outputs:
+  - {path: architecture/01-global-strategy/02-requirements/constraint-matrix.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: enforceable source missing}, {code: ASSUMPTION-LOAD-BEARING, when: disputed limit prunes options}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: b4f56e00b2796ec5477605e9ff196297fe61ee959a4f7b9b770a2272007a63af
+    references/domain-rules.md: 95d4f3607e173cba7ba10f7390a5fe3c4339c130bebfd86a5bb7085da8d3c5dd
+    references/output-contract.md: e7db1e97a1a8a3c3d394874004daba474bb705d4d9a6178974f2dc21cdd43d5a
+    references/research-basis.md: a9e3ad8f41259ce058bdd173e8f20f0d468e3fd395f7bc09e5aab9a1f8fdb9d5
+    references/workflow-deep.md: 1ad3d04f531b4e4ee0da341f6e6a4639a70b68a7cf34b6c930b0d8b9a6678ec4
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-CONSTRAINTS
+  band: 01-global-strategy
+  path: 01-requirements/constraints.md
+  page_class: requirement
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-requirement.md
+  aliases:
+  - architecture/01-global-strategy/01-requirements/constraint-matrix.md

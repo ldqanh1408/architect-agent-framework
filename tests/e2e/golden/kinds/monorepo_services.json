@@ -1,0 +1,42 @@
+{
+  "kind": "monorepo_services",
+  "primary_skill": "api-architect",
+  "selected_domains": [
+    "api-architect",
+    "backend-service-architect",
+    "container-architect",
+    "library-sdk-architect"
+  ],
+  "page_count": 106,
+  "page_counts_by_class": {
+    "adr": 1,
+    "api_contract": 14,
+    "artifact": 6,
+    "data_entity": 1,
+    "decision": 5,
+    "diagram": 8,
+    "event_message": 2,
+    "glossary": 1,
+    "governance_record": 2,
+    "infrastructure_topology": 1,
+    "mechanism": 15,
+    "operations_runbook": 1,
+    "overview": 20,
+    "planning": 2,
+    "requirement": 8,
+    "runtime_scenario": 2,
+    "standard_entry": 2,
+    "supply_chain_dossier": 2,
+    "test_strategy": 2,
+    "verification": 8,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "0": 2,
+    "1": 18,
+    "2": 5,
+    "4": 56,
+    "5": 9,
+    "6": 16
+  }
+}

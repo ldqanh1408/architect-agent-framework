@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: threat-modeling-architect
+kind: domain
+domain_role: specialist
+disambiguation_peers: [security-architect,application-security-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO/IEC 27005,version_or_statute: "2022",effective_date: "2022-10-01"}]
+concern_priority_tier: C2
+role: Continuous threat-modeling systems and TMA-FIT seams.
+fitness_prefix: TMA-FIT
+archetype: threat-modeling
+fast_exit_criteria: [boundaries trace to controls,expiry passes L2 gate]
+negative_triggers: [STRIDE workshop -> threat-modeling-task,"posture/AppSec -> security-architect,application-security-architect"]
+standards_refs: [ISO/IEC 27005,ISO/IEC 27001]
+concerns: [attack-surfaces,threat-coverage]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [TMA-FIT-seams],delta_only_topics: []}
+triggers: [design TMA-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-trust-boundaries.md,page_class: diagram,diataxis_quadrant: explanation}
+- {path: 12-stride-dfds.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-mitigation-map.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 20-threat-drift-rev.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Context missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: ad33cc99d4975584b42f01076443c4f380cad5eb42ae47b3c4275c82938d74eb
+  references/domain-rules.md: b44aaa60f43bf02d6b9fd5d1b3cee57998a5d2997b898c701d3797eb1a552fe2
+  references/output-contract.md: 301ed15e2f32d78f1e3239afe44e4bf346fb2d409cf050222b7b03b6b51db290
+  references/research-basis.md: de6fd4b59c39957db55934c758fb4cd64c723b33ddcdc8bfdc75570a903a223c
+  references/workflow-deep.md: d8e7e1ef871c5d1ca2d3df04b0657e520b433cba6c94221fb52828a2fca20919
+human_approval_gate: {required: true,risk_tier: L2,approval_evidence_fields: [reviewer_id,decision_timestamp]}
+jurisdiction_overlay_binding: {required_when_regulated: true}

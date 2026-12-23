@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: synthetic-prod-verification
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [accessibility-visual-device-qa, chaos-testing-strategy, slo-burnrate-blast-radius]
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Design isolated synthetic production probes and canary rollback gates.
+fast_exit_criteria: ["synthetic isolation, multi-PoP quorum, and <= 1% RPS bound", "synthetic-prod-verification.md passes strict check"]
+negative_triggers: ["OpenSLO burn alerts -> slo-burnrate-blast-radius", "fault injection -> chaos-testing-strategy"]
+standards_refs: [ISO/IEC 25010:2023, IEEE 1012:2016, W3C Trace Context Level 1]
+concerns: [Availability, Canary Verification]
+compatible_domain_clusters: [03-application]
+procedure: [Confirm Tier-1 endpoints and isolation flags, "Specify multi-PoP quorum, semantic assertions, and canary aborts", Author verification guide and verify]
+ssot_authority: {canonical_topics: [synthetic-prod-verification], delta_only_topics: []}
+triggers: [design synthetic production probes and canary rollback verification]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/01-quality/synthetic-prod-verification.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/synthetic-prod-verification.md, page_class: verification, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: critical journeys or isolation missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: f26ee3c820a55e2453a9da412c04c6df08cb7ece42b774c829aff2c851ab4991
+    references/domain-rules.md: 61a3d0ef0a95d3854bf3e84a0803518f0e0f349b8030ffe71099df8643e3983c
+    references/output-contract.md: 67e3dcd16312dec5948535a0e32d2daff27ddfe4c8a1aaf254dc7b3aa43f2e5c
+    references/research-basis.md: 6f3f3f8810d3c883070b67b971a7d7c719b7bea77b8f5168614f02637f1f3e72
+    references/workflow-deep.md: 8e470ba9a96cd5fe71ea685d28863417777ec4961a78e4fe26f23e9f1ae29aac
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

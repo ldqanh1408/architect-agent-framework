@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contracts/page-classes.yml",
+  "description": "Declarative page class catalog for every project kind, with executable contract forms (SPEC_21 S21.1-S21.2).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "page_classes"],
+  "properties": {
+    "schema_version": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "page_classes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/page_class"
+      }
+    }
+  },
+  "$defs": {
+    "page_class": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["template"],
+      "properties": {
+        "template": {
+          "type": "string",
+          "pattern": "^output-template-[a-z0-9-]+\\.md$"
+        },
+        "base_class": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "contract_section": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contract_section_anchors": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^\\{#[a-z0-9-]+\\}$"
+          }
+        },
+        "forms": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/form"
+          }
+        },
+        "form_default": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clause_categories": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "form": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fence", "describe"],
+      "properties": {
+        "when": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selection_mode": {
+          "enum": ["rule", "jev_or_human"]
+        },
+        "fence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fence_aliases": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_pattern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_message": {
+          "type": "string",
+          "minLength": 1
+        },
+        "describe": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

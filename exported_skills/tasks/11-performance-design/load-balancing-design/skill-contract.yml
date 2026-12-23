@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: load-balancing-design
+kind: task
+domain_role: specialist
+disambiguation_peers: [autoscaling-design, concurrency-design, timeout-design]
+family_id: 11-performance-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: IETF RFC 9110, version_or_statute: HTTP Semantics, effective_date: "2022-06-01"}]
+concern_priority_tier: C5
+role: "Design L4/L7 load balancing, health checks, and drain rules."
+fast_exit_criteria: ["spec defines eligibility, probes, and drain", "affinity, failover, and skew have 0 blockers"]
+negative_triggers: ["replica scaling -> autoscaling-design", "gateway routing -> gateway-architect", "deadlines -> timeout-design"]
+standards_refs: [IETF RFC 9110, "ISO/IEC 25010:2023"]
+concerns: [Traffic Distribution, Availability]
+compatible_domain_clusters: [03-application]
+procedure: ["Confirm work units, pools, protocol", "Specify selection, probes, affinity, drain", Author LB spec and run --strict]
+ssot_authority: {canonical_topics: [load-balancing-design], delta_only_topics: []}
+triggers: [design L4 and L7 load balancing rules]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/load-balancing-architecture-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/load-balancing-architecture-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [performance-architect, network-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: pool topology or health spec missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: affinity lacks session contract}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 96b099160016c3174b4ca256a169661d07faf769f58c7c58d5d97d489f71544a
+    references/domain-rules.md: 167ebc9067559485ec6310329be31c4bbc57d46a12d4e1fde04e57b0470c2d28
+    references/output-contract.md: f1d4434f03f1851d018c379877a482233d7ee65249c3c470fb6759d422afe918
+    references/research-basis.md: 89fdc275d3546a159c32b10207dbe48b162fd57bd97c26d78eff4550773e65b1
+    references/workflow-deep.md: 977a73f2e90a8734d3c4a8d8b1860b0f47a956118ed30fee53debbbef34e737a
+token_budget: {level1_max_tokens: 2200}

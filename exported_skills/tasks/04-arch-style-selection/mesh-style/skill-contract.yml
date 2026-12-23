@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: mesh-style
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [eda-style, pipeline-style]
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 38505-1, version_or_statute: "2017", effective_date: "2017-04-01"}]
+concern_priority_tier: C4
+role: Evaluate decentralized domain-oriented data mesh feasibility.
+fast_exit_criteria: [four mesh principles scored from verified org/platform evidence, data-mesh-assessment.md records fit verdict and preconditions]
+negative_triggers: [event choreography style -> eda-style, transformation topology -> pipeline-style, multi-style comparison -> architecture-comparison]
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO/IEC 38505-1:2017]
+concerns: [Data Ownership, Architectural Fit]
+compatible_domain_clusters: [01-business]
+procedure: [Collect domain ownership and platform maturity evidence, Evaluate four data mesh principles against governance, Author data-mesh-assessment.md and run strict check]
+ssot_authority: {canonical_topics: [mesh-style], delta_only_topics: []}
+triggers: [evaluate data mesh architectural feasibility]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/data-mesh-assessment.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/data-mesh-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: domain ownership or platform evidence missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 750bb6b841317627cef8b2c10dcb32dc48bead59cfbd86397f9e234bb39abe56
+    references/domain-rules.md: 197a6216e0a5ecce64eccca3d6c014aa34dfba91540486a7af04d319d8ddd49a
+    references/output-contract.md: e147548e6632c78af7ff4ff2ad1d9bf34f4257180c1dc327e8f75d216d1d6af0
+    references/research-basis.md: 1cf435c973cccf75ff2372c2161c89bff4a8afb9c69bde0d1d05a6a188ae0706
+    references/workflow-deep.md: d8ca05b138435cfdd609b88367d7b9037bc12f14586c223661aa5dd0b404487c
+token_budget: {level1_max_tokens: 2200}

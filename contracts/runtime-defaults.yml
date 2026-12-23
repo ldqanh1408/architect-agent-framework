@@ -1,0 +1,20 @@
+# Framework operational defaults. Runtime controls enforce upper bounds.
+schema_version: aaf-runtime-defaults/v1
+context_token_budget: 8000
+max_sections_per_pack: 24
+max_pages_per_batch: 4
+coverage_pass_threshold: 0.80
+lease_ttl_s: 600
+codegraph_init_timeout_s: 900
+codegraph_version_timeout_s: 60
+acl_timeout_s: 20
+clauses_per_page: 18
+replication_cap_floor: 3
+replication_cap_ratio: 0.05
+binary_pass_threshold: 0.60
+decision_payload_max_chars: 120000
+category_aliases:
+  integration/event: integration_event
+clause_form_restrictions:
+  integration_event:
+    api_contract: [async_event, webhook_adapter]

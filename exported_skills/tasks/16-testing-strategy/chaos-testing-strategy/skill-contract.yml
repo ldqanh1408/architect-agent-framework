@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: chaos-testing-strategy
+kind: task
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 29119-2, version_or_statute: "2021", effective_date: "2021-10-01"}]
+concern_priority_tier: C5
+disambiguation_peers: [chaos-engineering-task, load-testing-strategy]
+role: Define prioritized chaos testing portfolios and game-day gates.
+fast_exit_criteria: ["Portfolio ranks faults by blast radius, SLO risk, and gates", "Game-day gates hand off to chaos-engineering-task"]
+negative_triggers: ["Single chaos experiment -> chaos-engineering-task", "Load/contract tests -> load-testing-strategy, contract-testing-strategy"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 29119-2:2021"]
+concerns: [Test Governance, Resilience Verification]
+compatible_domain_clusters: [03-application]
+procedure: ["Verify fault models, SLOs, and readiness", "Prioritize chaos portfolio and abort gates", "Run check_output_docs.py --strict and handoff"]
+ssot_authority: {canonical_topics: [chaos-testing-strategy], delta_only_topics: []}
+triggers: [requested work is Chaos Testing Execution Plan]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/01-quality/chaos-game-day-plan.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/chaos-game-day-plan.md, page_class: test_strategy, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [testing-architect, reliability-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [testing-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Fault model, SLO baseline, or game-day approver absent"}
+  - {code: STALE-UPSTREAM, when: Reliability topology or observability gates drifted}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1809201898f65384c6797ce78359be32e507a026e2cb8c2d1c26e58c2067c699
+    references/domain-rules.md: fb34f3c2ffe89d540cd7d2e6d64e0aea9922569154fd23a95ddc39922c226f19
+    references/output-contract.md: 11566f0b833b19c8c40338211a9f4cc718167721714daaf5e6f4afeb38caa4f0
+    references/research-basis.md: b5c83e11bbcbadbfd46307579e6198673e3f5b98dd0df741811480f8a49b5fd2
+    references/workflow-deep.md: 3d9cfcb75e2deef8c19e249db91ffaee65ffed1e55e7b111a214e2b988df6bba
+token_budget: {level1_max_tokens: 2200}

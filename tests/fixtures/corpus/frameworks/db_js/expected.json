@@ -1,0 +1,46 @@
+{
+  "order.entity.ts": {
+    "target_path": "orders/order.entity.ts",
+    "index": {"language": "typescript", "imports": ["typeorm"]},
+    "items": [
+      {"kind": "table", "name": "Orders", "line_start": 3, "line_end": 9, "tokens": ["persistence_requirement", "domain_entity"], "members": ["id", "Customer", "created"], "undecided": false},
+      {"kind": "entity", "name": "Receipt", "line_start": 11, "line_end": 14, "tokens": ["domain_entity"], "members": ["amount"], "undecided": false},
+      {"kind": "table", "name": "Receipt", "line_start": 11, "line_end": 14, "tokens": ["persistence_requirement"], "members": ["amount"], "undecided": true},
+      {"kind": "table", "name": "Invoices", "line_start": 16, "line_end": 19, "tokens": ["persistence_requirement", "domain_entity"], "members": ["label"], "undecided": false}
+    ]
+  },
+  "not_typeorm.ts": {
+    "target_path": "orders/not_typeorm.ts",
+    "index": {"language": "typescript", "imports": ["other-models"]},
+    "negative_for": ["typeorm.entity", "typeorm.model", "typeorm.snake_case_table"],
+    "items": []
+  },
+  "sequelize_models.js": {
+    "target_path": "db/sequelize_models.js",
+    "index": {"language": "javascript", "refs": [["require", "calls", 1]]},
+    "items": [
+      {"kind": "table", "name": "Jobs", "line_start": 3, "line_end": 3, "tokens": ["persistence_requirement", "domain_entity"], "members": ["Reference", "amount"], "undecided": false},
+      {"kind": "table", "name": "AuditRows", "line_start": 4, "line_end": 4, "tokens": ["persistence_requirement", "domain_entity"], "members": [], "undecided": false},
+      {"kind": "entity", "name": "Purchase", "line_start": 5, "line_end": 5, "tokens": ["domain_entity"], "members": ["label"], "undecided": false},
+      {"kind": "table", "name": "Purchase", "line_start": 5, "line_end": 5, "tokens": ["persistence_requirement"], "members": ["label"], "undecided": true},
+      {"kind": "table", "name": "Delivery", "line_start": 7, "line_end": 7, "tokens": ["persistence_requirement", "domain_entity"], "members": ["postalCode"], "undecided": false},
+      {"kind": "table", "name": "ReturnCase", "line_start": 9, "line_end": 9, "tokens": ["persistence_requirement", "domain_entity"], "members": ["amount"], "undecided": false}
+    ]
+  },
+  "mongoose_models.ts": {
+    "target_path": "db/mongoose_models.ts",
+    "index": {"language": "typescript", "imports": ["mongoose"]},
+    "items": [
+      {"kind": "table", "name": "OrderRows", "line_start": 3, "line_end": 3, "tokens": ["persistence_requirement", "domain_entity"], "members": ["label", "amount"], "undecided": false},
+      {"kind": "table", "name": "AuditRows", "line_start": 4, "line_end": 4, "tokens": ["persistence_requirement", "domain_entity"], "members": ["label", "amount"], "undecided": false},
+      {"kind": "entity", "name": "Receipt", "line_start": 6, "line_end": 6, "tokens": ["domain_entity"], "members": ["customer"], "undecided": false},
+      {"kind": "table", "name": "Receipt", "line_start": 6, "line_end": 6, "tokens": ["persistence_requirement"], "members": ["customer"], "undecided": true}
+    ]
+  },
+  "lookalike.js": {
+    "target_path": "db/lookalike.js",
+    "index": {"language": "javascript", "refs": [["require", "calls", 1]]},
+    "negative_for": ["sequelize.define", "sequelize.frozen_table", "sequelize.model", "sequelize.pluralised_table", "mongoose.model", "mongoose.entity", "mongoose.pluralised_collection"],
+    "items": []
+  }
+}

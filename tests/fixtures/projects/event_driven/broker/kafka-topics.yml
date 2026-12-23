@@ -1,0 +1,13 @@
+topics:
+  - name: order.placed
+    partitions: 6
+    replication_factor: 3
+    retention_ms: 604800000
+  - name: invoice.created
+    partitions: 6
+    replication_factor: 3
+    retention_ms: 604800000
+  - name: order.placed.dlq
+    partitions: 3
+    replication_factor: 3
+    retention_ms: 2592000000

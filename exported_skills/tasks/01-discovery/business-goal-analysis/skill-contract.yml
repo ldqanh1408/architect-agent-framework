@@ -1,0 +1,56 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: business-goal-analysis
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [assumption-discovery, constraint-analysis]
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-12-02"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Trace authoritative business goals into scoped constraints and conflict maps.
+fast_exit_criteria: [Matrix links each REQ-NNN goal to baselines and constrained decisions, Goal conflicts escalated to owners with zero invented targets]
+negative_triggers: ["Strategy, OKR/KPI setting, or ROI case -> business-architect", "Requirements or assumptions -> requirement-analysis, assumption-discovery"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 29148:2018"]
+concerns: [Traceability, Business Alignment]
+compatible_domain_clusters: [01-business]
+procedure: [Verify authoritative goal sources and active profile pack, "Map baselines, decision constraints, and goal conflicts", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [business-goal-analysis], delta_only_topics: []}
+triggers: [requested work is Business Goal Analysis]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/00-context/business-goal-alignment-matrix.md]
+required_outputs:
+- {path: architecture/01-global-strategy/00-context/business-goal-alignment-matrix.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, business-architect, roi-analysis, industry-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [enterprise-architect, solution-architect, review-architect, roi-analysis, industry-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Supplied goals lack authoritative owner or source}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 2259a4f09f0da02fea748736bd79604cabfae70a1e4f8fe438c22002ed80f3c6
+  references/domain-rules.md: 83be238b0356a829d232e89f0bde67b5e5d809cb9f70e37d8936b4b0dbc059f9
+  references/output-contract.md: b824a107c9263118a46412388ff0e30d4e1ce229a822f76380cede1a6c80f58d
+  references/research-basis.md: 58edc5d5b96eeeced24c4ed80af028e8095e143ee95b867f787bc2a133067f86
+  references/workflow-deep.md: 5b13ed5214b89f0f61343284f130f5f4bf5df1d263e48c17e52aeef59436ea25
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-CONTEXT
+  band: 01-global-strategy
+  path: 00-context/problem-brief-and-goals.md
+  page_class: overview
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+  aliases:
+  - architecture/01-global-strategy/00-context/problem-brief.md
+  - architecture/01-global-strategy/00-context/goals-non-goals.md

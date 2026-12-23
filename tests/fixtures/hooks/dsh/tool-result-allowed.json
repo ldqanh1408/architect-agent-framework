@@ -1,0 +1,31 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "tool-result-allowed",
+  "payload": {
+    "kind": null,
+    "step": 3,
+    "label": "allow",
+    "file_exists": true,
+    "result": {
+      "isError": "boolean",
+      "content": {
+        "0": "object"
+      },
+      "meta": {
+        "operation": "string",
+        "path": "string",
+        "diffs": "array"
+      },
+      "value": {
+        "path": "string",
+        "operation": "string",
+        "before": "object",
+        "after": "string"
+      }
+    },
+    "reason": null,
+    "resultText": "{\"isError\":false,\"content\":[{\"type\":\"text\",\"text\":\"<path><HOME>\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\e4b77c14f8a5688d\\\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\\\scratchpad\\\\dsh\\\\recF\\\\w-allow.txt</path>\\n<type>file</type>\\n<content>\\nCreated file\\n</content>\"}],\"meta\":{\"operation\":\"create\",\"path\":\""
+  }
+}

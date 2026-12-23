@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: eda-style
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 25010", version_or_statute: "2023", effective_date: "2023-11-01"}]
+concern_priority_tier: C3
+disambiguation_peers: [cqrs-style, microservice-style, actor-model-style]
+role: "Evaluate event-driven and pub-sub style fitness."
+fast_exit_criteria: ["compares sync, polling, queue, pub-sub", "records boundary in eda-assessment-report.md"]
+negative_triggers: ["events/outbox -> domain-event-design", "CQRS/sagas -> cqrs-style, saga-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Decoupling, Consistency]
+compatible_domain_clusters: [01-business, 03-application]
+procedure: [Verify coupling and ordering evidence, Compare EDA vs sync/queue options, Author report and run strict check]
+ssot_authority: {canonical_topics: [eda-style], delta_only_topics: []}
+triggers: [requested work is Event-Driven Architecture Evaluation]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/eda-assessment-report.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/eda-assessment-report.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [solution-architect, enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [event-driven-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Coupling or staleness owner missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: cd1f2a9ef880101a7f3bf5fd98a157a5518681996d5ca88f6bbd56c2d1e85579
+    references/domain-rules.md: 16fd853607974216cf56897a769dec1eb460e685be1ea9316c224b4a148bd6b4
+    references/output-contract.md: 71e0fbf36dd21f153e9d44cc5fb4e7a642d2620dfd7776abb592951e463b6eee
+    references/research-basis.md: 147e4d002d1ffbceed9df0939eabee44a7fafd3d714cbc093d3d70e09c1a87a8
+    references/workflow-deep.md: d03e86056fc6aef0864bba349051b29aefad64306d3ab49294c58728b0593e77
+token_budget: {level1_max_tokens: 2200}

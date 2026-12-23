@@ -1,0 +1,18 @@
+{
+  "task_id": "ex-routing.concern_map-valid",
+  "contract_hash": "sha256:7a54d03db2275e3932515194",
+  "payload": {
+    "concerns": "PostgreSQL 16 normative clause",
+    "cluster_hints": "sample_cluster_hints_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.concerns",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "FABRICATED QUOTE NOT IN SOURCE"
+    }
+  ],
+  "unknowns": []
+}

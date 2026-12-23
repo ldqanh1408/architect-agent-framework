@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: search-architect
+cluster: 05-data
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/05-data/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: lexical-search-engine
+  basis: named-archetype
+  basis_note: search-architect resolved against named archetype `lexical-search-engine` with 0 fallback.
+slots:
+  - slot_id: search-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SE
+    obligation: required
+    when: always
+    title: search-architect Overview
+    authority_role: canonical
+  - slot_id: lexical-analyzers
+    path: 11-lexical-analyzers.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('lexical_analyzers') or evidence.has('domain_fact')
+    title: Lexical Analyzers
+    authority_role: canonical
+  - slot_id: bm25-relevance
+    path: 12-bm25-relevance.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('bm25_relevance') or evidence.has('domain_fact')
+    title: BM25 Relevance
+    authority_role: canonical
+  - slot_id: query-acl-filter
+    path: 13-query-acl-filter.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('query_acl_filter') or evidence.has('domain_fact')
+    title: Query ACL Filter
+    authority_role: canonical
+  - slot_id: search-index-swap
+    path: 20-search-index-swap.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('search_index_swap') or evidence.has('domain_fact')
+    title: Search Index Swap
+    authority_role: canonical
+  - slot_id: search-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SE-FIT
+    obligation: required
+    when: always
+    title: SE-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: lexical-analyzers
+    stem: lexical-analyzers
+    path: 11-lexical-analyzers.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('lexical_analyzers') or evidence.has('domain_fact')
+    title: Lexical Analyzers
+    authority_role: canonical
+  - module_id: bm25-relevance
+    stem: bm25-relevance
+    path: 12-bm25-relevance.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('bm25_relevance') or evidence.has('domain_fact')
+    title: BM25 Relevance
+    authority_role: canonical
+  - module_id: query-acl-filter
+    stem: query-acl-filter
+    path: 13-query-acl-filter.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('query_acl_filter') or evidence.has('domain_fact')
+    title: Query ACL Filter
+    authority_role: canonical
+  - module_id: search-index-swap
+    stem: search-index-swap
+    path: 20-search-index-swap.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('search_index_swap') or evidence.has('domain_fact')
+    title: Search Index Swap
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 05-data
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SE-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

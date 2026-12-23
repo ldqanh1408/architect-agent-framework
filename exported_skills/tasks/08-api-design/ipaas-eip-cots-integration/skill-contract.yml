@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: ipaas-eip-cots-integration
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [external-provider-contract, rest-api-design]
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Design clean-core COTS/ERP integrations with ACL, ODCS models, and EIP routes.
+fast_exit_criteria: ["flows bind released APIs, ACL/ODCS, TTL, DLQ", "spec passes check_output_docs --strict"]
+negative_triggers: ["bespoke REST -> rest-api-design", "AsyncAPI -> asyncapi-design", "fiscal laws -> jurisdictional-regulatory-research"]
+standards_refs: [OpenAPI 3.1.0, AsyncAPI 3.0.0, CloudEvents 1.0, ODCS v3.2.0]
+concerns: [API Interoperability]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Confirm COTS track and APIs, "Map ACL/ODCS, EIP, TTL, DLQ, drift", Render spec and verify]
+ssot_authority: {canonical_topics: [ipaas-eip-cots-integration], delta_only_topics: []}
+triggers: [design clean-core COTS iPaaS EIP boundary]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/04-external/ipaas-cots-clean-core-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/04-external/ipaas-cots-clean-core-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-integration-ipaas-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: COTS track or released APIs missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: caa48ddef0b3587e49518afac21cc289a3fabb2dd63187839ecbe9f2b916b423
+    references/domain-rules.md: 8b922a0a8f1723024ea08cd30b841c874bd34e071b049ca6730140ea0798dd40
+    references/output-contract.md: 75fa46873073ee319a72feaa2da2723f07ff809dc303fca07b98335f4fb21bc5
+    references/research-basis.md: 115620c8f153175c61d3280ad59d29c2fb4bdae494c50ae22a2da8474e479af7
+    references/workflow-deep.md: bfdabcb43164679ff3e6dd745f22875f6e9e5cf2092d19cc042ea10a70af6412
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

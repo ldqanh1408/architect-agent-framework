@@ -1,0 +1,34 @@
+{
+  "dag.py": {
+    "index": {
+      "language": "python",
+      "imports": [
+        "airflow"
+      ]
+    },
+    "items": [
+      {
+        "kind": "pipeline",
+        "name": "etl_orders",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "source_feed",
+          "derived_dataset"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "plain.py": {
+    "index": {
+      "language": "python",
+      "imports": []
+    },
+    "negative_for": [
+      "airflow.dag"
+    ],
+    "items": []
+  }
+}

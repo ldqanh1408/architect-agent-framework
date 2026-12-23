@@ -1,0 +1,140 @@
+schema_version: '2026.11'
+contract_version: '2.2'
+extends: _shared/contracts/base-skill-contract.yml
+skill: rest-api-design
+kind: task
+profile_pack: core
+role: Design RESTful HTTP endpoints and OpenAPI specs.
+standards_refs:
+- ISO/IEC/IEEE 42010:2022
+concerns:
+- Primary concerns for rest-api-design
+fast_exit_criteria:
+- rest-api-design primary outputs verified against workspace evidence
+negative_triggers:
+- required authority, scope, or ownership evidence is missing
+- requested write escapes output_root or belongs to another owner
+ssot_authority:
+  canonical_topics:
+  - rest-api-design-seams
+  delta_only_topics: []
+triggers:
+- requested work is RESTful API Design
+- orchestrator selects task rest-api-design
+inputs:
+- name: workspace
+  type: md
+  required: true
+  source: workspace
+- name: output_root
+  type: md
+  required: true
+  source: workspace
+- name: source_paths
+  type: md
+  required: true
+  source: workspace
+- name: active_phase
+  type: md
+  required: true
+  source: workspace
+- name: scope
+  type: md
+  required: true
+  source: workspace
+- name: problem brief or scoped request
+  type: md
+  required: true
+  source: workspace
+- name: authoritative source paths
+  type: md
+  required: true
+  source: workspace
+- name: stable_ids
+  type: md
+  required: false
+  source: workspace
+- name: accepted_decisions
+  type: md
+  required: false
+  source: workspace
+- name: technology_constraints
+  type: md
+  required: false
+  source: workspace
+- name: skip_or_defer_reasons
+  type: md
+  required: false
+  source: workspace
+owns:
+- <output_root>/architecture/02-domains/_shared-contracts/02-apis/{api}/openapi-3-1-specification.md
+- <output_root>/architecture/02-domains/_shared-contracts/02-apis/api-endpoint-catalog.md
+- <output_root>/architecture/02-domains/_shared-contracts/02-apis/error-code-registry.md
+required_outputs:
+- path: architecture/02-domains/_shared-contracts/02-apis/{api}/openapi-3-1-specification.md
+  page_class: api_contract
+  diataxis_quadrant: reference
+- path: architecture/02-domains/_shared-contracts/02-apis/api-endpoint-catalog.md
+  page_class: api_contract
+  diataxis_quadrant: reference
+- path: architecture/02-domains/_shared-contracts/02-apis/error-code-registry.md
+  page_class: api_contract
+  diataxis_quadrant: reference
+typed_handoffs:
+  consumes: []
+  produces: []
+skill_blocking_conditions:
+- code: MISSING-AUTHORITY
+  when: Context missing
+family_id: 08-api-design
+compatible_domain_clusters:
+- 03-application
+- 07-security
+procedure:
+- 'Step 1 - Resource Modeling: Identify REST resources as domain nouns (plural, kebab-case).'
+- 'Step 2 - HTTP Verbs: Map CRUD operations to HTTP verbs (GET=read, POST=create,
+  PUT=replace, PATCH=partial update, DELETE=remove).'
+- 'Step 3 - URL Structure: Design hierarchical resource URLs (e.g. /orders/{orderId}/items).'
+- 'Step 4 - Request/Response: Define JSON request bodies and response schemas with
+  field names and types.'
+- 'Step 5 - HTTP Status Codes: Map 200/201/204 success codes and 400/401/403/404/409/422/500
+  error codes with RFC 7807 Problem Details body.'
+- 'Step 6 - Authentication: Bind each endpoint to an accepted authentication decision;
+  treat Bearer JWT and API keys as candidates, never implicit defaults.'
+- 'Step 7 - OpenAPI: Generate OpenAPI 3.1 YAML spec from endpoint definitions.'
+- 'Step 8 - Versioning: Select URL, header, media-type, or no explicit versioning
+  from compatibility evidence and an accepted decision; do not force /v1 by default.'
+context_loading:
+  always_load:
+  - SKILL.md
+  - skill-contract.yml
+  - references/prompt-contract.md
+  load_when:
+    artifact-specific: only cited source paths and relevant references
+  never_load_as_authority:
+  - future phase
+  - uncited sibling prose
+  - historical sample
+phase: phase-agnostic; caller must declare active phase
+document_tree_slots:
+- id: SHARED-API-CONTRACTS
+  band: 02-domains
+  path: _shared-contracts/02-apis/cross-domain-api-contracts.md
+  page_class: api_contract
+  obligation: M
+  when: "evidence.has('inbound_port') or evidence.has('outbound_call')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-api-contract.md
+- id: SHARED-API-FOLDER
+  band: 02-domains
+  path: "_shared-contracts/02-apis/{api}/{api}.md"
+  page_class: api_contract
+  obligation: C
+  when: "evidence.has('inbound_port')"
+  from_level: maximal
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-api-contract.md
+  cardinality: per_api

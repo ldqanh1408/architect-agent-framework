@@ -1,0 +1,3 @@
+input Broken {
+  note: String = "unterminated
+}

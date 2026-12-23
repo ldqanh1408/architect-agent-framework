@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: storage-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect, database-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 27040, version_or_statute: "2024", effective_date: "2024-02-01"}]
+role: "Architects storage tiers, quotas, and SO-FIT seams."
+fitness_prefix: SO-FIT
+archetype: storage
+concern_priority_tier: C3
+fast_exit_criteria: ["durability, IOPS, RPO, and lifecycle bound", presigned access and quotas pass SO-FIT]
+negative_triggers: [database engine -> database-architect, site DR runbooks -> disaster-recovery-architect]
+standards_refs: ["ISO/IEC 27040:2024"]
+concerns: [durability-tiers, quota-isolation]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [SO-FIT-seams], delta_only_topics: []}
+triggers: [architect storage classes and quota tiers]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/", "architecture/02-domains/06-infrastructure/{submodule}/storage-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-storage-class.md, page_class: data_entity, diataxis_quadrant: how-to}
+- {path: 12-presigned-access.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 13-quota.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: storage-contract, to: [disaster-recovery-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Durability/RPO or retention owner absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 74e4700c3cd68bc7431cdc0d443b3a0868a1fbae3ae3663420e8d555901e5774
+  references/domain-rules.md: 46405a455b969a8dd964013ca7185b38f465ebfcbadb82daf5244e62a8d8cc34
+  references/output-contract.md: 81c601fca8fabdb482e37127c724f386e91b0215e4f35cab08f06db2fa9cdfe5
+  references/research-basis.md: 38d31a457107bd3e630214dfe4c0c45364ce06a498afa094e99ebff5b2e3f7d9
+  references/workflow-deep.md: fdc6ee64aa5a41631966cf0aa72f405815c93977c415815795527fdba8e3bd5f
+jurisdiction_overlay_binding: {required_when_regulated: true}

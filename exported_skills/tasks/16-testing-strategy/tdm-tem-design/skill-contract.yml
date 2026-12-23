@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: tdm-tem-design
+kind: task
+domain_role: null
+disambiguation_peers: [chaos-testing-strategy, iso29119-test-lifecycle, uat-acceptance-signoff]
+family_id: 16-testing-strategy
+profile_pack: core
+role: Specifies TDM masking, referential subsetting, and ephemeral TEM provisioning.
+fast_exit_criteria: ["PII tags resolve with source_hashes", "TDM/TEM slots pass --strict"]
+negative_triggers: ["UAT -> uat-acceptance-signoff", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 29119-2:2021", "ISO/IEC 20889:2018"]
+pinned_upstream_versions: [{name: "ISO/IEC 20889", version_or_statute: "2018", effective_date: "2018-11-01"}]
+concerns: [Testability, DataPrivacy]
+compatible_domain_clusters: [03-application, 05-data, 08-quality-attribute]
+procedure: [Verify pack and schema digests, Author k>=5 TDM and <=72h TEM specs, Run --strict check]
+ssot_authority: {canonical_topics: [tdm-tem-environment-spec, tdm-data-management-spec], delta_only_topics: []}
+triggers: [design TDM masking and ephemeral TEM spec]
+inputs: [{name: pii_schema_inventory, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/01-quality/tdm-tem-environment-spec.md
+  - architecture/04-delivery/01-quality/tdm-data-management-spec.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/tdm-tem-environment-spec.md, page_class: test_strategy, diataxis_quadrant: how-to}
+  - {path: architecture/04-delivery/01-quality/tdm-data-management-spec.md, page_class: test_strategy, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: tdm_tem_spec, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: PII/topology missing}, {code: OWNERSHIP-VIOLATION, when: Escape}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: bf72b243f70816b1f56b38b98d4bfb894911dee820143f9bad792d20c135f3ae
+    references/domain-rules.md: ccc22605cf8a1b2df1f6bda1d741f22fd362bcd03f7cdc891f8f4dfa8dc168e5
+    references/output-contract.md: e54ac5178924fa015dc4c3a54affaadd17731eb3b31f250a9a589a7bcf14e736
+    references/research-basis.md: 2a95a81c44a5ba560d75e102f9166c1a232564dd1ec3af1977a80441548eb561
+    references/workflow-deep.md: df2b26aeefd3f6fd0f255bdaf2651da08b19e16e55af64982f38304df92cf85e
+token_budget: {level1_max_tokens: 2200}
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+jurisdiction_overlay_binding: {required_when_regulated: true}

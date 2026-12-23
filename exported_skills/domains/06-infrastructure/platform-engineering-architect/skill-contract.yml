@@ -1,0 +1,46 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: platform-engineering-architect
+kind: domain
+domain_role: specialist
+discovery_role: cluster_entrypoint
+disambiguation_peers: [infra-platform-architect, devops-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+role: Internal developer platform PLT-FIT seams.
+fitness_prefix: PLT-FIT
+archetype: platform-eng-core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: iso-iec-20000-1,version_or_statute: "2018",effective_date: "2018-09-15"}]
+concern_priority_tier: C4
+fast_exit_criteria: [portal install/IaC -> iac-architect, "journeys, paved paths, PLT-FIT pass"]
+negative_triggers: [infra plane -> infra-platform-architect, CI/CD runners -> devops-architect]
+standards_refs: ["ISO/IEC 20000-1:2018"]
+concerns: [self-service, paved-paths]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [PLT-FIT-seams],delta_only_topics: []}
+triggers: [IDP portfolio and paved paths]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/", "architecture/02-domains/06-infrastructure/{submodule}/platform-engineering-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-selfsvc-api.md,page_class: api_contract,diataxis_quadrant: reference}
+- {path: 12-golden-tmpl.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 13-tenant-quota.md,page_class: requirement,diataxis_quadrant: reference}
+- {path: 20-devex-survey.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}]
+ produces: [{type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Developer segments or support missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 8b0c7966777cc869db0be0e25e41202ffe6eb07a8fcf8cf44410a741ce26cba5
+  references/domain-rules.md: c7da0d51a5b804b8a86050e88d8d2936b962e3a26102b2b1f83aaa96e80c151a
+  references/output-contract.md: b35e60f4aa52804404327d0b2e47c685d9b21cf65b73c6e6d5cc22783cd0f21c
+  references/research-basis.md: 93166743a508262ecdba5e8b1c6f06bd057d03703d1bbdf2fd1ea78dcf2a9c3a
+  references/workflow-deep.md: b06596b5741174b7f6c5becaab40968cb8355ec9dd7b7e5ca5a6370ecd2b29ad
+jurisdiction_overlay_binding: {required_when_regulated: true}

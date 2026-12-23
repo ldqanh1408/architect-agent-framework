@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: master-data-architect
+cluster: 05-data
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/05-data/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: mdm-golden-record
+  basis: named-archetype
+  basis_note: master-data-architect resolved against named archetype `mdm-golden-record` with 0 fallback.
+slots:
+  - slot_id: master-data-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: MDA
+    obligation: required
+    when: always
+    title: master-data-architect Overview
+    authority_role: canonical
+  - slot_id: golden-record-schema
+    path: 11-golden-record-schema.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('golden_record_schema') or evidence.has('domain_fact')
+    title: Golden Record Schema
+    authority_role: canonical
+  - slot_id: entity-resolution-match
+    path: 12-entity-resolution-match.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('entity_resolution_match') or evidence.has('domain_fact')
+    title: Entity Resolution Match
+    authority_role: canonical
+  - slot_id: survivorship-rules
+    path: 13-survivorship-rules.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('survivorship_rules') or evidence.has('domain_fact')
+    title: Survivorship Rules
+    authority_role: canonical
+  - slot_id: stewardship-syndication
+    path: 20-stewardship-syndication.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('stewardship_syndication') or evidence.has('domain_fact')
+    title: Stewardship Syndication
+    authority_role: canonical
+  - slot_id: master-data-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: MDA-FIT
+    obligation: required
+    when: always
+    title: MDA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: golden-record-schema
+    stem: golden-record-schema
+    path: 11-golden-record-schema.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('golden_record_schema') or evidence.has('domain_fact')
+    title: Golden Record Schema
+    authority_role: canonical
+  - module_id: entity-resolution-match
+    stem: entity-resolution-match
+    path: 12-entity-resolution-match.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('entity_resolution_match') or evidence.has('domain_fact')
+    title: Entity Resolution Match
+    authority_role: canonical
+  - module_id: survivorship-rules
+    stem: survivorship-rules
+    path: 13-survivorship-rules.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('survivorship_rules') or evidence.has('domain_fact')
+    title: Survivorship Rules
+    authority_role: canonical
+  - module_id: stewardship-syndication
+    stem: stewardship-syndication
+    path: 20-stewardship-syndication.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('stewardship_syndication') or evidence.has('domain_fact')
+    title: Stewardship Syndication
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 05-data
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `MDA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

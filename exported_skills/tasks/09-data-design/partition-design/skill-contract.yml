@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: partition-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 09-data-design
+profile_pack: core
+concern_priority_tier: C4
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: "Design single-DB range, hash, or list table partitioning and pruning plans."
+disambiguation_peers: [sharding-design, schema-design, retention-design]
+fast_exit_criteria: ["Partition key, strategy, constraints match predicates", Create/detach lifecycle and skew bounds verified]
+negative_triggers: [multi-node horizontal sharding -> sharding-design, logical/physical table schema -> schema-design]
+standards_refs: ["ISO/IEC 9075:2023", "ISO/IEC/IEEE 42010:2022"]
+pinned_upstream_versions: [{name: ISO/IEC 9075 SQL, version_or_statute: "9075:2023", effective_date: "2023-06-01"}]
+concerns: [Partition Pruning, Storage Lifecycle]
+compatible_domain_clusters: [02-domain]
+procedure: ["Verify core pack, schema, predicates, retention", Specify partition key and lifecycle in partitioning-plan.md, Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [partition-design], delta_only_topics: []}
+triggers: [requested work is Table Partitioning Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/02-domains/_shared-contracts/01-data/partitioning-plan.md]
+required_outputs:
+- {path: architecture/02-domains/_shared-contracts/01-data/partitioning-plan.md, page_class: data_entity, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [database-architect, performance-architect, data-lake-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [database-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Table schema, primary keys, or access predicates missing"}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 9e9e9bcf027c0b314652274b4a21ba341383cc48f18924b3306f8af5db58ff5a
+  references/domain-rules.md: 4194d87fc7dd64f32ebe23ce8b75bf0360527672b679d7e7ccb8d965baddc1e6
+  references/output-contract.md: 6e809a31b66eec7ba2a084d4c3f4ae3bd17eca7a5e2aee8ec55435f18d3d7c71
+  references/research-basis.md: 4e85707e0d13c9a7bb6582de5b51f1888df08fba8b1a6a489773de9b1039c398
+  references/workflow-deep.md: a7a3b5099a75d1d58b57dea4820c30ad21ed6ba9a1340cefce7f3c6fb047c658
+token_budget: {level1_max_tokens: 2200}

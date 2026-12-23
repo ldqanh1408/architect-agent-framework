@@ -1,0 +1,31 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-CLAUSE
+slug: phase1_prose_clause_categorization
+class: C
+stage: phase1_prose_clause_categorization
+stage_code: stage1
+module: architect_framework/application/stages/stage1_coverage.py
+task_kind: harvest.clause_category
+owner: phase1_harvester
+description: Categorize harvested prose clauses into canonical allocation categories without regex heuristics; parser-typed units never reach this DP.
+contract_hash: sha256:a95d555829e9c40302798eba
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-CLAUSE/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: functional
+  description: Functional requirement or user story prose clause.
+- key: quality
+  description: Non-functional quality, SLO, security, or reliability prose clause.
+- key: decision
+  description: Architecture decision record or technology selection prose clause.
+- key: invariant
+  description: Domain invariant, state guard, or business rule prose clause.
+- key: integration_event
+  description: External integration, API, webhook, or event contract prose clause.
+- key: data
+  description: Data entity, schema, ownership, or retention prose clause.
+- key: abstain
+  description: Insufficient context to categorize prose clause; escalate to Rail B.

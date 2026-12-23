@@ -1,0 +1,1 @@
+{"name": "@shop/catalogue-api", "dependencies": {"express": "^4.19.0", "pg": "^8.12.0"}}

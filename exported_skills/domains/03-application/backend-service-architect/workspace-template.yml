@@ -1,0 +1,180 @@
+schema_version: "2026.11"
+skill: backend-service-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: backend-service
+  basis: named-archetype
+  basis_note: backend-service-architect resolved against named archetype `backend-service` with 0 fallback.
+slots:
+  - slot_id: backend-service-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: BSA
+    obligation: required
+    when: always
+    title: backend-service-architect Overview
+    authority_role: canonical
+  - slot_id: api
+    path: 11-api.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('api') or evidence.has('domain_fact')
+    title: Api
+    authority_role: canonical
+  - slot_id: events
+    path: 12-events.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('events') or evidence.has('domain_fact')
+    title: Events
+    authority_role: canonical
+  - slot_id: clients
+    path: 13-clients.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('clients') or evidence.has('domain_fact')
+    title: Clients
+    authority_role: canonical
+  - slot_id: data
+    path: 14-data.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('data') or evidence.has('domain_fact')
+    title: Data
+    authority_role: canonical
+  - slot_id: security
+    path: 20-security.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('security') or evidence.has('domain_fact')
+    title: Security
+    authority_role: canonical
+  - slot_id: observability
+    path: 21-observability.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('observability') or evidence.has('domain_fact')
+    title: Observability
+    authority_role: canonical
+  - slot_id: backend-service-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: BSA-FIT
+    obligation: required
+    when: always
+    title: BSA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: api
+    stem: api
+    path: 11-api.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('api') or evidence.has('domain_fact')
+    title: Api
+    authority_role: canonical
+    guide_ref: references/guide-1-api.md
+  - module_id: events
+    stem: events
+    path: 12-events.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('events') or evidence.has('domain_fact')
+    title: Events
+    authority_role: canonical
+    guide_ref: references/guide-2-events.md
+  - module_id: clients
+    stem: clients
+    path: 13-clients.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('clients') or evidence.has('domain_fact')
+    title: Clients
+    authority_role: canonical
+    guide_ref: references/guide-3-clients.md
+  - module_id: data
+    stem: data
+    path: 14-data.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('data') or evidence.has('domain_fact')
+    title: Data
+    authority_role: canonical
+    guide_ref: references/guide-4-data.md
+  - module_id: security
+    stem: security
+    path: 20-security.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('security') or evidence.has('domain_fact')
+    title: Security
+    authority_role: canonical
+    guide_ref: references/guide-4-data.md
+  - module_id: observability
+    stem: observability
+    path: 21-observability.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('observability') or evidence.has('domain_fact')
+    title: Observability
+    authority_role: canonical
+    guide_ref: references/guide-4-data.md
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `BSA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

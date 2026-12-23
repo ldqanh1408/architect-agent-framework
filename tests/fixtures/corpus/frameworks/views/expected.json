@@ -1,0 +1,787 @@
+{
+  "router.tsx": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "react-router-dom"
+      ]
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 5,
+        "line_end": 13,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders/:id",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "dynPath",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "view",
+        "name": "/admin",
+        "line_start": 19,
+        "line_end": 23,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/admin",
+        "line_start": 20,
+        "line_end": 20,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/admin/users",
+        "line_start": 21,
+        "line_end": 21,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "{dynPath}",
+        "line_start": 22,
+        "line_end": 22,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ]
+  },
+  "routes.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "@react-router/dev/routes"
+      ]
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/login",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/admin/users",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 11,
+        "line_end": 14,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders/:id",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "vue_router.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "vue-router"
+      ]
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 7,
+        "line_end": 14,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders/:id",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "app.routes.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "@angular/router"
+      ]
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 6,
+        "line_end": 11,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders/:id",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/admin",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/settings",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/profile",
+        "line_start": 16,
+        "line_end": 16,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "app.js": {
+    "index": {
+      "language": "javascript",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/orders",
+        "line_start": 2,
+        "line_end": 3,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/orders/:id",
+        "line_start": 2,
+        "line_end": 4,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/cart",
+        "line_start": 7,
+        "line_end": 8,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "name": "/checkout",
+        "line_start": 7,
+        "line_end": 9,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "no_router.tsx": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "other-lib"
+      ]
+    },
+    "negative_for": [
+      "react_router.objects",
+      "react_router.jsx",
+      "react_router.framework",
+      "vue_router.routes",
+      "angular.routes",
+      "angularjs.routes",
+      "pinia.store",
+      "svelte.store"
+    ],
+    "items": []
+  },
+  "next_app_orders_page.tsx": {
+    "target_path": "next/app/(shop)/orders/[id]/page.tsx",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/orders/[id]",
+        "line_start": 1,
+        "line_end": 3,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "next_app_intercept_page.tsx": {
+    "target_path": "next/app/(.)photo/page.tsx",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "negative_for": [
+      "nextjs.app_page"
+    ],
+    "items": []
+  },
+  "next_pages_about.tsx": {
+    "target_path": "next/pages/about.tsx",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/about",
+        "line_start": 1,
+        "line_end": 3,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "next_pages_app.tsx": {
+    "target_path": "next/pages/_app.tsx",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "negative_for": [
+      "nextjs.pages_page"
+    ],
+    "items": []
+  },
+  "next_pages_api_health.ts": {
+    "target_path": "next/pages/api/health.ts",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "negative_for": [
+      "nextjs.pages_page"
+    ],
+    "items": []
+  },
+  "next_pages_helper.tsx": {
+    "target_path": "next/pages/helper.tsx",
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "negative_for": [
+      "nextjs.pages_page"
+    ],
+    "items": []
+  },
+  "svelte_blog_page.svelte": {
+    "target_path": "svelte/src/routes/blog/[slug]/+page.svelte",
+    "index": {
+      "language": "svelte",
+      "imports": [
+        "svelte/store"
+      ]
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/blog/[slug]",
+        "line_start": 1,
+        "line_end": 5,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "store",
+        "name": "count",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "svelte_component.svelte": {
+    "target_path": "svelte/src/lib/Card.svelte",
+    "index": {
+      "language": "svelte",
+      "imports": []
+    },
+    "negative_for": [
+      "sveltekit.page"
+    ],
+    "items": []
+  },
+  "astro_index.astro": {
+    "target_path": "astro/src/pages/index.astro",
+    "index": {
+      "language": "astro",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/",
+        "line_start": 1,
+        "line_end": 4,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "astro_about.html": {
+    "target_path": "astro/src/pages/about.html",
+    "index": {
+      "language": "html",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "view",
+        "name": "/about",
+        "line_start": 1,
+        "line_end": 2,
+        "tokens": [
+          "user_facing_view"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "astro_draft.astro": {
+    "target_path": "astro/src/pages/_draft.astro",
+    "index": {
+      "language": "astro",
+      "imports": []
+    },
+    "negative_for": [
+      "astro.page"
+    ],
+    "items": []
+  },
+  "list.html": {
+    "index": {
+      "language": "html",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "call",
+        "name": "GET /orders",
+        "line_start": 1,
+        "line_end": 1,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "call",
+        "name": "POST https://api.example.com/orders",
+        "line_start": 2,
+        "line_end": 2,
+        "tokens": [
+          "outbound_call"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "call",
+        "name": "PUT /orders/1",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "call",
+        "name": "PATCH /orders/1",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "call",
+        "name": "DELETE /orders/1",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "plain.html": {
+    "index": {
+      "language": "html",
+      "imports": []
+    },
+    "negative_for": [
+      "htmx.attribute",
+      "astro.page"
+    ],
+    "items": []
+  },
+  "list.j2": {
+    "index": {
+      "language": "html",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "call",
+        "name": "GET /orders/{{ item.id }}",
+        "line_start": 2,
+        "line_end": 2,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "call",
+        "name": "POST /orders",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "list.erb": {
+    "index": {
+      "language": "html",
+      "imports": []
+    },
+    "items": [
+      {
+        "kind": "call",
+        "name": "PATCH /orders/<%= @order.id %>",
+        "line_start": 2,
+        "line_end": 2,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ]
+  },
+  "cart.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "pinia"
+      ]
+    },
+    "items": [
+      {
+        "kind": "store",
+        "name": "cart",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "store",
+        "name": "checkout",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "store",
+        "name": "dynId",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ]
+  },
+  "stores.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "svelte/store"
+      ]
+    },
+    "items": [
+      {
+        "kind": "store",
+        "name": "count",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "store",
+        "name": "clock",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "store",
+        "name": "doubled",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "App.vue": {
+    "index": {
+      "language": "vue",
+      "imports": [
+        "pinia"
+      ]
+    },
+    "items": [
+      {
+        "kind": "store",
+        "name": "session",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "Counter.razor": {
+    "index": {
+      "language": "razor",
+      "imports": []
+    },
+    "negative_for": [
+      "htmx.attribute",
+      "astro.page",
+      "sveltekit.page"
+    ],
+    "items": []
+  }
+}

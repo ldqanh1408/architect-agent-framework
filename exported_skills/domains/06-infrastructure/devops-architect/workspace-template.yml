@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: devops-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: devops-cicd-ops
+  basis: named-archetype
+  basis_note: devops-architect resolved against named archetype `devops-cicd-ops` with 0 fallback.
+slots:
+  - slot_id: devops-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: DVO
+    obligation: required
+    when: always
+    title: devops-architect Overview
+    authority_role: canonical
+  - slot_id: ci-build-dag
+    path: 11-ci-build-dag.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('ci_build_dag') or evidence.has('domain_fact')
+    title: CI Build DAG
+    authority_role: canonical
+  - slot_id: runner-pool
+    path: 12-runner-pool.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('runner_pool') or evidence.has('domain_fact')
+    title: Runner Pool
+    authority_role: canonical
+  - slot_id: dora-metrics
+    path: 13-dora-metrics.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-dora-dx.md
+    id_prefix: DX
+    obligation: conditional
+    when: evidence.has('dora_metrics') or evidence.has('domain_fact')
+    title: DORA Metrics
+    authority_role: canonical
+  - slot_id: promo-gates
+    path: 20-promo-gates.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('promo_gates') or evidence.has('domain_fact')
+    title: Promo Gates
+    authority_role: canonical
+  - slot_id: devops-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: DVO-FIT
+    obligation: required
+    when: always
+    title: DVO-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: ci-build-dag
+    stem: ci-build-dag
+    path: 11-ci-build-dag.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('ci_build_dag') or evidence.has('domain_fact')
+    title: CI Build DAG
+    authority_role: canonical
+  - module_id: runner-pool
+    stem: runner-pool
+    path: 12-runner-pool.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('runner_pool') or evidence.has('domain_fact')
+    title: Runner Pool
+    authority_role: canonical
+  - module_id: dora-metrics
+    stem: dora-metrics
+    path: 13-dora-metrics.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-dora-dx.md
+    id_prefix: DX
+    obligation: conditional
+    when: evidence.has('dora_metrics') or evidence.has('domain_fact')
+    title: DORA Metrics
+    authority_role: canonical
+  - module_id: promo-gates
+    stem: promo-gates
+    path: 20-promo-gates.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('promo_gates') or evidence.has('domain_fact')
+    title: Promo Gates
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `DVO-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

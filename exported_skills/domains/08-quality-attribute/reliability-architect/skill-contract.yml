@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: reliability-architect
+kind: domain
+domain_role: specialist
+discovery_role: cluster_entrypoint
+disambiguation_peers: [availability-architect, sre-architect]
+cluster_id: 08-quality-attribute
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: "Governs reliability controls, error budgets, and REL-FIT seams."
+fitness_prefix: REL-FIT
+archetype: quality-assurance
+concern_priority_tier: C3
+fast_exit_criteria: ["failures bind timeouts, retries, bulkheads", error-budget and drills verify REL-FIT]
+negative_triggers: [region redundancy -> availability-architect, day-2 operations -> sre-architect]
+standards_refs: ["ISO/IEC 25010:2023", OpenSLO v1.0]
+concerns: [error-budgets, fault-recovery]
+compatible_task_families: [11-performance-design]
+ssot_authority: {canonical_topics: [REL-FIT-seams], delta_only_topics: []}
+triggers: [architect reliability and recovery controls]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/08-quality-attribute/{submodule}/{module}/", "architecture/02-domains/08-quality-attribute/{submodule}/reliability-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-test-levels.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 12-performance.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 13-resilience-drills.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: reliability-spec, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: SLO owner or budget policy missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 7ec06004392ac39c56cb040e1d2e16e8a5434d34b88fbd1288fc25ee0cac8474
+  references/domain-rules.md: 6d6304a024ec06d2e7be76ed31664dafbda154b5420a7f9bb48ec10f114ae0ff
+  references/output-contract.md: 7bd7958fa344205d2b38d941d502c86853d7c8861ca90589ced3cb16b33c8659
+  references/research-basis.md: 5e176dbe207c73e417d130668a1bba6be662fc5176a6cb4225a8c8055a5c5249
+  references/workflow-deep.md: bf8f5ca6ab25e107ff1b58966c6931e757db56a2c328f648e709e88b32f6efe0
+jurisdiction_overlay_binding: {required_when_regulated: true}

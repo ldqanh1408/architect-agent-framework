@@ -1,0 +1,13 @@
+services:
+  orders-api:
+    build: ../services/orders-api
+    ports:
+      - "8080:8080"
+    depends_on:
+      - postgres
+  billing-worker:
+    build: ../services/billing-worker
+    depends_on:
+      - postgres
+  postgres:
+    image: postgres:16-alpine

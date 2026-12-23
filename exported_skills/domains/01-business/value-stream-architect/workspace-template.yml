@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: value-stream-architect
+cluster: 01-business
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/01-business/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: value-stream-flow
+  basis: named-archetype
+  basis_note: value-stream-architect resolved against named archetype `value-stream-flow` with 0 fallback.
+slots:
+  - slot_id: value-stream-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: VST
+    obligation: required
+    when: always
+    title: value-stream-architect Overview
+    authority_role: canonical
+  - slot_id: vsm-stages
+    path: 11-vsm-stages.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('vsm_stages') or evidence.has('domain_fact')
+    title: VSM Stages
+    authority_role: canonical
+  - slot_id: bottleneck-wip
+    path: 12-bottleneck-wip.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: METRIC
+    obligation: conditional
+    when: evidence.has('bottleneck_wip') or evidence.has('domain_fact')
+    title: Bottleneck WIP
+    authority_role: canonical
+  - slot_id: vsm-service-bp
+    path: 13-vsm-service-bp.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-service-blueprint.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('vsm_service_bp') or evidence.has('domain_fact')
+    title: VSM Service Blueprint
+    authority_role: canonical
+  - slot_id: flow-efficiency
+    path: 20-flow-efficiency.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('flow_efficiency') or evidence.has('domain_fact')
+    title: Flow Efficiency
+    authority_role: canonical
+  - slot_id: value-stream-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: VST-FIT
+    obligation: required
+    when: always
+    title: VST-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: vsm-stages
+    stem: vsm-stages
+    path: 11-vsm-stages.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('vsm_stages') or evidence.has('domain_fact')
+    title: VSM Stages
+    authority_role: canonical
+  - module_id: bottleneck-wip
+    stem: bottleneck-wip
+    path: 12-bottleneck-wip.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: METRIC
+    obligation: conditional
+    when: evidence.has('bottleneck_wip') or evidence.has('domain_fact')
+    title: Bottleneck WIP
+    authority_role: canonical
+  - module_id: vsm-service-bp
+    stem: vsm-service-bp
+    path: 13-vsm-service-bp.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-service-blueprint.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('vsm_service_bp') or evidence.has('domain_fact')
+    title: VSM Service Blueprint
+    authority_role: canonical
+  - module_id: flow-efficiency
+    stem: flow-efficiency
+    path: 20-flow-efficiency.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('flow_efficiency') or evidence.has('domain_fact')
+    title: Flow Efficiency
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 01-business
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `VST-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

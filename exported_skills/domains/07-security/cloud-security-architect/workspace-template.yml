@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: cloud-security-architect
+cluster: 07-security
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/07-security/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: cloud-runtime-sec
+  basis: named-archetype
+  basis_note: cloud-security-architect resolved against named archetype `cloud-runtime-sec` with 0 fallback.
+slots:
+  - slot_id: cloud-security-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: CSA
+    obligation: required
+    when: always
+    title: cloud-security-architect Overview
+    authority_role: canonical
+  - slot_id: org-scp-guardrails
+    path: 11-org-scp-guardrails.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('org_scp_guardrails') or evidence.has('domain_fact')
+    title: Org Scp Guardrails
+    authority_role: canonical
+  - slot_id: workload-identity
+    path: 12-workload-identity.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('workload_identity') or evidence.has('domain_fact')
+    title: Workload Identity
+    authority_role: canonical
+  - slot_id: cspm-cnapp-posture
+    path: 13-cspm-cnapp-posture.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('cspm_cnapp_posture') or evidence.has('domain_fact')
+    title: Cspm Cnapp Posture
+    authority_role: canonical
+  - slot_id: ebpf-runtime-defense
+    path: 20-ebpf-runtime-defense.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('ebpf_runtime_defense') or evidence.has('domain_fact')
+    title: Ebpf Runtime Defense
+    authority_role: canonical
+  - slot_id: blast-radius
+    path: 21-blast-radius.md
+    page_class: mechanism
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('blast_radius') or evidence.has('domain_fact')
+    title: Blast Radius
+    authority_role: canonical
+  - slot_id: cloud-security-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: CSA-FIT
+    obligation: required
+    when: always
+    title: CSA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: org-scp-guardrails
+    stem: org-scp-guardrails
+    path: 11-org-scp-guardrails.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('org_scp_guardrails') or evidence.has('domain_fact')
+    title: Org Scp Guardrails
+    authority_role: canonical
+  - module_id: workload-identity
+    stem: workload-identity
+    path: 12-workload-identity.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('workload_identity') or evidence.has('domain_fact')
+    title: Workload Identity
+    authority_role: canonical
+  - module_id: cspm-cnapp-posture
+    stem: cspm-cnapp-posture
+    path: 13-cspm-cnapp-posture.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('cspm_cnapp_posture') or evidence.has('domain_fact')
+    title: Cspm Cnapp Posture
+    authority_role: canonical
+  - module_id: ebpf-runtime-defense
+    stem: ebpf-runtime-defense
+    path: 20-ebpf-runtime-defense.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('ebpf_runtime_defense') or evidence.has('domain_fact')
+    title: Ebpf Runtime Defense
+    authority_role: canonical
+  - module_id: blast-radius
+    stem: blast-radius
+    path: 21-blast-radius.md
+    page_class: mechanism
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('blast_radius') or evidence.has('domain_fact')
+    title: Blast Radius
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 07-security
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `CSA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

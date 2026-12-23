@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: playbook-authoring
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 17-documentation
+profile_pack: core
+concern_priority_tier: C5
+disambiguation_peers: [runbook-authoring, postmortem-coe-authoring, migration-guide-authoring]
+role: Author coordinated multi-team operational and DR failover playbooks.
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-27035-1, version_or_statute: "2023", effective_date: "2023-02-01"}]
+fast_exit_criteria: ["Failover trigger, commander, pre-checks, abort bound", "Steps name owner, verification, RTO/RPO evidence"]
+negative_triggers: ["single-service remediation -> runbook-authoring", "post-incident RCA -> postmortem-coe-authoring"]
+standards_refs: ["ISO/IEC 27035-1:2023", "ISO 22301:2019"]
+concerns: [Operational Readiness, Disaster Recovery]
+compatible_domain_clusters: [01-business]
+procedure: [Verify active profile pack and DR policy, "Author dr-playbook-document.md per template", Run check_output_docs.py --strict and sync ledger]
+ssot_authority: {canonical_topics: [playbook-authoring], delta_only_topics: []}
+triggers: [requested work is Disaster Recovery Playbook Authoring]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/03-ops/dr-playbook-document.md
+required_outputs:
+  - {path: architecture/04-delivery/03-ops/dr-playbook-document.md, page_class: repository_documentation, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "failover authority, RTO/RPO target, or sequence absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 94d0762c90fa0567fc837e8752cb622d4436c397e1e42c90d2226836dbd65397
+    references/domain-rules.md: 5e59695858120456332d6c3ad959cde842f5ba187994016eb4d1ce7d061cb70f
+    references/output-contract.md: fbd182485ba0d1ab3846980bcbaf0f25bcd92aec76362ae51f8e2f6e6e8108e3
+    references/research-basis.md: 189a9703710bd97f4ea21e296dcef0c19101ed6c6ddcf5ad44044e9640df4419
+    references/workflow-deep.md: 0c219f2140d970709a5314f7d0ae5ab54717f3085754edbf295da2c5c1ce66ae
+token_budget: {level1_max_tokens: 2200}

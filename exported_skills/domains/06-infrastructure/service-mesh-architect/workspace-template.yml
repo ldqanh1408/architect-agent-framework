@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: service-mesh-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: service-mesh-l7
+  basis: named-archetype
+  basis_note: service-mesh-architect resolved against named archetype `service-mesh-l7` with 0 fallback.
+slots:
+  - slot_id: service-mesh-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SVM
+    obligation: required
+    when: always
+    title: service-mesh-architect Overview
+    authority_role: canonical
+  - slot_id: mesh-cp
+    path: 11-mesh-cp.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('mesh_cp') or evidence.has('domain_fact')
+    title: Mesh Cp
+    authority_role: canonical
+  - slot_id: l7-canary
+    path: 12-l7-canary.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('l7_canary') or evidence.has('domain_fact')
+    title: L7 Canary
+    authority_role: canonical
+  - slot_id: mesh-mtls
+    path: 13-mesh-mtls.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('mesh_mtls') or evidence.has('domain_fact')
+    title: Mesh mTLS
+    authority_role: canonical
+  - slot_id: mesh-retry
+    path: 20-mesh-retry.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('mesh_retry') or evidence.has('domain_fact')
+    title: Mesh Retry
+    authority_role: canonical
+  - slot_id: service-mesh-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SVM-FIT
+    obligation: required
+    when: always
+    title: SVM-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: mesh-cp
+    stem: mesh-cp
+    path: 11-mesh-cp.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('mesh_cp') or evidence.has('domain_fact')
+    title: Mesh Cp
+    authority_role: canonical
+  - module_id: l7-canary
+    stem: l7-canary
+    path: 12-l7-canary.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('l7_canary') or evidence.has('domain_fact')
+    title: L7 Canary
+    authority_role: canonical
+  - module_id: mesh-mtls
+    stem: mesh-mtls
+    path: 13-mesh-mtls.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('mesh_mtls') or evidence.has('domain_fact')
+    title: Mesh mTLS
+    authority_role: canonical
+  - module_id: mesh-retry
+    stem: mesh-retry
+    path: 20-mesh-retry.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('mesh_retry') or evidence.has('domain_fact')
+    title: Mesh Retry
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SVM-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

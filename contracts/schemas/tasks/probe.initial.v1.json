@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CanonicalProbeReport",
+  "description": "Stage 0 Probe standardized output schema (CanonicalProbeReport/v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "source_roles",
+    "project_passport",
+    "discovered_id_grammar",
+    "candidate_bounded_contexts",
+    "dimension_probes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "CanonicalProbeReport/v1"
+    },
+    "source_roles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["source_id", "tier", "creates_bounded_context"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "tier": { "type": "string", "enum": ["tier1_authority", "tier2_implementation", "tier3_verification", "excluded"] },
+          "scope_label": { "type": "string" },
+          "module_kind": { "type": "string" },
+          "creates_bounded_context": { "type": "boolean" },
+          "evidence": {
+            "type": "object",
+            "properties": {
+              "verbatim_quote": { "type": "string" },
+              "span": { "type": "array", "items": { "type": "integer" } }
+            }
+          }
+        }
+      }
+    },
+    "project_passport": {
+      "type": "object",
+      "required": ["project_title", "project_slug", "primary_archetype", "system_topology"],
+      "properties": {
+        "project_title": { "type": "string" },
+        "project_slug": { "type": "string" },
+        "primary_archetype": { "type": "string" },
+        "secondary_archetypes": { "type": "array", "items": { "type": "string" } },
+        "system_topology": { "type": "string" },
+        "isolation_mode": { "type": "string" },
+        "primary_partition_key": { "type": ["string", "null"] },
+        "scoping_chain": { "type": "array", "items": { "type": "string" } },
+        "tech_stack_by_tier": { "type": "object" },
+        "adr_hard_bans": { "type": "array", "items": { "type": "string" } },
+        "scope_exclusions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "discovered_id_grammar": {
+      "type": "object",
+      "required": ["has_explicit_ids"],
+      "properties": {
+        "has_explicit_ids": { "type": "boolean" },
+        "candidate_prefixes": { "type": "array", "items": { "type": "string" } },
+        "sample_ids": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "candidate_bounded_contexts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["context_slug", "name"],
+        "properties": {
+          "context_slug": { "type": "string" },
+          "name": { "type": "string" },
+          "is_provisional": { "type": "boolean" },
+          "reverse_engineered_candidate": { "type": "boolean" },
+          "tier_origin": { "type": "string" }
+        }
+      }
+    },
+    "dimension_probes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["dimension_id", "is_clear"],
+        "properties": {
+          "dimension_id": { "type": "string" },
+          "is_clear": { "type": "boolean" },
+          "evidence": { "type": "object" },
+          "socratic_questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["question", "recommended_default"],
+              "properties": {
+                "question": { "type": "string" },
+                "options": { "type": "array", "items": { "type": "string" } },
+                "recommended_default": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

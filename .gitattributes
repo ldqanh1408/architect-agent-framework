@@ -1,0 +1,21 @@
+# Files in exported_skills/ are hashed into the derived catalog digest. If git rewrites line
+# endings on checkout, those hashes stop matching the working tree on Windows vs CI — so text
+# files are pinned to LF regardless of core.autocrlf.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.mp4 binary
+*.ico binary
+*.zip binary
+*.gz binary
+
+# Encoding fixture byte preservation (keep exact CRLF and raw non-UTF-8 bytes)
+tests/fixtures/projects/vietnamese_brief/docs/glossary-crlf.md binary
+tests/fixtures/projects/vietnamese_brief/docs/legacy-notes.txt binary
+
+# Release packaging security containment
+.env export-ignore
+.env.* export-ignore

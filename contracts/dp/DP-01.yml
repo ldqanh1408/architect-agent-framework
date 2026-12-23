@@ -1,0 +1,376 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-01
+slug: phase0_intake_archetype_classification
+class: C
+stage: phase0_intake_archetype_classification
+stage_code: stage0
+module: architect_framework/application/stages/stage0_probe.py
+task_kind: source.digest
+owner: phase0_clarifier
+description: Select a unique domain skill archetype from observed project evidence;
+  candidate options are discovered dynamically from validated domain skill frame descriptors.
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-01/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: pass
+  description: Accept one unique domain skill candidate supported by observed
+    evidence and configured thresholds.
+- key: abstain
+  description: Abstain when evidence is insufficient, conflicting, tied, or the domain
+    skill catalogue is invalid.
+selection_policy:
+  minimum_evidence_kinds: 2
+  minimum_margin: 1
+clarification_policy:
+  max_questions: 5
+context_policy:
+  generic_names:
+  - tests
+  - test
+  - spec
+  - docs
+  - doc
+  - src
+  - source
+  - app
+  - apps
+  - lib
+  - libs
+  - core
+  - utils
+  - util
+  - common
+  - shared
+  - scripts
+  - script
+  - config
+  - configs
+  - conf
+  - internal
+  - pkg
+  - packages
+  - modules
+  - module
+  - services
+  - service
+  - build
+  - dist
+  - bin
+  - vendor
+  - examples
+  - example
+  - fixtures
+  - main
+  - base
+  - index
+  - readme
+  - overview
+  - introduction
+  - contents
+  - summary
+  - notes
+  - todo
+  - changelog
+  - license
+  - api
+contract_hash: sha256:6eb686ff70bdb204f4486afc
+# What a file is, by its name or suffix (task M2-02): structure, not meaning. Read by application/stages/stage0_facts.py.
+# Which skill a fact points to is decided by frame `selection` conditions and, failing that, a reviewer (D-17).
+fact_vocabulary:
+  names:
+    package.json:
+      role: manifest
+      parser: package_json
+    requirements.txt:
+      role: manifest
+      parser: requirements
+    pyproject.toml:
+      role: manifest
+      parser: pyproject
+    pom.xml:
+      role: manifest
+      parser: pom
+    build.gradle:
+      role: manifest
+      parser: gradle
+    build.gradle.kts:
+      role: manifest
+      parser: gradle_kts
+    libs.versions.toml:
+      role: manifest
+      parser: gradle_catalog
+    go.mod:
+      role: manifest
+      parser: go_mod
+    Cargo.toml:
+      role: manifest
+      parser: cargo
+    composer.json:
+      role: manifest
+      parser: composer
+    Gemfile:
+      role: manifest
+      parser: gemfile
+    packages.config:
+      role: manifest
+      parser: packages_config
+    Dockerfile:
+      role: container_build
+      parser: dockerfile
+    Containerfile:
+      role: container_build
+      parser: dockerfile
+    docker-compose.yml:
+      role: container_compose
+      parser: compose
+    docker-compose.yaml:
+      role: container_compose
+      parser: compose
+    compose.yaml:
+      role: container_compose
+      parser: compose
+    compose.yml:
+      role: container_compose
+      parser: compose
+    Chart.yaml:
+      role: helm_chart
+    AndroidManifest.xml:
+      role: android_manifest
+  suffixes:
+    .py:
+      role: source
+      language: python
+    .ts:
+      role: source
+      language: typescript
+    .tsx:
+      role: source
+      language: typescript
+      also_roles:
+      - markup
+    .js:
+      role: source
+      language: javascript
+    .jsx:
+      role: source
+      language: javascript
+      also_roles:
+      - markup
+    .java:
+      role: source
+      language: java
+    .kt:
+      role: source
+      language: kotlin
+    .go:
+      role: source
+      language: go
+    .rs:
+      role: source
+      language: rust
+    .cs:
+      role: source
+      language: csharp
+    .swift:
+      role: source
+      language: swift
+    .sql:
+      role: schema
+      parser: sql_ddl
+    .ddl:
+      role: schema
+      parser: sql_ddl
+    .avsc:
+      role: schema
+      parser: avro
+    .proto:
+      role: schema
+    .tf:
+      role: infrastructure_code
+      parser: terraform
+    .md:
+      role: document
+      parser: markdown
+    .markdown:
+      role: document
+      parser: markdown
+    .mmd:
+      role: diagram
+      parser: mermaid
+    .mermaid:
+      role: diagram
+      parser: mermaid
+    .puml:
+      role: diagram
+      parser: plantuml
+    .plantuml:
+      role: diagram
+      parser: plantuml
+    .iuml:
+      role: diagram
+      parser: plantuml
+    .rst:
+      role: document
+    .txt:
+      role: document
+    .adoc:
+      role: document
+    .yml:
+      role: config
+      parser: yaml_kind
+    .yaml:
+      role: config
+      parser: yaml_kind
+    .json:
+      role: config
+    .toml:
+      role: config
+    .ini:
+      role: config
+    .cfg:
+      role: config
+    .xml:
+      role: config
+    .html:
+      role: markup
+    .vue:
+      role: markup
+    .svelte:
+      role: markup
+    .csproj:
+      role: manifest
+      parser: csproj
+    .mjs:
+      role: source
+      language: javascript
+    .cjs:
+      role: source
+      language: javascript
+    .mts:
+      role: source
+      language: typescript
+    .cts:
+      role: source
+      language: typescript
+    .php:
+      role: source
+      language: php
+    .rb:
+      role: source
+      language: ruby
+    .rake:
+      role: source
+      language: ruby
+    .c:
+      role: source
+      language: c
+    .h:
+      role: source
+      language: c
+    .cpp:
+      role: source
+      language: cpp
+    .cc:
+      role: source
+      language: cpp
+    .cxx:
+      role: source
+      language: cpp
+    .hpp:
+      role: source
+      language: cpp
+    .hh:
+      role: source
+      language: cpp
+    .hxx:
+      role: source
+      language: cpp
+    .lua:
+      role: source
+      language: lua
+    .dart:
+      role: source
+      language: dart
+    .r:
+      role: source
+      language: r
+    .nix:
+      role: source
+      language: nix
+    .ex:
+      role: source
+      language: elixir
+    .exs:
+      role: source
+      language: elixir
+    .scala:
+      role: source
+      language: scala
+    .sc:
+      role: source
+      language: scala
+    .hcl:
+      role: infrastructure_code
+    .tfvars:
+      role: infrastructure_code
+    .graphql:
+      role: schema
+    .graphqls:
+      role: schema
+    .gql:
+      role: schema
+    .prisma:
+      role: schema
+    .astro:
+      role: markup
+    .razor:
+      role: markup
+    .cshtml:
+      role: markup
+    .htm:
+      role: markup
+    .sh:
+      role: script
+    .bash:
+      role: script
+    .zsh:
+      role: script
+    .ps1:
+      role: script
+    .psm1:
+      role: script
+    .psd1:
+      role: script
+    .bat:
+      role: script
+    .cmd:
+      role: script
+    .erb:
+      role: template
+    .ejs:
+      role: template
+    .j2:
+      role: template
+    .jinja:
+      role: template
+    .jinja2:
+      role: template
+    .twig:
+      role: template
+    .hbs:
+      role: template
+    .handlebars:
+      role: template
+    .mustache:
+      role: template
+    .dockerfile:
+      role: container_build
+      parser: dockerfile
+  test_directories:
+  - tests
+  - test
+  - __tests__
+  - spec

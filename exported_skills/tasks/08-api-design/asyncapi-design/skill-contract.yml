@@ -1,0 +1,55 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: asyncapi-design
+kind: task
+domain_role: specialist
+family_id: 08-api-design
+profile_pack: core
+disambiguation_peers: [rest-api-design, grpc-api-design, webhook-design]
+role: "Author AsyncAPI 3.0 channels, operations, bindings, and schemas."
+pinned_upstream_versions: [{name: asyncapi-spec, version_or_statute: 3.0.0, effective_date: "2023-12-06"}]
+fast_exit_criteria:
+  - "Channels, operations, bindings, and schemas conform to AsyncAPI 3.0"
+  - "Compatibility rules and owners bind to supplied contracts"
+negative_triggers:
+  - "HTTP endpoints -> rest-api-design"
+  - "outbound HTTP callbacks -> webhook-design"
+standards_refs: [AsyncAPI 3.0.0, JSON Schema 2020-12]
+concerns: [API Contracts, Messaging]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify active pack, "Author owns[] per template", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [asyncapi-design], delta_only_topics: []}
+triggers: [AsyncAPI Message Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/02-domains/_shared-contracts/03-messages/asyncapi-3-0-specification.md
+  - architecture/02-domains/_shared-contracts/03-messages/event-message-schema-registry.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/03-messages/asyncapi-3-0-specification.md, page_class: event_message, diataxis_quadrant: reference}
+  - {path: architecture/02-domains/_shared-contracts/03-messages/event-message-schema-registry.md, page_class: event_message, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: approved broker protocol or message schema authority is missing}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 5104d3052c263c36b7de4a8e74eec8809fefde9d88f0ad40f83cc981f25afd93
+    references/domain-rules.md: faa00ed01c6d9e76c211661769d06e67d1539d537aca0a55e8cdb8046c9a5e25
+    references/output-contract.md: c814b57afe3ff4fc111127e433a8b753835e1833ea276c4a02f13289bb44f0c0
+    references/research-basis.md: a26f6969b9f05cf4cadb12250dd6d9c1eeb6548f46f86336d891b5459029120e
+    references/workflow-deep.md: 1af0972be068e06ac70534aac97bdd43cd922185044955c8bd60a958683cd72f
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: SHARED-EVENT-MESSAGES
+  band: 02-domains
+  path: _shared-contracts/03-messages/domain-events-and-messages.md
+  page_class: event_message
+  obligation: M
+  when: "evidence.has('published_event')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-event-message.md

@@ -1,0 +1,24 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: harvest.shard
+stage: 1
+contract_version: 1.0.0
+description: Stage 1 AST and semantic evidence extraction from assigned source units into CanonicalHarvestShard/v1.
+output_schema_ref: contracts/schemas/tasks/harvest.shard.v1.json
+prompt_ref: contracts/tasks/harvest.shard/prompt.md
+required_fields:
+- schema_version
+- mode
+- shard_slug
+- bounded_context
+- normative_clauses
+- entities_and_tables
+- behaviors
+- adrs
+- integrations_and_seams
+- code_and_test_mappings
+limits:
+  max_output_bytes: 262144
+examples:
+  valid: contracts/tasks/harvest.shard/examples/valid.json
+  invalid_schema: contracts/tasks/harvest.shard/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/harvest.shard/examples/invalid_anchoring.json

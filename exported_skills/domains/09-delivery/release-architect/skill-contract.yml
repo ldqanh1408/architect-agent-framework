@@ -1,0 +1,60 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: release-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [sre-architect, deployment-architect]
+cluster_id: 09-delivery
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: slsa-spec, version_or_statute: "1.0", effective_date: "2023-04-19"}]
+role: Release manifests and readiness RLS-FIT seams.
+fitness_prefix: RLS-FIT
+archetype: release-governance
+concern_priority_tier: C4
+fast_exit_criteria: [rollout/CI -> deployment-architect, "units, compatibility, RLS-FIT pass"]
+negative_triggers: [canary rollout -> deployment-architect, CI/CD runners -> devops-architect]
+standards_refs: [SLSA v1.0]
+concerns: [release-coherence, readiness]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [RLS-FIT-seams], delta_only_topics: []}
+triggers: [multi-unit release readiness]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/09-delivery/{submodule}/{module}/", "architecture/02-domains/09-delivery/{submodule}/release-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-release-manifest.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 12-slsa-provenance.md,page_class: supply_chain_dossier,diataxis_quadrant: reference}
+- {path: 13-release-gates.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 20-freeze-cutover.md,page_class: planning,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Release units or compatibility missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 698d331219d8d0cbe85d3b0ecdebc916c4422384220ae08b9d1051eea80597b2
+  references/domain-rules.md: b3ea557d93f0b642c2b7a01bd1d711896887dd8a46c3991d000f172ea1539d25
+  references/output-contract.md: fc0413d3d5a256abfb61eb956ef14effa11e81a687404a4c755ecaef3f9a6b35
+  references/research-basis.md: 4dfccecf84658c69d9a8cf926263661bb78921962825b3b0324ed72c2c934da8
+  references/workflow-deep.md: d6a0d31c05fb1d4a6c99c693fb67c1968f8d2e509eb8a39ff63a185c20f9d83f
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: DELIV-RELEASE
+  band: 04-delivery
+  path: 02-release/release-and-rollback-strategy.md
+  page_class: mechanism
+  obligation: C
+  when: "evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-mechanism.md

@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: review-architect
+cluster: 10-documentation
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/10-documentation/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: architecture-review
+  basis: named-archetype
+  basis_note: review-architect resolved against named archetype `architecture-review` with 0 fallback.
+slots:
+  - slot_id: review-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: REV
+    obligation: required
+    when: always
+    title: review-architect Overview
+    authority_role: canonical
+  - slot_id: review-charter
+    path: 11-review-charter.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('review_charter') or evidence.has('domain_fact')
+    title: Review Charter
+    authority_role: canonical
+  - slot_id: review-rubric
+    path: 12-review-rubric.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('review_rubric') or evidence.has('domain_fact')
+    title: Review Rubric
+    authority_role: canonical
+  - slot_id: finding-triage
+    path: 13-finding-triage.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-risk-register-row.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('finding_triage') or evidence.has('domain_fact')
+    title: Finding Triage
+    authority_role: canonical
+  - slot_id: signoff-trail
+    path: 20-signoff-trail.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('signoff_trail') or evidence.has('domain_fact')
+    title: Signoff Trail
+    authority_role: canonical
+  - slot_id: review-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: REV-FIT
+    obligation: required
+    when: always
+    title: REV-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: review-charter
+    stem: review-charter
+    path: 11-review-charter.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('review_charter') or evidence.has('domain_fact')
+    title: Review Charter
+    authority_role: canonical
+  - module_id: review-rubric
+    stem: review-rubric
+    path: 12-review-rubric.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('review_rubric') or evidence.has('domain_fact')
+    title: Review Rubric
+    authority_role: canonical
+  - module_id: finding-triage
+    stem: finding-triage
+    path: 13-finding-triage.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-risk-register-row.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('finding_triage') or evidence.has('domain_fact')
+    title: Finding Triage
+    authority_role: canonical
+  - module_id: signoff-trail
+    stem: signoff-trail
+    path: 20-signoff-trail.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('signoff_trail') or evidence.has('domain_fact')
+    title: Signoff Trail
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 10-documentation
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `REV-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

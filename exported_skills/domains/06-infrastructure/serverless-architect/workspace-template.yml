@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: serverless-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: serverless-edge-compute
+  basis: named-archetype
+  basis_note: serverless-architect resolved against named archetype `serverless-edge-compute` with 0 fallback.
+slots:
+  - slot_id: serverless-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SV
+    obligation: required
+    when: always
+    title: serverless-architect Overview
+    authority_role: canonical
+  - slot_id: event-triggers
+    path: 11-event-triggers.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('event_triggers') or evidence.has('domain_fact')
+    title: Event Triggers
+    authority_role: canonical
+  - slot_id: coldstart-cap
+    path: 12-coldstart-cap.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('coldstart_cap') or evidence.has('domain_fact')
+    title: Coldstart Cap
+    authority_role: canonical
+  - slot_id: edge-routing
+    path: 13-edge-routing.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('edge_routing') or evidence.has('domain_fact')
+    title: Edge Routing
+    authority_role: canonical
+  - slot_id: isolate-limits
+    path: 20-isolate-limits.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('isolate_limits') or evidence.has('domain_fact')
+    title: Isolate Limits
+    authority_role: canonical
+  - slot_id: burst-cost
+    path: 21-burst-cost.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-finops-unit.md
+    id_prefix: COST
+    obligation: conditional
+    when: evidence.has('burst_cost') or evidence.has('domain_fact')
+    title: Burst Cost
+    authority_role: canonical
+  - slot_id: serverless-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SV-FIT
+    obligation: required
+    when: always
+    title: SV-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: event-triggers
+    stem: event-triggers
+    path: 11-event-triggers.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('event_triggers') or evidence.has('domain_fact')
+    title: Event Triggers
+    authority_role: canonical
+  - module_id: coldstart-cap
+    stem: coldstart-cap
+    path: 12-coldstart-cap.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('coldstart_cap') or evidence.has('domain_fact')
+    title: Coldstart Cap
+    authority_role: canonical
+  - module_id: edge-routing
+    stem: edge-routing
+    path: 13-edge-routing.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('edge_routing') or evidence.has('domain_fact')
+    title: Edge Routing
+    authority_role: canonical
+  - module_id: isolate-limits
+    stem: isolate-limits
+    path: 20-isolate-limits.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('isolate_limits') or evidence.has('domain_fact')
+    title: Isolate Limits
+    authority_role: canonical
+  - module_id: burst-cost
+    stem: burst-cost
+    path: 21-burst-cost.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-finops-unit.md
+    id_prefix: COST
+    obligation: conditional
+    when: evidence.has('burst_cost') or evidence.has('domain_fact')
+    title: Burst Cost
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SV-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

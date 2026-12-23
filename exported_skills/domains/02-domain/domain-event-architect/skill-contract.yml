@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "domain-event-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["ddd-architect","aggregate-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: cloudevents,version_or_statute: "1.0.2",effective_date: "2022-01-20"}]
+role: "Bounded-context business-fact DEA-FIT seams."
+fitness_prefix: "DEA-FIT"
+archetype: "domain-event-spec"
+concern_priority_tier: C3
+fast_exit_criteria: ["unaccepted aggregate -> aggregate-architect","event taxonomy, temporal, DEA-FIT pass"]
+negative_triggers: ["EventStorming -> ddd-architect","broker topology -> event-driven-architect"]
+standards_refs: [CloudEvents v1.0.2]
+concerns: ["fact-semantics",compatibility]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["DEA-FIT-seams"],delta_only_topics: []}
+triggers: [domain vs integration events]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/domain-event-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-fact-event-cat.md",page_class: event_message,diataxis_quadrant: reference}
+- {path: "12-cloudevents-env.md",page_class: api_contract,diataxis_quadrant: reference}
+- {path: "13-event-versioning.md",page_class: mechanism,diataxis_quadrant: "how-to"}
+- {path: "20-outbox-dispatch.md",page_class: runtime_scenario,diataxis_quadrant: "how-to"}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: ["review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Context or aggregate contract missing}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: 8a6f63555263b9dac8bb1bccd7724d4396cc716bd4b8cde19234a28274cdb711
+  references/domain-rules.md: 5ea854286bd6b632b4089a15b1376c5f200d4fd341ecdc6f37ddfce60a731733
+  references/output-contract.md: c542e30d565db554d1fa48d563eeb7e64797bf026fe883e282589e514e0aac99
+  references/research-basis.md: ee9b3ebf696ed8a82bc0ca5d1d92b35b440059c4a666d6b214336a9caea943ce
+  references/workflow-deep.md: 6229560d8f84891e97ee891f39554d1409c0d65f2777cf99d6cc8dae37aaaeeb
+jurisdiction_overlay_binding: {required_when_regulated: true}

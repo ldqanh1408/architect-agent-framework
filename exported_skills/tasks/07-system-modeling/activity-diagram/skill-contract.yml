@@ -1,0 +1,57 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: activity-diagram
+kind: task
+routing_tier: leaf
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [bpmn-diagram, sequence-diagram]
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "OMG UML", version_or_statute: "2.5.1", effective_date: "2017-12-01"}]
+role: "Render authoritative workflows into traceable UML 2.5.1 activity diagrams."
+concern_priority_tier: C4
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+fast_exit_criteria: [Guards are exhaustive/disjoint and forks balance with join rules, uml-activity-diagram.md passes --strict with actions traced to IDs]
+negative_triggers: ["Business pools/gateways -> bpmn-diagram, business-process-modeling", "Time-ordered calls or states -> sequence-diagram, state-diagram"]
+standards_refs: [OMG UML 2.5.1, "ISO/IEC/IEEE 42010:2022"]
+concerns: [ControlFlow, Concurrency]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack and workflow contract, Author uml-activity-diagram.md with guards and joins, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [activity-diagram], delta_only_topics: []}
+triggers: [render UML activity diagram for workflow control flow]
+inputs: [{name: workflow_contract, type: md, required: true, source: workspace}]
+owns:
+  - "architecture/00-system-views/02-functional/activities/{use-case}/uml-activity-diagram.md"
+required_outputs:
+  - {path: "architecture/00-system-views/02-functional/activities/{use-case}/uml-activity-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: behavior_spec, from: [diagram-architect], stale_policy: warn}]
+  produces: [{type: uml_activity_view, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Authoritative workflow behavior source absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Missing guard or join fabricates flow"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 3d990a04c4bcf67abaef9c53c0ae3d7ae4e77a068c8d13618e5b70184dbd16fc
+    references/domain-rules.md: 99b251405ff095b4806918494dd282d425afc8811a8bed9bda62d60cf83de157
+    references/output-contract.md: 755353bdfda4d0b09d623238bf23a1ab2c476595cc7e019398befc6611612dec
+    references/research-basis.md: c1000cc28a68d5b0ae8c4aa656d1e2a409f982a54cf56c995d5ec350caacdbac
+    references/workflow-deep.md: 3ffca060ef946a679c8037fbbca10fdfd4aecea24f1e7205c757e0ef923a1a2e
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-ACTIVITY-DIAGRAM
+  band: 00-system-views
+  path: "02-functional/activities/{use-case}/uml-activity-diagram.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('use_case')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_use_case

@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "gateway-architect"
+kind: domain
+domain_role: umbrella
+disambiguation_peers: ["backend-service-architect","bff-architect"]
+cluster_id: "03-application"
+profile_pack: core
+role: "API gateway ingress, rate limits, TLS, and GTW-FIT seams."
+fitness_prefix: "GTW-FIT"
+archetype: "api-gateway-ingress"
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: rfc9110,version_or_statute: "2022",effective_date: "2022-06-01"}]
+concern_priority_tier: C3
+fast_exit_criteria: [TLS1.3 edge verified,"GTW-FIT pass"]
+negative_triggers: ["BFF->bff-architect","API->api-architect"]
+standards_refs: [RFC 9110,RFC 8446]
+concerns: [EdgeIngress]
+compatible_task_families: ["04-arch-style-selection"]
+ssot_authority: {canonical_topics: ["GTW-FIT-seams"],delta_only_topics: []}
+triggers: [design API gateway seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/","architecture/02-domains/03-application/{submodule}/gateway-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+ produces:
+  - {type: seam,to: ["review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Ingress owner or SLA missing}]
+context_loading:
+ load_when: {deep: "references/guide-*.md"}
+ content_sha256:
+  references/distinctions.md: 29e8073f841c63405c750a32ba41a98fccdea35a2b384670f7e993172d61fc79
+  references/domain-rules.md: 59b1a70275245b5ffcf418900faaaa4086e60694b013e6f5b61e1a100a05551d
+  references/guide-1-ingress-routes.md: dade3a054291e693df0ed3b22c26633293b96eeb387ba054fa3d2e89d4077703
+  references/guide-2-gw-rate-limits.md: 624533d946a5fa933fa17c3cb658c8955af4f0226faf6761b41a2bc4581c51b8
+  references/guide-3-gw-tls-oidc.md: 6b9496189017468bb35cbea158893689023505472a9f9ce698ca5a48811ad75d
+  references/guide-4-gw-capacity.md: 679d6c7cd8c5f9246bb35194345c3aa99dd5fcc509d0838a91be3df5dabe9c1d
+  references/output-contract.md: 03bb3b343f495135090cddd94813c022b492bb31b70affac9ce36e98130ac84d
+  references/research-basis.md: f3ef4961a385d5a4f089536f2e26ab00d71e847efe4113f872e08b3d69da40bf
+edition_tier: paid
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: "tier-1"}

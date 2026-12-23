@@ -1,0 +1,77 @@
+schema_version: '2026.11'
+contract_version: '2.2'
+extends: _shared/contracts/base-skill-contract.yml
+skill: e2e-testing-strategy
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers:
+- integration-testing-strategy
+- contract-testing-strategy
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: '2027-11-30'
+pinned_upstream_versions:
+- name: ISO/IEC/IEEE 29119-2
+  version_or_statute: '2021'
+  effective_date: '2021-10-01'
+role: Define bounded cross-boundary E2E journey tests and oracles.
+fast_exit_criteria:
+- Journey portfolio, stub inventory, and backend oracles are defined
+- Flake quarantine rules and e2e-test-plan.md pass strict validation
+negative_triggers:
+- API consumer-provider contract tests -> contract-testing-strategy
+- Single-boundary integration tests -> integration-testing-strategy
+standards_refs:
+- ISO/IEC/IEEE 29119-2:2021
+concerns:
+- Quality Assurance
+- Release Verification
+compatible_domain_clusters:
+- 03-application
+procedure:
+- Verify active profile pack
+- Author declared outputs per template
+- Run check_output_docs.py --strict
+ssot_authority:
+  canonical_topics:
+  - e2e-testing-strategy
+  delta_only_topics: []
+triggers:
+- requested work is End-to-End (E2E) Testing Strategy
+inputs:
+- name: workspace
+  type: markdown_doc
+  required: true
+  source: workspace_or_user
+owns:
+- architecture/04-delivery/01-quality/e2e-test-plan.md
+required_outputs:
+- path: architecture/04-delivery/01-quality/e2e-test-plan.md
+  page_class: test_strategy
+  diataxis_quadrant: reference
+typed_handoffs:
+  consumes:
+  - type: release_risks
+    from:
+    - risk-discovery
+    stale_policy: warn
+  produces:
+  - type: e2e_test_plan
+    to:
+    - release-checklist-gate
+    schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+- code: MISSING-AUTHORITY
+  when: critical journey scope or environment fidelity authority is missing
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: b8f29b4eb91c2330aa1491efb3f3151f0cc3bfa663f461dab3dddfe275f0e8a8
+    references/domain-rules.md: 40ecbd629fffe768e83d2998deeaeb7550bc354bcd60f3dc25840f3a17f87be6
+    references/output-contract.md: 15d79b623aff102b180e0a92a785f80cee1326cd1d9280a1a92be53ac1d6e15e
+    references/research-basis.md: 161f20bc4fce4a29fa4a1acdfe3471fcd6da30f658c1c734b727942ceaf6e26a
+    references/workflow-deep.md: ce8f169f9f05343f1628316b23109ce43baa9ac76f275f7506bb06d14131cabc
+token_budget:
+  level1_max_tokens: 2200

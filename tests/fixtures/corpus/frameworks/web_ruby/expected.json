@@ -1,0 +1,314 @@
+{
+  "routes.rb": {
+    "target_path": "config/routes.rb",
+    "index": {
+      "language": "ruby"
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /",
+        "line_start": 2,
+        "line_end": 2,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /about",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /login",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /search",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /search",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /webhook",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /sidekiq",
+        "line_start": 7,
+        "line_end": 7,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /blog",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "RESOURCE /photos",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [
+          "index",
+          "new",
+          "create",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "RESOURCE /articles",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [
+          "index",
+          "new",
+          "create",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "RESOURCE /profile",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [
+          "new",
+          "create",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "RESOURCE /magazines",
+        "line_start": 13,
+        "line_end": 22,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [
+          "index",
+          "new",
+          "create",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "RESOURCE /magazines/ads",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [
+          "index",
+          "new",
+          "create",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /magazines/stats",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /magazines/:id/preview",
+        "line_start": 17,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /magazines/search",
+        "line_start": 20,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /v1/status",
+        "line_start": 25,
+        "line_end": 25,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "RESOURCE /v1/orders",
+        "line_start": 26,
+        "line_end": 26,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [
+          "index",
+          "new",
+          "create",
+          "show",
+          "edit",
+          "update",
+          "destroy"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /cache",
+        "line_start": 29,
+        "line_end": 29,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH /shop/cart",
+        "line_start": 32,
+        "line_end": 32,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /admin",
+        "line_start": 35,
+        "line_end": 35,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /admin/settings",
+        "line_start": 36,
+        "line_end": 36,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "routes_like.rb": {
+    "target_path": "lib/routes_like.rb",
+    "index": {
+      "language": "ruby"
+    },
+    "items": [],
+    "negative_for": [
+      "rails.route",
+      "rails.member_route",
+      "rails.root",
+      "rails.mount",
+      "rails.resources",
+      "rails.resource"
+    ]
+  }
+}

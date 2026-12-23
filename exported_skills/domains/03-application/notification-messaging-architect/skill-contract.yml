@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: notification-messaging-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [event-driven-architect, gateway-architect, realtime-communication-architect]
+cluster_id: 03-application
+profile_pack: core
+pack_dependencies: [core]
+edition_tier: paid
+role: "Notification ingress, rate limits, DLQ, and NMA-FIT seams."
+fitness_prefix: NMA-FIT
+archetype: event-gateway-edge
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: CloudEvents, version_or_statute: "1.0.2", effective_date: "2022-04-01"}]
+fast_exit_criteria: [internal pub-sub -> event-driven-architect, NMA-FIT pass]
+negative_triggers: [internal pub-sub -> event-driven-architect, live socket -> realtime-communication-architect]
+standards_refs: ["CloudEvents:1.0.2", "AsyncAPI:3.0.0", "IETF-RFC-8030:2016"]
+concerns: [notification-ingress, channel-routing, dlq-replay]
+compatible_task_families: [00-workspace-spine, 08-api-design, 12-reliability-design, 26-realtime-client-ux]
+ssot_authority: {canonical_topics: [NMA-FIT-seams], delta_only_topics: []}
+triggers: [notification ingress, channel routing, dlq replay]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-broker-ingress.md, page_class: diagram, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [workspace-bootstrap-manifest], stale_policy: warn}
+  - {type: context, from: [jurisdictional-regulatory-research], stale_policy: warn}
+ produces:
+  - {type: seam, to: [review-architect, jurisdictional-regulatory-research], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Provider quota owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 48a12154519eabd4ef060684330e290704f139f35998572406f9be17b2272417
+  references/domain-rules.md: c5e247bae2c973cfb3452cfc3e478a0bb0944c2734a4edd49f99f90e5ae230e0
+  references/output-contract.md: 865a7a9d68d7fb875ae000037a748962be8651cb2497df45f9552c310fa950a6
+  references/research-basis.md: 2f87a20e1c96fed20f6f545a01de1e58ce84754b96959f04c2ccf0271139ea9f
+  references/workflow-deep.md: 9ea9926c223b1aad5c426c7332c7d1b350b0a1728250f206cd2450a2a03ff911
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}

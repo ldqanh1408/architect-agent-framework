@@ -1,0 +1,243 @@
+{
+  "Customer.kt": {
+    "target_path": "src/main/kotlin/com/example/crm/Customer.kt",
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "jakarta.persistence.Column",
+        "jakarta.persistence.Embeddable",
+        "jakarta.persistence.Entity",
+        "jakarta.persistence.Id",
+        "jakarta.persistence.Table",
+        "jakarta.persistence.Transient",
+        "org.springframework.data.repository.CrudRepository"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "customers",
+        "line_start": 11,
+        "line_end": 25,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "full_name",
+          "email"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "Lead",
+        "line_start": 27,
+        "line_end": 28,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "source"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "name": "Address",
+        "line_start": 30,
+        "line_end": 31,
+        "tokens": [
+          "domain_entity"
+        ],
+        "members": [
+          "street",
+          "zip_code"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "repository",
+        "name": "CustomerRepository",
+        "line_start": 33,
+        "line_end": 33,
+        "tokens": [
+          "persistence_requirement"
+        ],
+        "members": [
+          "Customer"
+        ],
+        "undecided": false
+      }
+    ]
+  },
+  "Money.java": {
+    "target_path": "src/main/java/com/example/shop/Money.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "jakarta.persistence.Column",
+        "jakarta.persistence.Embeddable"
+      ]
+    },
+    "items": [
+      {
+        "kind": "entity",
+        "name": "Money",
+        "line_start": 6,
+        "line_end": 12,
+        "tokens": [
+          "domain_entity"
+        ],
+        "members": [
+          "amount_cents",
+          "currency"
+        ],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "jpa.entity",
+      "jpa.entity_default",
+      "spring_data.repository"
+    ]
+  },
+  "NotJpa.java": {
+    "target_path": "src/main/java/com/example/plain/NotJpa.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "com.example.annotations.Entity",
+        "com.example.annotations.Table"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "jpa.entity",
+      "jpa.entity_default",
+      "jpa.embeddable",
+      "spring_data.repository"
+    ]
+  },
+  "NotJpa.kt": {
+    "target_path": "src/main/kotlin/com/example/plain/NotJpa.kt",
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "com.example.annotations.Entity",
+        "com.example.annotations.Table"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "jpa.entity.kotlin",
+      "jpa.entity_default.kotlin",
+      "jpa.embeddable.kotlin",
+      "spring_data.repository.kotlin"
+    ]
+  },
+  "Order.java": {
+    "target_path": "src/main/java/com/example/shop/Order.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "jakarta.persistence.Column",
+        "jakarta.persistence.Entity",
+        "jakarta.persistence.Id",
+        "jakarta.persistence.OneToMany",
+        "jakarta.persistence.Table",
+        "jakarta.persistence.Transient",
+        "java.util.List"
+      ]
+    },
+    "items": [
+      {
+        "kind": "table",
+        "name": "orders",
+        "line_start": 11,
+        "line_end": 29,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "customer_ref",
+          "quantity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "OrderLine",
+        "line_start": 31,
+        "line_end": 37,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id",
+          "sku"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "Shipment",
+        "line_start": 39,
+        "line_end": 43,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "name": "ShopTables.INVOICES",
+        "line_start": 45,
+        "line_end": 50,
+        "tokens": [
+          "persistence_requirement",
+          "domain_entity"
+        ],
+        "members": [
+          "id"
+        ],
+        "undecided": true
+      }
+    ]
+  },
+  "OrderRepository.java": {
+    "target_path": "src/main/java/com/example/shop/OrderRepository.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "java.util.List",
+        "org.springframework.data.jpa.repository.JpaRepository"
+      ]
+    },
+    "items": [
+      {
+        "kind": "repository",
+        "name": "OrderRepository",
+        "line_start": 6,
+        "line_end": 8,
+        "tokens": [
+          "persistence_requirement"
+        ],
+        "members": [
+          "Order"
+        ],
+        "undecided": false
+      }
+    ]
+  }
+}

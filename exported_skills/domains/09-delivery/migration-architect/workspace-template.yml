@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: migration-architect
+cluster: 09-delivery
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/09-delivery/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: migration-testing-ops
+  basis: named-archetype
+  basis_note: migration-architect resolved against named archetype `migration-testing-ops` with 0 fallback.
+slots:
+  - slot_id: migration-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: MIG
+    obligation: required
+    when: always
+    title: migration-architect Overview
+    authority_role: canonical
+  - slot_id: strangler-cutover
+    path: 11-strangler-cutover.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: MIG
+    obligation: conditional
+    when: evidence.has('strangler_cutover') or evidence.has('domain_fact')
+    title: Strangler Cutover
+    authority_role: canonical
+  - slot_id: dual-write-parity
+    path: 12-dual-write-parity.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('dual_write_parity') or evidence.has('domain_fact')
+    title: Dual Write Parity
+    authority_role: canonical
+  - slot_id: release-smoke-probe
+    path: 13-release-smoke-probe.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('release_smoke_probe') or evidence.has('domain_fact')
+    title: Release Smoke Probe
+    authority_role: canonical
+  - slot_id: toil-runbook-index
+    path: 20-toil-runbook-index.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('toil_runbook_index') or evidence.has('domain_fact')
+    title: Toil Runbook Index
+    authority_role: canonical
+  - slot_id: sre-oncall-handoff
+    path: 21-sre-oncall-handoff.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-handoff-report.md
+    id_prefix: RUN
+    obligation: conditional
+    when: evidence.has('sre_oncall_handoff') or evidence.has('domain_fact')
+    title: Sre Oncall Handoff
+    authority_role: canonical
+  - slot_id: migration-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: MIG-FIT
+    obligation: required
+    when: always
+    title: MIG-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: strangler-cutover
+    stem: strangler-cutover
+    path: 11-strangler-cutover.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: MIG
+    obligation: conditional
+    when: evidence.has('strangler_cutover') or evidence.has('domain_fact')
+    title: Strangler Cutover
+    authority_role: canonical
+  - module_id: dual-write-parity
+    stem: dual-write-parity
+    path: 12-dual-write-parity.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('dual_write_parity') or evidence.has('domain_fact')
+    title: Dual Write Parity
+    authority_role: canonical
+  - module_id: release-smoke-probe
+    stem: release-smoke-probe
+    path: 13-release-smoke-probe.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('release_smoke_probe') or evidence.has('domain_fact')
+    title: Release Smoke Probe
+    authority_role: canonical
+  - module_id: toil-runbook-index
+    stem: toil-runbook-index
+    path: 20-toil-runbook-index.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('toil_runbook_index') or evidence.has('domain_fact')
+    title: Toil Runbook Index
+    authority_role: canonical
+  - module_id: sre-oncall-handoff
+    stem: sre-oncall-handoff
+    path: 21-sre-oncall-handoff.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-handoff-report.md
+    id_prefix: RUN
+    obligation: conditional
+    when: evidence.has('sre_oncall_handoff') or evidence.has('domain_fact')
+    title: Sre Oncall Handoff
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 09-delivery
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `MIG-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

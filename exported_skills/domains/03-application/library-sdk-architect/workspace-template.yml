@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: library-sdk-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: library-sdk
+  basis: named-archetype
+  basis_note: library-sdk-architect resolved against named archetype `library-sdk` with 0 fallback.
+slots:
+  - slot_id: library-sdk-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: LSA
+    obligation: required
+    when: always
+    title: library-sdk-architect Overview
+    authority_role: canonical
+  - slot_id: public-api
+    path: 11-public-api.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('public_api') or evidence.has('domain_fact')
+    title: Public Api
+    authority_role: canonical
+  - slot_id: extension-points
+    path: 12-extension-points.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('extension_points') or evidence.has('domain_fact')
+    title: Extension Points
+    authority_role: canonical
+  - slot_id: packaging
+    path: 13-packaging.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('packaging') or evidence.has('domain_fact')
+    title: Packaging
+    authority_role: canonical
+  - slot_id: versioning
+    path: 20-versioning.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('versioning') or evidence.has('domain_fact')
+    title: Versioning
+    authority_role: canonical
+  - slot_id: compatibility
+    path: 21-compatibility.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('compatibility') or evidence.has('domain_fact')
+    title: Compatibility
+    authority_role: canonical
+  - slot_id: library-sdk-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: LSA-FIT
+    obligation: required
+    when: always
+    title: LSA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: public-api
+    stem: public-api
+    path: 11-public-api.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('public_api') or evidence.has('domain_fact')
+    title: Public Api
+    authority_role: canonical
+  - module_id: extension-points
+    stem: extension-points
+    path: 12-extension-points.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('extension_points') or evidence.has('domain_fact')
+    title: Extension Points
+    authority_role: canonical
+  - module_id: packaging
+    stem: packaging
+    path: 13-packaging.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('packaging') or evidence.has('domain_fact')
+    title: Packaging
+    authority_role: canonical
+  - module_id: versioning
+    stem: versioning
+    path: 20-versioning.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('versioning') or evidence.has('domain_fact')
+    title: Versioning
+    authority_role: canonical
+  - module_id: compatibility
+    stem: compatibility
+    path: 21-compatibility.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('compatibility') or evidence.has('domain_fact')
+    title: Compatibility
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `LSA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

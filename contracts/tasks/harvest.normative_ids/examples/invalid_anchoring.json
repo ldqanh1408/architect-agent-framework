@@ -1,0 +1,18 @@
+{
+  "task_id": "ex-harvest.normative_ids-valid",
+  "contract_hash": "sha256:cf960494ca942b304c5c4212",
+  "payload": {
+    "ids": "PostgreSQL 16 normative clause",
+    "clause_map": "sample_clause_map_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.ids",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "FABRICATED QUOTE NOT IN SOURCE"
+    }
+  ],
+  "unknowns": []
+}

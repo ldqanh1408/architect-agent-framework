@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: shadow-deployment-design
+kind: task
+domain_role: specialist
+disambiguation_peers: [canary-design, blue-green-design]
+family_id: 15-deployment-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+concern_priority_tier: C5
+role: Design shadow traffic mirroring with side-effect suppression.
+fast_exit_criteria: ["shadow enforces write/egress suppression and PII masking", "shadow-deployment-spec.md defines diff parity and kill-switch"]
+negative_triggers: ["live traffic shift -> canary-design", "dual-env cutover -> blue-green-design", "synthetic load -> load-testing-strategy"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Release Safety, Side-Effect Isolation]
+compatible_domain_clusters: [06-infrastructure, 09-delivery]
+procedure: ["Confirm traffic source, privacy rules, and mutating effects", "Specify async mirroring, egress stubbing, and diff abort", "Author shadow-deployment-spec.md and run strict check"]
+ssot_authority: {canonical_topics: [shadow-deployment-design], delta_only_topics: []}
+triggers: [design shadow traffic mirroring deployment]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/04-delivery/02-release/shadow-deployment-spec.md]
+required_outputs:
+  - {path: architecture/04-delivery/02-release/shadow-deployment-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [deployment-architect, release-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [release-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: side-effect isolation or privacy rules missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1aaa5010965b72ceac5487938d60669a946c8314f9f36c1bad6584b8b54dc49b
+    references/domain-rules.md: 133aeb63675c6fa3af21a179d26060f4a0c5c82a56fb9154f38ab955909fd919
+    references/output-contract.md: 72b9857a89dde20700841038c57d9234509e0c3586ac7508fbf388ba136ecceb
+    references/research-basis.md: 0f91972855e868e7ca6716b14a52a05f101c5205dd8a0a3e3011ce6cfc2b8890
+    references/workflow-deep.md: 1f6a59659d49c5832540a4f49d4498f4be17208f6d0572d00f63a9549643b4a2
+token_budget: {level1_max_tokens: 2200}

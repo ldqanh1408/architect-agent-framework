@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: nhi-workload-identity-spiffe-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [abac-design]
+family_id: 10-security-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Specify SPIFFE/SPIRE non-human workload identities and trust federation.
+fast_exit_criteria: ["SVID TTLs, attestors, and CA overlap bound cleanly", "nhi-workload-identity-spec.md passes strict checks"]
+negative_triggers: ["attribute authorization -> abac-design", "sovereign PKI law -> jurisdictional-regulatory-research"]
+standards_refs: [CNCF SPIFFE v1.0, NIST SP 800-207:2020, IETF RFC 8446:2018]
+concerns: [Security, Cryptographic Integrity]
+compatible_domain_clusters: [02-domain, 08-security]
+procedure: [Confirm trust domains and compute platforms, "Bind attestors, short-lived SVIDs, and bundle rotation", Author NHI identity spec and verify]
+ssot_authority: {canonical_topics: [nhi-workload-identity-spiffe-design], delta_only_topics: []}
+triggers: [design SPIFFE SPIRE workload identity specification]
+inputs: [{name: target_task_scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/02-security/nhi-workload-identity-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/nhi-workload-identity-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [security-architect, enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, abac-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Trust domain root or attestor authority missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1c7e0defaef79123915a70da75a183721112f64381393134bc61823b1c129703
+    references/domain-rules.md: 4723419c08bea40ec51ef133627c5842c899e6d83ccff01b3ad56ed5607c00db
+    references/output-contract.md: dd7633ae873a14bdb712e73d5508ad78f5734f8c786de3f6005bfc03b5bb9649
+    references/research-basis.md: 00bdbe99a281613ef62be32c6fa5fda10d6077b5fbb1200a64eb3878e3fdd1d7
+    references/workflow-deep.md: d2352e5d6976a6f7ab23aad1496bde2d4da7e4113f37a430b1f85c81a9ac80cc
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding:
+  required_when_regulated: true

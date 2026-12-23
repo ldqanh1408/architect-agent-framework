@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: storage-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: storage
+  basis: named-archetype
+  basis_note: storage-architect resolved against named archetype `storage` with 0 fallback.
+slots:
+  - slot_id: storage-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SO
+    obligation: required
+    when: always
+    title: storage-architect Overview
+    authority_role: canonical
+  - slot_id: storage-class
+    path: 11-storage-class.md
+    page_class: data_entity
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('storage_class') or evidence.has('domain_fact')
+    title: Storage Class
+    authority_role: canonical
+  - slot_id: presigned-access
+    path: 12-presigned-access.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('presigned_access') or evidence.has('domain_fact')
+    title: Presigned Access
+    authority_role: canonical
+  - slot_id: quota
+    path: 13-quota.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('quota') or evidence.has('domain_fact')
+    title: Quota
+    authority_role: canonical
+  - slot_id: storage-lifecycle
+    path: 20-storage-lifecycle.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('storage_lifecycle') or evidence.has('domain_fact')
+    title: Storage Lifecycle
+    authority_role: canonical
+  - slot_id: storage-retention
+    path: 21-storage-retention.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('storage_retention') or evidence.has('domain_fact')
+    title: Storage Retention
+    authority_role: canonical
+  - slot_id: storage-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SO-FIT
+    obligation: required
+    when: always
+    title: SO-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: storage-class
+    stem: storage-class
+    path: 11-storage-class.md
+    page_class: data_entity
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('storage_class') or evidence.has('domain_fact')
+    title: Storage Class
+    authority_role: canonical
+  - module_id: presigned-access
+    stem: presigned-access
+    path: 12-presigned-access.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('presigned_access') or evidence.has('domain_fact')
+    title: Presigned Access
+    authority_role: canonical
+  - module_id: quota
+    stem: quota
+    path: 13-quota.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('quota') or evidence.has('domain_fact')
+    title: Quota
+    authority_role: canonical
+  - module_id: storage-lifecycle
+    stem: storage-lifecycle
+    path: 20-storage-lifecycle.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('storage_lifecycle') or evidence.has('domain_fact')
+    title: Storage Lifecycle
+    authority_role: canonical
+  - module_id: storage-retention
+    stem: storage-retention
+    path: 21-storage-retention.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('storage_retention') or evidence.has('domain_fact')
+    title: Storage Retention
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SO-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

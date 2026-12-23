@@ -1,0 +1,53 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: architecture-comparison
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [technology-comparison, decision-matrix]
+family_id: 06-tradeoff-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+concern_priority_tier: C4
+role: Compare candidate architectures against quality scenarios.
+fast_exit_criteria: [options gated on identical approved scenarios, matrix exposes sensitivity and rollback]
+negative_triggers: ["tool comparison -> technology-comparison", "generic matrix -> decision-matrix", "ADR -> adr-authoring"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Tradeoff Analysis, Quality Attributes]
+compatible_domain_clusters: [01-business, 08-quality-attribute]
+procedure: [Confirm candidate options and approved scenarios, Evaluate gates and sensitivity points, Author matrix and run strict check]
+ssot_authority: {canonical_topics: [architecture-comparison], delta_only_topics: []}
+triggers: [compare candidate architecture alternatives]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/architecture-comparison-matrix.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/architecture-comparison-matrix.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: candidate options or scenarios missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 39e5dbe38a5dfc49832a1084c2b2f178bcb45ab98591023ad851092b8ba4683e
+    references/domain-rules.md: 866c191ce1139cc4c4e42e6883d49135a773b4c418c7beaf3254d9c44f5bb3f5
+    references/output-contract.md: 620ffa8cc4de1932b0f30f6566e3f4b6619e8cb7fddd876aa08d56c4df968d30
+    references/research-basis.md: c4727bbf9b0a17e28aae5f815347a3ebfd2827eb401f409d3bde0ec295d87f80
+    references/workflow-deep.md: c1a4da00d6240ae9e375751d1f76177aa2833e18883a9908c021a254001f4bd1
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-STYLE-ASSESSMENTS
+  band: 01-global-strategy
+  path: "02-strategy/style-assessments/{assessment}.md"
+  page_class: decision
+  obligation: C
+  when: "evidence.has('domain_fact')"
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-decision.md
+  cardinality: per_assessment

@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: domain-event-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: domain-event-spec
+  basis: named-archetype
+  basis_note: domain-event-architect resolved against named archetype `domain-event-spec` with 0 fallback.
+slots:
+  - slot_id: domain-event-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: DEA
+    obligation: required
+    when: always
+    title: domain-event-architect Overview
+    authority_role: canonical
+  - slot_id: fact-event-cat
+    path: 11-fact-event-cat.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('fact_event_cat') or evidence.has('domain_fact')
+    title: Fact Event Cat
+    authority_role: canonical
+  - slot_id: cloudevents-env
+    path: 12-cloudevents-env.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('cloudevents_env') or evidence.has('domain_fact')
+    title: Cloudevents Env
+    authority_role: canonical
+  - slot_id: event-versioning
+    path: 13-event-versioning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('event_versioning') or evidence.has('domain_fact')
+    title: Event Versioning
+    authority_role: canonical
+  - slot_id: outbox-dispatch
+    path: 20-outbox-dispatch.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('outbox_dispatch') or evidence.has('domain_fact')
+    title: Outbox Dispatch
+    authority_role: canonical
+  - slot_id: domain-event-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: DEA-FIT
+    obligation: required
+    when: always
+    title: DEA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: fact-event-cat
+    stem: fact-event-cat
+    path: 11-fact-event-cat.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('fact_event_cat') or evidence.has('domain_fact')
+    title: Fact Event Cat
+    authority_role: canonical
+  - module_id: cloudevents-env
+    stem: cloudevents-env
+    path: 12-cloudevents-env.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('cloudevents_env') or evidence.has('domain_fact')
+    title: Cloudevents Env
+    authority_role: canonical
+  - module_id: event-versioning
+    stem: event-versioning
+    path: 13-event-versioning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('event_versioning') or evidence.has('domain_fact')
+    title: Event Versioning
+    authority_role: canonical
+  - module_id: outbox-dispatch
+    stem: outbox-dispatch
+    path: 20-outbox-dispatch.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('outbox_dispatch') or evidence.has('domain_fact')
+    title: Outbox Dispatch
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `DEA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

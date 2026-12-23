@@ -1,0 +1,21 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-CLASS
+slug: phase2_slot_page_class_selection
+class: C
+stage: phase2_slot_page_class_selection
+stage_code: stage2
+module: architect_framework/application/stages/stage2_decision.py
+task_kind: routing.page_class
+owner: phase2_tree_solver
+description: Select a canonical page_class from contracts/page-classes.yml for a user slot that specifies neither page_class nor template.
+contract_hash: sha256:1b9d73c4a5e28f60c3d19a47
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-CLASS/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: select_class
+  description: Assign one candidate page_class from contracts/page-classes.yml supported by slot path, leaf role, and slot checklist.
+- key: abstain
+  description: Insufficient evidence to choose a page_class; escalate to Rail B reviewer or human SELECTION.

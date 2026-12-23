@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: organization-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [enterprise-architect, solution-architect]
+cluster_id: 01-business
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: "Architects team topologies, decision rights, and ORG-FIT seams."
+fitness_prefix: ORG-FIT
+archetype: org-team-topologies
+concern_priority_tier: C4
+fast_exit_criteria: [value flow has one team owner and bounded load, dependencies declare interaction mode and owner]
+negative_triggers: [static org map -> organization-mapping, enterprise roadmap -> enterprise-architect, labor law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 38500:2024"]
+concerns: [team-ownership, decision-rights, value-flow]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [ORG-FIT-seams], delta_only_topics: []}
+triggers: [design ORG-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/", "architecture/02-domains/01-business/{submodule}/organization-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-org-topology.md, page_class: artifact, diataxis_quadrant: reference}
+- {path: 12-team-topologies.md, page_class: diagram, diataxis_quadrant: explanation}
+- {path: 13-decision-raci.md, page_class: decision, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 45c006996d8a3fc292e9231e31c6ef667b1abc99e8cda808df36bb75a3bcf3f1
+  references/domain-rules.md: 4944290089011706791129b6d0dbf0c26f5db39bff228a17089b883863457ac9
+  references/output-contract.md: ea358dddb306622ff8a8a95455daa8c33d61530feb25d931b43189443024038a
+  references/research-basis.md: 8a1687e606dd0a53c8d780e5c261c30bb36e5491e1ebad7d99530ed789f2bd49
+  references/workflow-deep.md: eee07dda66f98310ed77746a7d5640f08af61c7ac139b180032f39ddafcf0227
+jurisdiction_overlay_binding: {required_when_regulated: true}

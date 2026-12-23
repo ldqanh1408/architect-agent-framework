@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: context-mapping-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: ddd-context-mapping
+  basis: named-archetype
+  basis_note: context-mapping-architect resolved against named archetype `ddd-context-mapping` with 0 fallback.
+slots:
+  - slot_id: context-mapping-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: CMA
+    obligation: required
+    when: always
+    title: context-mapping-architect Overview
+    authority_role: canonical
+  - slot_id: ctx-rel-types
+    path: 11-ctx-rel-types.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('ctx_rel_types') or evidence.has('domain_fact')
+    title: Context Rel Types
+    authority_role: canonical
+  - slot_id: acl-translators
+    path: 12-acl-translators.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('acl_translators') or evidence.has('domain_fact')
+    title: ACL Translators
+    authority_role: canonical
+  - slot_id: ohs-published
+    path: 13-ohs-published.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('ohs_published') or evidence.has('domain_fact')
+    title: OHS Published
+    authority_role: canonical
+  - slot_id: upstream-drift
+    path: 20-upstream-drift.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-risk-register-row.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('upstream_drift') or evidence.has('domain_fact')
+    title: Upstream Drift
+    authority_role: canonical
+  - slot_id: context-mapping-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: CMA-FIT
+    obligation: required
+    when: always
+    title: CMA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: ctx-rel-types
+    stem: ctx-rel-types
+    path: 11-ctx-rel-types.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('ctx_rel_types') or evidence.has('domain_fact')
+    title: Context Rel Types
+    authority_role: canonical
+  - module_id: acl-translators
+    stem: acl-translators
+    path: 12-acl-translators.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('acl_translators') or evidence.has('domain_fact')
+    title: ACL Translators
+    authority_role: canonical
+  - module_id: ohs-published
+    stem: ohs-published
+    path: 13-ohs-published.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('ohs_published') or evidence.has('domain_fact')
+    title: OHS Published
+    authority_role: canonical
+  - module_id: upstream-drift
+    stem: upstream-drift
+    path: 20-upstream-drift.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-risk-register-row.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('upstream_drift') or evidence.has('domain_fact')
+    title: Upstream Drift
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `CMA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

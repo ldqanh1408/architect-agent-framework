@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: specification-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [documentation-architect,checklist-architect]
+cluster_id: 10-documentation
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: json-schema,version_or_statute: "2020-12",effective_date: "2022-06-16"}]
+role: "SPC-FIT normative spec, conformance, versioning seams."
+fitness_prefix: SPC-FIT
+archetype: normative-spec
+concern_priority_tier: C5
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: [normative clauses trace to schemas and tests,versioning enforces backward compatibility]
+negative_triggers: [audit checklists -> checklist-architect,docs portal pipeline -> documentation-architect]
+standards_refs: [IETF RFC 2119,JSON Schema 2020-12]
+concerns: [Normative Contracts,Conformance]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [SPC-FIT-seams],delta_only_topics: []}
+triggers: [design SPC-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/","architecture/02-domains/10-documentation/{submodule}/specification-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-rfc2119-norm.md,page_class: requirement,diataxis_quadrant: reference}
+- {path: 12-schema-binding.md,page_class: api_contract,diataxis_quadrant: reference}
+- {path: 13-conformance-id.md,page_class: test_strategy,diataxis_quadrant: reference}
+- {path: 20-spec-semver.md,page_class: standard_entry,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [documentation-architect],stale_policy: warn}
+ produces:
+  - {type: spec_seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Context missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 1f0f6edbb40604b9b7d4b0b8b08485f7f30d4f7389460384adbf206d42c28ddb
+  references/domain-rules.md: bce572dc61a1a3627583b15f3d1a98cb14ee93e96833a5a9aa129bee7af00124
+  references/output-contract.md: 667dca240e3999bb187c2c552ad86bfed686d8c82a0112b26df8675f0fa02353
+  references/research-basis.md: 5ce64075da4ea3b6d22121f9bb4c120b012a7fe43ffc054bbdab62a710e8bf72
+  references/workflow-deep.md: 84950d29ce9236d4ff8ce5a95cf224c38b5d31492c746c0053f3cd4deb869b17

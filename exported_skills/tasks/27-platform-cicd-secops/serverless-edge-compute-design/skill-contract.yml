@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: serverless-edge-compute-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [global-dns-cdn-multiregion-design, serverless-architect, edge-architect]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: "Define V8/Wasm edge isolate and FaaS runtime envelopes, placement, and state."
+fast_exit_criteria: ["CPU/RAM/bundle caps, state class, fail-closed bound", serverless-edge-compute-spec.md passes strict check]
+negative_triggers: [DNS/CDN failover -> global-dns-cdn-multiregion-design, on-device SLM -> edge-ondevice-slm-inference-design]
+standards_refs: [W3C WebAssembly 2.0, WASI 0.2, IETF RFC 9110, IETF RFC 9114]
+concerns: [Edge Efficiency, Runtime Isolation]
+compatible_domain_clusters: [03-application, 06-infrastructure, 09-delivery]
+procedure: [Verify active pack and latency authority, "Bound isolate CPU/RAM/bundle, placement, state, fallback", Author serverless-edge-compute-spec.md and verify]
+ssot_authority: {canonical_topics: [serverless-edge-compute-design], delta_only_topics: []}
+triggers: [design serverless and edge compute envelopes]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/03-infrastructure/serverless-edge-compute-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/03-infrastructure/serverless-edge-compute-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [serverless-architect, runtime-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, global-dns-cdn-multiregion-design, runtime-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: latency SLO or state consistency owner absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: f8821014008502724b05160f70f6c517815c30f7384d8694e444039be69baab7
+  references/domain-rules.md: f0579a3ebe9484dbadf5fe6d07d617c3cc3eb076f9707b18f4969d71e9324279
+  references/output-contract.md: ea1061894819da1bc17b4c90abf6eb979b22f83a07c7d9594a16a96728acb351
+  references/research-basis.md: e883dac1b7e9009d927991b95a558ad092067406f80e1ddd3d714d7a3c22eafd
+  references/workflow-deep.md: 008b79d92d78adff1068be98948c2d6530c2ef3c467821c1230dc1e34b6658e6
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

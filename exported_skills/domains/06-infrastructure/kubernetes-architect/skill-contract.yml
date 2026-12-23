@@ -1,0 +1,57 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: kubernetes-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: CNCF CNI Spec,version_or_statute: "1.0.0",effective_date: "2021-05-01"}]
+role: "Architects Kubernetes fleet topology, CNI, and KA-FI."
+fitness_prefix: KA-FIT
+archetype: kubernetes-containers
+concern_priority_tier: C3
+fast_exit_criteria: ["blast-radius, tenancy, and admission verified",strict gates pass]
+negative_triggers: [single manifest -> k8s-design,legal -> slot521]
+standards_refs: [CNCF CNI Spec 1.0]
+concerns: [cluster-tenancy,cni-isolation]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [KA-FIT-seams],delta_only_topics: []}
+triggers: [design Kubernetes fleet topology and CNI]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/","architecture/02-domains/06-infrastructure/{submodule}/kubernetes-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest,k8s-design,ingress-design,infra-autoscaling-design],stale_policy: warn}
+ produces:
+  - {type: cluster-spec,to: [infra-platform-architect,review-architect,k8s-design,ingress-design,infra-autoscaling-design],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Tenancy threat model or owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 2db446f2187915f30de72a06a7af0b686ffc44579d7db9300dd01c73459c97ae
+  references/domain-rules.md: 66cd46075557f60f59dbb19d8a8989de34702c3d861b26a0288da4d725bc3636
+  references/output-contract.md: 54a799484e8171aa542b3a3084668ead77eda337b290a8a0843c76f63ab19121
+  references/research-basis.md: 3ec7c6caf77d35164a9105002a34c2fd6e1888a125a3032ac33e825915619839
+  references/workflow-deep.md: c41d7619967f73de09ed6e226e2c11a93655ff1b369298a8f1491154c1044c6a
+jurisdiction_overlay_binding: {required_when_regulated: true}
+platform_freshness_binding: {tier: volatile_90d,ttl_days: 90,vendor_scopes: [eol_status,api_version,capability,pricing,quota],overlay_schema: _shared/schemas/platform-freshness-overlay.schema.json,required_when_vendor_bound: true}
+selection:
+  conditions:
+  - id: helm-chart-file
+    kind: file_role
+    any_of:
+    - helm_chart
+  - id: kubernetes-object
+    kind: infra_resource
+    any_of:
+    - k8s:*
+    - aws_eks_*

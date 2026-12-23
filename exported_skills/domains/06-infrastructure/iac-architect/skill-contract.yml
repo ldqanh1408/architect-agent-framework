@@ -1,0 +1,54 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: iac-architect
+kind: domain
+domain_role: specialist
+disambiguation_peers: [infra-platform-architect, gitops-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C3
+role: "Architects IaC control planes, state ownership, and IAC-FIT seams."
+fitness_prefix: IAC-FIT
+archetype: iac-gitops-automation
+fast_exit_criteria: ["state blast radius, lock concurrency, and plan-apply gates are bounded", "drift detection, module versioning, and immutable inputs verify"]
+negative_triggers: [one Terraform module -> terraform-design, Kubernetes reconciliation -> gitops-architect, cloud platform topology -> infra-platform-architect]
+standards_refs: [ISO/IEC/IEEE 42010, SLSA v1.0]
+concerns: [state-ownership, drift-governance]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [IAC-FIT-seams], delta_only_topics: []}
+triggers: [design IAC-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/", "architecture/02-domains/06-infrastructure/{submodule}/iac-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest, terraform-design, argocd-design], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, terraform-design, argocd-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: fb6d1e926d258898035c918ff49d8c090476c2368c0b84bc027bc3db4dfbe314
+  references/domain-rules.md: 2fc62454cbdc8fdc8f27f9e9a48c24a5d55b6577579fd9db5349c2eef0ddc2e9
+  references/output-contract.md: 1b67e6f85e04ea0f7ab75cf4cc013a3edf4466d40cd02ef5b2b67d981f457d86
+  references/research-basis.md: 51a3ae4794d959c196ce513637439e5836b760625b6acb17e168ac6dc373b88c
+  references/workflow-deep.md: 3ddf9a3f92bafcd6153b50e9d444fd5a6e116a581d7a434ea6584ce938563cb6
+jurisdiction_overlay_binding: {required_when_regulated: true}
+platform_freshness_binding: {tier: volatile_90d, ttl_days: 90, vendor_scopes: [eol_status, api_version, capability, pricing, quota], overlay_schema: _shared/schemas/platform-freshness-overlay.schema.json, required_when_vendor_bound: true}
+selection:
+  conditions:
+  - id: infrastructure-code-file
+    kind: file_role
+    any_of:
+    - infrastructure_code
+  - id: module-composition
+    kind: infra_resource
+    any_of:
+    - terraform:module

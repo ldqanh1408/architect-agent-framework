@@ -1,0 +1,172 @@
+schema_version: aaf-benchmark-corpus/v1
+# Labelled benchmark corpus for Stage 0 (skills) and the context derivation (task M2-01).
+# Review state: the execution agent proposed every label; the owner reviews them (owner part of M2-01).
+review:
+  status: PENDING_OWNER_REVIEW
+  proposed_by: execution-agent
+  proposed_on: 2026-11-13
+  how_to_review: >-
+    Open each project folder, read the reason beside each label, and change a label or its reason in this file.
+    A reviewed project gets `reviewed: true` and the reviewer's note. Work that depends on a label (M2-02 to M2-09)
+    runs on this proposal and marks what changes if a label changes.
+# decision: select  -> the evidence supports a ranked skill set; the first skill is the primary.
+# decision: abstain -> the evidence does not support one set; the right behaviour is a clarification question.
+# skills are names of frame descriptors under exported_skills/domains/ (checked by tests/test_benchmark_corpus.py).
+# contexts are the bounded contexts a reader of the sources would name; they are never file or directory names.
+projects:
+  - id: rest_backend
+    fixture_ref: tests/fixtures/projects/rest_backend
+    kind: backend_api
+    goal: Document the orders service
+    decision: select
+    skills:
+      - {skill: api-architect, reason: "app/routes/orders.py defines the HTTP interface the service offers"}
+      - {skill: backend-service-architect, reason: "one service process with routes, models and a database module"}
+      - {skill: database-architect, reason: "app/db.py and app/models.py define persistence"}
+    contexts:
+      - {name: orders, reason: "README and routes name the orders capability; models define Order"}
+  - id: frontend_app
+    fixture_ref: tests/fixtures/projects/frontend_app
+    kind: frontend
+    goal: Document the order list front end
+    decision: select
+    skills:
+      - {skill: frontend-architect, reason: "React/TypeScript single page application with components and a store"}
+      - {skill: api-architect, reason: "src/api/client.ts consumes a remote API contract"}
+    contexts:
+      - {name: orders, reason: "OrderList component and the API client are about orders"}
+  - id: documents_only_brief
+    fixture_ref: tests/fixtures/projects/documents_only_brief
+    kind: documents_only
+    goal: Document the clinic booking system
+    decision: select
+    skills:
+      - {skill: solution-architect, reason: "a product brief with requirements and no code asks for a solution-level design"}
+      - {skill: business-process-architect, reason: "booking, cancelling and reminders are business processes"}
+    contexts:
+      - {name: appointments, reason: "booking, moving and cancelling appointments is the core capability"}
+      - {name: reminders, reason: "reminder delivery is a separate requirement with its own open questions"}
+  - id: data_pipeline
+    path: data_pipeline
+    kind: data_pipeline
+    requires_pack: data-ai-gov
+    goal: Document the nightly sales pipeline
+    decision: select
+    skills:
+      - {skill: data-pipeline-architect, reason: "an Airflow DAG with extract, transform and load tasks"}
+      - {skill: data-warehouse-architect, reason: "sql/warehouse.sql defines fact and dimension tables and a view"}
+      - {skill: etl-architect, reason: "pipeline/extract, transform and load modules"}
+    contexts:
+      - {name: orders, reason: "the pipeline moves order exports; fact_orders is the central table"}
+      - {name: customers, reason: "dim_customer and customer_id appear in the warehouse model"}
+  - id: mobile_app
+    path: mobile_app
+    kind: mobile
+    goal: Document the field notes app
+    decision: select
+    skills:
+      - {skill: mobile-architect, reason: "Android application with manifest, Compose UI and Room"}
+    contexts:
+      - {name: notes, reason: "the app records visit notes; Note, NoteDao"}
+      - {name: sync, reason: "SyncWorker and the offline document describe upload when online"}
+  - id: terraform_infra
+    path: terraform_infra
+    kind: infrastructure
+    goal: Document the platform infrastructure
+    decision: select
+    skills:
+      - {skill: iac-architect, reason: "Terraform modules are infrastructure as code"}
+      - {skill: cloud-architect, reason: "AWS network, database and EKS cluster"}
+    contexts:
+      - {name: network, reason: "the network module defines the VPC and subnets"}
+      - {name: database, reason: "the database module defines the orders database"}
+      - {name: cluster, reason: "the cluster module defines the container cluster"}
+  - id: ml_serving
+    path: ml_serving
+    kind: machine_learning
+    requires_pack: data-ai-gov
+    goal: Document the churn model service
+    decision: select
+    skills:
+      - {skill: model-serving-architect, reason: "serving/app.py loads a registered model and serves predictions"}
+      - {skill: ai-system-architect, reason: "training, serving and monitoring form one ML system"}
+    contexts:
+      - {name: serving, reason: "the prediction endpoint with a latency requirement"}
+      - {name: training, reason: "the training job and the promotion rule"}
+      - {name: monitoring, reason: "drift checks and prediction logging"}
+  - id: event_driven_billing
+    path: event_driven_billing
+    kind: event_driven
+    goal: Document the billing events
+    decision: select
+    skills:
+      - {skill: event-driven-architect, reason: "services communicate only through Kafka topics and an event catalogue"}
+    contexts:
+      - {name: invoicing, reason: "the invoicer turns order.placed into invoice.created"}
+      - {name: payments, reason: "the payments service settles invoices"}
+  - id: library_sdk
+    path: library_sdk
+    kind: library
+    goal: Document the geo-client library
+    decision: select
+    skills:
+      - {skill: library-sdk-architect, reason: "a published package with a public surface and a compatibility policy"}
+    contexts:
+      - {name: geocoding, reason: "GeoClient.geocode is the one capability the library offers"}
+  - id: agent_mcp_server
+    path: agent_mcp_server
+    kind: agent_system
+    requires_pack: data-ai-gov
+    goal: Document the support agent
+    decision: select
+    skills:
+      - {skill: agent-architect, reason: "an agent loop that calls tools until it can answer"}
+      - {skill: mcp-architect, reason: "server/tools.py serves tools over MCP"}
+      - {skill: tool-calling-architect, reason: "lookup_ticket and search_knowledge_base are the tool contracts"}
+    contexts:
+      - {name: support, reason: "the agent answers support questions from tickets and a knowledge base"}
+  - id: k8s_platform
+    path: k8s_platform
+    kind: infrastructure
+    goal: Document the internal platform charts
+    decision: select
+    skills:
+      - {skill: kubernetes-architect, reason: "Helm charts, deployments and network policies"}
+      - {skill: platform-engineering-architect, reason: "a shared platform used by product teams"}
+    contexts:
+      - {name: deployment, reason: "the service chart and its replica rule"}
+      - {name: network-policy, reason: "default-deny ingress between namespaces"}
+  - id: monorepo_shop
+    path: monorepo_shop
+    kind: monorepo
+    goal: Document the shop monorepo
+    decision: select
+    skills:
+      - {skill: frontend-architect, reason: "packages/storefront is a React application"}
+      - {skill: api-architect, reason: "packages/catalogue-api exposes GET and POST /products"}
+      - {skill: backend-service-architect, reason: "catalogue-api is an Express service with a Postgres dependency"}
+    contexts:
+      - {name: catalogue, reason: "catalogue-api, catalogue-client and the catalogue document all name it"}
+      - {name: storefront, reason: "the storefront shows stock reported by the catalogue"}
+  - id: legacy_monolith
+    path: legacy_monolith
+    kind: brownfield
+    goal: Document the policy administration system and its modernisation
+    decision: select
+    skills:
+      - {skill: monolith-architect, reason: "one WAR with one shared database"}
+      - {skill: modernization-architect, reason: "the stated goal is to split claims and billing without a rewrite"}
+    contexts:
+      - {name: policy, reason: "com.acme.policy.PolicyService issues, renews and cancels policies"}
+      - {name: claims, reason: "com.acme.claims.ClaimService registers claims"}
+      - {name: billing, reason: "com.acme.billing.PremiumCalculator holds premium rules"}
+  - id: conflicting_mixed
+    path: conflicting_mixed
+    kind: mixed_unclear
+    goal: Document this repository
+    decision: abstain
+    skills: []
+    contexts: []
+    abstain_reason: >-
+      The vision names four unrelated systems, the code is a one-line script and the notes admit the purpose is
+      undecided. No skill set is supported; the right behaviour is a question that asks what the repository is for.

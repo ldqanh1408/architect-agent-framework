@@ -1,0 +1,65 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: component-diagram
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [container-diagram, context-diagram]
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Project an authoritative container model into C4 Level 3 diagrams.
+concern_priority_tier: C4
+fast_exit_criteria: ["Single container decomposed by responsibility with stubs", "Edges trace to model evidence and pass --strict"]
+negative_triggers: ["Deployable containers -> container-diagram", "System context -> context-diagram"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Structural Clarity, Traceability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify active profile pack and container model, Author C4 component diagram per template, Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [component-diagram], delta_only_topics: []}
+triggers: [requested work is C4 Component Diagram Modeling]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - "architecture/00-system-views/03-structure/components/{container}/c4-component-diagram-mermaid-plantuml.md"
+required_outputs:
+  - {path: "architecture/00-system-views/03-structure/components/{container}/c4-component-diagram-mermaid-plantuml.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: container_model, from: [container-diagram], stale_policy: block}]
+  produces: [{type: c4_component_view, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: container boundary or component model missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 94f98252a440901d00f21a726136fa6e092d906eeb53fb40d88b7a17582bfa40
+    references/domain-rules.md: cf54afc35e5be58d9a9cb67f0e9108e203df8e3f2f2119b308cc5614fddcd3c0
+    references/output-contract.md: d03877b92e9aa250cb5f165848a653853a8a88b63ee501717fdc917687da7f69
+    references/research-basis.md: c8c0c52472b5ac456a0342d09212fbc92f86f2af1240c0822c9cbc77b6827c14
+    references/workflow-deep.md: c2d9f7013ec47627b71594f0050d5789432a501aba7d3e69d07010738a62d25b
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-C3-COMPONENTS
+  band: 00-system-views
+  path: 03-structure/c3-component-and-module-map.md
+  page_class: diagram
+  obligation: M
+  when: always
+  from_level: minimal
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  aliases:
+  - architecture/00-system-views/03-structure/logical-l2-submodules.md
+  - architecture/00-system-views/03-structure/container-module-mapping.md
+- id: VIEW-COMPONENT-PER-CONTAINER
+  band: 00-system-views
+  path: "03-structure/components/{container}/c4-component-diagram-mermaid-plantuml.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_container

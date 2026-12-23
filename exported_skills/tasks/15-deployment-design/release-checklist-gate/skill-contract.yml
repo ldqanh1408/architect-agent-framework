@@ -1,0 +1,62 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: release-checklist-gate
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [blue-green-design, deprecation-sunset-policy]
+family_id: 15-deployment-design
+profile_pack: core
+role: Authors binary Go/No-Go release acceptance checklists and veto gates under ISO 27001.
+fast_exit_criteria: [all Go/No-Go gates hold binary evidence, upstream test and SBOM digests verified]
+negative_triggers: [blue-green topology -> blue-green-design, API sunset -> deprecation-sunset-policy, law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC/IEEE 42030:2019", "ISO/IEC 27001:2022"]
+concerns: [Reliability, Security]
+compatible_domain_clusters: [06-infrastructure, 09-delivery]
+procedure: [Verify active core pack, Author release-go-nogo-checklist.md, Run check_output_docs --strict]
+ssot_authority:
+  canonical_topics: [release-checklist-gate]
+  delta_only_topics: []
+triggers: [author release Go/No-Go acceptance checklist]
+inputs:
+  - name: quality_and_supply_chain_evidence
+    type: markdown_doc
+    required: true
+    source: workspace_or_user
+owns:
+  - architecture/04-delivery/02-release/release-go-nogo-checklist.md
+required_outputs:
+  - path: architecture/04-delivery/02-release/release-go-nogo-checklist.md
+    page_class: audit_report
+    diataxis_quadrant: how-to
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+pinned_upstream_versions: []
+typed_handoffs:
+  consumes:
+    - type: context
+      from: [enterprise-architect]
+      stale_policy: warn
+  produces:
+    - type: deliverable
+      to: [review-architect]
+      schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+  - code: MISSING-AUTHORITY
+    when: Test completion or SBOM attestation evidence missing
+  - code: OWNERSHIP-VIOLATION
+    when: Write escapes release-go-nogo-checklist.md
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: a7b0be9aa76e9a8b06eb23dc9dfa01ccfb1018be880ae47ccb0c2e0510764540
+    references/domain-rules.md: f08ff38767f3a29e36ef0501d00c1a4122e07fecbdb7ae4a41a65658a52e17e2
+    references/output-contract.md: f3b9d2ac54acc96875db67926198035aa55f13542d6a9bfbc4b727780f4b4e97
+    references/research-basis.md: 0451f188d3e652ffc924d67636a530a31f5016a25e8e0e2fa60f30885a717874
+    references/workflow-deep.md: 7c3716a99a6c43f8d5339c9c3ffe378f38a0db6addaaabea96bf1117af20cb2f
+token_budget:
+  level1_max_tokens: 2200
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"

@@ -1,0 +1,111 @@
+schema_version: "2026.11"
+skill: template-architect
+cluster: 10-documentation
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/10-documentation/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: doc-template-schema
+  basis: named-archetype
+  basis_note: template-architect resolved against named archetype `doc-template-schema` with 0 fallback.
+slots:
+  - slot_id: template-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: TPL
+    obligation: required
+    when: always
+    title: template-architect Overview
+    authority_role: canonical
+  - slot_id: slot-taxonomy
+    path: 11-slot-taxonomy.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('slot_taxonomy') or evidence.has('domain_fact')
+    title: Slot Taxonomy
+    authority_role: canonical
+  - slot_id: anchor-rules
+    path: 12-anchor-rules.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('anchor_rules') or evidence.has('domain_fact')
+    title: Anchor Rules
+    authority_role: canonical
+  - slot_id: tpl-versioning
+    path: 20-tpl-versioning.md
+    page_class: verification
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('tpl_versioning') or evidence.has('domain_fact')
+    title: Tpl Versioning
+    authority_role: canonical
+  - slot_id: template-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: TPL-FIT
+    obligation: required
+    when: always
+    title: TPL-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: slot-taxonomy
+    stem: slot-taxonomy
+    path: 11-slot-taxonomy.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('slot_taxonomy') or evidence.has('domain_fact')
+    title: Slot Taxonomy
+    authority_role: canonical
+  - module_id: anchor-rules
+    stem: anchor-rules
+    path: 12-anchor-rules.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('anchor_rules') or evidence.has('domain_fact')
+    title: Anchor Rules
+    authority_role: canonical
+  - module_id: tpl-versioning
+    stem: tpl-versioning
+    path: 20-tpl-versioning.md
+    page_class: verification
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('tpl_versioning') or evidence.has('domain_fact')
+    title: Tpl Versioning
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 10-documentation
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `TPL-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

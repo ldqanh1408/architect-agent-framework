@@ -1,0 +1,111 @@
+schema_version: "2026.11"
+skill: appendix-architect
+cluster: 10-documentation
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/10-documentation/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: appendix-glossary
+  basis: named-archetype
+  basis_note: appendix-architect resolved against named archetype `appendix-glossary` with 0 fallback.
+slots:
+  - slot_id: appendix-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: APX
+    obligation: required
+    when: always
+    title: appendix-architect Overview
+    authority_role: canonical
+  - slot_id: term-glossary
+    path: 11-term-glossary.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('term_glossary') or evidence.has('domain_fact')
+    title: Term Glossary
+    authority_role: canonical
+  - slot_id: ref-index-map
+    path: 12-ref-index-map.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('ref_index_map') or evidence.has('domain_fact')
+    title: Ref Index Map
+    authority_role: canonical
+  - slot_id: term-freshness
+    path: 20-term-freshness.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('term_freshness') or evidence.has('domain_fact')
+    title: Term Freshness
+    authority_role: canonical
+  - slot_id: appendix-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: APX-FIT
+    obligation: required
+    when: always
+    title: APX-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: term-glossary
+    stem: term-glossary
+    path: 11-term-glossary.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('term_glossary') or evidence.has('domain_fact')
+    title: Term Glossary
+    authority_role: canonical
+  - module_id: ref-index-map
+    stem: ref-index-map
+    path: 12-ref-index-map.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('ref_index_map') or evidence.has('domain_fact')
+    title: Ref Index Map
+    authority_role: canonical
+  - module_id: term-freshness
+    stem: term-freshness
+    path: 20-term-freshness.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('term_freshness') or evidence.has('domain_fact')
+    title: Term Freshness
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 10-documentation
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `APX-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

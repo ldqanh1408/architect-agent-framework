@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: maintainability-analysis
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 06-tradeoff-analysis
+profile_pack: core
+disambiguation_peers: [complexity-analysis, scalability-analysis, risk-analysis]
+role: Assess system maintainability and coupling against change scenarios.
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+fast_exit_criteria: ["Each scenario maps to impacted modules, coupling, and test effort", "ISO/IEC 25010 evidence cited without invented scores"]
+negative_triggers: ["complexity inventory -> complexity-analysis", "probability/severity risk -> risk-analysis"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC 14764:2022"]
+concerns: [Maintainability, Modifiability]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm scenarios and maintainers, Trace ISO 25010 seams and outcomes, Author spec and run strict check]
+ssot_authority: {canonical_topics: [maintainability-analysis], delta_only_topics: []}
+triggers: [requested work is Maintainability Analysis]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/06-risks/iso-25010-maintainability-spec.md]
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/iso-25010-maintainability-spec.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: approved change scenarios or ownership evidence missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 94003b719a591cc8503a48bc240d403fdbe109f897998851fbca08786e94faa8
+    references/domain-rules.md: 8ced96ba021a3672ef313b586dcbc6153a741ce0528f0be12f193ee0ea87d1a6
+    references/output-contract.md: 8ef4806e1c44f7c8904b232421acd056880a4d83c48b5884fd32eca7426e26e5
+    references/research-basis.md: 59d549700ba57a30eca3a77538bccbf5d4db4e762e70f3a6574b58d358581d0e
+    references/workflow-deep.md: 930ee7e008d6070300af2d10f7fbc649eb3aab3421e85ed282af18889176dbc7
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,3498 @@
+[
+ {
+  "argument_names": [
+   "goal",
+   "profile"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "ASK_USER",
+    "details": {
+     "why_asked": [
+      "<str>"
+     ]
+    },
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {
+     "allow_text": "<bool>",
+     "created_at": "<str>",
+     "expires_at": "<str>",
+     "idempotency_key": "<str>",
+     "options": [],
+     "prompt_intent": "<str>",
+     "question_id": "<str>",
+     "request_id": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-interaction-request/v1",
+     "select_many": "<bool>",
+     "state_version": "<int>",
+     "status": "OPEN",
+     "subject_digest": "<str>",
+     "subject_kind": "<str>",
+     "type": "CLARIFICATION",
+     "workspace_id": "<str>"
+    },
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage0",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage0",
+     "status": "PROBED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      },
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "bootstrap": {
+    "detection_source": "<str>",
+    "status": "INITIALIZED",
+    "workspace_id": "<str>"
+   },
+   "harness_detection_source": "<str>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage0",
+    "state": "STAGE0_AWAITING_CLARIFICATION",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_execution": "<str>",
+   "stage_output": {
+    "candidate_bounded_contexts": [
+     "<str>"
+    ],
+    "clarification_question": {
+     "ambiguity": "<int>",
+     "decision_point": "<null>",
+     "id": "<str>",
+     "kind": "<str>",
+     "options": "<null>",
+     "prompt": "<str>",
+     "type": "contexts",
+     "why_asked": [
+      "<str>"
+     ]
+    },
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "needs_clarification": "<bool>",
+    "passport": {
+     "decision": {
+      "choice": "<str>",
+      "confidence": "<float>",
+      "origin": "<str>",
+      "rail": "<str>",
+      "verified": "<bool>"
+     },
+     "primary": "<str>",
+     "project_slug": "<str>",
+     "skills": [
+      {
+       "cluster": "<str>",
+       "evidence": [
+        "<str>"
+       ],
+       "origin": "<str>",
+       "rank": "<int>",
+       "role": "<str>",
+       "skill_id": "<str>"
+      }
+     ]
+    },
+    "source_count": "<int>",
+    "source_inventory_path": "<str>",
+    "source_snapshot_sha256": "<str>",
+    "stage": "stage0",
+    "status": "PROBED"
+   },
+   "state": "STAGE0_AWAITING_CLARIFICATION",
+   "state_version": "<int>",
+   "status": "STARTED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": {
+     "allow_text": "<bool>",
+     "kind": "<str>",
+     "options": [],
+     "request_id": "<str>",
+     "text": "<str>",
+     "why": "<str>"
+    },
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   },
+   "version": "<str>"
+  },
+  "tool": "architect_run_start"
+ },
+ {
+  "argument_names": [
+   "request_id",
+   "text"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "ASK_USER",
+    "details": {
+     "why_asked": [
+      "<str>"
+     ]
+    },
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {
+     "allow_text": "<bool>",
+     "created_at": "<str>",
+     "expires_at": "<str>",
+     "idempotency_key": "<str>",
+     "options": [
+      {
+       "detail": "<str>",
+       "label": "<str>",
+       "option_id": "<str>"
+      }
+     ],
+     "prompt_intent": "<str>",
+     "question_id": "<str>",
+     "request_id": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-interaction-request/v1",
+     "select_many": "<bool>",
+     "state_version": "<int>",
+     "status": "OPEN",
+     "subject_digest": "<str>",
+     "subject_kind": "<str>",
+     "type": "SELECTION",
+     "workspace_id": "<str>"
+    },
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage0",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "answer": {
+    "answered_at": "<str>",
+    "assurance": "<str>",
+    "harness": "<str>",
+    "idempotency_key": "<str>",
+    "option_ids": [],
+    "request_id": "<str>",
+    "request_type": "<str>",
+    "schema_version": "aaf-interaction-answer/v1",
+    "text": "<str>"
+   },
+   "question_id": "<str>",
+   "reasons": [],
+   "replayed": "<bool>",
+   "request_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE0_AWAITING_CLARIFICATION",
+   "state_version": "<int>",
+   "status": "ANSWER_RECORDED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": {
+     "allow_text": "<bool>",
+     "kind": "<str>",
+     "options": [
+      {
+       "detail": "<str>",
+       "label": "<str>",
+       "option_id": "<str>"
+      }
+     ],
+     "request_id": "<str>",
+     "text": "<str>",
+     "why": "<str>"
+    },
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_ask_user"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "ASK_USER",
+    "details": {},
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {
+     "allow_text": "<bool>",
+     "created_at": "<str>",
+     "expires_at": "<str>",
+     "idempotency_key": "<str>",
+     "options": [
+      {
+       "detail": "<str>",
+       "label": "<str>",
+       "option_id": "<str>"
+      }
+     ],
+     "prompt_intent": "<str>",
+     "question_id": "<str>",
+     "request_id": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-interaction-request/v1",
+     "select_many": "<bool>",
+     "state_version": "<int>",
+     "status": "OPEN",
+     "subject_digest": "<str>",
+     "subject_kind": "<str>",
+     "type": "SELECTION",
+     "workspace_id": "<str>"
+    },
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage0",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage0",
+     "status": "PROBED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      },
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage0",
+    "state": "STAGE0_AWAITING_CLARIFICATION",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "reason": "<str>",
+    "stage": "<null>",
+    "status": "NO_PRODUCER"
+   },
+   "state": "STAGE0_AWAITING_CLARIFICATION",
+   "state_version": "<int>",
+   "status": "AWAITING_USER",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": {
+     "allow_text": "<bool>",
+     "kind": "<str>",
+     "options": [
+      {
+       "detail": "<str>",
+       "label": "<str>",
+       "option_id": "<str>"
+      }
+     ],
+     "request_id": "<str>",
+     "text": "<str>",
+     "why": "<str>"
+    },
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [
+   "option_id",
+   "request_id"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "charter": "<str>",
+     "executed_by": "runtime",
+     "output_schema_ref": "<str>",
+     "task_kind": "<str>"
+    },
+    "job_id": "harvest:shard_0",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage1",
+    "subagent_prompt": "<str>",
+    "target_agent": "harvester-analyst-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "answer": {
+    "answered_at": "<str>",
+    "assurance": "<str>",
+    "harness": "<str>",
+    "idempotency_key": "<str>",
+    "option_ids": [
+     "<str>"
+    ],
+    "request_id": "<str>",
+    "request_type": "<str>",
+    "schema_version": "aaf-interaction-answer/v1"
+   },
+   "approval_verified": "<bool>",
+   "attestation_source": "<str>",
+   "human_attested": "<bool>",
+   "question_id": "<str>",
+   "replayed": "<bool>",
+   "request_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE1_HARVESTING",
+   "state_version": "<int>",
+   "status": "ANSWER_RECORDED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_ask_user"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "input": {
+      "audit_seed": "<int>",
+      "ledger": "<str>",
+      "max_disagreement_rate": "<float>",
+      "sample_manifest": [
+       "<str>"
+      ],
+      "source_units": "<str>"
+     },
+     "output_schema": "<str>"
+    },
+    "job_id": "audit:harvest",
+    "lease": {
+     "agent_id": "<str>",
+     "attempt": "<int>",
+     "charter_hash": "<str>",
+     "expires_at": "<float>",
+     "issued_at": "<float>",
+     "job_id": "audit:harvest",
+     "run_id": "<str>",
+     "signature": "<str>",
+     "write_scopes": [
+      "<str>"
+     ]
+    },
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage1",
+    "subagent_prompt": "<str>",
+    "target_agent": "harvest-auditor-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage0",
+     "status": "PROBED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      },
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage1",
+    "state": "STAGE1_HARVESTING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "audit_passed": "<bool>",
+    "awaiting": "<str>",
+    "canonical_ledger_path": "<str>",
+    "coverage_status": "<str>",
+    "demand_count": "<int>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "shard_count": "<int>",
+    "source_unit_count": "<int>",
+    "stage": "stage1",
+    "status": "AWAITING_AUDIT"
+   },
+   "state": "STAGE1_HARVESTING",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [
+   "agent_id",
+   "job_id",
+   "lease_token",
+   "pages",
+   "payload"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "audit:harvest"
+    },
+    "job_id": "audit:harvest",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE1_HARVESTING",
+    "subagent_prompt": "<null>",
+    "target_agent": "harvest-auditor-agent",
+    "write_scopes": []
+   },
+   "agent_id": "<str>",
+   "audit": {
+    "audit_passed": "<bool>",
+    "problems": [],
+    "saved": "<bool>"
+   },
+   "details": {
+    "commit_receipt_id": "<str>",
+    "committed_files": [
+     "<str>"
+    ],
+    "job_id": "audit:harvest"
+   },
+   "envelope": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "audit:harvest"
+    },
+    "job_id": "audit:harvest",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE1_HARVESTING",
+    "subagent_prompt": "<null>",
+    "target_agent": "harvest-auditor-agent",
+    "write_scopes": []
+   },
+   "idempotency_key": "<str>",
+   "job_id": "audit:harvest",
+   "lease_verified": "<bool>",
+   "pages_committed": "<int>",
+   "payload_accepted": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage1",
+    "state": "STAGE1_HARVESTING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "receipt_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE1_HARVESTING",
+   "state_version": "<int>",
+   "status": "ACCEPTED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   },
+   "writes_performed": "<int>"
+  },
+  "tool": "architect_job_complete"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "charter": "<str>",
+     "executed_by": "runtime",
+     "output_schema_ref": "<null>",
+     "task_kind": "<null>"
+    },
+    "job_id": "tree:preview",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage2",
+    "subagent_prompt": "<str>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage1",
+     "status": "HARVESTED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage2",
+    "state": "STAGE2_TREE_PROPOSED",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "audit_passed": "<bool>",
+    "canonical_ledger_path": "<str>",
+    "coverage_status": "<str>",
+    "demand_count": "<int>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "shard_count": "<int>",
+    "source_unit_count": "<int>",
+    "stage": "stage1",
+    "status": "HARVESTED"
+   },
+   "state": "STAGE2_TREE_PROPOSED",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "ASK_USER",
+    "details": {},
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {
+     "allow_text": "<bool>",
+     "created_at": "<str>",
+     "expires_at": "<str>",
+     "idempotency_key": "<str>",
+     "options": [
+      {
+       "detail": "<str>",
+       "label": "<str>",
+       "option_id": "<str>"
+      }
+     ],
+     "prompt_intent": "<str>",
+     "question_id": "<str>",
+     "request_id": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-interaction-request/v1",
+     "select_many": "<bool>",
+     "state_version": "<int>",
+     "status": "OPEN",
+     "subject_digest": "<str>",
+     "subject_kind": "<str>",
+     "type": "APPROVAL",
+     "workspace_id": "<str>"
+    },
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage2",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage2",
+     "status": "TREE_PREVIEWED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage2",
+    "state": "STAGE2_AWAITING_TREE_APPROVAL",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "approved": "<bool>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "materialized": "<bool>",
+    "node_count": "<int>",
+    "note": "<str>",
+    "preview_path": "<str>",
+    "stage": "stage2",
+    "status": "TREE_PREVIEWED"
+   },
+   "state": "STAGE2_AWAITING_TREE_APPROVAL",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": {
+     "allow_text": "<bool>",
+     "kind": "<str>",
+     "options": [
+      {
+       "detail": "<str>",
+       "label": "<str>",
+       "option_id": "<str>"
+      }
+     ],
+     "request_id": "<str>",
+     "text": "<str>",
+     "why": "<str>"
+    },
+    "next": "<str>",
+    "plan": {
+     "by_folder": [
+      {
+       "first_titles": [
+        "<str>"
+       ],
+       "folder": "<str>",
+       "pages": "<int>",
+       "sections": "<int>"
+      }
+     ],
+     "decisions_taken": [
+      {
+       "choice": "<str>",
+       "decided_by": "<str>",
+       "what": "<str>"
+      }
+     ],
+     "deferred": [],
+     "forms": {
+      "assumed_count": "<int>",
+      "assumed_pages": [
+       {
+        "form": "<str>",
+        "form_label": "<str>",
+        "page_class": "<str>",
+        "path": "<str>",
+        "title": "<str>"
+       }
+      ],
+      "by_source": {
+       "default": "<int>"
+      },
+      "groups": [
+       {
+        "forms": [
+         {
+          "count": "<int>",
+          "form": "<str>",
+          "label": "<str>"
+         }
+        ],
+        "label": "<str>",
+        "page_class": "<str>",
+        "total": "<int>"
+       }
+      ],
+      "line": "<str>"
+     },
+     "pages": [
+      {
+       "assumption": "<bool>",
+       "folder": "<str>",
+       "form": "<str>",
+       "form_assumption": "<bool>",
+       "form_source": "<str>",
+       "obligation": "<str>",
+       "page_class": "<str>",
+       "path": "<str>",
+       "sections": "<int>",
+       "title": "<str>"
+      },
+      {
+       "assumption": "<bool>",
+       "folder": "<str>",
+       "obligation": "<str>",
+       "page_class": "<str>",
+       "path": "<str>",
+       "sections": "<int>",
+       "title": "<str>"
+      }
+     ],
+     "reject_hint": "<str>",
+     "totals": {
+      "jobs": "<int>",
+      "pages": "<int>",
+      "sections": "<int>",
+      "waves": "<int>"
+     },
+     "unknowns": [],
+     "variants": [
+      {
+       "assumption": "<bool>",
+       "folders": [],
+       "key": "<str>",
+       "values": []
+      }
+     ]
+    },
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [
+   "option_id",
+   "request_id"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "charter": "<str>",
+     "executed_by": "worker",
+     "host_call": {
+      "args": {
+       "args": {
+        "batches": [
+         {
+          "id": "<str>",
+          "p": "<str>"
+         }
+        ]
+       },
+       "code": "return await parallel(args.batches.map(b => () => agent(b.p, { label: b.id })));",
+       "description": "<str>",
+       "run_in_background": "<bool>"
+      },
+      "harness_id": "<str>",
+      "instruction": "<str>",
+      "max_parallel": "<null>",
+      "run_in_background": "<bool>",
+      "script": "<str>",
+      "strategy_kind": "<str>",
+      "tool": "workflow"
+     },
+     "output_schema_ref": "<str>",
+     "task_kind": "<str>"
+    },
+    "job_id": "wave:batch_1",
+    "lease": {
+     "agent_id": "<str>",
+     "attempt": "<int>",
+     "charter_hash": "<str>",
+     "expires_at": "<float>",
+     "issued_at": "<float>",
+     "job_id": "wave:batch_1",
+     "run_id": "<str>",
+     "signature": "<str>",
+     "write_scopes": [
+      "<str>"
+     ]
+    },
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage3",
+    "subagent_prompt": "<str>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "answer": {
+    "answered_at": "<str>",
+    "assurance": "<str>",
+    "harness": "<str>",
+    "idempotency_key": "<str>",
+    "option_ids": [
+     "<str>"
+    ],
+    "request_id": "<str>",
+    "request_type": "<str>",
+    "schema_version": "aaf-interaction-answer/v1"
+   },
+   "approval_verified": "<bool>",
+   "human_attested": "<bool>",
+   "question_id": "<str>",
+   "replayed": "<bool>",
+   "request_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "ANSWER_RECORDED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_ask_user"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "input": {
+      "deferred_slots": [],
+      "ledger": "<str>",
+      "pages": [
+       "<str>"
+      ],
+      "tree_preview": "<str>"
+     },
+     "output_schema": "<str>"
+    },
+    "job_id": "wave:batch_1",
+    "lease": {
+     "agent_id": "<str>",
+     "attempt": "<int>",
+     "charter_hash": "<str>",
+     "expires_at": "<float>",
+     "issued_at": "<float>",
+     "job_id": "wave:batch_1",
+     "run_id": "<str>",
+     "signature": "<str>",
+     "write_scopes": [
+      "<str>"
+     ]
+    },
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage3",
+    "subagent_prompt": "<str>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage2",
+     "status": "TREE_PREVIEWED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage3",
+    "state": "STAGE3_WAVE_AUTHORING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "awaiting": "<str>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "stage": "stage3",
+    "status": "AWAITING_PAGES"
+   },
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [
+   "agent_id",
+   "job_id",
+   "lease_token",
+   "pages",
+   "payload"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "wave:batch_1"
+    },
+    "job_id": "wave:batch_1",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE3_WAVE_AUTHORING",
+    "subagent_prompt": "<null>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": []
+   },
+   "agent_id": "<str>",
+   "details": {
+    "commit_receipt_id": "<str>",
+    "committed_files": [
+     "<str>"
+    ],
+    "job_id": "wave:batch_1"
+   },
+   "envelope": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "wave:batch_1"
+    },
+    "job_id": "wave:batch_1",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE3_WAVE_AUTHORING",
+    "subagent_prompt": "<null>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": []
+   },
+   "idempotency_key": "<str>",
+   "job_id": "wave:batch_1",
+   "lease_verified": "<bool>",
+   "pages_committed": "<int>",
+   "payload_accepted": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage3",
+    "state": "STAGE3_WAVE_AUTHORING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "receipt_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "ACCEPTED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   },
+   "writes_performed": "<int>"
+  },
+  "tool": "architect_job_complete"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "charter": "<str>",
+     "executed_by": "runtime",
+     "output_schema_ref": "<str>",
+     "task_kind": "<str>"
+    },
+    "job_id": "review:critic",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage4",
+    "subagent_prompt": "<str>",
+    "target_agent": "spec-critic-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage3",
+     "status": "WAVES_PREPARED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "STAGE4_VERIFICATION_AND_JEV",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "batch_count": "<int>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "job_count": "<int>",
+    "stage": "stage3",
+    "status": "WAVES_PREPARED"
+   },
+   "state": "STAGE4_VERIFICATION_AND_JEV",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "input": {
+      "attempt": "<int>",
+      "dp07": {
+       "effective_rail": "<str>",
+       "pages_abstain": [
+        "<str>"
+       ],
+       "pages_met": [],
+       "pages_not_met": [],
+       "validators_shown": [
+        "<str>"
+       ]
+      },
+      "impacted_pages": [],
+      "ledger": "<str>",
+      "pages": {
+       "architecture/00-plan/concern-inventory.md": "<str>",
+       "architecture/00-plan/document-tree-plan.md": "<str>",
+       "architecture/00-plan/source-manifest.md": "<str>",
+       "architecture/00-system-views/00-viewpoints/correspondence-rules.md": "<str>",
+       "architecture/00-system-views/00-viewpoints/stakeholder-concern-matrix.md": "<str>",
+       "architecture/00-system-views/00-viewpoints/viewpoint-catalogue.md": "<str>",
+       "architecture/00-system-views/01-context/c1-system-context.md": "<str>",
+       "architecture/00-system-views/01-context/dependency-map.md": "<str>",
+       "architecture/00-system-views/01-context/operational-context-profile.md": "<str>",
+       "architecture/00-system-views/01-context/system-boundary-specification.md": "<str>",
+       "architecture/00-system-views/02-functional/business-capability-map.md": "<str>",
+       "architecture/00-system-views/02-functional/use-case-map.md": "<str>",
+       "architecture/00-system-views/02-functional/value-stream-specification.md": "<str>",
+       "architecture/00-system-views/03-structure/c2-container-view.md": "<str>",
+       "architecture/00-system-views/03-structure/c3-component-and-module-map.md": "<str>",
+       "architecture/00-system-views/03-structure/classes/orders/uml-class-diagram.md": "<str>",
+       "architecture/00-system-views/05-information/entity-attribute-spec.md": "<str>",
+       "architecture/00-system-views/05-information/erd-and-information-model.md": "<str>",
+       "architecture/00-system-views/05-information/index-candidate-list.md": "<str>",
+       "architecture/00-system-views/06-runtime/00-runtime-scenario-index.md": "<str>",
+       "architecture/00-system-views/visual-source-map.md": "<str>",
+       "architecture/01-global-strategy/00-context/assumptions.md": "<str>",
+       "architecture/01-global-strategy/00-context/glossary.md": "<str>",
+       "architecture/01-global-strategy/00-context/problem-brief-and-goals.md": "<str>",
+       "architecture/01-global-strategy/00-context/system-scope-specification.md": "<str>",
+       "architecture/01-global-strategy/01-requirements/constraints.md": "<str>",
+       "architecture/01-global-strategy/01-requirements/quality-attributes.md": "<str>",
+       "architecture/01-global-strategy/01-requirements/requirements-baseline.md": "<str>",
+       "architecture/01-global-strategy/01-requirements/traceability-matrix.md": "<str>",
+       "architecture/01-global-strategy/02-strategy/architecture-principles.md": "<str>",
+       "architecture/01-global-strategy/02-strategy/solution-strategy.md": "<str>",
+       "architecture/01-global-strategy/02-strategy/technology-selection.md": "<str>",
+       "architecture/01-global-strategy/03-standards/engineering-standards.md": "<str>",
+       "architecture/01-global-strategy/04-risks/risk-and-debt-register.md": "<str>",
+       "architecture/01-global-strategy/05-governance/decisions/0000-deferred-register.md": "<str>",
+       "architecture/01-global-strategy/architecture.md": "<str>",
+       "architecture/02-domains/00-overview/context-map.md": "<str>",
+       "architecture/02-domains/00-overview/domain-landscape.md": "<str>",
+       "architecture/02-domains/03-application/orders/api-architect/00-overview.md": "<str>",
+       "architecture/02-domains/03-application/orders/api-architect/11-openapi-contract.md": "<str>",
+       "architecture/02-domains/03-application/orders/api-architect/12-api-auth-scopes.md": "<str>",
+       "architecture/02-domains/03-application/orders/api-architect/13-rate-quota-burst.md": "<str>",
+       "architecture/02-domains/03-application/orders/api-architect/20-schema-version-evo.md": "<str>",
+       "architecture/02-domains/03-application/orders/api-architect/21-gateway-cap-plan.md": "<str>",
+       "architecture/02-domains/03-application/orders/api-architect/99-fitness.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/00-overview.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/11-api.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/12-events.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/13-clients.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/14-data.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/20-security.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/21-observability.md": "<str>",
+       "architecture/02-domains/03-application/orders/backend-service-architect/99-fitness.md": "<str>",
+       "architecture/02-domains/05-data/orders/database-architect/00-overview.md": "<str>",
+       "architecture/02-domains/05-data/orders/database-architect/11-schema-normal-forms.md": "<str>",
+       "architecture/02-domains/05-data/orders/database-architect/12-indexing-partitioning.md": "<str>",
+       "architecture/02-domains/05-data/orders/database-architect/13-tx-isolation-locks.md": "<str>",
+       "architecture/02-domains/05-data/orders/database-architect/20-query-plan-tuning.md": "<str>",
+       "architecture/02-domains/05-data/orders/database-architect/21-connection-pooling.md": "<str>",
+       "architecture/02-domains/05-data/orders/database-architect/99-fitness.md": "<str>",
+       "architecture/02-domains/_shared-contracts/00-core/core-types-and-error-envelope.md": "<str>",
+       "architecture/02-domains/_shared-contracts/01-data/constraint-specification.md": "<str>",
+       "architecture/02-domains/_shared-contracts/01-data/index-design-document.md": "<str>",
+       "architecture/02-domains/_shared-contracts/01-data/shared-data-entities.md": "<str>",
+       "architecture/02-domains/_shared-contracts/01-data/sql-ddl-nosql-schema-spec.md": "<str>",
+       "architecture/02-domains/_shared-contracts/02-apis/api-endpoint-catalog.md": "<str>",
+       "architecture/02-domains/_shared-contracts/02-apis/cross-domain-api-contracts.md": "<str>",
+       "architecture/02-domains/_shared-contracts/02-apis/error-code-registry.md": "<str>",
+       "architecture/03-cross-cutting/00-overview.md": "<str>",
+       "architecture/03-cross-cutting/04-fitness-functions/fitness-functions-catalog.md": "<str>"
+      },
+      "parent_attempt": "<null>",
+      "prior_findings": [],
+      "tree_preview": "<str>"
+     },
+     "output_schema": "<str>"
+    },
+    "job_id": "review:critic",
+    "lease": {
+     "agent_id": "<str>",
+     "attempt": "<int>",
+     "charter_hash": "<str>",
+     "expires_at": "<float>",
+     "issued_at": "<float>",
+     "job_id": "review:critic",
+     "run_id": "<str>",
+     "signature": "<str>",
+     "write_scopes": [
+      "<str>"
+     ]
+    },
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage4",
+    "subagent_prompt": "<str>",
+    "target_agent": "spec-critic-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage3",
+     "status": "WAVES_PREPARED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "STAGE4_VERIFICATION_AND_JEV",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "awaiting": "<str>",
+    "dag_status": "<str>",
+    "executed": "<bool>",
+    "finalized": "<bool>",
+    "fsm_state": "<str>",
+    "note": "<str>",
+    "receipt_status": "<str>",
+    "stage": "stage4",
+    "status": "AWAITING_CRITIC"
+   },
+   "state": "STAGE4_VERIFICATION_AND_JEV",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [
+   "agent_id",
+   "job_id",
+   "lease_token",
+   "pages",
+   "payload"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "review:critic"
+    },
+    "job_id": "review:critic",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE4_VERIFICATION_AND_JEV",
+    "subagent_prompt": "<null>",
+    "target_agent": "spec-critic-agent",
+    "write_scopes": []
+   },
+   "agent_id": "<str>",
+   "critic": {
+    "attempt": "<int>",
+    "reopen": [],
+    "status": "PASSED"
+   },
+   "details": {
+    "commit_receipt_id": "<str>",
+    "committed_files": [
+     "<str>"
+    ],
+    "job_id": "review:critic"
+   },
+   "envelope": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "review:critic"
+    },
+    "job_id": "review:critic",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE4_VERIFICATION_AND_JEV",
+    "subagent_prompt": "<null>",
+    "target_agent": "spec-critic-agent",
+    "write_scopes": []
+   },
+   "idempotency_key": "<str>",
+   "job_id": "review:critic",
+   "lease_verified": "<bool>",
+   "pages_committed": "<int>",
+   "payload_accepted": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "STAGE4_VERIFICATION_AND_JEV",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "receipt_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE4_VERIFICATION_AND_JEV",
+   "state_version": "<int>",
+   "status": "ACCEPTED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   },
+   "writes_performed": "<int>"
+  },
+  "tool": "architect_job_complete"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "FINALIZE",
+    "details": {},
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "authority": "<str>",
+     "required": "<str>",
+     "status": "PENDING_VERIFICATION"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage4",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage4",
+     "status": "VERIFIED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "STAGE4_VERIFICATION_AND_JEV",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "dag_status": "<str>",
+    "executed": "<bool>",
+    "finalized": "<bool>",
+    "fsm_state": "<str>",
+    "note": "<str>",
+    "receipt_status": "<str>",
+    "stage": "stage4",
+    "status": "VERIFIED"
+   },
+   "state": "STAGE4_VERIFICATION_AND_JEV",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "FINALIZE",
+    "details": {},
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "receipt_id": "<str>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "FINALIZED_DONE",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "attestation_ceiling": "<str>",
+   "attestation_level": "<str>",
+   "core_assurance": "PASS",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "FINALIZED_DONE",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "receipt_id": "<str>",
+   "run_id": "<str>",
+   "seal_signature": "<str>",
+   "state": "FINALIZED_DONE",
+   "state_version": "<int>",
+   "status": "FINALIZED",
+   "user_view": {
+    "command": "<str>",
+    "files": [
+     "<str>"
+    ],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_finalize"
+ },
+ {
+  "argument_names": [
+   "action"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "control_action": "<str>"
+    },
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "FINALIZED_DONE",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "control_action": "<str>",
+   "drift": {
+    "added": [],
+    "changed": [
+     {
+      "after": "<str>",
+      "before": "<str>",
+      "path": "<str>"
+     }
+    ],
+    "removed": [],
+    "status": "DRIFT"
+   },
+   "head_vs_disk": {
+    "active_job_pages": [],
+    "changed": [],
+    "missing": [],
+    "status": "CLEAN",
+    "unchanged": [
+     "<str>"
+    ]
+   },
+   "impact": "<null>",
+   "run_id": "<str>",
+   "state": "FINALIZED_DONE",
+   "state_version": "<int>",
+   "status": "SUCCESS",
+   "user_view": {
+    "command": "<str>",
+    "files": [
+     "<str>"
+    ],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_runs_control"
+ },
+ {
+  "argument_names": [
+   "action"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "control_action": "<str>"
+    },
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "FINALIZED_DONE",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "control_action": "<str>",
+   "drift": {
+    "added": [],
+    "changed": [
+     {
+      "after": "<str>",
+      "before": "<str>",
+      "path": "<str>"
+     }
+    ],
+    "removed": [],
+    "status": "DRIFT"
+   },
+   "head_vs_disk": {
+    "active_job_pages": [],
+    "changed": [],
+    "missing": [],
+    "status": "CLEAN",
+    "unchanged": [
+     "<str>"
+    ]
+   },
+   "impact": {
+    "obligations": [
+     "<str>"
+    ],
+    "pages": [
+     "<str>"
+    ],
+    "reharvest_required": "<bool>",
+    "reopen_target": "<str>",
+    "tasks": [
+     "<str>"
+    ],
+    "unaffected_pages": [
+     "<str>"
+    ],
+    "unmapped": []
+   },
+   "run_id": "<str>",
+   "state": "FINALIZED_DONE",
+   "state_version": "<int>",
+   "status": "SUCCESS",
+   "user_view": {
+    "command": "<str>",
+    "files": [
+     "<str>"
+    ],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_runs_control"
+ },
+ {
+  "argument_names": [
+   "action"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "control_action": "<str>"
+    },
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE3_WAVE_AUTHORING",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "change": {
+    "added": [],
+    "change_id": "<str>",
+    "changed": [
+     {
+      "after": "<str>",
+      "before": "<str>",
+      "path": "<str>"
+     }
+    ],
+    "detected_at": "<str>",
+    "obligations": [
+     "<str>"
+    ],
+    "pages": [
+     "<str>"
+    ],
+    "removed": [],
+    "reopened": [
+     "<str>"
+    ],
+    "status": "OPEN",
+    "tasks": [
+     "<str>"
+    ],
+    "unmapped": []
+   },
+   "control_action": "<str>",
+   "drift": {
+    "added": [],
+    "changed": [
+     {
+      "after": "<str>",
+      "before": "<str>",
+      "path": "<str>"
+     }
+    ],
+    "removed": [],
+    "status": "DRIFT"
+   },
+   "head_vs_disk": {
+    "active_job_pages": [],
+    "changed": [],
+    "missing": [],
+    "status": "CLEAN",
+    "unchanged": [
+     "<str>"
+    ]
+   },
+   "impact": {
+    "obligations": [
+     "<str>"
+    ],
+    "pages": [
+     "<str>"
+    ],
+    "reharvest_required": "<bool>",
+    "reopen_target": "<str>",
+    "tasks": [
+     "<str>"
+    ],
+    "unaffected_pages": [
+     "<str>"
+    ],
+    "unmapped": []
+   },
+   "leases_revoked": "<int>",
+   "reopened": [
+    "<str>"
+   ],
+   "run_id": "<str>",
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "CHANGE_OPEN",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_runs_control"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "input": {
+      "audit_seed": "<int>",
+      "ledger": "<str>",
+      "max_disagreement_rate": "<float>",
+      "sample_manifest": [
+       "<str>"
+      ],
+      "source_units": "<str>"
+     },
+     "output_schema": "<str>"
+    },
+    "job_id": "audit:harvest",
+    "lease": {
+     "agent_id": "<str>",
+     "attempt": "<int>",
+     "charter_hash": "<str>",
+     "expires_at": "<float>",
+     "issued_at": "<float>",
+     "job_id": "audit:harvest",
+     "run_id": "<str>",
+     "signature": "<str>",
+     "write_scopes": [
+      "<str>"
+     ]
+    },
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage1",
+    "subagent_prompt": "<str>",
+    "target_agent": "harvest-auditor-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage3",
+    "state": "STAGE3_WAVE_AUTHORING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "awaiting": "<str>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "stage": "stage3",
+    "status": "AWAITING_AUDIT"
+   },
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [
+   "agent_id",
+   "job_id",
+   "lease_token",
+   "pages",
+   "payload"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "audit:harvest"
+    },
+    "job_id": "audit:harvest",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE3_WAVE_AUTHORING",
+    "subagent_prompt": "<null>",
+    "target_agent": "harvest-auditor-agent",
+    "write_scopes": []
+   },
+   "agent_id": "<str>",
+   "audit": {
+    "audit_passed": "<bool>",
+    "problems": [],
+    "saved": "<bool>"
+   },
+   "details": {
+    "commit_receipt_id": "<str>",
+    "committed_files": [
+     "<str>"
+    ],
+    "job_id": "audit:harvest"
+   },
+   "envelope": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "audit:harvest"
+    },
+    "job_id": "audit:harvest",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE3_WAVE_AUTHORING",
+    "subagent_prompt": "<null>",
+    "target_agent": "harvest-auditor-agent",
+    "write_scopes": []
+   },
+   "idempotency_key": "<str>",
+   "job_id": "audit:harvest",
+   "lease_verified": "<bool>",
+   "pages_committed": "<int>",
+   "payload_accepted": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage3",
+    "state": "STAGE3_WAVE_AUTHORING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "receipt_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "ACCEPTED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   },
+   "writes_performed": "<int>"
+  },
+  "tool": "architect_job_complete"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "input": {
+      "deferred_slots": [],
+      "ledger": "<str>",
+      "pages": [
+       "<str>"
+      ],
+      "tree_preview": "<str>"
+     },
+     "output_schema": "<str>"
+    },
+    "job_id": "wave:batch_1",
+    "lease": {
+     "agent_id": "<str>",
+     "attempt": "<int>",
+     "charter_hash": "<str>",
+     "expires_at": "<float>",
+     "issued_at": "<float>",
+     "job_id": "wave:batch_1",
+     "run_id": "<str>",
+     "signature": "<str>",
+     "write_scopes": [
+      "<str>"
+     ]
+    },
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage3",
+    "subagent_prompt": "<str>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage3",
+    "state": "STAGE3_WAVE_AUTHORING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "awaiting": "<str>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "stage": "stage3",
+    "status": "AWAITING_PAGES"
+   },
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [
+   "agent_id",
+   "job_id",
+   "lease_token",
+   "pages",
+   "payload"
+  ],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "wave:batch_1"
+    },
+    "job_id": "wave:batch_1",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE3_WAVE_AUTHORING",
+    "subagent_prompt": "<null>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": []
+   },
+   "agent_id": "<str>",
+   "details": {
+    "commit_receipt_id": "<str>",
+    "committed_files": [
+     "<str>"
+    ],
+    "job_id": "wave:batch_1"
+   },
+   "envelope": {
+    "action": "WAIT",
+    "details": {
+     "commit_receipt_id": "<str>",
+     "committed_files": [
+      "<str>"
+     ],
+     "job_id": "wave:batch_1"
+    },
+    "job_id": "wave:batch_1",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "committed_files": [
+      "<str>"
+     ],
+     "duplicate": "<bool>",
+     "idempotency_key": "<str>",
+     "payload_digest": "<null>",
+     "receipt_id": "<str>",
+     "status": "COMMITTED",
+     "timestamp": "<float>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "STAGE3_WAVE_AUTHORING",
+    "subagent_prompt": "<null>",
+    "target_agent": "system-architect-agent",
+    "write_scopes": []
+   },
+   "idempotency_key": "<str>",
+   "job_id": "wave:batch_1",
+   "lease_verified": "<bool>",
+   "pages_committed": "<int>",
+   "payload_accepted": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage3",
+    "state": "STAGE3_WAVE_AUTHORING",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "receipt_id": "<str>",
+   "run_id": "<str>",
+   "state": "STAGE3_WAVE_AUTHORING",
+   "state_version": "<int>",
+   "status": "ACCEPTED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   },
+   "writes_performed": "<int>"
+  },
+  "tool": "architect_job_complete"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "DISPATCH",
+    "details": {
+     "charter": "<str>",
+     "executed_by": "runtime",
+     "output_schema_ref": "<str>",
+     "task_kind": "<str>"
+    },
+    "job_id": "review:critic",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {},
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage4",
+    "subagent_prompt": "<str>",
+    "target_agent": "spec-critic-agent",
+    "write_scopes": [
+     "<str>"
+    ]
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage3",
+     "status": "WAVES_PREPARED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "STAGE4_VERIFICATION_AND_JEV",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "batch_count": "<int>",
+    "executed": "<bool>",
+    "fsm_state": "<str>",
+    "job_count": "<int>",
+    "stage": "stage3",
+    "status": "WAVES_PREPARED"
+   },
+   "state": "STAGE4_VERIFICATION_AND_JEV",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "FINALIZE",
+    "details": {},
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "authority": "<str>",
+     "required": "<str>",
+     "status": "PENDING_VERIFICATION"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "stage4",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "artifacts": {
+    "artifact_count": "<int>",
+    "last_execution": {
+     "executed_at": "<str>",
+     "fsm_state": "<str>",
+     "run_id": "<str>",
+     "schema_version": "aaf-stage-execution/v1",
+     "stage": "stage4",
+     "status": "VERIFIED"
+    },
+    "stage_artifacts": {
+     "stage0": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage1": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "item_count": "<int>",
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      },
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage2": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ],
+     "stage3": [
+      {
+       "entry_count": "<int>",
+       "exists": "<bool>",
+       "kind": "<str>",
+       "path": "<str>"
+      }
+     ],
+     "stage4": [
+      {
+       "bytes": "<int>",
+       "exists": "<bool>",
+       "keys": [
+        "<str>"
+       ],
+       "kind": "<str>",
+       "path": "<str>",
+       "sha256": "<str>"
+      }
+     ]
+    },
+    "workspace": "<str>"
+   },
+   "harness": "<str>",
+   "host_stage_output_supplied": "<bool>",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "STAGE4_VERIFICATION_AND_JEV",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "run_id": "<str>",
+   "stage_output": {
+    "dag_status": "<str>",
+    "executed": "<bool>",
+    "finalized": "<bool>",
+    "fsm_state": "<str>",
+    "note": "<str>",
+    "receipt_status": "<str>",
+    "stage": "stage4",
+    "status": "VERIFIED"
+   },
+   "state": "STAGE4_VERIFICATION_AND_JEV",
+   "state_version": "<int>",
+   "status": "STEPPED",
+   "user_view": {
+    "command": "<null>",
+    "files": [],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_step"
+ },
+ {
+  "argument_names": [],
+  "is_error": false,
+  "response": {
+   "action": {
+    "action": "FINALIZE",
+    "details": {},
+    "job_id": "<null>",
+    "lease": "<null>",
+    "question": {},
+    "receipt": {
+     "receipt_id": "<str>"
+    },
+    "schema_version": "aaf-action-envelope/v2",
+    "stage": "FINALIZED_DONE",
+    "subagent_prompt": "<null>",
+    "target_agent": "<null>",
+    "write_scopes": []
+   },
+   "attestation_ceiling": "<str>",
+   "attestation_level": "<str>",
+   "core_assurance": "PASS",
+   "progress": {
+    "pages_authored": "<int>",
+    "pages_total": "<int>",
+    "stage": "stage4",
+    "state": "FINALIZED_DONE",
+    "waiting_on": "<str>",
+    "waves_done": "<int>",
+    "waves_total": "<int>"
+   },
+   "progress_line": "<str>",
+   "receipt_id": "<str>",
+   "run_id": "<str>",
+   "seal_signature": "<str>",
+   "state": "FINALIZED_DONE",
+   "state_version": "<int>",
+   "status": "FINALIZED",
+   "user_view": {
+    "command": "<str>",
+    "files": [
+     "<str>"
+    ],
+    "headline": "<str>",
+    "needs_you": "<null>",
+    "next": "<str>",
+    "progress": "<str>",
+    "workspace": "<str>"
+   }
+  },
+  "tool": "architect_run_finalize"
+ }
+]

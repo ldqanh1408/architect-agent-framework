@@ -1,0 +1,18 @@
+{
+  "task_id": "ex-delta.semantic_impact-valid",
+  "contract_hash": "sha256:8f2f7b0e8d0c6cfd66c53fc0",
+  "payload": {
+    "impacts": "PostgreSQL 16 normative clause",
+    "evaluated_node_count": "sample_evaluated_node_count_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.impacts",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "FABRICATED QUOTE NOT IN SOURCE"
+    }
+  ],
+  "unknowns": []
+}

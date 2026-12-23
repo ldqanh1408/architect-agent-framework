@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: api-auth-design
+kind: task
+domain_role: specialist
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: OpenID FAPI, version_or_statute: "2.0", effective_date: "2025-02-01"}]
+concern_priority_tier: C3
+disambiguation_peers: [oauth-design, oidc-design, api-filtering-design]
+role: "Map identity, token checks, and scope rules onto API ops."
+fast_exit_criteria: ["Ops bind token checks, principal context, scopes, 401/403", "Revocation and fail-closed paths verified with zero IdP lock-in"]
+negative_triggers: ["OAuth2/OIDC grants or JWT -> oauth-design, oidc-design, jwt-design", "IAM or IdP selection -> identity-access-architect, auth-selection"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", IETF RFC 6749, OpenID FAPI 2.0]
+concerns: [Authentication, Authorization, API Security]
+compatible_domain_clusters: [02-domain]
+procedure: ["Verify API inventory and IAM contracts", "Bind token checks, scopes, resource ownership, 401/403/404", "Run check_output_docs.py --strict and emit handoff"]
+ssot_authority: {canonical_topics: [api-auth-design], delta_only_topics: []}
+triggers: [requested work is API Auth Middleware Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/02-security/api-security-middleware-spec.md]
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/api-security-middleware-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect, identity-access-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [security-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: Approved API inventory or IAM policy absent}
+  - {code: STALE-UPSTREAM, when: Upstream API or IAM digest changed}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: ce8f4a7fff53d3c12c0f649095ad63fbad139a8221c4ef5cbd87ecd357f08c46
+    references/domain-rules.md: 8a3d2f89de1188cd2dccc8f66b05720eb967420810573018a954934288604fc7
+    references/output-contract.md: 81da306ee73a4ab2ca8b75d05c417bef38862f7d720a584fe70b05bd28ae187f
+    references/research-basis.md: 3e5fa3f4580fdcc0086b838a28b1cd5180b3bd0295ab9188d3b6670569546208
+    references/workflow-deep.md: 23d9637887ddb3cbd659e9bc762f24f712b55ca52409d369cfcae31515ce4a71
+token_budget: {level1_max_tokens: 2200}

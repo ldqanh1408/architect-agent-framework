@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: value-object-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, entity-discovery]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-12-02"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: "Specify immutable value object contracts for equality, units, and validity."
+fast_exit_criteria: ["each value object defines equality, canonical form, units, invariants", semantics trace to bounded-context authority with zero invented DTOs]
+negative_triggers: ["lifecycle entities or aggregates -> entity-discovery, aggregate-design", "context maps or domain events -> context-mapping, domain-event-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 11404:2007"]
+concerns: [Domain Integrity, Traceability]
+compatible_domain_clusters: [02-domain]
+procedure: [Confirm accepted bounded-context glossary and active pack, "Specify equality, canonicalization, units, and validity rules", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [value-object-design], delta_only_topics: []}
+triggers: [design immutable value object contracts]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/02-domains/_shared-contracts/value-object-definitions.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/value-object-definitions.md, page_class: data_entity, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [ddd-architect, domain-model-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [aggregate-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Bounded-context glossary or domain rule source absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 502bf0a9d706b534d89ae3f67fb31af87f7a20ce0e023bb4c3e24d70f4c65151
+    references/domain-rules.md: 60dd435dc8095b31ac39aab877310f6ee2f47a32302be20cf33bdfa65b3993cd
+    references/output-contract.md: 59caf4b106ef46615f33485b31941fb89b3745c0b9aedc6ed146ae60e7f4a7f4
+    references/research-basis.md: d87f931c6eaa7d84888b0689cc3a1b67cb13a0c9f3396ee78cefc6d03d0ddba5
+    references/workflow-deep.md: f01de19887e044d2a439642c1a477e20a19deb0f254c2ffe1a9d0a44928cc84a
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: otel-telemetry-pipeline-governance
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [alerting-design]
+family_id: 14-observability-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: "Govern OTel OTLP collector pipelines, cardinality caps, redaction, sampling."
+fast_exit_criteria: ["OTLP chain, cardinality <= 1000, PII redaction, sampling bound", otel-telemetry-pipeline-spec.md passes strict checks]
+negative_triggers: [paging/alert rules -> alerting-design, log-residency statutes -> jurisdictional-regulatory-research]
+standards_refs: [CNCF OpenTelemetry OTLP v1.x, W3C Trace Context, "ISO/IEC 25010:2023"]
+concerns: [Observability, Privacy, FinOps]
+compatible_domain_clusters: [03-application]
+procedure: ["Confirm SLI list, PII rules, and ingest budget", "Bind OTLP chain, cardinality caps, redaction, sampling", Author OTel governance spec and verify]
+ssot_authority: {canonical_topics: [otel-telemetry-pipeline-governance], delta_only_topics: []}
+triggers: [govern OpenTelemetry OTLP collector pipeline specification]
+inputs: [{name: target_task_scope, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/01-mechanisms/otel-telemetry-pipeline-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/01-mechanisms/otel-telemetry-pipeline-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, alerting-design, security-architect, observability-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, alerting-design, observability-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: PII redaction scope or SLI signal priority missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: b3d11091629f2930de3dd5e258c70a90a468c8dcb2db75abf2636fca538093bb
+  references/domain-rules.md: be31091354c2eefdd7e8f95d455311b0bd934b07a9143bc6de32d00ab509b9c2
+  references/output-contract.md: 883ec4b64dac020d7309cb2a1c3b302e317c1cf71a22124faa6c79bd05d0d560
+  references/research-basis.md: 5a0d243dd6e5a09916ed4e1cab96fc64a2b328345cb80c50a99e956be05a6867
+  references/workflow-deep.md: c0192f4ee8e37e42938615121f7a65157995bd60c1cd3c9d00f8f14c1adfc8ce
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

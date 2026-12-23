@@ -1,0 +1,18 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: routing.concern_map
+stage: '2'
+contract_version: 1.0.0
+contract_hash: sha256:092a6c49a9235b3d0875df9c
+description: Extract architectural concerns with verbatim source anchors to drive
+  DP-05 skill routing.
+output_schema_ref: contracts/schemas/tasks/routing.concern_map.v1.json
+prompt_ref: contracts/tasks/routing.concern_map/prompt.md
+required_fields:
+- concerns
+- cluster_hints
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/routing.concern_map/examples/valid.json
+  invalid_schema: contracts/tasks/routing.concern_map/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/routing.concern_map/examples/invalid_anchoring.json

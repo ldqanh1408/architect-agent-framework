@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: database-architect
+cluster: 05-data
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/05-data/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: oltp-database
+  basis: named-archetype
+  basis_note: database-architect resolved against named archetype `oltp-database` with 0 fallback.
+slots:
+  - slot_id: database-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: DBA
+    obligation: required
+    when: always
+    title: database-architect Overview
+    authority_role: canonical
+  - slot_id: schema-normal-forms
+    path: 11-schema-normal-forms.md
+    page_class: data_entity
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('schema_normal_forms') or evidence.has('domain_fact')
+    title: Schema Normal Forms
+    authority_role: canonical
+  - slot_id: indexing-partitioning
+    path: 12-indexing-partitioning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('indexing_partitioning') or evidence.has('domain_fact')
+    title: Indexing Partitioning
+    authority_role: canonical
+  - slot_id: tx-isolation-locks
+    path: 13-tx-isolation-locks.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('tx_isolation_locks') or evidence.has('domain_fact')
+    title: Tx Isolation Locks
+    authority_role: canonical
+  - slot_id: query-plan-tuning
+    path: 20-query-plan-tuning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('query_plan_tuning') or evidence.has('domain_fact')
+    title: Query Plan Tuning
+    authority_role: canonical
+  - slot_id: connection-pooling
+    path: 21-connection-pooling.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('connection_pooling') or evidence.has('domain_fact')
+    title: Connection Pooling
+    authority_role: canonical
+  - slot_id: database-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: DBA-FIT
+    obligation: required
+    when: always
+    title: DBA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: schema-normal-forms
+    stem: schema-normal-forms
+    path: 11-schema-normal-forms.md
+    page_class: data_entity
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('schema_normal_forms') or evidence.has('domain_fact')
+    title: Schema Normal Forms
+    authority_role: canonical
+  - module_id: indexing-partitioning
+    stem: indexing-partitioning
+    path: 12-indexing-partitioning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('indexing_partitioning') or evidence.has('domain_fact')
+    title: Indexing Partitioning
+    authority_role: canonical
+  - module_id: tx-isolation-locks
+    stem: tx-isolation-locks
+    path: 13-tx-isolation-locks.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('tx_isolation_locks') or evidence.has('domain_fact')
+    title: Tx Isolation Locks
+    authority_role: canonical
+  - module_id: query-plan-tuning
+    stem: query-plan-tuning
+    path: 20-query-plan-tuning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('query_plan_tuning') or evidence.has('domain_fact')
+    title: Query Plan Tuning
+    authority_role: canonical
+  - module_id: connection-pooling
+    stem: connection-pooling
+    path: 21-connection-pooling.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('connection_pooling') or evidence.has('domain_fact')
+    title: Connection Pooling
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 05-data
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `DBA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

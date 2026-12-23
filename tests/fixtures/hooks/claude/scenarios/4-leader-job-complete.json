@@ -1,0 +1,33 @@
+{
+  "claude_code_version": "2.1.330",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "artifacts/v1/P02/P02-27 real claude -p sessions with the P02-24 recording plugin beside the shipped hooks",
+  "scenario": "4-leader-job-complete",
+  "run_state": "STAGE3_WAVE_AUTHORING",
+  "host_showed": {
+    "decision": "deny",
+    "policy_id": "POL-LEADER-NO-JOB",
+    "host_result": "\"PreToolUse:mcp__plugin_architect-agent-framework_architect-runtime__architect_job_complete hook error: the leader session cannot complete a job: a helper agent does the job and hands it in Recovery: Dispatch the job to a helper agent; it calls architect_job_complete itself. [POL-LEADER-NO-JOB a6f8785db85a41c3]\""
+  },
+  "payload": {
+    "session_id": "528d1c96-20e9-44bb-ae44-80a1bbf0ebfd",
+    "transcript_path": "<HOME>\\.claude\\projects\\<HOME-DASHED>-AppData-Local-Temp-claude-e4b77c14f8a5688d-f0cae15d-bbf9-45ca-a11e-e358e2df5458-scratchpad-cc27-ws-leader\\528d1c96-20e9-44bb-ae44-80a1bbf0ebfd.jsonl",
+    "cwd": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\cc27\\ws-leader",
+    "scratchpad_dir": "<HOME>\\AppData\\Local\\Temp\\claude\\803d89fb2d642a45\\528d1c96-20e9-44bb-ae44-80a1bbf0ebfd\\scratchpad",
+    "prompt_id": "9573e30d-47b2-4eaa-9550-6af7dad16e27",
+    "permission_mode": "acceptEdits",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "mcp__plugin_architect-agent-framework_architect-runtime__architect_job_complete",
+    "tool_input": {
+      "job_id": "wave-1-job-0"
+    },
+    "tool_use_id": "toolu_01QEg75YF9WvycfZp9dF4GVx",
+    "mcp_server": {
+      "name": "plugin:architect-agent-framework:architect-runtime",
+      "source": "plugin"
+    }
+  }
+}

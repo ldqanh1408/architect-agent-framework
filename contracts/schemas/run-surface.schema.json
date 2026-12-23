@@ -1,0 +1,2273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architect.local/schemas/run-surface.schema.json",
+  "title": "Shapes a run surface (CLI, MCP, Console) exchanges",
+  "description": "One file for every run-surface shape, to keep the contract file count down: the seven answers of the read port (domain/ports/read_port.py) and, as they are defined, the action envelope, the journal event and the command payloads. Unknown extra fields are allowed so existing data moves unchanged; the fields listed as required are the ones a surface may rely on.",
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "envelope": {
+      "type": "object",
+      "required": [
+        "status",
+        "authority",
+        "source",
+        "provenance",
+        "generated_at",
+        "source_revision",
+        "source_digest",
+        "diagnostics",
+        "data"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "AVAILABLE",
+            "PARTIAL",
+            "NOT_AVAILABLE",
+            "UNAVAILABLE"
+          ]
+        },
+        "authority": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "generated_at": {
+          "type": "string"
+        },
+        "source_revision": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "source_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "diagnostics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 20
+        },
+        "data": {
+          "type": "object"
+        }
+      }
+    },
+    "blocker": {
+      "type": "object",
+      "required": [
+        "code",
+        "artifact",
+        "next_command"
+      ],
+      "properties": {
+        "code": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "artifact": {
+          "type": "string"
+        },
+        "next_command": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "run_data": {
+      "type": "object",
+      "required": [
+        "run_id",
+        "state",
+        "stage",
+        "next_action"
+      ],
+      "properties": {
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "state": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "stage": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "blocker": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/blocker"
+            }
+          ]
+        },
+        "next_action": {
+          "type": "object",
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "command": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "plan_data": {
+      "type": "object",
+      "required": [
+        "digest",
+        "approval_state",
+        "pages",
+        "skipped"
+      ],
+      "properties": {
+        "digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "approval_state": {
+          "enum": [
+            "none",
+            "awaiting",
+            "approved",
+            "superseded"
+          ]
+        },
+        "approval_method": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "pages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "page_class": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "skipped": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "slot",
+              "reason"
+            ],
+            "properties": {
+              "slot": {
+                "type": "string"
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "work_data": {
+      "type": "object",
+      "required": [
+        "waves",
+        "jobs",
+        "leases"
+      ],
+      "properties": {
+        "waves": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "job_id",
+              "state"
+            ],
+            "properties": {
+              "job_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "state": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "leases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "lease_id",
+              "state"
+            ],
+            "properties": {
+              "lease_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "state": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "review_data": {
+      "type": "object",
+      "required": [
+        "attempts",
+        "findings",
+        "decisions"
+      ],
+      "properties": {
+        "attempts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "page",
+              "severity"
+            ],
+            "properties": {
+              "page": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "point",
+              "verdict"
+            ],
+            "properties": {
+              "point": {
+                "type": "string"
+              },
+              "rail": {
+                "type": "string"
+              },
+              "verdict": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "evidence_data": {
+      "type": "object",
+      "required": [
+        "obligations"
+      ],
+      "properties": {
+        "obligations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "state",
+              "anchors",
+              "pages"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "state": {
+                "type": "string"
+              },
+              "anchors": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "file"
+                  ],
+                  "properties": {
+                    "file": {
+                      "type": "string"
+                    },
+                    "line": {
+                      "type": [
+                        "integer",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              },
+              "pages": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "pending_data": {
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "summary",
+              "command"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "question",
+                  "plan_approval",
+                  "blocked_recovery",
+                  "rework",
+                  "attestation"
+                ]
+              },
+              "summary": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "command": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      }
+    },
+    "events_data": {
+      "type": "object",
+      "required": [
+        "cursor",
+        "events",
+        "truncated"
+      ],
+      "properties": {
+        "cursor": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "revision",
+              "at"
+            ],
+            "properties": {
+              "kind": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "at": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    },
+    "run": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/run_data"
+            }
+          }
+        }
+      ]
+    },
+    "plan": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/plan_data"
+            }
+          }
+        }
+      ]
+    },
+    "work": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/work_data"
+            }
+          }
+        }
+      ]
+    },
+    "review": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/review_data"
+            }
+          }
+        }
+      ]
+    },
+    "evidence": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/evidence_data"
+            }
+          }
+        }
+      ]
+    },
+    "pending": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/pending_data"
+            }
+          }
+        }
+      ]
+    },
+    "events": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/envelope"
+        },
+        {
+          "properties": {
+            "data": {
+              "$ref": "#/$defs/events_data"
+            }
+          }
+        }
+      ]
+    },
+    "action_envelope": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "action",
+        "stage",
+        "job_id",
+        "subagent_prompt",
+        "target_agent",
+        "write_scopes",
+        "question",
+        "receipt",
+        "details",
+        "lease"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "schema_version": {
+          "const": "aaf-action-envelope/v2"
+        },
+        "action": {
+          "enum": [
+            "DISPATCH",
+            "ASK_USER",
+            "FINALIZE",
+            "WAIT",
+            "BLOCKED"
+          ]
+        },
+        "stage": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "job_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "subagent_prompt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "target_agent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "write_scopes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "question": {
+          "type": "object"
+        },
+        "receipt": {
+          "type": "object"
+        },
+        "details": {
+          "type": "object"
+        },
+        "lease": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "DISPATCH"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "job_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "target_agent": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "subagent_prompt": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "action": {
+                "const": "ASK_USER"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "question": {
+                "type": "object",
+                "required": [
+                  "request_id",
+                  "type",
+                  "question_id",
+                  "options",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "journal_event": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "event",
+        "timestamp"
+      ],
+      "properties": {
+        "schema_version": {
+          "enum": [
+            "aaf-run-event/v1",
+            "aaf-run-event/v2"
+          ]
+        },
+        "event": {
+          "enum": [
+            "annotation",
+            "approval",
+            "attestation",
+            "control",
+            "decision",
+            "job_completed",
+            "job_dispatched",
+            "request",
+            "revision",
+            "source_change",
+            "stage_ended",
+            "stage_started",
+            "state_transition",
+            "transition",
+            "tree_approval"
+          ]
+        },
+        "run_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "timestamp": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "aaf-run-event/v2"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "run_id"
+            ],
+            "properties": {
+              "event": {
+                "enum": [
+                  "annotation",
+                  "approval",
+                  "attestation",
+                  "control",
+                  "decision",
+                  "job_completed",
+                  "job_dispatched",
+                  "request",
+                  "revision",
+                  "stage_ended",
+                  "stage_started",
+                  "transition"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "schema_version": {
+                "const": "aaf-run-event/v1"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "event": {
+                "enum": [
+                  "source_change",
+                  "state_transition",
+                  "tree_approval"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "state_transition"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "from",
+              "to",
+              "revision"
+            ],
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "to": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "source_change"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "change_id"
+            ],
+            "properties": {
+              "change_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "tree_approval"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "plan_digest"
+            ],
+            "properties": {
+              "plan_digest": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "transition"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "from",
+              "to",
+              "revision"
+            ],
+            "properties": {
+              "from": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "to": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "revision": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "reason": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "stage_started"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "stage"
+            ],
+            "properties": {
+              "stage": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "stage_ended"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "stage",
+              "outcome",
+              "duration_ms"
+            ],
+            "properties": {
+              "stage": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "outcome": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "duration_ms": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "code": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "job_dispatched"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "job_id"
+            ],
+            "properties": {
+              "job_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "lease_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "job_completed"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "job_id"
+            ],
+            "properties": {
+              "job_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "pages_committed": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "decision"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "point",
+              "rail",
+              "verdict"
+            ],
+            "properties": {
+              "point": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "rail": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "verdict": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "approval"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "method",
+              "plan_digest"
+            ],
+            "properties": {
+              "method": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "plan_digest": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "key_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "control"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "action"
+            ],
+            "properties": {
+              "action": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "actor": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "revision"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "revision_id",
+              "path"
+            ],
+            "properties": {
+              "revision_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "path": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "annotation"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "record_kind",
+              "record_id"
+            ],
+            "properties": {
+              "record_kind": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "record_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "request"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "request_id",
+              "kind"
+            ],
+            "properties": {
+              "request_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "kind": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "event": {
+                "const": "attestation"
+              }
+            },
+            "required": [
+              "event"
+            ]
+          },
+          "then": {
+            "required": [
+              "subject",
+              "subject_id",
+              "method"
+            ],
+            "properties": {
+              "subject": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "subject_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "method": {
+                "$ref": "#/$defs/nonEmptyString"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run_index": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "runs"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "aaf-run-index/v1"
+        },
+        "runs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "run_id",
+              "started_at",
+              "state"
+            ],
+            "properties": {
+              "run_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "started_at": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "ended_at": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "state": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "receipt_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "command_comment_add": {
+      "type": "object",
+      "required": [
+        "path",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "anchor": {
+          "type": "object"
+        }
+      }
+    },
+    "command_comment_resolve": {
+      "type": "object",
+      "required": [
+        "comment_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "comment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution": {
+          "type": "string"
+        }
+      }
+    },
+    "command_note_add": {
+      "type": "object",
+      "required": [
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "command_finding_acknowledge": {
+      "type": "object",
+      "required": [
+        "finding_id"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "finding_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "command_evidence_record_manual": {
+      "type": "object",
+      "required": [
+        "obligation_id",
+        "statement"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "obligation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "statement": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    },
+    "command_label_record": {
+      "type": "object",
+      "required": [
+        "label_set",
+        "item_id",
+        "label"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "label_set": {
+          "type": "string",
+          "minLength": 1
+        },
+        "item_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "command_run_pause": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "command_run_stop": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "command_run_resume": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "command_run_archive": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "reason": {
+          "type": "string"
+        }
+      }
+    },
+    "command_gate_recompute": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {}
+    },
+    "command_documents_check": {
+      "type": "object",
+      "required": [],
+      "additionalProperties": false,
+      "properties": {
+        "paths": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "maxItems": 500
+        }
+      }
+    },
+    "command_document_save": {
+      "type": "object",
+      "required": [
+        "path",
+        "content",
+        "base_revision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 1000000
+        },
+        "base_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "command_document_resolve_conflict": {
+      "type": "object",
+      "required": [
+        "path",
+        "base_revision",
+        "resolution"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "base_revision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "resolution": {
+          "enum": [
+            "mine",
+            "theirs",
+            "merged"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 1000000
+        }
+      }
+    },
+    "command_proposal_write": {
+      "type": "object",
+      "required": [
+        "path",
+        "title",
+        "content"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 1000000
+        }
+      }
+    },
+    "command_proposal_apply": {
+      "type": "object",
+      "required": [
+        "proposal_id",
+        "base_revision"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "proposal_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "base_revision": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "command_request_tighten": {
+      "type": "object",
+      "required": [
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "instruction": {
+          "type": "string"
+        }
+      }
+    },
+    "command_request_rework": {
+      "type": "object",
+      "required": [
+        "path",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "command_request_add_page": {
+      "type": "object",
+      "required": [
+        "template_id",
+        "path"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "template_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "command_result": {
+      "type": "object",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "ACCEPTED",
+            "CONFLICT",
+            "REFUSED"
+          ]
+        },
+        "code": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "object"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "REFUSED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "code"
+            ],
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "record_revision": {
+      "type": "object",
+      "required": [
+        "revision_id",
+        "path",
+        "content_digest",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "revision_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "record_comment": {
+      "type": "object",
+      "required": [
+        "comment_id",
+        "path",
+        "revision_id",
+        "body",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "comment_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "revision_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "body": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "record_note": {
+      "type": "object",
+      "required": [
+        "note_id",
+        "body",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "note_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "body": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "path": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "record_proposal": {
+      "type": "object",
+      "required": [
+        "proposal_id",
+        "path",
+        "base_revision",
+        "title",
+        "content_digest",
+        "state",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "proposal_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "base_revision": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "content_digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "applied",
+            "rejected"
+          ]
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "record_manual_evidence": {
+      "type": "object",
+      "required": [
+        "evidence_id",
+        "obligation_id",
+        "statement",
+        "attestation",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "evidence_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "obligation_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "statement": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "source": {
+          "type": "string"
+        },
+        "attestation": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "method",
+                "key_id",
+                "signature"
+              ],
+              "properties": {
+                "method": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "key_id": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "signature": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "record_label": {
+      "type": "object",
+      "required": [
+        "label_set",
+        "item_id",
+        "label",
+        "manifest_digest",
+        "attestation",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "label_set": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "item_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "label": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "manifest_digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "attestation": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "method",
+                "key_id",
+                "signature"
+              ],
+              "properties": {
+                "method": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "key_id": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "signature": {
+                  "$ref": "#/$defs/nonEmptyString"
+                },
+                "plan_digest": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "record_request": {
+      "type": "object",
+      "required": [
+        "request_id",
+        "kind",
+        "path",
+        "state",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "request_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "enum": [
+            "tighten",
+            "rework",
+            "add_page"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "state": {
+          "enum": [
+            "open",
+            "dispatched",
+            "done"
+          ]
+        },
+        "job_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        }
+      }
+    },
+    "passkey_registry": {
+      "type": "object",
+      "required": [
+        "schema_version",
+        "credentials"
+      ],
+      "properties": {
+        "schema_version": {
+          "const": "aaf-passkey-registry/v1"
+        },
+        "credentials": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "credential_id",
+              "name",
+              "public_key",
+              "rp_id",
+              "origin",
+              "enrolled_at"
+            ],
+            "properties": {
+              "credential_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "name": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "public_key": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "rp_id": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "origin": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "enrolled_at": {
+                "type": [
+                  "number",
+                  "string"
+                ]
+              },
+              "sign_count": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "command_passkey_challenge": {
+      "type": "object",
+      "required": [
+        "plan_digest"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "plan_digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "command_plan_approve": {
+      "type": "object",
+      "required": [
+        "plan_digest",
+        "assertion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "plan_digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assertion": {
+          "type": "object",
+          "required": [
+            "credential_id",
+            "client_data_json",
+            "authenticator_data",
+            "signature"
+          ],
+          "properties": {
+            "credential_id": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "client_data_json": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "authenticator_data": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "signature": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      }
+    },
+    "command_passkey_enroll": {
+      "type": "object",
+      "required": [
+        "name",
+        "credential"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "credential": {
+          "type": "object",
+          "required": [
+            "credential_id",
+            "public_key"
+          ],
+          "properties": {
+            "credential_id": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "public_key": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "attestation": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "command_attestation_record": {
+      "type": "object",
+      "required": [
+        "subject",
+        "subject_id",
+        "assertion"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "enum": [
+            "manual_evidence",
+            "label_set"
+          ]
+        },
+        "subject_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "assertion": {
+          "type": "object",
+          "required": [
+            "credential_id",
+            "client_data_json",
+            "authenticator_data",
+            "signature"
+          ],
+          "properties": {
+            "credential_id": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "client_data_json": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "authenticator_data": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "signature": {
+              "$ref": "#/$defs/nonEmptyString"
+            }
+          }
+        }
+      }
+    },
+    "job_record": {
+      "type": "object",
+      "required": [
+        "job_id",
+        "kind",
+        "stage",
+        "run_id",
+        "attempt",
+        "agent_id",
+        "owner_skill",
+        "frame_digest",
+        "inputs",
+        "source_snapshot_sha256",
+        "target_paths",
+        "write_scopes",
+        "lease",
+        "status"
+      ],
+      "additionalProperties": true,
+      "properties": {
+        "job_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "kind": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "stage": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "run_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "agent_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "owner_skill": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "frame_digest": {
+          "type": "string"
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/nonEmptyString"
+              },
+              "sha256": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "source_snapshot_sha256": {
+          "type": "string"
+        },
+        "target_paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "write_scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/nonEmptyString"
+          }
+        },
+        "lease": {
+          "type": "object",
+          "required": [
+            "token_id",
+            "issued_at",
+            "expires_at"
+          ],
+          "properties": {
+            "token_id": {
+              "$ref": "#/$defs/nonEmptyString"
+            },
+            "issued_at": {
+              "type": [
+                "number",
+                "string"
+              ]
+            },
+            "expires_at": {
+              "type": [
+                "number",
+                "string"
+              ]
+            }
+          }
+        },
+        "host_dispatch_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "ISSUED",
+            "LEASED",
+            "COMPLETED",
+            "EXPIRED",
+            "REVOKED",
+            "FAILED"
+          ]
+        },
+        "result_ref": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "idempotency_key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  },
+  "$ref": "#/$defs/envelope"
+}

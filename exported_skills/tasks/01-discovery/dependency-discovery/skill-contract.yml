@@ -1,0 +1,62 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: dependency-discovery
+kind: task
+routing_tier: leaf
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 01-discovery
+profile_pack: core
+concern_priority_tier: C4
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+disambiguation_peers: [scope-definition, context-discovery, risk-discovery]
+role: "Map bounded runtime, data, and external system dependencies."
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-ieee-42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+fast_exit_criteria:
+  - "Every mapped edge cites runtime/config evidence, direction, owner, criticality"
+  - Outputs pass schema checks with zero unverified cycle or SLA claims
+negative_triggers:
+  - "subject boundary definition -> scope-definition"
+  - "risk scoring or risk register -> risk-discovery"
+standards_refs: [ISO/IEC/IEEE 42010:2022]
+concerns: [Traceability, Dependencies]
+compatible_domain_clusters: [01-business]
+procedure:
+  - Verify active profile pack in workspace
+  - "Author declared owns[] per assigned template"
+  - Run check_output_docs.py --strict and sync ledger
+ssot_authority: {canonical_topics: [dependency-discovery], delta_only_topics: []}
+triggers: [requested work is Dependency Discovery]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/00-system-views/01-context/dependency-map.md
+required_outputs:
+  - {path: architecture/00-system-views/01-context/dependency-map.md, page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: subject boundary or authoritative dependency evidence is missing}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 6ce3a668406cc8bd0bc9bc7cfcdc47a220d7997a51f152d0e8028484c18c16d6
+    references/domain-rules.md: 643a39fa2cd1e491850ce0a4cc0acb97b3cf7d7f69f64e3c9128c13ff62c2fa3
+    references/output-contract.md: 357e60462ec8250b323033733b8ff8f88ec9567d4921cb4ba0ad6c2bf73d500d
+    references/research-basis.md: 01621176e5018e909aef8f2c70e77acf678984a78fe316f54d3afac00f3e603d
+    references/workflow-deep.md: d5f1156c1d27d0c35e31e8a58cf1b9c972015697cf8bfd0b3441fd7d90296f8d
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-DEPENDENCY-MAP
+  band: 00-system-views
+  path: 01-context/dependency-map.md
+  page_class: diagram
+  obligation: C
+  when: always
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md

@@ -1,0 +1,490 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AAF Harness Descriptor Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "display_name",
+    "provenance",
+    "host_verified",
+    "evidence_ref",
+    "plugin_root_env_vars",
+    "detect_env_vars",
+    "skill_dirs",
+    "dispatch_strategy",
+    "session_log"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "aaf-harness-descriptor/v18.1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,63}$"
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "provenance": {
+      "enum": [
+        "verified",
+        "documented",
+        "unverified"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "plugin_manifest_rel": {
+      "type": "string"
+    },
+    "config_dirs": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "workspace_doc_ignore_files": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "plugin_root_env_vars": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "project_dir_env_vars": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "plugin_data_env_vars": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "detect_env_vars": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "subagent_hook_env": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "session_id_var": {
+          "type": "string"
+        },
+        "parent_session_id_var": {
+          "type": "string"
+        },
+        "subagent_flag_var": {
+          "type": "string"
+        }
+      }
+    },
+    "skill_dirs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workspace_relative",
+        "home_relative"
+      ],
+      "properties": {
+        "workspace_relative": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "home_relative": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "commands_home_relative": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "marketplace_home_relative": {
+          "type": "string"
+        }
+      }
+    },
+    "dispatch_strategy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "tool_name",
+        "instruction_summary"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "direct",
+            "native_parallel",
+            "script_parallel"
+          ]
+        },
+        "tool_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "run_in_background": {
+          "type": "boolean"
+        },
+        "max_parallel": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        },
+        "script_template": {
+          "type": "string"
+        },
+        "instruction_summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wave_next_step_hint": {
+          "type": "string"
+        },
+        "conformance": {
+          "enum": [
+            "supported",
+            "supported_unverified",
+            "experimental"
+          ]
+        },
+        "conformance_note": {
+          "type": "string"
+        },
+        "call_shape": {
+          "enum": [
+            "per_job",
+            "one_call"
+          ]
+        },
+        "call_args": {
+          "type": "object"
+        },
+        "job_args": {
+          "type": "object"
+        }
+      }
+    },
+    "session_log": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "home_glob_patterns",
+        "compression",
+        "field_paths"
+      ],
+      "properties": {
+        "home_glob_patterns": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "compression": {
+          "enum": [
+            "none",
+            "zstd",
+            "auto"
+          ]
+        },
+        "field_paths": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "subagent_logs_glob": {
+          "type": "string",
+          "description": "Glob (under the session home) of subagent transcripts audited with the parent session."
+        }
+      }
+    },
+    "mcp_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "home_patch_rel": {
+          "type": "string"
+        },
+        "client_plugin_key": {
+          "type": "string"
+        }
+      }
+    },
+    "enforcement_tier": {
+      "enum": [
+        "hard",
+        "partial",
+        "server"
+      ],
+      "description": "How strongly the harness enforces the write guard."
+    },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "description": "What the host lets Architect do, one row per capability id. Currently declared on the dsh and claude descriptors. A row is hard only with evidence ids that name a passed conformance case on the real host.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "support", "enforcement", "native", "coverage", "failure", "limits", "host_versions", "evidence"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z_]+(\\.[a-z_]+)+$"},
+          "support": {"enum": ["native", "composed", "emulated", "observe_only", "unsupported", "unknown"]},
+          "enforcement": {"enum": ["hard", "advisory", "observe_only", "none"]},
+          "native": {"type": "string", "minLength": 1, "description": "The API or event used."},
+          "coverage": {"type": "string", "minLength": 1},
+          "failure": {"enum": ["fail_closed", "fail_open", "n/a"]},
+          "limits": {"type": "string", "minLength": 1, "description": "What it does not cover, in one sentence."},
+          "host_versions": {"type": "string", "minLength": 1},
+          "evidence": {"type": "array", "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    },
+    "subagents": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dispatch", "named_agents", "marker", "max_parallel"],
+      "description": "How helper agents are dispatched and identified. Present on every subagent-capable harness; absent on direct descriptors which run_start refuses with ERR-HARNESS-NO-SUBAGENTS.",
+      "properties": {
+        "dispatch": {
+          "enum": ["native_parallel", "script_parallel"]
+        },
+        "named_agents": {
+          "type": "boolean"
+        },
+        "marker": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {"enum": ["env", "hook_field", "plugin_agent_identity", "none"]},
+            "name": {"type": "string", "minLength": 1}
+          },
+          "allOf": [
+            {
+              "if": {"properties": {"kind": {"not": {"const": "none"}}}, "required": ["kind"]},
+              "then": {"required": ["name"]}
+            }
+          ]
+        },
+        "max_parallel": {
+          "type": ["integer", "null"],
+          "minimum": 1
+        }
+      }
+    },
+    "write_tools": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "description": "Tool names that write files or run shell commands on this host: the calls a decision before execution must see."
+    },
+    "hook_entrypoint": {
+      "enum": [
+        "runtime",
+        "subagent_bridge"
+      ],
+      "description": "Hook entrypoint kind (runtime command hook or subagent_bridge)."
+    },
+    "hook_events": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "PreToolUse",
+          "SessionStart",
+          "UserPromptSubmit",
+          "SubagentStart",
+          "SubagentStop",
+          "PreCompact",
+          "Stop"
+        ]
+      },
+      "additionalProperties": {
+        "enum": [
+          "declared",
+          "verified",
+          "none"
+        ]
+      },
+      "description": "Hook event -> evidence status."
+    },
+    "mcp_install": {
+      "enum": [
+        "home_patch",
+        "manifest",
+        "manual"
+      ],
+      "description": "How the MCP server is registered with the harness."
+    },
+    "observability": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^O[0-9]+$"
+      },
+      "description": "Observability capabilities (O1..On) the harness exposes."
+    },
+    "host_verified": {
+      "type": "boolean",
+      "description": "True only when a stored T3 run on the real host backs the label. Required for conformance supported; supported_unverified and experimental are false."
+    },
+    "evidence_ref": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Repository path of the stored T3 evidence file under artifacts/test-results/. Null until such a run exists."
+    },
+    "evidence": {
+      "type": "array",
+      "description": "Session captures that promote a declared capability to verified."
+    },
+    "model_adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formatter": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "generation": {
+          "type": "object"
+        },
+        "prompt": {
+          "type": "object"
+        }
+      },
+      "description": "Host adapter metadata (formatter, provider, and optional prompt template). The runtime sends no generation parameters to the host."
+    },
+    "truth_table_exceptions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "check",
+          "reason"
+        ],
+        "properties": {
+          "check": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      },
+      "description": "Truth-table checks waived for this harness, each with a reason."
+    },
+    "default_for_detection": {
+      "type": "boolean",
+      "description": "Use as the fallback descriptor only when no specific harness signature matches."
+    },
+    "interaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode"
+      ],
+      "description": "How the host asks the person a structured question. A descriptor without this block means the host shows no structured question and a run waits in its pending state.",
+      "properties": {
+        "mode": {
+          "enum": [
+            "ask_tool",
+            "chat_turn",
+            "none"
+          ]
+        },
+        "tool_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The host tool that shows the question, for example AskUserQuestion. Required when mode is ask_tool."
+        },
+        "max_options": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Most options the host shows in one question; a request with more is split into pages of this size by the presentation rule, option ids unchanged."
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "mode": {
+                "const": "ask_tool"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "tool_name"
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"id": {"not": {"enum": ["dsh", "claude"]}}}, "required": ["id"]},
+      "then": {"not": {"required": ["capabilities"]}}
+    },
+    {
+      "if": {
+        "properties": {
+          "dispatch_strategy": {
+            "properties": {"kind": {"enum": ["native_parallel", "script_parallel"]}},
+            "required": ["kind"]
+          }
+        },
+        "required": ["dispatch_strategy"]
+      },
+      "then": {"required": ["subagents"]}
+    },
+    {
+      "if": {
+        "properties": {
+          "dispatch_strategy": {
+            "properties": {"kind": {"const": "direct"}},
+            "required": ["kind"]
+          }
+        },
+        "required": ["dispatch_strategy"]
+      },
+      "then": {"not": {"required": ["subagents"]}}
+    }
+  ]
+}

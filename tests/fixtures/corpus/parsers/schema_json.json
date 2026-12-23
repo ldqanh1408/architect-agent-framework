@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shipment",
+  "type": "object",
+  "properties": {
+    "tracking_id": {"type": "string"},
+    "carrier_state": {"enum": ["queued", "in_transit", "delivered"]}
+  }
+}

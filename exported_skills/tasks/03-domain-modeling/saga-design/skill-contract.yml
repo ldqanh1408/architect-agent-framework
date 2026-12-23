@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: saga-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [workflow-design, aggregate-design]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Design distributed Sagas with pivot steps and compensations.
+fast_exit_criteria: [compensatable steps define idempotent rollback, saga spec and diagrams pass strict check]
+negative_triggers: [aggregate bounds -> aggregate-design, workflows -> workflow-design]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Consistency, Compensation]
+compatible_domain_clusters: [02-domain]
+procedure: [Confirm contexts and failure modes, "Map compensatable, pivot, retriable steps", Author spec/diagrams and verify]
+ssot_authority: {canonical_topics: [saga-design], delta_only_topics: []}
+triggers: [design distributed Saga]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/02-domains/_shared-contracts/saga-orchestration-spec.md, "architecture/00-system-views/06-runtime/sequences/{saga}/compensation-flow-diagram.md", "architecture/00-system-views/06-runtime/sequences/{saga}/saga-step-sequence-diagram.md"]
+required_outputs:
+- {path: architecture/02-domains/_shared-contracts/saga-orchestration-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: "architecture/00-system-views/06-runtime/sequences/{saga}/compensation-flow-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+- {path: "architecture/00-system-views/06-runtime/sequences/{saga}/saga-step-sequence-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [ddd-architect, workflow-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, workflow-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: context or owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 890357072040b8d08b471b8bbd787c0ce461e0af0b56c24ca9224c3c93d5c66d
+  references/domain-rules.md: 448e8d982c158294ad6bf96338f58d9fd54ad414e9950963424da171c8d5a89a
+  references/output-contract.md: ee1f914ee42741004e51e32857741d2743be0ac849ab383c1ed75b37dc70b9c1
+  references/research-basis.md: b7b0ade1ed9d6ee78e0d8fe092ee6064c87f3f1c1cb73c2e7882fd26fc0650b4
+  references/workflow-deep.md: 7203f4d47568d055407efb1541ac0fc4faf709816d3c69fbceb72d7126dfcef4
+token_budget: {level1_max_tokens: 2200}

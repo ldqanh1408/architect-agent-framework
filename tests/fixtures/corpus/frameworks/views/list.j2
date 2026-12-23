@@ -1,0 +1,4 @@
+{% for item in items %}
+<button hx-get="/orders/{{ item.id }}">View</button>
+<button hx-post="/orders">Create</button>
+{% endfor %}

@@ -1,0 +1,23 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-05
+slug: phase2_tier1_cluster_and_family_activation
+class: C
+stage: phase2_tier1_cluster_and_family_activation
+stage_code: stage2
+module: architect_framework/phase1_tree_solver/skill_and_granularity_router.py
+task_kind: routing.concern_map
+owner: phase1_tree_solver
+description: Tier-1 activation of architectural domain clusters and task skill families.
+contract_hash: sha256:97e421ccff16f7f2a21f7924
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-05/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: activate_plane
+  description: Activate architectural cluster/plane based on positive source evidence
+- key: omit_plane
+  description: Omit architectural cluster/plane as not applicable to this project
+- key: abstain
+  description: Insufficient evidence to activate or omit plane

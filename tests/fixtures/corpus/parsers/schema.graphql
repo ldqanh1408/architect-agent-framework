@@ -1,0 +1,24 @@
+schema {
+  query: Root
+}
+
+"""
+Query root description containing a { brace.
+"""
+type Root {
+  order(id: ID!): Order
+}
+
+extend type Mutation {
+  pay(id: ID!): Order
+}
+
+type Order {
+  id: ID!
+  total: Int
+}
+
+enum Status {
+  NEW
+  PAID
+}

@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: ephemeral-devcontainer-env-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [idp-golden-path-scaffolder, docker-design, ci-build-artifact-pipeline-design]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Specify digest-pinned DevContainers, prebuilds, and ephemeral PR previews.
+fast_exit_criteria: ["sha256 base, authority-provided boot SLO, synthetic seeds, bounded TTL", "devcontainer-preview-env-guide.md passes strict check"]
+negative_triggers: ["IDP templates -> idp-golden-path-scaffolder", "prod Dockerfiles -> docker-design"]
+standards_refs: [Development Containers Spec, OCI Image Spec v1.1, NIST SP 800-218]
+concerns: [Workspace Reproducibility, Preview Isolation]
+compatible_domain_clusters: [03-application, 06-infrastructure, 09-delivery]
+procedure: [Verify active pack and seed/FinOps authority, "Specify sha256 DevContainer, prebuild, synthetic preview TTL", Author devcontainer-preview-env-guide.md and verify]
+ssot_authority: {canonical_topics: [ephemeral-devcontainer-env-design], delta_only_topics: []}
+triggers: [author devcontainer and PR preview guide]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/_onboarding/how-to/devcontainer-preview-env-guide.md
+required_outputs:
+  - {path: architecture/_onboarding/how-to/devcontainer-preview-env-guide.md, page_class: mechanism, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [platform-engineering-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, idp-golden-path-scaffolder], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: seed-data policy or FinOps TTL owner absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 02714490a8dcbe0c45c2937c5572b2ad8d2fc414f63d3e014106078ddb816a1f
+    references/domain-rules.md: c8d3f9b1e02c65facb1c5ef0783a975b5501a40858acb07e797dc19f7604eb27
+    references/output-contract.md: 41a32a7a086408182297299e4e52f6de65cda3bfb49ce834e4399d01ed2c79ff
+    references/research-basis.md: fec6ba9d9b4812af157b9827f3432503478a4f7811f3e7037ba2709b9e42359c
+    references/workflow-deep.md: 5ea77f920b50bee2c8f458c8e1b4240103457b5ff449155d244a38f45cb2cfef
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

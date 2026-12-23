@@ -1,0 +1,110 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: workspace-bootstrap-manifest
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [developer-onboarding-authoring, traceability-ledger-synthesis]
+family_id: 00-workspace-spine
+profile_pack: core
+role: Initializes workspace bootstrap checklist, pack matrix, and seam-ledger.
+fast_exit_criteria: [0 overlapping seam owners, pack matrix matches workspace]
+negative_triggers: [tutorials -> developer-onboarding-authoring, law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC/IEEE 42020:2019"]
+concerns: [Governance]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack, Author 4 bootstrap files, Run strict check]
+ssot_authority:
+  canonical_topics: [workspace-bootstrap-manifest]
+  delta_only_topics: []
+triggers: [author workspace bootstrap manifest]
+inputs:
+  - name: scope
+    type: md
+    required: true
+    source: workspace
+owns:
+  - architecture/_onboarding/CHECKLIST.md
+  - architecture/_onboarding/workspace-bootstrap-manifest.md
+  - architecture/_onboarding/profile-packs-activation.md
+  - architecture/seam-ledger.yml
+required_outputs:
+  - path: architecture/_onboarding/CHECKLIST.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+  - path: architecture/_onboarding/workspace-bootstrap-manifest.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+  - path: architecture/_onboarding/profile-packs-activation.md
+    page_class: artifact
+    diataxis_quadrant: reference
+  - path: architecture/seam-ledger.yml
+    page_class: artifact
+    diataxis_quadrant: reference
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+pinned_upstream_versions: []
+typed_handoffs:
+  consumes:
+    - type: context
+      from: [enterprise-architect]
+      stale_policy: warn
+  produces:
+    - type: deliverable
+      to: [review-architect]
+      schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+  - code: MISSING-AUTHORITY
+    when: Workspace charter missing
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: 0740e2767cb2d9baf7e8121ed1769a1cf84dd895acfd6c709b987c9b489f2467
+    references/domain-rules.md: 58d274fd4ef6e0e934e452596a77274395bd79176a9e1e9c2a4fd3176889a28c
+    references/output-contract.md: 66f2229c8c60d2b8dda5ebf1768e76d891aae46b88c82a4b86d2eec956c366ae
+    references/workflow-deep.md: 17bc00d7990e5658f1c7222598679c72de4dfb229a36bae33d3c97a585f11ea7
+    references/research-basis.md: 2597d4fe3356898618c5510f56362dc05898dd6526a968b72bd251426b43d0c4
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+document_tree_slots:
+- id: SYS-INDEX
+  band: root
+  path: index.md
+  page_class: overview
+  obligation: D
+  when: always
+  from_level: seed
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+- id: SRC-MANIFEST
+  band: 00-plan
+  path: source-manifest.md
+  page_class: governance_record
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-governance-record.md
+- id: CONCERN-INV
+  band: 00-plan
+  path: concern-inventory.md
+  page_class: governance_record
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-governance-record.md
+- id: TARGET-PLAN
+  band: 00-plan
+  path: document-tree-plan.md
+  page_class: planning
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"

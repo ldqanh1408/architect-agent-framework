@@ -1,0 +1,392 @@
+{
+  "NotKafka.java": {
+    "index": {
+      "language": "java",
+      "imports": [
+        "com.example.custom.KafkaListener",
+        "com.example.custom.RabbitListener"
+      ]
+    },
+    "negative_for": [
+      "spring_kafka.listener",
+      "spring_kafka.template",
+      "spring_amqp.listener",
+      "spring_amqp.template",
+      "spring_amqp.template.exchange"
+    ],
+    "items": []
+  },
+  "NotMessaging.kt": {
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "com.example.custom.KafkaListener"
+      ]
+    },
+    "negative_for": [
+      "spring_kafka.listener.kotlin",
+      "spring_kafka.template.kotlin",
+      "spring_amqp.listener.kotlin",
+      "spring_amqp.template.kotlin",
+      "spring_amqp.template.exchange.kotlin"
+    ],
+    "items": []
+  },
+  "OrderKafka.kt": {
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "org.springframework.kafka.annotation.KafkaHandler",
+        "org.springframework.kafka.annotation.KafkaListener",
+        "org.springframework.kafka.core.KafkaTemplate"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "event",
+        "name": "orders.kt",
+        "line_start": 6,
+        "line_end": 9,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "orders.kt.done",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "billing\\\\..*",
+        "line_start": 11,
+        "line_end": 13,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "shipping.events",
+        "line_start": 18,
+        "line_end": 20,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "OrderListener.java": {
+    "index": {
+      "language": "java",
+      "imports": [
+        "org.springframework.kafka.annotation.KafkaHandler",
+        "org.springframework.kafka.annotation.KafkaListener",
+        "org.springframework.kafka.core.KafkaTemplate"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "event",
+        "name": "orders",
+        "line_start": 12,
+        "line_end": 16,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "refunds",
+        "line_start": 12,
+        "line_end": 16,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "orders.processed",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "Topics.AUDIT",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "event",
+        "name": "payments\\\\..*",
+        "line_start": 18,
+        "line_end": 20,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "Topics.DYNAMIC",
+        "line_start": 22,
+        "line_end": 24,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "event",
+        "name": "inventory.events",
+        "line_start": 29,
+        "line_end": 31,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "Rabbit.kt": {
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "org.springframework.amqp.rabbit.annotation.Exchange",
+        "org.springframework.amqp.rabbit.annotation.Queue",
+        "org.springframework.amqp.rabbit.annotation.QueueBinding",
+        "org.springframework.amqp.rabbit.annotation.RabbitListener",
+        "org.springframework.amqp.rabbit.core.RabbitTemplate"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "event",
+        "name": "orders.kt.q",
+        "line_start": 8,
+        "line_end": 12,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "orders.kt.rk",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "orders.ex orders.kt.created",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "[QueueBinding(value = Queue(\"bound.kt.q\"), exchange = Exchange(\"bound.ex\"))]",
+        "line_start": 14,
+        "line_end": 16,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ]
+  },
+  "RabbitPublisher.java": {
+    "index": {
+      "language": "java",
+      "imports": [
+        "org.springframework.amqp.core.AmqpTemplate",
+        "org.springframework.amqp.rabbit.annotation.Exchange",
+        "org.springframework.amqp.rabbit.annotation.Queue",
+        "org.springframework.amqp.rabbit.annotation.QueueBinding",
+        "org.springframework.amqp.rabbit.annotation.RabbitListener",
+        "org.springframework.amqp.rabbit.core.RabbitTemplate"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "event",
+        "name": "orders.q",
+        "line_start": 17,
+        "line_end": 21,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "orders.rk",
+        "line_start": 19,
+        "line_end": 19,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "orders.ex orders.created",
+        "line_start": 20,
+        "line_end": 20,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "@QueueBinding(value = @Queue(\"bound.q\"), exchange = @Exchange(\"bound.ex\"))",
+        "line_start": 23,
+        "line_end": 25,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ]
+  },
+  "math.controller.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "@nestjs/common",
+        "@nestjs/microservices"
+      ]
+    },
+    "negative_for": [],
+    "items": [
+      {
+        "kind": "event",
+        "name": "math.sum",
+        "line_start": 11,
+        "line_end": 15,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "math.summed",
+        "line_start": 12,
+        "line_end": 12,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "audit.log",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "order.created",
+        "line_start": 18,
+        "line_end": 20,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "name": "DYNAMIC_CMD",
+        "line_start": 19,
+        "line_end": 19,
+        "tokens": [
+          "published_event"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "event",
+        "name": "{ cmd: 'multiply' }",
+        "line_start": 23,
+        "line_end": 25,
+        "tokens": [
+          "consumed_event"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ]
+  },
+  "not_microservices.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "events"
+      ]
+    },
+    "negative_for": [
+      "nestjs.pattern",
+      "nestjs.client_proxy"
+    ],
+    "items": []
+  }
+}

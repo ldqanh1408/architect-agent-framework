@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: formal-invariant-tla-alloy
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, saga-design]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Specify TLA+2 and Alloy 6 formal invariants with safety, liveness, and bounded scopes.
+fast_exit_criteria: ["invariants bind TypeOK, fairness, bounded scope", "TLA spec passes check_output_docs --strict"]
+negative_triggers: ["DMN tables -> dmn-business-rules-design", "aggregates -> aggregate-design", "laws -> jurisdictional-regulatory-research"]
+standards_refs: [TLA+2, Alloy 6, ISO/IEC/IEEE 29148:2018]
+concerns: [Correctness]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Confirm protocol owners and fault model, "Formalize TypeOK, Next, fairness, scope", Render spec and verify]
+ssot_authority: {canonical_topics: [formal-invariant-tla-alloy], delta_only_topics: []}
+triggers: [author TLA+2 or Alloy 6 formal invariant spec]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/00-system-views/06-runtime/formal-invariants-tla-spec.md
+required_outputs:
+  - {path: architecture/00-system-views/06-runtime/formal-invariants-tla-spec.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [domain-model-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: protocol owner or fault model missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: bff6cbc9e575ea6d131aeeacfec2153e56f60600a15710bc1cd0bee5fabef998
+    references/domain-rules.md: ac84ac54bfd92f79e848b6d8b43fbbf4c93bdbe65411cea7b7a9a1e90e12cc58
+    references/output-contract.md: 49f55b81d44149882e39e9458d78a4f9a813f89b8e24c6f04a0d61401fd49cb5
+    references/research-basis.md: 9d9ddaef6d2a7e871ea5575604507377eb5aadf9b842b2e0da5a7e0feb624fbd
+    references/workflow-deep.md: 3b6bd272ba4ef63a248718abef9c8ac65204c09fcd3aebc7e56341b3273c9ef2
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

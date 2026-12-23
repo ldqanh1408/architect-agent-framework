@@ -1,0 +1,155 @@
+schema_version: "2026.11"
+skill: sdd-brownfield-architect
+cluster: 09-delivery
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/09-delivery/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: sdd-brownfield-evolution
+  basis: named-archetype
+  basis_note: sdd-brownfield-architect bound deterministically to `sdd-brownfield-evolution`.
+slots:
+  - slot_id: sdd-brownfield-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SDB
+    obligation: required
+    when: always
+    title: sdd-brownfield-architect Overview
+    authority_role: canonical
+  - slot_id: as-is-archaeology
+    path: 11-as-is-archaeology.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-codebase-archaeology.md
+    id_prefix: DEP
+    obligation: conditional
+    when: always
+    title: As Is Archaeology
+    authority_role: canonical
+  - slot_id: sdd-slice-contracts
+    path: 12-sdd-slice-contracts.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-sdd-slice.md
+    id_prefix: REQ
+    obligation: conditional
+    when: always
+    title: Sdd Slice Contracts
+    authority_role: canonical
+  - slot_id: conformance-rules
+    path: 13-conformance-rules.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: FIT
+    obligation: conditional
+    when: always
+    title: Conformance Rules
+    authority_role: canonical
+  - slot_id: drift-reconciliation
+    path: 20-drift-reconciliation.md
+    page_class: audit_report
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: always
+    title: Drift Reconciliation
+    authority_role: canonical
+  - slot_id: decommission-exit
+    path: 21-decommission-exit.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decommission.md
+    id_prefix: MIG
+    obligation: conditional
+    when: always
+    title: Decommission Exit
+    authority_role: canonical
+  - slot_id: sdd-brownfield-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SDB-FIT
+    obligation: required
+    when: always
+    title: SDB-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: as-is-archaeology
+    stem: 11-as-is-archaeology
+    path: 11-as-is-archaeology.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-codebase-archaeology.md
+    id_prefix: DEP
+    obligation: conditional
+    when: always
+    title: As Is Archaeology
+    authority_role: canonical
+    guide_ref: references/guide-as-is-archaeology.md
+  - module_id: sdd-slice-contracts
+    stem: 12-sdd-slice-contracts
+    path: 12-sdd-slice-contracts.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-sdd-slice.md
+    id_prefix: REQ
+    obligation: conditional
+    when: always
+    title: SDD Slice Contracts
+    authority_role: canonical
+    guide_ref: references/guide-sdd-slice-contracts.md
+  - module_id: conformance-rules
+    stem: 13-conformance-rules
+    path: 13-conformance-rules.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: FIT
+    obligation: conditional
+    when: always
+    title: Conformance Rules
+    authority_role: canonical
+    guide_ref: references/guide-conformance-rules.md
+  - module_id: drift-reconciliation
+    stem: 20-drift-reconciliation
+    path: 20-drift-reconciliation.md
+    page_class: audit_report
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: always
+    title: Drift Reconciliation
+    authority_role: canonical
+    guide_ref: references/guide-drift-reconciliation.md
+  - module_id: decommission-exit
+    stem: 21-decommission-exit
+    path: 21-decommission-exit.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decommission.md
+    id_prefix: MIG
+    obligation: conditional
+    when: always
+    title: Decommission Exit
+    authority_role: canonical
+    guide_ref: references/guide-decommission-exit.md
+forbidden_slots:
+  - domains outside assigned owns_root
+  - hardcoded regional statutory law
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SDB-FIT`
+    severity: error

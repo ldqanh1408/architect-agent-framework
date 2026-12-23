@@ -1,0 +1,41 @@
+{
+  "main.tf": {
+    "index": {
+      "language": "hcl"
+    },
+    "items": [
+      {
+        "kind": "resource",
+        "name": "aws_db_instance.main",
+        "line_start": 1,
+        "line_end": 1,
+        "tokens": [
+          "managed_resource"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "data",
+        "name": "aws_ami.base",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "external_dependency"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "packer.pkr.hcl": {
+    "index": {
+      "language": "hcl"
+    },
+    "negative_for": [
+      "terraform.resource",
+      "terraform.data"
+    ],
+    "items": []
+  }
+}

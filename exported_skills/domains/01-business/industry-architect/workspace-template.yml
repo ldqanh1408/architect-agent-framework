@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: industry-architect
+cluster: 01-business
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/01-business/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: industry-sector-models
+  basis: named-archetype
+  basis_note: industry-architect resolved against named archetype `industry-sector-models` with 0 fallback.
+slots:
+  - slot_id: industry-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: IND
+    obligation: required
+    when: always
+    title: industry-architect Overview
+    authority_role: canonical
+  - slot_id: sector-taxonomy
+    path: 11-sector-taxonomy.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('sector_taxonomy') or evidence.has('domain_fact')
+    title: Sector Taxonomy
+    authority_role: canonical
+  - slot_id: domain-overlay
+    path: 12-domain-overlay.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('domain_overlay') or evidence.has('domain_fact')
+    title: Domain Overlay
+    authority_role: canonical
+  - slot_id: sector-reg-map
+    path: 13-sector-reg-map.md
+    page_class: grc_compliance_dossier
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-jurisdiction-overlay.md
+    id_prefix: REG
+    obligation: conditional
+    when: evidence.has('sector_reg_map') or evidence.has('domain_fact')
+    title: Sector Reg Map
+    authority_role: canonical
+  - slot_id: sector-fit-gate
+    path: 20-sector-fit-gate.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('sector_fit_gate') or evidence.has('domain_fact')
+    title: Sector Fit Gate
+    authority_role: canonical
+  - slot_id: industry-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: IND-FIT
+    obligation: required
+    when: always
+    title: IND-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: sector-taxonomy
+    stem: sector-taxonomy
+    path: 11-sector-taxonomy.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('sector_taxonomy') or evidence.has('domain_fact')
+    title: Sector Taxonomy
+    authority_role: canonical
+  - module_id: domain-overlay
+    stem: domain-overlay
+    path: 12-domain-overlay.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('domain_overlay') or evidence.has('domain_fact')
+    title: Domain Overlay
+    authority_role: canonical
+  - module_id: sector-reg-map
+    stem: sector-reg-map
+    path: 13-sector-reg-map.md
+    page_class: grc_compliance_dossier
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-jurisdiction-overlay.md
+    id_prefix: REG
+    obligation: conditional
+    when: evidence.has('sector_reg_map') or evidence.has('domain_fact')
+    title: Sector Reg Map
+    authority_role: canonical
+  - module_id: sector-fit-gate
+    stem: sector-fit-gate
+    path: 20-sector-fit-gate.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('sector_fit_gate') or evidence.has('domain_fact')
+    title: Sector Fit Gate
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 01-business
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `IND-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

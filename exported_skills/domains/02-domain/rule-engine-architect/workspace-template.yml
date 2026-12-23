@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: rule-engine-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: decision-rule-engine
+  basis: named-archetype
+  basis_note: rule-engine-architect resolved against named archetype `decision-rule-engine` with 0 fallback.
+slots:
+  - slot_id: rule-engine-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: REA
+    obligation: required
+    when: always
+    title: rule-engine-architect Overview
+    authority_role: canonical
+  - slot_id: dmn-decision-tbl
+    path: 11-dmn-decision-tbl.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('dmn_decision_tbl') or evidence.has('domain_fact')
+    title: DMN Decision Tbl
+    authority_role: canonical
+  - slot_id: rule-precedence
+    path: 12-rule-precedence.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('rule_precedence') or evidence.has('domain_fact')
+    title: Rule Precedence
+    authority_role: canonical
+  - slot_id: explain-trace
+    path: 13-explain-trace.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('explain_trace') or evidence.has('domain_fact')
+    title: Explain Trace
+    authority_role: canonical
+  - slot_id: rule-release-sim
+    path: 20-rule-release-sim.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('rule_release_sim') or evidence.has('domain_fact')
+    title: Rule Release Sim
+    authority_role: canonical
+  - slot_id: rule-engine-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: REA-FIT
+    obligation: required
+    when: always
+    title: REA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: dmn-decision-tbl
+    stem: dmn-decision-tbl
+    path: 11-dmn-decision-tbl.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('dmn_decision_tbl') or evidence.has('domain_fact')
+    title: DMN Decision Tbl
+    authority_role: canonical
+  - module_id: rule-precedence
+    stem: rule-precedence
+    path: 12-rule-precedence.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('rule_precedence') or evidence.has('domain_fact')
+    title: Rule Precedence
+    authority_role: canonical
+  - module_id: explain-trace
+    stem: explain-trace
+    path: 13-explain-trace.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('explain_trace') or evidence.has('domain_fact')
+    title: Explain Trace
+    authority_role: canonical
+  - module_id: rule-release-sim
+    stem: rule-release-sim
+    path: 20-rule-release-sim.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('rule_release_sim') or evidence.has('domain_fact')
+    title: Rule Release Sim
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `REA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

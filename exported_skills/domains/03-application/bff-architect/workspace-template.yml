@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: bff-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: bff-composition
+  basis: named-archetype
+  basis_note: bff-architect resolved against named archetype `bff-composition` with 0 fallback.
+slots:
+  - slot_id: bff-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: BFF
+    obligation: required
+    when: always
+    title: bff-architect Overview
+    authority_role: canonical
+  - slot_id: client-schemas
+    path: 11-client-schemas.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('client_schemas') or evidence.has('domain_fact')
+    title: Client Schemas
+    authority_role: canonical
+  - slot_id: fanout-compose
+    path: 12-fanout-compose.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('fanout_compose') or evidence.has('domain_fact')
+    title: Fanout Compose
+    authority_role: canonical
+  - slot_id: session-cookie
+    path: 13-session-cookie.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('session_cookie') or evidence.has('domain_fact')
+    title: Session Cookie
+    authority_role: canonical
+  - slot_id: bff-cache-ttl
+    path: 20-bff-cache-ttl.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: CACHE
+    obligation: conditional
+    when: evidence.has('bff_cache_ttl') or evidence.has('domain_fact')
+    title: BFF Cache TTL
+    authority_role: canonical
+  - slot_id: bff-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: BFF-FIT
+    obligation: required
+    when: always
+    title: BFF-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: client-schemas
+    stem: client-schemas
+    path: 11-client-schemas.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('client_schemas') or evidence.has('domain_fact')
+    title: Client Schemas
+    authority_role: canonical
+  - module_id: fanout-compose
+    stem: fanout-compose
+    path: 12-fanout-compose.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('fanout_compose') or evidence.has('domain_fact')
+    title: Fanout Compose
+    authority_role: canonical
+  - module_id: session-cookie
+    stem: session-cookie
+    path: 13-session-cookie.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('session_cookie') or evidence.has('domain_fact')
+    title: Session Cookie
+    authority_role: canonical
+  - module_id: bff-cache-ttl
+    stem: bff-cache-ttl
+    path: 20-bff-cache-ttl.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: CACHE
+    obligation: conditional
+    when: evidence.has('bff_cache_ttl') or evidence.has('domain_fact')
+    title: BFF Cache TTL
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `BFF-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

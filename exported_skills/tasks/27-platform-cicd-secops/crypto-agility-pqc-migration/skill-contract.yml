@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: crypto-agility-pqc-migration
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [key-management-architect, secret-management-architect, zero-trust-architect]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Author CycloneDX 1.7 CBOM inventories and NIST FIPS 203-205 PQC plans.
+fast_exit_criteria: ["CBOM binds cbom.schema.json with HNDL tiers and hybrid PQC plans", "cbom-pqc-crypto-agility.md passes check_output_docs --strict"]
+negative_triggers: ["KMS/HSM custody -> key-management-architect", "Secret vaults -> secret-management-architect", "Statutes -> jurisdictional-regulatory-research"]
+standards_refs: [NIST FIPS 203, NIST FIPS 204, NIST FIPS 205, CycloneDX 1.7, ISO/IEC 19790:2012]
+concerns: [Cryptographic Agility]
+compatible_domain_clusters: [03-application, 06-infrastructure, 07-security]
+procedure: [Verify core pack and crypto inventory, Grade HNDL tiers and bind hybrid FIPS 203-205 plans, Render cbom-pqc-crypto-agility.md and verify]
+ssot_authority: {canonical_topics: [crypto-agility-pqc-migration], delta_only_topics: []}
+triggers: [author CycloneDX 1.7 CBOM and PQC migration plan]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/02-security/cbom-pqc-crypto-agility.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/cbom-pqc-crypto-agility.md, page_class: artifact, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [key-management-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: crypto inventory or KMS authority absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: f7b6eaa0253375205add87501e927476f1d53704b79f9f0c7eae91334fe5ff1e
+    references/domain-rules.md: 98e4261d483b395103633b4444644fbf0159997a167d95d37d5dbba03617be00
+    references/output-contract.md: c6ba1edc245b1482f7a6c6a6b84ba0c157f54f009f5726386eba960c5b8adf5d
+    references/research-basis.md: 211811e62f30e8aaf82803c7057f1f0975e120e04933fc6af45778dcf1b268b3
+    references/workflow-deep.md: 9d9646a213e334e64b647ef15954fbc091da0f001945ea6a08a971508a540a8b
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

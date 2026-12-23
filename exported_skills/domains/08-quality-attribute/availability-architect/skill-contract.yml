@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: availability-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [reliability-architect,disaster-recovery-architect]
+cluster_id: 08-quality-attribute
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010,version_or_statute: "2023",effective_date: "2023-11-01"}]
+role: "Architects redundancy, failover, and AVL-FIT seams."
+fitness_prefix: AVL-FIT
+archetype: high-availability
+concern_priority_tier: C3
+fast_exit_criteria: ["SPOFs removed across compute,state,DNS","quorum,fencing,and drills bind AVL-FIT"]
+negative_triggers: [site-loss RTO/RPO -> disaster-recovery-architect,error budgets -> reliability-architect]
+standards_refs: ["ISO/IEC 25010:2023"]
+concerns: [fault-isolation,failover-topology]
+compatible_task_families: [11-performance-design]
+ssot_authority: {canonical_topics: [AVL-FIT-seams],delta_only_topics: []}
+triggers: [architect multi-region failover]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/08-quality-attribute/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-rto-rpo.md,page_class: reliability_slo_policy,diataxis_quadrant: how-to}
+- {path: 12-failover.md,page_class: runtime_scenario,diataxis_quadrant: how-to}
+- {path: 13-quorum.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 20-ha-drill.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: availability-spec,to: [sre-architect,review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Availability target or budget absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 8939cd13284ca5b4d83f7b1c17de7b577ced04b61f8644c26ccfe788d44183f6
+  references/domain-rules.md: 948eaa87ae50cdfc78c3d687c78b1bded49268e04b8b8f68766aa894ea917f5e
+  references/output-contract.md: 923ab2be24b3e31f1656273f3700d8ace58dc1f1c5110bbe79b7fcd5f9e73df0
+  references/research-basis.md: 9adbdb3c60121be2c5ac36877fe5a230452f5817616d2929b5a1ff41a3fb593e
+  references/workflow-deep.md: cf6f93987127d33d8a484278bee5bff6ba57560f14df2f2b42eaa0f31d2e27c3
+jurisdiction_overlay_binding: {required_when_regulated: true}

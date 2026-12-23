@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: migration-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [modernization-architect, deployment-architect]
+cluster_id: 09-delivery
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: iso-15288, version_or_statute: "2023", effective_date: "2023-05-01"}]
+role: "MIG-FIT coexistence, cutover, retirement seams."
+fitness_prefix: MIG-FIT
+archetype: migration-testing-ops
+concern_priority_tier: C3
+fast_exit_criteria: ["coexistence, reconciliation, rollback verified", retirement binds callers to owners]
+negative_triggers: [modernization roadmap -> modernization-architect, canary rollout -> deployment-architect]
+standards_refs: ["ISO/IEC/IEEE 15288:2023"]
+concerns: [Coexistence, Cutover Safety]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [MIG-FIT-seams], delta_only_topics: []}
+triggers: [design MIG-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/09-delivery/{submodule}/{module}/", "architecture/02-domains/09-delivery/{submodule}/migration-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-strangler-cutover.md, page_class: planning, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [modernization-architect, transition-migration-planning, stateful-upgrade-lifecycle-ops, data-migration-design], stale_policy: warn}
+ produces:
+  - {type: migration_seam, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [transition-migration-planning, stateful-upgrade-lifecycle-ops, data-migration-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Context missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 880f28f1a58e7719d3e9a344a7fdade96d16c3e7f3cf2ca9e6217ae0e42e9ad9
+  references/domain-rules.md: aa2ff85c8f2e0f8545ca18eec18e036ec824e5401c06b030e4bc67772d5e5804
+  references/output-contract.md: 607849b51523ab0c67c1277bae5c2c277066f87346d9ce6623eada59d4b814b8
+  references/research-basis.md: a81956df1d8b2a68aef05ea10c2d59a7789abc2e0dd0669cca00e59fd3921e04
+  references/workflow-deep.md: f7382299af46218ec278ac67f9d22fdbda267f53837894995c01694c535cbfae
+jurisdiction_overlay_binding: {required_when_regulated: true}

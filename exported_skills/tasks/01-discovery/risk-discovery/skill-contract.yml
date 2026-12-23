@@ -1,0 +1,55 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: risk-discovery
+kind: task
+discovery_role: specialist_leaf
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO 31000", version_or_statute: "2018", effective_date: "2018-02-01"}]
+concern_priority_tier: C4
+disambiguation_peers: [assumption-discovery, risk-analysis, threat-modeling-task]
+role: "Identify architectural risks affecting stated objectives."
+fast_exit_criteria: ["Risks state cause, event, consequence, objective, evidence, and owner", "Issues and assumptions excluded from architectural-risk-log.md"]
+negative_triggers: ["Baseline assumptions -> assumption-discovery", "Threats or risk scoring -> threat-modeling-task, risk-analysis"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO 31000:2018"]
+concerns: [Traceability, Uncertainty]
+compatible_domain_clusters: [01-business]
+procedure: ["Verify supplied objectives and active profile pack", "Author cause-event-consequence risks and owners in owns[]", "Run check_output_docs.py --strict and emit handoff"]
+ssot_authority: {canonical_topics: [risk-discovery], delta_only_topics: []}
+triggers: ["requested work is Risk Discovery"]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/06-risks/architectural-risk-log.md
+  - architecture/01-global-strategy/06-risks/risk-mitigation-plan.md
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/architectural-risk-log.md, page_class: requirement, diataxis_quadrant: reference}
+  - {path: architecture/01-global-strategy/06-risks/risk-mitigation-plan.md, page_class: planning, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Objectives or risk owner missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 624d71a6b798c08d48a653911820bed5ec4dddb2465c345e8098ea05e87d56bd
+    references/domain-rules.md: f580d34ffcb38f1360295b4ec3858fef9f6e2152931f3b3e7fa6a6457edb2c71
+    references/output-contract.md: fa37201dfa0c37a135c3c8036107b8ec62337c74f40c258baa762061b7151c2e
+    references/research-basis.md: 42f848aabbacc59f38de63240dffafcc66ecb19aace948f7af31caea7e4d81f3
+    references/workflow-deep.md: 08c4d4f88d67ce3c8672ed0b0e08a02a3ded07db7e42503508accbb8efa65180
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-RISKS
+  band: 01-global-strategy
+  path: 04-risks/risk-and-debt-register.md
+  page_class: requirement
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-requirement.md
+  aliases:
+  - architecture/01-global-strategy/04-risks/risk-register.md

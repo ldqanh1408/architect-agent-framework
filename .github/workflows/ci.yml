@@ -1,0 +1,143 @@
+# Support matrix: Windows 11 + Python 3.12 (local & CI) and Linux + Python 3.12/3.13 (CI).
+name: Architect Agent Framework CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aaf-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CODEGRAPH_VERSION: "1.6.5"
+  PYTHONIOENCODING: "utf-8"
+  PYTHONDONTWRITEBYTECODE: "1"
+  PYTHONUTF8: "1"
+  SOURCE_DATE_EPOCH: "1764504000"
+  JEV_API_KEY: ""
+  AAF_DECISION_RAIL: ""
+  AAF_DECISION_API_KEY: ""
+  SDD_JUDGE_API_KEY: ""
+  JEV_KEY: ""
+
+jobs:
+  lint-and-gates:
+    name: Ruff, mypy, generators, contracts, and reproducible build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install CodeGraph CLI
+        run: |
+          npm install -g @colbymchenry/codegraph@${{ env.CODEGRAPH_VERSION }}
+          codegraph --version
+      - name: Install project and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock.txt
+          python -m pip install -e ".[dev]"
+          python -m pip check
+      - name: Compile, lint (ruff), and typecheck (mypy)
+        run: |
+          python -m compileall -q architect_framework scripts
+          python -m ruff check architect_framework tests scripts
+          python -m mypy
+      - name: Generators, invariants, and contract preflight (--check)
+        run: |
+          python scripts/generate_hook_manifests.py --check
+          python scripts/generate_plugin_agents.py --check
+          python scripts/sync_host_copies.py --check
+          python scripts/check_version_consistency.py
+          python scripts/sync_version.py --check
+          python scripts/sync_prerequisites.py --check
+          python scripts/check_import_contracts.py
+          python scripts/check_mutation_marker_leak.py
+          python scripts/check_zero_heuristic.py
+          python scripts/render_language_support.py --check
+          python scripts/build_notice.py --check
+          python scripts/check_contract_ledger.py
+      - name: Reproducible wheel and plugin bundle check
+        run: |
+          python scripts/check_reproducible_build.py --keep dist
+          python scripts/audit_artifact.py
+          python scripts/audit_artifact.py dist/*.whl dist/*.zip
+          python scripts/check_wheel_install.py
+
+  dsh-plugin:
+    name: DSH Cordis plugin build and tests (Node LTS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install CodeGraph CLI
+        run: |
+          npm install -g @colbymchenry/codegraph@${{ env.CODEGRAPH_VERSION }}
+          codegraph --version
+      - name: Build and test DSH Cordis plugin
+        run: |
+          node integrations/dsh/scripts/build.mjs --check
+          node --test integrations/dsh/test/plugin.test.mjs
+          node --test integrations/dsh/test/failures.test.mjs
+
+  test-matrix:
+    name: T1 + T2 (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python-version: "3.12"
+          - os: ubuntu-latest
+            python-version: "3.13"
+          - os: windows-latest
+            python-version: "3.12"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install CodeGraph CLI
+        run: |
+          npm install -g @colbymchenry/codegraph@${{ env.CODEGRAPH_VERSION }}
+          codegraph --version
+      - name: Install project and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock.txt
+          python -m pip install -e ".[dev]"
+          python -m pip check
+      - name: T1 unit and integration suite (no secrets, Rail B / stub transport)
+        run: |
+          python -m pytest -q --ignore=tests/e2e --junitxml="${{ runner.temp }}/t1.junit.xml"
+      - name: T2 hermetic E2E journeys (no secrets, Rail B / stub transport)
+        run: |
+          python -m pytest -q tests/e2e --junitxml="${{ runner.temp }}/t2.junit.xml"
+      - name: Upload CI test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-junit-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: "${{ runner.temp }}/*.junit.xml"
+          if-no-files-found: ignore

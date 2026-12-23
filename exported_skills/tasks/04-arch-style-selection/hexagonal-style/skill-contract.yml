@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: hexagonal-style
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [clean-style, layered-style, modular-monolith-style]
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+concern_priority_tier: C4
+role: Evaluate Ports and Adapters (Hexagonal) architecture fit.
+fast_exit_criteria: [assessment evidences driving/driven actors and adapter churn, reversal trigger and style comparison pass strict checks]
+negative_triggers: ["use-case rings -> clean-style", "horizontal tiers -> layered-style", "module isolation -> modular-monolith-style"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Modularity, Testability]
+compatible_domain_clusters: [01-business]
+procedure: [Enumerate driving and driven actors, Assess adapter volatility and testability, Author assessment and run strict check]
+ssot_authority: {canonical_topics: [hexagonal-style], delta_only_topics: []}
+triggers: [evaluate Hexagonal Ports and Adapters fit]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/hexagonal-style-assessment.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/hexagonal-style-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [backend-service-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: actor interaction or volatility evidence missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: adapter churn assumed without proof}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: cb94c71b019b2d341920232897c397e898fa3319c36c43104b0d35de7852db7e
+    references/domain-rules.md: 351ee43ac6a3718c27956fd3a49b2f31bed286e3653c4060239d4fa52af0514a
+    references/output-contract.md: 6741971abb5990ac1ab2d14abccc52b8017a293be7efe29af2eaca565cad55a5
+    references/research-basis.md: 0bd870dc362090d8e87a415f96c8bdec5c035eebd919647a4a10faf93a234c0c
+    references/workflow-deep.md: 5ab96fd231ca50e846def74ea5a73033b59a775bb6655e904c97cbbae9a5840f
+token_budget: {level1_max_tokens: 2200}

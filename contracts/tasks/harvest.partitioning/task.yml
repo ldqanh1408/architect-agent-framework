@@ -1,0 +1,19 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: harvest.partitioning
+stage: 1B
+contract_version: 1.0.0
+contract_hash: sha256:e61a428b18d229c012a06234
+description: Extract tenancy isolation mode, primary partition key, and scoping chain
+  (unknown allowed; zero default fabrication).
+output_schema_ref: contracts/schemas/tasks/harvest.partitioning.v1.json
+prompt_ref: contracts/tasks/harvest.partitioning/prompt.md
+required_fields:
+- isolation_mode
+- partition_key
+- scoping_chain
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/harvest.partitioning/examples/valid.json
+  invalid_schema: contracts/tasks/harvest.partitioning/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/harvest.partitioning/examples/invalid_anchoring.json

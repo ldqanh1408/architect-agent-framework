@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: enterprise-sso-scim-rebac-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [identity-access-architect, agentic-authz-identity-architect, api-auth-design]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: "Specify OIDC/FAPI/SAML SSO, SCIM 2.0 provisioning, and ReBAC contracts."
+fast_exit_criteria: ["SSO, SCIM authority-provided revoke, and ReBAC zookie bounds defined", enterprise-sso-scim-rebac-spec.md passes check_output_docs --strict]
+negative_triggers: [IAM strategy -> identity-access-architect, Agent OBO -> agentic-authz-identity-architect, Statutes -> jurisdictional-regulatory-research]
+standards_refs: [OIDC Core 1.0, OAuth 2.1, FAPI 2.0, SAML 2.0, RFC 7643, RFC 7644, RFC 9449]
+concerns: [Identity and Access]
+compatible_domain_clusters: [03-application, 07-security]
+procedure: [Verify core pack and tenant IAM model, Specify OIDC/SAML, SCIM 2.0, and ReBAC tuples, Render enterprise-sso-scim-rebac-spec.md and verify]
+ssot_authority: {canonical_topics: [enterprise-sso-scim-rebac-design], delta_only_topics: []}
+triggers: [specify enterprise SSO SCIM 2.0 and ReBAC contracts]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/02-security/enterprise-sso-scim-rebac-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/02-security/enterprise-sso-scim-rebac-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [identity-access-architect, ma-integration-carveout-plan], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: tenant model or IAM authority absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 8947055dd4ec8fb04d5cd7180305bd64f77c469240ee6332b174421734ec35b1
+  references/domain-rules.md: 46ce0ea4852afdcbe7c61f3820a3c2328cf025934e1f8bb74beaa3681a84c471
+  references/output-contract.md: ddd771333bb8b3297278a832a82a99c06a89e1f815350df5929a7092907ceffc
+  references/research-basis.md: 04d7158d638026b565fad37daf8217d6e4951bdc01633283f540dabaeadc7558
+  references/workflow-deep.md: fdafb7f9ef636667cdf3171dd84731a09f393d5344e90af7f1b90437bb2a34ea
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

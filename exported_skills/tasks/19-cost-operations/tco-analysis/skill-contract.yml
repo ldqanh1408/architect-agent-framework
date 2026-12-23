@@ -1,0 +1,45 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: tco-analysis
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [cost-estimation-task, roi-analysis]
+family_id: 19-cost-operations
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "FinOps FOCUS", version_or_statute: "1.0", effective_date: "2024-06-01"}]
+role: Model 3-year direct, indirect, transition, and exit TCO ranges.
+concern_priority_tier: C6
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: ["Build, migration, labor, and exit costs reconciled with sensitivity", "Rate sources and 3-year-tco-analysis-report.md pass strict checks"]
+negative_triggers: ["Monthly point cloud bill estimates -> cost-estimation-task", "NPV or payback ROI modeling -> roi-analysis"]
+standards_refs: ["FinOps FOCUS v1.0", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Lifecycle Cost, FinOps]
+compatible_domain_clusters: [01-business]
+procedure: [Verify active profile pack and dated rate cards, Reconcile lifecycle costs and sensitivity crossovers, Author 3-year-tco-analysis-report.md and run strict check]
+ssot_authority: {canonical_topics: [tco-analysis], delta_only_topics: []}
+triggers: [requested work is Total Cost of Ownership (TCO) Analysis]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/06-risks/3-year-tco-analysis-report.md
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/3-year-tco-analysis-report.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: demand_scenarios, from: [capacity-planning-task], stale_policy: warn}]
+  produces: [{type: tco_report, to: [decision-matrix], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "comparable options, rate cards, or demand scenarios are missing"}
+  - {code: JUR-OVERLAY-TTL-EXPIRED, when: regulated overlay TTL expired}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 31a1e55186806421b5d201f86fe4c0f879c87c9367ca2750a2ca1a66d7b3e244
+    references/domain-rules.md: 5661f573df3b514e173ed78402968cf25dd9dee76b8571faa0759340febf4c30
+    references/output-contract.md: 87b3b3cf5c37ee58dbd6aabdfe1a48c438664d748c43e5fbf97dac6fe6c2a41f
+    references/research-basis.md: f00d99ddd551a6a019743855c833a3018ac76825393f7c1154a6390e39d2409a
+    references/workflow-deep.md: b51575b0c1f28f1b7561ea1cd006c03588b5396abcf11b9622991e1abab3c869
+token_budget: {level1_max_tokens: 2200}

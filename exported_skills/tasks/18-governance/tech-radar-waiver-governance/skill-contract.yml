@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: tech-radar-waiver-governance
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [arch-review-task]
+family_id: 18-governance
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Govern four-ring technology radars and time-b.
+fast_exit_criteria: [every GOV-NNN waiver binds expiry <=,tech-radar-waiver-register.md passes]
+negative_triggers: [baseline design review -> arch-revie,procurement/export law -> jurisdicti]
+standards_refs: ["ISO/IEC/IEEE 42020:2019"]
+concerns: [Governance,Lifecycle Management]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm governance approvers a,Assign radar rings and time-bo,Author register artifact and v]
+ssot_authority: {canonical_topics: [tech-radar-waiver-governance],delta_only_topics: []}
+triggers: [govern technology radar rings and exception waiver register]
+inputs: [{name: target_task_scope,type: md,required: true,source: workspace}]
+owns: [architecture/01-global-strategy/07-governance/tech-radar-waiver-register.md]
+required_outputs:
+- {path: architecture/01-global-strategy/07-governance/tech-radar-waiver-register.md,page_class: artifact,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [enterprise-architect,arch-review-task],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect,stateful-upgrade-lifecycle-ops],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Governance board approver or compensating control missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 91ae06c0499d571feb7dcd2c0a9fa9cd3e79cf383af5d4a61725c41554e44272
+  references/domain-rules.md: de0a539a4bafd846083c179f3c73ff113e5496da93f8aa07c46fb3656ce73cf8
+  references/output-contract.md: 88f8e9d638f977c87ca884547d8720523d46ecedbf924e75bc95c2649b11c5e6
+  references/research-basis.md: 0919e18d091e81d8cee71d7da5ac2955d81fca82835830c73ca647d07c95856b
+  references/workflow-deep.md: 79d518d33018396ebf6794d58ab340f47dbcf02a6c27bad072e8ef7f67ed6bf2
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}
+platform_freshness_binding: {tier: volatile_90d,ttl_days: 90,vendor_scopes: [eol_status,api_version,capability,pricing,quota],overlay_schema: _shared/schemas/platform-freshness-overlay.schema.json,required_when_vendor_bound: true}

@@ -1,0 +1,158 @@
+schema_version: "2026.11"
+skill: solution-architect
+cluster: 01-business
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/01-business/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: solution-architecture
+  basis: named-archetype
+  basis_note: solution-architect resolved against named archetype `solution-architecture` with 0 fallback.
+slots:
+  - slot_id: solution-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SOL
+    obligation: required
+    when: always
+    title: solution-architect Overview
+    authority_role: canonical
+  - slot_id: context-view-scope
+    path: 11-context-view-scope.md
+    page_class: viewpoint
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-viewpoint.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('context_view_scope') or evidence.has('domain_fact')
+    title: Context View Scope
+    authority_role: canonical
+  - slot_id: integration-spine
+    path: 12-integration-spine.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('integration_spine') or evidence.has('domain_fact')
+    title: Integration Spine
+    authority_role: canonical
+  - slot_id: nfr-tradeoff-matrix
+    path: 13-nfr-tradeoff-matrix.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: FIT
+    obligation: conditional
+    when: evidence.has('nfr_tradeoff_matrix') or evidence.has('domain_fact')
+    title: Nfr Tradeoff Matrix
+    authority_role: canonical
+  - slot_id: solution-adr-spine
+    path: 20-solution-adr-spine.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('solution_adr_spine') or evidence.has('domain_fact')
+    title: Solution Adr Spine
+    authority_role: canonical
+  - slot_id: delivery-wave-plan
+    path: 21-delivery-wave-plan.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: PLAN
+    obligation: conditional
+    when: evidence.has('delivery_wave_plan') or evidence.has('domain_fact')
+    title: Delivery Wave Plan
+    authority_role: canonical
+  - slot_id: solution-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SOL-FIT
+    obligation: required
+    when: always
+    title: SOL-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: context-view-scope
+    stem: context-view-scope
+    path: 11-context-view-scope.md
+    page_class: viewpoint
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-viewpoint.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('context_view_scope') or evidence.has('domain_fact')
+    title: Context View Scope
+    authority_role: canonical
+    guide_ref: references/guide-1-context-view-scope.md
+  - module_id: integration-spine
+    stem: integration-spine
+    path: 12-integration-spine.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('integration_spine') or evidence.has('domain_fact')
+    title: Integration Spine
+    authority_role: canonical
+    guide_ref: references/guide-2-integration-spine.md
+  - module_id: nfr-tradeoff-matrix
+    stem: nfr-tradeoff-matrix
+    path: 13-nfr-tradeoff-matrix.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: FIT
+    obligation: conditional
+    when: evidence.has('nfr_tradeoff_matrix') or evidence.has('domain_fact')
+    title: Nfr Tradeoff Matrix
+    authority_role: canonical
+    guide_ref: references/guide-3-nfr-tradeoff-matrix.md
+  - module_id: solution-adr-spine
+    stem: solution-adr-spine
+    path: 20-solution-adr-spine.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('solution_adr_spine') or evidence.has('domain_fact')
+    title: Solution Adr Spine
+    authority_role: canonical
+    guide_ref: references/guide-4-solution-adr-spine.md
+  - module_id: delivery-wave-plan
+    stem: delivery-wave-plan
+    path: 21-delivery-wave-plan.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: PLAN
+    obligation: conditional
+    when: evidence.has('delivery_wave_plan') or evidence.has('domain_fact')
+    title: Delivery Wave Plan
+    authority_role: canonical
+    guide_ref: references/guide-5-delivery-wave-plan.md
+forbidden_slots:
+  - domains outside 01-business
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SOL-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: mdm-entity-resolution-design
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [conceptual-logical-physical-erd, data-quality-observability, pii-vault-cryptoshredding-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 11179-3", version_or_statute: "2023", effective_date: "2023-02-01"}]
+role: Specify MDM match thresholds, survivorship, and XREF unmerge logs.
+concern_priority_tier: C3
+fast_exit_criteria: ["Match bands, blocking keys, survivorship, and XREF set", "mdm-golden-record-spec.md passes --strict"]
+negative_triggers: ["Physical ERDs -> conceptual-logical-physical-erd", "DQ SLOs -> data-quality-observability", "PII vaults -> pii-vault-cryptoshredding-design"]
+standards_refs: ["ISO/IEC 11179-3:2023", "ISO/IEC 25012:2008", "IEEE 1849"]
+concerns: [Master Data Governance, Entity Resolution]
+compatible_domain_clusters: [02-domain, 05-data]
+procedure: ["Verify source trust ranks and steward authorities", "Define blocking keys, 3-band cutoffs, survivorship, and XREF", "Author MDM spec and run --strict"]
+ssot_authority: {canonical_topics: [mdm-entity-resolution-design], delta_only_topics: []}
+triggers: [design MDM golden record entity resolution]
+inputs: [{name: source_inventory, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/01-data/mdm-golden-record-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/01-data/mdm-golden-record-spec.md, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, data-platform-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [conceptual-logical-physical-erd, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "trust hierarchy or merge cutoff absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 83cccb1e2f986e69d2036fce1db5ed8d21e89b8b7c39d54f807353e211259502
+    references/domain-rules.md: 24b84e8faf43b246c42ba9fbf5b7351f55c34b4a1a1451ce0446034c58960e1e
+    references/output-contract.md: 98e7d4750d337cccfabd55247cf9afa41b21e1f99873741c2f423de94fd5a76d
+    references/research-basis.md: bf52636d22c607b35385edf957d09b13863da668af6b0fa2bda7b3d13d170901
+    references/workflow-deep.md: c2ff80554f891cafb72546cbbabff8e54b0dbc0c278f5c43aa47416c477f18c8
+jurisdiction_overlay_binding: {required_when_regulated: true}
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,38 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: container-selection
+kind: task
+family_id: 05-tech-selection
+profile_pack: core
+freshness_tier: volatile_90d
+next_review_date: "2027-03-02"
+pinned_upstream_versions: [{name: OCI Runtime Spec, version_or_statute: "1.2.0", effective_date: "2024-02-15"}]
+disambiguation_peers: [cloud-selection, ai-model-selection]
+role: Compare container runtime and orchestration candidates against workload criteria.
+fast_exit_criteria: ["Matrix separates OCI execution runtime from control-plane scheduler", "Selected stack traces to workload SLOs, isolation, and exit criteria"]
+negative_triggers: ["Kubernetes manifests or Helm charts -> k8s-design, helm-design", "Cloud selection or container arch -> cloud-selection, container-architect"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", OCI Runtime Spec v1.2]
+concerns: [Portability, Operability, Isolation]
+compatible_domain_clusters: [01-business]
+procedure: [Separate runtime and orchestration candidate layers, "Score OCI candidates against workload, security, and ops criteria", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [container-selection], delta_only_topics: []}
+triggers: ["requested work is Container & Orchestration Selection"]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/container-runtime-spec.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/container-runtime-spec.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [infra-platform-architect, container-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [kubernetes-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Workload constraints, isolation needs, or candidate list absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1b900994cdebb0d7d1bddd047b8518688a2a73706b6c88fd45265de766341759
+    references/domain-rules.md: 9aa92965eb5ac4a6c9f642b2b5b1e9d33ce453a53a43e684c8e5ad80e71002a0
+    references/output-contract.md: 0df2166e7524aa87900bd87591eea180cfa32b8896ba56ab4959110b41aa8c74
+    references/research-basis.md: d4a5b279f729a987525e879848da83bd53c7c26f7deb87f2f8e90c1b04697fcc
+    references/workflow-deep.md: a59272768e6582e5973105b40cb9951039a8d8607be6e259ef6cecc23eb810c8
+token_budget: {level1_max_tokens: 2200}

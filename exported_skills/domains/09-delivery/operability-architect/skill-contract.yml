@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: operability-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [sre-architect, observability-architect]
+cluster_id: 09-delivery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-20000-1, version_or_statute: "2018", effective_date: "2018-09-01"}]
+role: Governs OPR-FIT operational control and diagnostic seams.
+fitness_prefix: OPR-FIT
+archetype: operability-ops
+concern_priority_tier: C4
+fast_exit_criteria: [controls enforce blast-radius guardrails, OPR-FIT diagnostics bind to incident data]
+negative_triggers: [telemetry SLOs -> observability-architect, single runbook -> runbook-authoring]
+standards_refs: [ISO/IEC 20000-1]
+concerns: [Operator Safety, Diagnostics]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [OPR-FIT-seams], delta_only_topics: []}
+triggers: [design OPR-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/09-delivery/{submodule}/{module}/", "architecture/02-domains/09-delivery/{submodule}/operability-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-operator-runbook.md,page_class: runtime_scenario,diataxis_quadrant: how-to}
+- {path: 12-diag-telemetry.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-config-safe-chg.md,page_class: verification,diataxis_quadrant: how-to}
+- {path: 20-support-tiering.md,page_class: requirement,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Control owner or oracle evidence absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: e357654825c7153cca8e6e075f0c0e1a9317a48a5268dd71b2225b886eac7cf6
+  references/domain-rules.md: 5a0ac5cc27f4db40e92b756fb10f843e5680b0aefbd0e40e565cbc5101f8b252
+  references/output-contract.md: 2d5d524fb30b87fe9bb5e2b99e9b3ba2f22cb9a7e6618da666983c29ef5703f6
+  references/research-basis.md: eefd966b6b3377e6684fe6952c5113bf231ca8d66201e7382a710e2f6572052c
+  references/workflow-deep.md: d033ba8e0ff2e432f6e1dcad2a6b453f07c43949d10a297f50d1812edf9e6acd
+edition_tier: paid
+jurisdiction_overlay_binding: {required_when_regulated: true}

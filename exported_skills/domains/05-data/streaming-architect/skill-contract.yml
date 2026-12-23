@@ -1,0 +1,83 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: streaming-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [data-pipeline-architect, event-driven-architect]
+cluster_id: 05-data
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: CNCF CloudEvents, version_or_statute: "1.0.2", effective_date: "2022-01-13"}]
+role: "Architects stream topologies, watermarks, and checkpointed sinks."
+fitness_prefix: ST-FIT
+archetype: streaming-cdc-realtime
+concern_priority_tier: C3
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: ["keys, watermarks, lateness, backpressure bounded", checkpointed sinks survive replay idempotently]
+negative_triggers: [batch DAGs -> data-pipeline-architect, DB log capture -> cdc-architect]
+standards_refs: [CloudEvents-1.0.2, ISO/IEC-25012-2008]
+concerns: [event-time-windowing, stateful-checkpointing]
+compatible_task_families: [09-data-design]
+ssot_authority: {canonical_topics: [ST-FIT-seams], delta_only_topics: []}
+triggers: [design ST-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/05-data/{submodule}/{module}/", "architecture/02-domains/05-data/{submodule}/streaming-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: stream-context, from: [event-driven-architect], stale_policy: warn}
+  - {type: context, from: [stream-processing-topology, domain-event-design], stale_policy: warn}
+ produces:
+  - {type: stream-spec, to: [database-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [stream-processing-topology, domain-event-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Ordering key, watermark bound, or sink contract is missing"}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 8cf6fb936856581801c208ad4fe25315c3015bea725d3535cc883444096a4c26
+  references/domain-rules.md: 7ea3f7dc09d2210faea186cf165999f57b3b698ab430727067bd07a04bb07f90
+  references/output-contract.md: 8cce3eb82d0e7a5bdb549960770415aa3ed9dde41313aa773f500421d91370ee
+  references/research-basis.md: 4fe2f5d7cecd4356c432ff36d75c4eed05e71c3138636de1bdb104ff513ccb81
+  references/workflow-deep.md: 782df4b8935cca2afe1c8fab1d6d01170a404352949d1161c0384efa08f4e74c
+selection:
+  conditions:
+  - id: broker-dependency
+    kind: dependency
+    any_of:
+    - kafka-python
+    - confluent-kafka
+    - aiokafka
+    - kafkajs
+    - pika
+    - aio-pika
+    - nats-py
+    - '@aws-sdk/client-sns'
+    - '@aws-sdk/client-sqs'
+  - id: broker-import
+    kind: import
+    any_of:
+    - kafka
+    - confluent_kafka
+    - aiokafka
+    - kafkajs
+    - pika
+    - aio_pika
+    - nats
+    - boto3
+document_tree_slots:
+- id: SHARED-DATA-PIPELINES
+  band: 02-domains
+  path: _shared-contracts/01-data/data-pipelines.md
+  page_class: data_pipeline
+  obligation: C
+  when: "evidence.has('source_feed') or evidence.has('derived_dataset')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-data-pipeline.md

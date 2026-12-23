@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: oidc-design
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 10-security-design
+profile_pack: core
+concern_priority_tier: C2
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+role: "Design OIDC auth profiles, ID token checks, and sessions."
+disambiguation_peers: [oauth-design, jwt-design]
+fast_exit_criteria: ["Auth Code+PKCE, nonce/state, ID token exact", "OP/RP logout and JWKS rotation verified"]
+negative_triggers: ["OAuth 2.1 API access -> oauth-design", "JWT signing -> jwt-design", "national eID -> jurisdictional-regulatory-research"]
+standards_refs: [OpenID Connect Core 1.0, RFC 7636]
+pinned_upstream_versions: [{name: OIDC Core, version_or_statute: Core 1.0, effective_date: "2023-12-15"}]
+concerns: [Authentication, Session Binding]
+compatible_domain_clusters: [02-domain]
+procedure: ["Verify core pack, OP/RP scope, overlay", Specify OIDC flows in oidc-spec.md, Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [oidc-design], delta_only_topics: []}
+triggers: [OIDC Identity Architecture]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/02-security/oidc-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/oidc-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [identity-access-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [identity-access-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "OP, RP, or assurance policy missing"}]
+jurisdiction_overlay_binding: {required_when_regulated: true}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: e9b2188884fdbfbac1acc1d7fbe407c2298ba3181e5cd0e99f403d49939a5fcd
+    references/domain-rules.md: b6e227189168ccd73d97dd3ecd1331c80749f2dfd963e3e81fecbb6b999a947e
+    references/output-contract.md: 4becaba4e1075f60e38397d13d0bfe1797d0190c9687d22a3de77fd6140125cf
+    references/research-basis.md: d3a3ffb2e46f07d5ffd51fa58642cd1cd378e2fb9f7d153642e85f301013ea13
+    references/workflow-deep.md: 4717cbeb987edcb29eacd239e45f6b01671146fa2ba574bdb07e08f43f129bae
+token_budget: {level1_max_tokens: 2200}

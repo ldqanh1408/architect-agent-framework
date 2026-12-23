@@ -1,0 +1,1931 @@
+{
+  "Dockerfile": {
+    "items": [
+      {
+        "kind": "build_stage",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [],
+        "name": "builder",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "build_stage",
+        "line_end": 6,
+        "line_start": 6,
+        "members": [],
+        "name": "base:alpine",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "exposed_port",
+        "line_end": 8,
+        "line_start": 8,
+        "members": [],
+        "name": "8080",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "exposed_port",
+        "line_end": 8,
+        "line_start": 8,
+        "members": [],
+        "name": "8443/tcp",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "asyncapi_v2.yaml": {
+    "items": [
+      {
+        "kind": "event",
+        "line_end": 9,
+        "line_start": 8,
+        "members": [],
+        "name": "user/signedup",
+        "tokens": [
+          "published_event",
+          "asyncapi"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "line_end": 11,
+        "line_start": 11,
+        "members": [],
+        "name": "order/paid",
+        "tokens": [
+          "consumed_event",
+          "asyncapi"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "asyncapi_v3.yaml": {
+    "items": [
+      {
+        "kind": "event",
+        "line_end": 15,
+        "line_start": 12,
+        "members": [],
+        "name": "user/signedup",
+        "tokens": [
+          "published_event",
+          "asyncapi"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "event",
+        "line_end": 18,
+        "line_start": 16,
+        "members": [],
+        "name": "orderPaid",
+        "tokens": [
+          "consumed_event",
+          "asyncapi"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "broken.graphql": {
+    "items": [
+      {
+        "kind": "parse_error",
+        "line_end": 3,
+        "line_start": 1,
+        "members": [],
+        "name": "broken.graphql",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken.proto": {
+    "items": [
+      {
+        "kind": "parse_error",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [],
+        "name": "broken.proto",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken_heredoc.tf": {
+    "items": [
+      {
+        "kind": "variable",
+        "line_end": 3,
+        "line_start": 1,
+        "members": [],
+        "name": "region",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "parse_error",
+        "line_end": 8,
+        "line_start": 8,
+        "members": [],
+        "name": "broken_heredoc.tf",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken_markdown_fence.md": {
+    "items": [
+      {
+        "kind": "heading",
+        "line_end": 1,
+        "line_start": 1,
+        "members": [],
+        "name": "Broken Embedded Code",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 6,
+        "line_start": 3,
+        "members": [],
+        "name": "python",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "parse_error",
+        "line_end": 5,
+        "line_start": 4,
+        "members": [],
+        "name": "broken_markdown_fence.md",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken_python.py.txt": {
+    "target_path": "broken_python.py",
+    "items": [
+      {
+        "kind": "parse_error",
+        "line_end": 2,
+        "line_start": 1,
+        "members": [],
+        "name": "broken_python.py",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken_schema.yaml": {
+    "items": [
+      {
+        "kind": "parse_error",
+        "line_end": 3,
+        "line_start": 1,
+        "members": [],
+        "name": "broken_schema.yaml",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken_sql_enum.sql": {
+    "items": [
+      {
+        "kind": "parse_error",
+        "line_end": 1,
+        "line_start": 1,
+        "members": [],
+        "name": "broken_state",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken_sql_table.sql": {
+    "items": [
+      {
+        "kind": "parse_error",
+        "line_end": 4,
+        "line_start": 1,
+        "members": [],
+        "name": "broken_orders",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "broken_ts.ts": {
+    "items": [
+      {
+        "kind": "parse_error",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [],
+        "name": "broken_ts.ts",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "c4_plantuml.puml": {
+    "items": [
+      {
+        "kind": "diagram_include",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [],
+        "name": "<C4/C4_Container>",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_node",
+        "line_end": 3,
+        "line_start": 3,
+        "members": [
+          "Buyer"
+        ],
+        "name": "user",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_node",
+        "line_end": 5,
+        "line_start": 5,
+        "members": [
+          "Web App"
+        ],
+        "name": "web",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_node",
+        "line_end": 6,
+        "line_start": 6,
+        "members": [
+          "Order API"
+        ],
+        "name": "api",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_group",
+        "line_end": 7,
+        "line_start": 4,
+        "members": [
+          "web",
+          "api"
+        ],
+        "name": "s",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_edge",
+        "line_end": 8,
+        "line_start": 8,
+        "members": [
+          "user",
+          "web",
+          "Uses"
+        ],
+        "name": "user -> web: Uses",
+        "tokens": [],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "compose.yaml": {
+    "items": [
+      {
+        "kind": "service",
+        "line_end": 5,
+        "line_start": 2,
+        "members": [],
+        "name": "web",
+        "tokens": [
+          "deployable_unit"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "service",
+        "line_end": 7,
+        "line_start": 6,
+        "members": [],
+        "name": "db",
+        "tokens": [
+          "deployable_unit"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "k8s_multi.yaml": {
+    "items": [
+      {
+        "kind": "resource",
+        "line_end": 6,
+        "line_start": 1,
+        "members": [],
+        "name": "Deployment/api",
+        "tokens": [
+          "deployable_unit",
+          "kubernetes"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "resource",
+        "line_end": 14,
+        "line_start": 8,
+        "members": [],
+        "name": "Service/api",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "k8s_workloads.yaml": {
+    "items": [
+      {
+        "kind": "resource",
+        "line_end": 6,
+        "line_start": 1,
+        "members": [],
+        "name": "Deployment/web",
+        "tokens": [
+          "deployable_unit",
+          "kubernetes"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "resource",
+        "line_end": 13,
+        "line_start": 8,
+        "members": [],
+        "name": "CronJob/nightly-sync",
+        "tokens": [
+          "deployable_unit",
+          "kubernetes"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "resource",
+        "line_end": 21,
+        "line_start": 15,
+        "members": [],
+        "name": "Service/web",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "resource",
+        "line_end": 28,
+        "line_start": 23,
+        "members": [],
+        "name": "Deployment/custom-rollout",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "markdown_fences.md": {
+    "items": [
+      {
+        "kind": "heading",
+        "line_end": 2,
+        "line_start": 1,
+        "members": [],
+        "name": "Title",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "prose",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [],
+        "name": "line 4",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 10,
+        "line_start": 6,
+        "members": [],
+        "name": "ts",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 9,
+        "line_start": 7,
+        "members": [
+          "id"
+        ],
+        "name": "Order",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 14,
+        "line_start": 12,
+        "members": [],
+        "name": "sql",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "line_end": 13,
+        "line_start": 13,
+        "members": [
+          "invoice_id"
+        ],
+        "name": "invoices",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 22,
+        "line_start": 16,
+        "members": [],
+        "name": "md",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "heading",
+        "line_end": 17,
+        "line_start": 17,
+        "members": [],
+        "name": "Inner",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 21,
+        "line_start": 19,
+        "members": [],
+        "name": "sql",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "line_end": 20,
+        "line_start": 20,
+        "members": [
+          "id"
+        ],
+        "name": "inner_t",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "code_block",
+        "line_end": 24,
+        "line_start": 24,
+        "members": [],
+        "name": "indented",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 28,
+        "line_start": 26,
+        "members": [],
+        "name": "nosql",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 33,
+        "line_start": 30,
+        "members": [],
+        "name": "sql",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "line_end": 33,
+        "line_start": 31,
+        "members": [
+          "tail_id"
+        ],
+        "name": "tail_t",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "markdown_front_matter.md": {
+    "items": [
+      {
+        "kind": "front_matter",
+        "line_end": 3,
+        "line_start": 1,
+        "members": [],
+        "name": "front matter",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "heading",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [],
+        "name": "Real",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "prose",
+        "line_end": 6,
+        "line_start": 6,
+        "members": [],
+        "name": "line 6",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "markdown_spec.md": {
+    "items": [
+      {
+        "kind": "heading",
+        "line_end": 1,
+        "line_start": 1,
+        "members": [],
+        "name": "Billing Spec",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "prose",
+        "line_end": 3,
+        "line_start": 3,
+        "members": [],
+        "name": "line 3",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "heading",
+        "line_end": 5,
+        "line_start": 5,
+        "members": [],
+        "name": "Schema",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 12,
+        "line_start": 7,
+        "members": [],
+        "name": "sql",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "line_end": 11,
+        "line_start": 8,
+        "members": [
+          "entry_id",
+          "account_id"
+        ],
+        "name": "ledger_entries",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "heading",
+        "line_end": 14,
+        "line_start": 14,
+        "members": [],
+        "name": "API",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 23,
+        "line_start": 16,
+        "members": [],
+        "name": "yaml",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "line_end": 22,
+        "line_start": 22,
+        "members": [],
+        "name": "GET /entries",
+        "tokens": [
+          "inbound_port"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "code_fence",
+        "line_end": 27,
+        "line_start": 25,
+        "members": [],
+        "name": "untagged",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "mermaid_unknown_line.mmd": {
+    "items": [
+      {
+        "kind": "diagram_node",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [
+          "Order"
+        ],
+        "name": "A",
+        "tokens": [
+          "dataflow_diagram"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_node",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [
+          "Payment"
+        ],
+        "name": "B",
+        "tokens": [
+          "dataflow_diagram"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_edge",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [
+          "A",
+          "B"
+        ],
+        "name": "A -> B",
+        "tokens": [
+          "dataflow_diagram"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "parse_error",
+        "line_end": 3,
+        "line_start": 3,
+        "members": [],
+        "name": "mermaid_unknown_line.mmd",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "diagram_node",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [
+          "Ledger"
+        ],
+        "name": "C",
+        "tokens": [
+          "dataflow_diagram"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_edge",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [
+          "B",
+          "C"
+        ],
+        "name": "B -> C",
+        "tokens": [
+          "dataflow_diagram"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": false
+  },
+  "openapi_root_security.yaml": {
+    "items": [
+      {
+        "kind": "endpoint",
+        "line_end": 9,
+        "line_start": 8,
+        "members": [],
+        "name": "GET /a",
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "line_end": 12,
+        "line_start": 11,
+        "members": [],
+        "name": "GET /b",
+        "tokens": [
+          "inbound_port"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "line_end": 17,
+        "line_start": 14,
+        "members": [],
+        "name": "GET /c",
+        "tokens": [
+          "inbound_port"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "line_end": 20,
+        "line_start": 19,
+        "members": [],
+        "name": "GET /d",
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "security_scheme",
+        "line_end": 23,
+        "line_start": 23,
+        "members": [],
+        "name": "bearer",
+        "tokens": [
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "security_scheme",
+        "line_end": 24,
+        "line_start": 24,
+        "members": [],
+        "name": "apiKey",
+        "tokens": [
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "operations.graphql": {
+    "items": [
+      {
+        "kind": "call",
+        "line_end": 5,
+        "line_start": 1,
+        "members": [],
+        "name": "QUERY GetOrder",
+        "tokens": [
+          "backend_call"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "call",
+        "line_end": 11,
+        "line_start": 7,
+        "members": [],
+        "name": "QUERY me",
+        "tokens": [
+          "backend_call"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "orders.proto": {
+    "items": [
+      {
+        "kind": "state_set",
+        "line_end": 8,
+        "line_start": 4,
+        "members": [
+          "ORDER_STATE_UNSPECIFIED",
+          "CREATED",
+          "PAID"
+        ],
+        "name": "OrderState",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 13,
+        "line_start": 10,
+        "members": [
+          "order_id",
+          "item_skus"
+        ],
+        "name": "CreateReq",
+        "tokens": [
+          "domain_entity",
+          "grpc_proto"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 18,
+        "line_start": 15,
+        "members": [
+          "order_id",
+          "state"
+        ],
+        "name": "OrderReply",
+        "tokens": [
+          "domain_entity",
+          "grpc_proto"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "line_end": 21,
+        "line_start": 21,
+        "members": [],
+        "name": "RPC OrderService.CreateOrder",
+        "tokens": [
+          "inbound_port",
+          "grpc_proto"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "plantuml_activity.puml": {
+    "items": [
+      {
+        "kind": "diagram",
+        "line_end": 5,
+        "line_start": 1,
+        "members": [],
+        "name": "activity",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "plantuml_two_blocks.puml": {
+    "items": [
+      {
+        "kind": "diagram_node",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [],
+        "name": "Buyer",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_node",
+        "line_end": 3,
+        "line_start": 3,
+        "members": [],
+        "name": "Shop",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_edge",
+        "line_end": 3,
+        "line_start": 3,
+        "members": [
+          "Buyer",
+          "Shop",
+          "order"
+        ],
+        "name": "Buyer -> Shop: order",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "diagram_node",
+        "line_end": 7,
+        "line_start": 7,
+        "members": [],
+        "name": "Invoicer",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "parse_error",
+        "line_end": 8,
+        "line_start": 6,
+        "members": [],
+        "name": "plantuml_two_blocks.puml",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": false
+  },
+  "python_service.py": {
+    "items": [
+      {
+        "kind": "import",
+        "line_end": 1,
+        "line_start": 1,
+        "members": [],
+        "name": "enum",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "import",
+        "line_end": 2,
+        "line_start": 2,
+        "members": [],
+        "name": "dataclasses",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "class",
+        "line_end": 9,
+        "line_start": 5,
+        "members": [],
+        "name": "InvoiceRow",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "state_set",
+        "line_end": 15,
+        "line_start": 12,
+        "members": [
+          "DRAFT",
+          "ISSUED",
+          "VOID"
+        ],
+        "name": "InvoiceStatus",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 22,
+        "line_start": 18,
+        "members": [
+          "sku",
+          "qty",
+          "unit_price"
+        ],
+        "name": "LineItem",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "class",
+        "line_end": 26,
+        "line_start": 25,
+        "members": [],
+        "name": "Helper",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "function",
+        "line_end": 31,
+        "line_start": 29,
+        "members": [],
+        "name": "create_invoice",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "function",
+        "line_end": 36,
+        "line_start": 34,
+        "members": [],
+        "name": "compute_tax",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "schema.graphql": {
+    "items": [
+      {
+        "kind": "endpoint",
+        "line_end": 9,
+        "line_start": 9,
+        "members": [],
+        "name": "QUERY order",
+        "tokens": [
+          "inbound_port",
+          "graphql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "line_end": 13,
+        "line_start": 13,
+        "members": [],
+        "name": "MUTATION pay",
+        "tokens": [
+          "inbound_port",
+          "graphql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 19,
+        "line_start": 16,
+        "members": [
+          "id",
+          "total"
+        ],
+        "name": "Order",
+        "tokens": [
+          "domain_entity",
+          "graphql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 24,
+        "line_start": 21,
+        "members": [
+          "NEW",
+          "PAID"
+        ],
+        "name": "Status",
+        "tokens": [
+          "lifecycle_state",
+          "graphql_schema"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "schema_allof.json": {
+    "items": [
+      {
+        "kind": "schema",
+        "line_end": 18,
+        "line_start": 1,
+        "members": [],
+        "name": "Checkout",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "entity",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [
+          "id"
+        ],
+        "name": "Base",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 10,
+        "line_start": 5,
+        "members": [
+          "id",
+          "total"
+        ],
+        "name": "Order",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "schema",
+        "line_end": 11,
+        "line_start": 11,
+        "members": [],
+        "name": "Pay",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "entity",
+        "line_end": 12,
+        "line_start": 12,
+        "members": [
+          "pan"
+        ],
+        "name": "Card",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 13,
+        "line_start": 13,
+        "members": [
+          "iban"
+        ],
+        "name": "Wire",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "schema",
+        "line_end": 14,
+        "line_start": 14,
+        "members": [],
+        "name": "Ext",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "schema",
+        "line_end": 15,
+        "line_start": 15,
+        "members": [],
+        "name": "Loop",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "schema",
+        "line_end": 16,
+        "line_start": 16,
+        "members": [],
+        "name": "Pool",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "schema_avro.avsc": {
+    "items": [
+      {
+        "kind": "entity",
+        "line_end": 8,
+        "line_start": 1,
+        "members": [
+          "payment_id",
+          "amount_cents"
+        ],
+        "name": "PaymentAuthorized",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "schema_avro_enum.avsc": {
+    "items": [
+      {
+        "kind": "state_set",
+        "line_end": 5,
+        "line_start": 1,
+        "members": [
+          "USD",
+          "EUR",
+          "GBP"
+        ],
+        "name": "SettlementCurrency",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "schema_json.json": {
+    "items": [
+      {
+        "kind": "entity",
+        "line_end": 9,
+        "line_start": 1,
+        "members": [
+          "tracking_id",
+          "carrier_state"
+        ],
+        "name": "Shipment",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 7,
+        "line_start": 7,
+        "members": [
+          "queued",
+          "in_transit",
+          "delivered"
+        ],
+        "name": "Shipment.carrier_state",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "schema_nullable_type.json": {
+    "items": [
+      {
+        "kind": "entity",
+        "line_end": 8,
+        "line_start": 1,
+        "members": [
+          "id"
+        ],
+        "name": "schema_nullable_type",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "schema_openapi.yaml": {
+    "items": [
+      {
+        "kind": "endpoint",
+        "line_end": 7,
+        "line_start": 6,
+        "members": [],
+        "name": "GET /items",
+        "tokens": [
+          "inbound_port"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "line_end": 12,
+        "line_start": 8,
+        "members": [],
+        "name": "POST /items",
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "callback",
+        "line_end": 12,
+        "line_start": 12,
+        "members": [],
+        "name": "POST /items onItemCreated",
+        "tokens": [
+          "outbound_call",
+          "webhook_adapter"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "security_scheme",
+        "line_end": 15,
+        "line_start": 15,
+        "members": [],
+        "name": "bearerAuth",
+        "tokens": [
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 22,
+        "line_start": 18,
+        "members": [
+          "id",
+          "state"
+        ],
+        "name": "Item",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 21,
+        "line_start": 21,
+        "members": [
+          "draft",
+          "published"
+        ],
+        "name": "Item.state",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "schema",
+        "line_end": 23,
+        "line_start": 23,
+        "members": [],
+        "name": "ItemId",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "services.yaml": {
+    "items": [
+      {
+        "kind": "document",
+        "line_end": 9,
+        "line_start": 1,
+        "members": [],
+        "name": "services.yaml",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "sql_ledger.sql": {
+    "items": [
+      {
+        "kind": "table",
+        "line_end": 6,
+        "line_start": 2,
+        "members": [
+          "account_id",
+          "owner_name",
+          "status"
+        ],
+        "name": "accounts",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 5,
+        "line_start": 5,
+        "members": [
+          "active",
+          "frozen"
+        ],
+        "name": "accounts.status",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 8,
+        "line_start": 8,
+        "members": [
+          "debit",
+          "credit"
+        ],
+        "name": "entry_kind",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "sql_mysql_enum.sql": {
+    "items": [
+      {
+        "kind": "table",
+        "line_end": 8,
+        "line_start": 2,
+        "members": [
+          "id",
+          "status",
+          "note",
+          "kind",
+          "flag"
+        ],
+        "name": "orders",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [
+          "new",
+          "paid"
+        ],
+        "name": "orders.status",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 6,
+        "line_start": 6,
+        "members": [
+          "x",
+          "y"
+        ],
+        "name": "orders.kind",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "sql_partial_error.sql": {
+    "items": [
+      {
+        "kind": "table",
+        "line_end": 3,
+        "line_start": 1,
+        "members": [
+          "id"
+        ],
+        "name": "first_orders",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "parse_error",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [],
+        "name": "broken_lines",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "table",
+        "line_end": 7,
+        "line_start": 5,
+        "members": [
+          "id"
+        ],
+        "name": "second_orders",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": false
+  },
+  "sql_postgres_fk_view.sql": {
+    "items": [
+      {
+        "kind": "table",
+        "line_end": 5,
+        "line_start": 2,
+        "members": [
+          "id",
+          "customer_id"
+        ],
+        "name": "orders",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "relation",
+        "line_end": 4,
+        "line_start": 4,
+        "members": [
+          "customers"
+        ],
+        "name": "orders(customer_id) -> customers(id)",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "table",
+        "line_end": 9,
+        "line_start": 6,
+        "members": [
+          "id"
+        ],
+        "name": "a",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "relation",
+        "line_end": 8,
+        "line_start": 8,
+        "members": [
+          "b"
+        ],
+        "name": "a(id) -> b(c)",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "relation",
+        "line_end": 10,
+        "line_start": 10,
+        "members": [
+          "z"
+        ],
+        "name": "x(y) -> z(w)",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "view",
+        "line_end": 12,
+        "line_start": 11,
+        "members": [],
+        "name": "v",
+        "tokens": [
+          "persistence_requirement",
+          "derived_dataset",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 19,
+        "line_start": 19,
+        "members": [
+          "sad",
+          "ok"
+        ],
+        "name": "mood",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "sql_tsql.sql": {
+    "items": [
+      {
+        "kind": "table",
+        "line_end": 4,
+        "line_start": 1,
+        "members": [
+          "Id",
+          "Status"
+        ],
+        "name": "Orders",
+        "tokens": [
+          "persistence_requirement",
+          "sql_schema"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 3,
+        "line_start": 3,
+        "members": [
+          "A",
+          "B"
+        ],
+        "name": "Orders.Status",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "swagger2.yaml": {
+    "items": [
+      {
+        "kind": "endpoint",
+        "line_end": 11,
+        "line_start": 11,
+        "members": [],
+        "name": "GET /accounts",
+        "tokens": [
+          "inbound_port",
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "security_scheme",
+        "line_end": 5,
+        "line_start": 5,
+        "members": [],
+        "name": "basic",
+        "tokens": [
+          "authorization_rule",
+          "access_control"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "terraform_heredoc.tf": {
+    "items": [
+      {
+        "kind": "terraform",
+        "line_end": 3,
+        "line_start": 1,
+        "members": [],
+        "name": "terraform",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "resource",
+        "line_end": 13,
+        "line_start": 5,
+        "members": [],
+        "name": "aws_iam_policy.reader",
+        "tokens": [
+          "managed_resource"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "variable",
+        "line_end": 17,
+        "line_start": 15,
+        "members": [],
+        "name": "region",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "locals",
+        "line_end": 23,
+        "line_start": 19,
+        "members": [],
+        "name": "locals",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  },
+  "ts_client.ts": {
+    "items": [
+      {
+        "kind": "import",
+        "line_end": 1,
+        "line_start": 1,
+        "members": [],
+        "name": "axios",
+        "tokens": [],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 7,
+        "line_start": 4,
+        "members": [
+          "id",
+          "total"
+        ],
+        "name": "Order",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "entity",
+        "line_end": 12,
+        "line_start": 9,
+        "members": [
+          "amount",
+          "currency"
+        ],
+        "name": "Money",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "state_set",
+        "line_end": 17,
+        "line_start": 14,
+        "members": [
+          "Pending",
+          "Settled"
+        ],
+        "name": "PaymentState",
+        "tokens": [
+          "lifecycle_state"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "function",
+        "line_end": 23,
+        "line_start": 19,
+        "members": [],
+        "name": "submitOrder",
+        "tokens": [],
+        "undecided": true
+      },
+      {
+        "kind": "call",
+        "line_end": 20,
+        "line_start": 20,
+        "members": [],
+        "name": "GET /api/quotes",
+        "tokens": [
+          "backend_call"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "call",
+        "line_end": 21,
+        "line_start": 21,
+        "members": [],
+        "name": "POST /api/payments",
+        "tokens": [
+          "backend_call"
+        ],
+        "undecided": false
+      }
+    ],
+    "valid": true
+  },
+  "ts_component.tsx": {
+    "items": [
+      {
+        "kind": "entity",
+        "line_end": 4,
+        "line_start": 1,
+        "members": [
+          "invoiceId",
+          "amount"
+        ],
+        "name": "CardProps",
+        "tokens": [
+          "domain_entity"
+        ],
+        "undecided": false
+      },
+      {
+        "kind": "function",
+        "line_end": 8,
+        "line_start": 6,
+        "members": [],
+        "name": "InvoiceCard",
+        "tokens": [],
+        "undecided": true
+      }
+    ],
+    "valid": true
+  }
+}

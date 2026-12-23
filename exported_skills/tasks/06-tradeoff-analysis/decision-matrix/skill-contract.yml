@@ -1,0 +1,84 @@
+schema_version: '2026.11'
+contract_version: '2.2'
+extends: _shared/contracts/base-skill-contract.yml
+skill: decision-matrix
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+disambiguation_peers:
+- architecture-comparison
+- technology-comparison
+family_id: 06-tradeoff-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: '2027-11-30'
+pinned_upstream_versions:
+- name: ISO/IEC/IEEE 42010
+  version_or_statute: '2022'
+  effective_date: '2022-11-01'
+role: Execute authorized weighted scoring models with sensitivity bounds.
+concern_priority_tier: C4
+required_capabilities:
+- fs.read
+- fs.write_workspace
+- exec.python_stdlib
+- net.none
+fast_exit_criteria:
+- Hard gates, normalized scales, and weighted totals are verified
+- Sensitivity bounds and pugh-weighted-decision-matrix.md pass checks
+negative_triggers:
+- Generating architecture options -> architecture-comparison
+- Benchmarking competing tech stacks -> technology-comparison
+standards_refs:
+- ISO/IEC/IEEE 42010:2022
+concerns:
+- Decision Auditability
+- Traceability
+compatible_domain_clusters:
+- 01-business
+procedure:
+- Verify active profile pack
+- Author declared outputs per template
+- Run check_output_docs.py --strict
+ssot_authority:
+  canonical_topics:
+  - decision-matrix
+  delta_only_topics: []
+triggers:
+- requested work is Weighted Decision Matrix
+inputs:
+- name: workspace
+  type: markdown_doc
+  required: true
+  source: workspace_or_user
+owns:
+- architecture/01-global-strategy/03-strategy/style-assessments/pugh-weighted-decision-matrix.md
+required_outputs:
+- path: architecture/01-global-strategy/03-strategy/style-assessments/pugh-weighted-decision-matrix.md
+  page_class: decision
+  diataxis_quadrant: explanation
+typed_handoffs:
+  consumes:
+  - type: scoring_model
+    from:
+    - architecture-comparison
+    stale_policy: block
+  produces:
+  - type: decision_matrix
+    to:
+    - review-architect
+    schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+- code: MISSING-AUTHORITY
+  when: authorized criteria, scales, weights, or hard gates are missing
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: 13f3a4a0e39df63e294e9a64b71e580544d44deec66627d42e49f68ddaf313cd
+    references/domain-rules.md: cb795e8b5e200cf3900028834dbb48feea46e6d83a7ff4c07ef7830905fe1562
+    references/output-contract.md: 040f365235fb451186fdb69f696b9aca297e1ea48b927b9b75a885e8aabe2d07
+    references/research-basis.md: 0593eeeb46e3c824a4d7e3f585a3136f821c1d6abbfcfaeb4309b8b601a86326
+    references/workflow-deep.md: a00282874ac68ef3db173ddd62cd1bb7610643f95152ca8796b818eed9ed3fd9
+token_budget:
+  level1_max_tokens: 2200

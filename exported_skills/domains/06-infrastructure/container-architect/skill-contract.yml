@@ -1,0 +1,58 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: container-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect,kubernetes-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: OCI Image Spec,version_or_statute: "1.1.0",effective_date: "2024-02-15"}]
+role: Architects OCI image contracts, hardening, and CO-FIT seams.
+fitness_prefix: CO-FIT
+archetype: oci-containers
+concern_priority_tier: C3
+fast_exit_criteria: ["base lineage,digest pinning,rootless explicit",SBOM attestation and CVE gates bind CO-FIT]
+negative_triggers: [single Dockerfile -> docker-design,cluster topology -> kubernetes-architect]
+standards_refs: [OCI Image Spec 1.1.0,SLSA v1.0]
+concerns: [image-provenance,runtime-hardening]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [CO-FIT-seams],delta_only_topics: []}
+triggers: [govern OCI image policy and hardening]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-oci-layers.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 12-sbom-cosign.md,page_class: supply_chain_dossier,diataxis_quadrant: reference}
+- {path: 13-seccomp-iso.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 20-cve-rebuild.md,page_class: runtime_scenario,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}]
+ produces: [{type: oci-contract,to: [kubernetes-architect,review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Base-image registry or CVE SLA missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 472e22b1bed4f55e5b09ed63d5c743eb40ced472aba1a1168bcc69ec66bde613
+  references/domain-rules.md: c9cd04ad19f2b4cec8d90ccc42b8afa74aa9e7202b8878211fe736f441364365
+  references/output-contract.md: b7de0fa3add9c1dd1fe87aa8c324a941cc61ebe7c788cb25c4a034dec277160c
+  references/research-basis.md: 34caa3f251c51ebdf335b7cb81afc85727812c6f11651c0fb97ec27a9833a89c
+  references/workflow-deep.md: 537e651e9198e8fb6653f22acffb31c0fa973ceb17d09036146d86fce3cdec02
+jurisdiction_overlay_binding: {required_when_regulated: true}
+selection:
+  conditions:
+  - id: container-build-file
+    kind: file_role
+    any_of:
+    - container_build
+    - container_compose
+  - id: container-resource
+    kind: infra_resource
+    any_of:
+    - compose:*

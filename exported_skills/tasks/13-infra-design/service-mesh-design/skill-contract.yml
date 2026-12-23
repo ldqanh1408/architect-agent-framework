@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: service-mesh-design
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 13-infra-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+concern_priority_tier: C5
+role: "Specify east-west mesh mTLS, authz, and routing rules."
+disambiguation_peers: [ingress-design, k8s-design]
+fast_exit_criteria: ["Capture, SPIFFE/mTLS, L7 authz, and routing bind owners", No overlap with north-south ingress or NetworkPolicy]
+negative_triggers: [north-south ingress routing -> ingress-design, Kubernetes workload manifests -> k8s-design]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", SPIFFE/SPIRE, RFC 8446]
+concerns: [East-West Security, Traffic Management]
+compatible_domain_clusters: [06-infrastructure]
+procedure: [Verify pack and accepted mesh trust domains, "Author mTLS, authz, and traffic routing in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [service-mesh-design], delta_only_topics: []}
+triggers: [requested work is Service Mesh MeshConfig]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/03-infrastructure/service-mesh-configuration.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/03-infrastructure/service-mesh-configuration.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [infra-platform-architect, service-mesh-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, service-mesh-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: accepted mesh adoption or trust domain missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: dd78113d7a72593faaa4493af37565891b20459a907fc6a8492f07e02f8ddfc9
+  references/domain-rules.md: 7315708010210d773a7f173daa12af57e0da5a29c5823e56b8ecf8859ce6c717
+  references/output-contract.md: 8f56912e56825ac6dc1498e55ec982d50a982c8ac2d09b10242a4245543e317f
+  references/research-basis.md: 6e30aea750138dab7cef34e1d273f8892fe0089a6b218288dbda1b6f0b011b2f
+  references/workflow-deep.md: 3ae542c30350f5ca96f58ab74398435d864cbb702fdb605895e5cbb0bacba121
+token_budget: {level1_max_tokens: 2200}

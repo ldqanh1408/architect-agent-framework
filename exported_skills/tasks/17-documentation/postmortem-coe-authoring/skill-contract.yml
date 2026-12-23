@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: postmortem-coe-authoring
+kind: task
+domain_role: null
+disambiguation_peers: [adr-authoring, runbook-authoring, service-catalog-team-api]
+family_id: 17-documentation
+profile_pack: core
+concern_priority_tier: C5
+role: Authors blameless COE incident timelines, 5-Whys chains, SLO burn, and CAPA actions.
+fast_exit_criteria: ["UTC timeline and MTTD/MTTR reconcile", "COE template passes --strict"]
+negative_triggers: ["catalog -> service-catalog-team-api", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC 27035-1:2023", "ISO/IEC 20000-1:2018"]
+pinned_upstream_versions: [{name: "ISO/IEC 27035-1", version_or_statute: "2023", effective_date: "2023-02-01"}]
+concerns: [Reliability, Accountability]
+compatible_domain_clusters: [01-business, 08-quality-attribute, 09-delivery]
+procedure: [Verify pack and telemetry digests, Build UTC timeline and <=30d P1 CAPAs, Author COE and run --strict]
+ssot_authority: {canonical_topics: [postmortem-coe-authoring], delta_only_topics: []}
+triggers: [draft blameless postmortem COE incident review]
+inputs: [{name: incident_telemetry_log, type: md, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/03-ops/postmortem-coe-template.md
+required_outputs:
+  - {path: architecture/04-delivery/03-ops/postmortem-coe-template.md, page_class: audit_report, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: postmortem_coe_record, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Telemetry/SLO missing}, {code: OWNERSHIP-VIOLATION, when: Escape}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 057b8420d69f9f3b1235e704e4529fdf7b973fec5ce21885dcf4fde1e6215e3a
+    references/domain-rules.md: 9f0ac47ba4345a6e5fcb729a8e0a9b238e1f9cbb94cb6a116153c47e6ae99555
+    references/output-contract.md: c4c0a02115914e73d871ab0ecfe17e971e5a7d80298aff615a413538a2fc6a21
+    references/research-basis.md: 48862e00321745b2e2bc4e460062a4500809782693b859ad26920caf456e2d9d
+    references/workflow-deep.md: 54b492a48d24a78773b1717f52b2c546dd8bc6220159b3ede46172f074392e12
+token_budget: {level1_max_tokens: 2200}
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architect.framework/schemas/records.schema.json",
+  "title": "records.schema.json",
+  "description": "Schema definitions for runtime and revision records (S09.1).",
+  "type": "object",
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "record_revision": {
+      "type": "object",
+      "required": [
+        "revision_id",
+        "path",
+        "content_digest",
+        "actor",
+        "created_at"
+      ],
+      "properties": {
+        "revision_id": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "path": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "parent": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "content_digest": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "actor": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "created_at": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "agent_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "job_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "base_revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

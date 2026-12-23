@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "context-mapping-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["ddd-architect","bounded-context-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010,version_or_statute: "2022",effective_date: "2022-11-01"}]
+role: "Governs context-map relationships, ACL seams, and CMA-FIT gates."
+fitness_prefix: "CMA-FIT"
+archetype: "ddd-context-mapping"
+concern_priority_tier: C3
+fast_exit_criteria: [each edge declares DDD pattern and owner,ACL and published language contracts verified]
+negative_triggers: ["discover contexts -> bounded-context-architect","adapter transport -> integration-adapter-architect"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Context Maps,Translation]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["CMA-FIT-seams"],delta_only_topics: []}
+triggers: ["design CMA-FIT context-map seams"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/context-mapping-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-ctx-rel-types.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "12-acl-translators.md",page_class: mechanism,diataxis_quadrant: "how-to"}
+- {path: "13-ohs-published.md",page_class: api_contract,diataxis_quadrant: reference}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["bounded-context-architect"],stale_policy: warn}
+ produces:
+  - {type: context_map_seam,to: ["ddd-architect","review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Context missing}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: 30cad8df3911aab845e858dea19e134a86a60bf7e46ac7a0fd40e973caef7467
+  references/domain-rules.md: 951c4d50e6ab25bd2b01d881dd5a56ccf3762a2fc764495c2fdf30cae4d7e27f
+  references/output-contract.md: b66e15313381d40fa40a2984a03649cb5575a94aa32c6fea94acb9f6b9beab53
+  references/research-basis.md: 6c76fed779b360b77c3ce25ef9c32f2005c59ab012e3fe120fc51e96585febea
+  references/workflow-deep.md: b7f41a4425b171c96adbc32c28115f11dbe78d6f6827a92b237ecf737061037e
+jurisdiction_overlay_binding: {required_when_regulated: true}

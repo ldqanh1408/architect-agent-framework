@@ -1,0 +1,7 @@
+{
+  "schema_version": "WaveAuthorResult/v1",
+  "status": "SUCCESS",
+  "page_path": "architecture/forbidden/root.md",
+  "headings_authored": [],
+  "normative_ids_declared": ["GHOST-001"]
+}

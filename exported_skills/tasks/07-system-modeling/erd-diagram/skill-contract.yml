@@ -1,0 +1,77 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: erd-diagram
+kind: task
+discovery_role: specialist_leaf
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 9075, version_or_statute: "2023", effective_date: "2023-06-01"}]
+concern_priority_tier: C4
+disambiguation_peers: [class-diagram, component-diagram]
+role: Project schemas into ER diagrams and specs.
+fast_exit_criteria: [Preserve exact PK/FK keys and cardinality, Bind schema revision without inventing entities]
+negative_triggers: ["Schema/norm -> schema-design, normalization-design", "Entities/idx -> entity-discovery, indexing-design"]
+standards_refs: ["ISO/IEC 9075:2023"]
+concerns: [Traceability]
+compatible_domain_clusters: [05-data]
+procedure: [Verify schema revision and keys, "Render ER, attributes, and index list in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [erd-diagram], delta_only_topics: []}
+triggers: [author erd-diagram]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/00-system-views/05-information/erd-diagram-mermaid-plantuml.md
+  - architecture/00-system-views/05-information/entity-attribute-spec.md
+  - architecture/00-system-views/05-information/index-candidate-list.md
+required_outputs:
+  - {path: architecture/00-system-views/05-information/erd-diagram-mermaid-plantuml.md, page_class: diagram, diataxis_quadrant: reference}
+  - {path: architecture/00-system-views/05-information/entity-attribute-spec.md, page_class: data_entity, diataxis_quadrant: reference}
+  - {path: architecture/00-system-views/05-information/index-candidate-list.md, page_class: data_entity, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [database-architect, diagram-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [database-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Schema revision missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: e5c266044f6b389d3a2cd8a3c26e1c7be75ebebe91b5eb13e72679b745e5c4d1
+    references/domain-rules.md: 5e9d7abd361268d9ff02e9fffe155c7036cb8e4100af12be857a014463ba937c
+    references/output-contract.md: e4423b71b97e5941e47cd36fcacac514be647d305aa2c37157b2e08262deeb4b
+    references/research-basis.md: f82fca32157865779fb9b11321a44721af1d4e586b233a9df3b2f2d38d947a95
+    references/workflow-deep.md: aac3945c547a54539fcaf1618539df58560acffdd54ef1927140633950d1de4f
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-INFORMATION-ERD
+  band: 00-system-views
+  path: 05-information/erd-and-information-model.md
+  page_class: diagram
+  obligation: M
+  when: "evidence.has('persistence_requirement')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  aliases:
+  - architecture/00-system-views/05-information/erd-diagram-mermaid-plantuml.md
+- id: VIEW-ENTITY-ATTRIBUTES
+  band: 00-system-views
+  path: 05-information/entity-attribute-spec.md
+  page_class: data_entity
+  obligation: C
+  when: "evidence.has('persistence_requirement')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-data-entity.md
+- id: VIEW-INDEX-CANDIDATES
+  band: 00-system-views
+  path: 05-information/index-candidate-list.md
+  page_class: data_entity
+  obligation: C
+  when: "evidence.has('persistence_requirement')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-data-entity.md

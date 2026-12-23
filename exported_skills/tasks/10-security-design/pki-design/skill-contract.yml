@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: pki-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 10-security-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: IETF RFC 5280, version_or_statute: "RFC 5280", effective_date: "2008-05-01"}]
+concern_priority_tier: C2
+jurisdiction_overlay_binding: {required_when_regulated: true}
+disambiguation_peers: [mtls-design, secrets-management-design, jwt-design]
+role: "Design X.509 PKI trust hierarchies, profiles, revocation, and lifecycle."
+fast_exit_criteria: ["CA trust bounds, EKU/SAN profiles, revocation set", Path validation and recovery in pki-architecture-spec.md]
+negative_triggers: [mTLS hop enforcement -> mtls-design, "secrets or JWT -> secrets-management-design, jwt-design"]
+standards_refs: [IETF RFC 5280, IETF RFC 6960]
+concerns: [Cryptographic Trust, Certificate Lifecycle]
+compatible_domain_clusters: [07-security, 06-infrastructure]
+procedure: ["Verify trust domains, relying parties, and crypto policy", "Specify CA hierarchy, profiles, revocation, recovery", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [pki-design], delta_only_topics: []}
+triggers: [requested work is Public Key Infrastructure (PKI)]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/02-security/pki-architecture-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/02-security/pki-architecture-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [security-architect, key-management-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [key-management-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Trust-domain, key policy, or relying party missing"}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 082b4b1e4dbd4cf83c68091cc822073396dd61b6b5b58f547d597d1d1872f509
+  references/domain-rules.md: 887bb9d62f999b017260cdb54f27cff766703170599658ee585687c66bf72929
+  references/output-contract.md: e1efa5d1903ab6635213b22cda71a42dcd6ae949d0c6cec64ee53b78c594e1a9
+  references/research-basis.md: f0ef370423be8422b7b95612e287352143e2945bc73b4f0d9fdfe8ed89ad3264
+  references/workflow-deep.md: 4a338c33158900b60c8f220ea243fd3087dc182012f78f6b975104526110b10d
+token_budget: {level1_max_tokens: 2200}

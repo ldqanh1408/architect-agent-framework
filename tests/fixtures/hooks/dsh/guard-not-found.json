@@ -1,0 +1,42 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "guard-not-found",
+  "payload": {
+    "kind": "guard",
+    "step": 8,
+    "exec": {
+      "name": "write",
+      "callId": "spike-killed",
+      "rootCallId": "spike-killed",
+      "hasToken": true,
+      "tokenDescription": "dsh.tool.execution",
+      "agent": null,
+      "keys": [
+        "token",
+        "callId",
+        "rootCallId",
+        "name",
+        "signal",
+        "deferContext",
+        "concludeTurn",
+        "arguments"
+      ]
+    },
+    "found": {
+      "object": false,
+      "token": false,
+      "rootCallId": false,
+      "callId": false
+    },
+    "listenerRanBefore": false,
+    "totals": {
+      "object": 1,
+      "rootCallId": 1,
+      "token": 1,
+      "callId": 1,
+      "calls": 2
+    }
+  }
+}

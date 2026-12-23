@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: api-filtering-design
+kind: task
+routing_tier: leaf
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [pagination-design, rest-api-design, graphql-api-design]
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C4
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+role: "Specify collection query filter grammar, allowlists, and safety bounds."
+pinned_upstream_versions: [{name: RFC 9110, version_or_statute: RFC 9110, effective_date: "2022-06-01"}]
+fast_exit_criteria: ["Filter syntax, operator allowlist, and errors specified", Complexity caps and datastore indexes pass --strict]
+negative_triggers: ["cursor/offset paging -> pagination-design", "resource URI design -> rest-api-design", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", RFC 9110, RFC 9457]
+concerns: [Interoperability, Security, Performance]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Verify pack and collection field contracts, "Define grammar, allowlists, caps, and errors", "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [api-filtering-design], delta_only_topics: []}
+triggers: [API Filtering Design]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/02-apis/api-filtering-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/02-apis/api-filtering-spec.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: collection schema or auth map absent}, {code: ASSUMPTION-LOAD-BEARING, when: unindexed filter risks table scan}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 478a11f302ddfa59c09897df0389fdc49899c4f7c3213f44e5c5b019b791f8e7
+    references/domain-rules.md: c77eef3513ce796c2846bd1371be07ebe9645d2668db292efc37939363e68dd9
+    references/output-contract.md: 7aaac51fd730de3cc16f9cea84dcae0853f4b3e3028a27772f449d51e4e5d23c
+    references/research-basis.md: ceff15df9babc10533b763588195517ad3f853009bc08bf7ea70f1808f586d52
+    references/workflow-deep.md: 96c2453766a9c807491bba7b628350c19c6286a61322580173e0890c32adccac
+token_budget: {level1_max_tokens: 2200}

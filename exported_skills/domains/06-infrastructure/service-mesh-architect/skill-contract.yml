@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: service-mesh-architect
+kind: domain
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect,gateway-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: volatile_90d
+next_review_date: "2027-02-28"
+pinned_upstream_versions: [{name: ietf-rfc-8446,version_or_statute: "TLS-1.3",effective_date: "2018-08-01"}]
+role: SVM-FIT mesh control-plane, mTLS, traffic seams.
+fitness_prefix: SVM-FIT
+archetype: service-mesh-l7
+concern_priority_tier: C3
+fast_exit_criteria: [control-plane HA and SPIFFE mTLS verified,multi-cluster failover and cert rotation pass]
+negative_triggers: [north-south gateway -> gateway-architect,L3/L4 VPC network -> network-architect]
+standards_refs: [CNCF SPIFFE 1.0,IETF RFC 8446]
+concerns: [Workload mTLS,Traffic Policy]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [SVM-FIT-seams],delta_only_topics: []}
+triggers: [design SVM-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-mesh-cp.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 12-l7-canary.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 13-mesh-mtls.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 20-mesh-retry.md,page_class: requirement,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context,from: [infra-platform-architect,service-mesh-design,mtls-design],stale_policy: warn}]
+ produces: [{type: service_mesh_seam,to: [review-architect,service-mesh-design,mtls-design],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Mesh or trust authority missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 83dd4177103c4925243115fcb14c3773e14511ac5e3469f3b4e36230c2ecd22e
+  references/domain-rules.md: 194e4bdc34d4eb2915e6fca972f5adf25b2acd977792be92a9565f5b2f8552a9
+  references/output-contract.md: f793b00c8f15612788b0565cf2d42f1f664519f186c8f2bf709b5e63d2271aa6
+  references/research-basis.md: 1bac15a193f82b8cf7b041fe6905c955101d9e17a9281e5ebf05c15f109b19e3
+  references/workflow-deep.md: 962b55de8f473f3433ff0e5d3e5b5b35895aace6f7f6c48546ad908087ccf739
+jurisdiction_overlay_binding: {required_when_regulated: true}

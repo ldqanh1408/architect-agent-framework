@@ -1,0 +1,19 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: source.digest
+stage: '0'
+contract_version: 1.0.0
+contract_hash: sha256:9066ce30a4f020cee2d229b7
+description: Summarize each structural source part with language, document role, and
+  evidence-anchored summary claims.
+output_schema_ref: contracts/schemas/tasks/source.digest.v1.json
+prompt_ref: contracts/tasks/source.digest/prompt.md
+required_fields:
+- role
+- language
+- summary_claims
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/source.digest/examples/valid.json
+  invalid_schema: contracts/tasks/source.digest/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/source.digest/examples/invalid_anchoring.json

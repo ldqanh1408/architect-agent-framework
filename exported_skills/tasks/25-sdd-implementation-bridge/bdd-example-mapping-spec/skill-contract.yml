@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: bdd-example-mapping-spec
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [sdd-vertical-slice-blueprint, arch-conformance-fitness-rules]
+family_id: 25-sdd-implementation-bridge
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Author Example Mapping rules and declarative Gherkin acceptance scenarios.
+fast_exit_criteria: [every REQ-NNN has happy/boundary/negative Gherkin, bdd-acceptance-scenarios.md passes strict check]
+negative_triggers: [vertical slice ticket -> sdd-vertical-slice-blueprint, CI fitness check -> arch-conformance-fitness-rules]
+standards_refs: ["ISO/IEC/IEEE 29148:2018", "ISO/IEC/IEEE 29119-2:2021", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Functional Correctness, Testability]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm story authority and glossary, "Decompose Blue rules, Green examples, Red cards", Author declarative Gherkin and run strict checks]
+ssot_authority: {canonical_topics: [bdd-example-mapping-spec], delta_only_topics: []}
+triggers: [author BDD example mapping rules and Gherkin acceptance scenarios]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/02-requirements/bdd-acceptance-scenarios.md]
+required_outputs:
+- {path: architecture/01-global-strategy/02-requirements/bdd-acceptance-scenarios.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, sdd-brownfield-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, sdd-brownfield-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: approved story or rule owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 366ab82b8475f602abf88bf6391f6f99836cf2980bfeb91bbfd4a33fafaece6c
+  references/domain-rules.md: 4c6a8115a8e247e4d314b6f07b6a4951686b6cc25f6ad62eac74e7ef7edddc33
+  references/output-contract.md: e2cd2bce93179d6c76e63fcaa01b1b66cc43bd706111381f13542a922df7bc13
+  references/research-basis.md: a3b7f7c24b5ffcf389d762c331367f879ac12cd181c1e2e93fc192ee5b54632a
+  references/workflow-deep.md: 431f419fc52b7aa23c8033e3795a644a886754a3dc992577229182c1ad9fbe95
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

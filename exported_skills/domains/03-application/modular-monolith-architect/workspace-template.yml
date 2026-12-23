@@ -1,0 +1,136 @@
+schema_version: "2026.11"
+skill: modular-monolith-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: modular-monolith
+  basis: named-archetype
+  basis_note: modular-monolith-architect resolved against named archetype `modular-monolith` with 0 fallback.
+slots:
+  - slot_id: modular-monolith-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: MMA
+    obligation: required
+    when: always
+    title: modular-monolith-architect Overview
+    authority_role: canonical
+  - slot_id: module-bounds
+    path: 11-module-bounds.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('module_bounds') or evidence.has('domain_fact')
+    title: Module Bounds
+    authority_role: canonical
+  - slot_id: inproc-facade
+    path: 12-inproc-facade.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('inproc_facade') or evidence.has('domain_fact')
+    title: Inproc Facade
+    authority_role: canonical
+  - slot_id: module-data-iso
+    path: 13-module-data-iso.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('module_data_iso') or evidence.has('domain_fact')
+    title: Module Data Iso
+    authority_role: canonical
+  - slot_id: archunit-rules
+    path: 20-archunit-rules.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('archunit_rules') or evidence.has('domain_fact')
+    title: Archunit Rules
+    authority_role: canonical
+  - slot_id: modular-monolith-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: MMA-FIT
+    obligation: required
+    when: always
+    title: MMA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: module-bounds
+    stem: module-bounds
+    path: 11-module-bounds.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('module_bounds') or evidence.has('domain_fact')
+    title: Module Bounds
+    authority_role: canonical
+    guide_ref: references/guide-1-module-bounds.md
+  - module_id: inproc-facade
+    stem: inproc-facade
+    path: 12-inproc-facade.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('inproc_facade') or evidence.has('domain_fact')
+    title: Inproc Facade
+    authority_role: canonical
+    guide_ref: references/guide-2-inproc-facade.md
+  - module_id: module-data-iso
+    stem: module-data-iso
+    path: 13-module-data-iso.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('module_data_iso') or evidence.has('domain_fact')
+    title: Module Data Iso
+    authority_role: canonical
+    guide_ref: references/guide-3-module-data-iso.md
+  - module_id: archunit-rules
+    stem: archunit-rules
+    path: 20-archunit-rules.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('archunit_rules') or evidence.has('domain_fact')
+    title: Archunit Rules
+    authority_role: canonical
+    guide_ref: references/guide-4-archunit-rules.md
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `MMA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

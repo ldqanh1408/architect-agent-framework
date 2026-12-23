@@ -1,0 +1,21 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-FORM
+slug: phase2_executable_contract_form_selection
+class: C
+stage: phase2_executable_contract_form_selection
+stage_code: stage2
+module: architect_framework/application/stages/stage2_decision.py
+task_kind: routing.page_form
+owner: phase2_tree_solver
+description: Select the executable contract form from contracts/page-classes.yml for a planned page whose class offers multiple forms and whose slot names none.
+contract_hash: sha256:63f29dbd5cee2b521c8ade53
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-FORM/cases
+rollout: primary
+on_unavailable: default
+options:
+- key: select_form
+  description: Select one candidate executable contract form declared for the page class in contracts/page-classes.yml.
+- key: abstain
+  description: Insufficient evidence to pick a specific form; fall back to Rail B reviewer or the class form_default assumption.

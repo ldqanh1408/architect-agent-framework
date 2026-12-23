@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: integration-testing-strategy
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 16-testing-strategy
+profile_pack: core
+concern_priority_tier: C4
+disambiguation_peers: [unit-testing-strategy, contract-testing-strategy, e2e-testing-strategy]
+role: Specify component-to-datastore integration test scope and isolation.
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-ieee-29119-2, version_or_statute: "2021", effective_date: "2021-10-01"}]
+fast_exit_criteria: [Each seam declares containerized test-double fidelity and state reset rules, "CI budget, flake quarantine, and coverage gates map to component boundaries"]
+negative_triggers: ["isolated in-memory unit test policy -> unit-testing-strategy", "consumer-driven API schema tests -> contract-testing-strategy"]
+standards_refs: [ISO/IEC/IEEE 29119-2:2021]
+concerns: [Verification, Integration Fidelity]
+compatible_domain_clusters: [03-application]
+procedure: [Verify active profile pack in workspace, "Author declared owns[] per assigned template", Run check_output_docs.py --strict and sync ledger]
+ssot_authority: {canonical_topics: [integration-testing-strategy], delta_only_topics: []}
+triggers: [requested work is Integration Testing Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/01-quality/integration-test-spec.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/integration-test-spec.md, page_class: test_strategy, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "component seams, persistence engines, or CI bounds are missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: dfec8c8b3e9a0cddcabc15c3e9435939a9e830015edf2d78b0a7c7e7572561f4
+    references/domain-rules.md: 3a7dffb46d01f4348539660efc6b0e51fea2418f91e42ffa2d1e20a6f4da6389
+    references/output-contract.md: f50c4264f60b12d46b956649bdafb0644ee30d5729e9d26224249790fecf457b
+    references/research-basis.md: 22a2985c7e87c44263c70961f755a558bf6ee50b28de2f75a9c17f98322cdfcf
+    references/workflow-deep.md: 91c355f87151944b670302962f55924647237f0059ecb17353f6ad20bced67a0
+token_budget: {level1_max_tokens: 2200}

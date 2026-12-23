@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: release-architect
+cluster: 09-delivery
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/09-delivery/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: release-governance
+  basis: named-archetype
+  basis_note: release-architect resolved against named archetype `release-governance` with 0 fallback.
+slots:
+  - slot_id: release-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: RLS
+    obligation: required
+    when: always
+    title: release-architect Overview
+    authority_role: canonical
+  - slot_id: release-manifest
+    path: 11-release-manifest.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('release_manifest') or evidence.has('domain_fact')
+    title: Release Manifest
+    authority_role: canonical
+  - slot_id: slsa-provenance
+    path: 12-slsa-provenance.md
+    page_class: supply_chain_dossier
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-slsa12-vex-attestation.md
+    id_prefix: VEX
+    obligation: conditional
+    when: evidence.has('slsa_provenance') or evidence.has('domain_fact')
+    title: SLSA Provenance
+    authority_role: canonical
+  - slot_id: release-gates
+    path: 13-release-gates.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('release_gates') or evidence.has('domain_fact')
+    title: Release Gates
+    authority_role: canonical
+  - slot_id: freeze-cutover
+    path: 20-freeze-cutover.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: PLAN
+    obligation: conditional
+    when: evidence.has('freeze_cutover') or evidence.has('domain_fact')
+    title: Freeze Cutover
+    authority_role: canonical
+  - slot_id: release-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: RLS-FIT
+    obligation: required
+    when: always
+    title: RLS-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: release-manifest
+    stem: release-manifest
+    path: 11-release-manifest.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('release_manifest') or evidence.has('domain_fact')
+    title: Release Manifest
+    authority_role: canonical
+  - module_id: slsa-provenance
+    stem: slsa-provenance
+    path: 12-slsa-provenance.md
+    page_class: supply_chain_dossier
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-slsa12-vex-attestation.md
+    id_prefix: VEX
+    obligation: conditional
+    when: evidence.has('slsa_provenance') or evidence.has('domain_fact')
+    title: SLSA Provenance
+    authority_role: canonical
+  - module_id: release-gates
+    stem: release-gates
+    path: 13-release-gates.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('release_gates') or evidence.has('domain_fact')
+    title: Release Gates
+    authority_role: canonical
+  - module_id: freeze-cutover
+    stem: freeze-cutover
+    path: 20-freeze-cutover.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: PLAN
+    obligation: conditional
+    when: evidence.has('freeze_cutover') or evidence.has('domain_fact')
+    title: Freeze Cutover
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 09-delivery
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `RLS-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

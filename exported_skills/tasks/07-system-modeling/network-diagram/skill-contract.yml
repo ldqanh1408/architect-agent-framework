@@ -1,0 +1,51 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: network-diagram
+kind: task
+domain_role: specialist
+disambiguation_peers: [deployment-diagram, container-diagram, context-diagram]
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+role: "Render VPC subnets, routes, and firewall zones as views."
+fast_exit_criteria: ["diagram preserves CIDR, subnet, route IDs", declared vs observed state and omissions tagged]
+negative_triggers: ["node placement -> deployment-diagram", "C4 containers -> container-diagram", "system context -> context-diagram"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Topology Traceability, Segmentation]
+compatible_domain_clusters: [01-business]
+procedure: ["Verify VPC, subnet, and route inventory", Project links and mediators with state tags, Author diagram and run strict check]
+ssot_authority: {canonical_topics: [network-diagram], delta_only_topics: []}
+triggers: [render VPC network topology diagram]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - "architecture/00-system-views/04-deployment/environments/{env}/network-architecture-diagram.md"
+required_outputs:
+  - {path: "architecture/00-system-views/04-deployment/environments/{env}/network-architecture-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [network-architect, cloud-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [network-security-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: subnet or route inventory missing}, {code: ASSUMPTION-LOAD-BEARING, when: firewall rule inferred}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 9043ff9850ebea0155647c8e2c06633aea318ff22412040a1644015c8e047633
+    references/domain-rules.md: bd5da12eb02c2cdd13d45ad1b0ad16edb53b32243905727cabbacd53a88ffe2a
+    references/output-contract.md: 5125552b41645ef9c2ea1f3ac11f3166dc3414244c910da3067f95ebf6073d60
+    references/research-basis.md: a7c223bcf0722b3b2938002c9d272117a4cca99309d71ce7d4346f355704f9b8
+    references/workflow-deep.md: b2e2b7ed90d54b112f7422b7b24e2c73f55173f1012f59e762bacd7e97e44050
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-NETWORK-ENV
+  band: 00-system-views
+  path: "04-deployment/environments/{env}/network-architecture-diagram.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('deployable_unit')"
+  from_level: maximal
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_environment

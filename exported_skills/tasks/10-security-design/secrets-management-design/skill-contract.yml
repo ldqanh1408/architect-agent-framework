@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: secrets-management-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [pki-design,mtls-design]
+family_id: 10-security-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO/IEC 27001,version_or_statute: "2022",effective_date: "2022-10-25"}]
+role: "Specify secret-store integration, workload identity, delivery, and rotation."
+concern_priority_tier: C3
+fast_exit_criteria: ["Each secret class binds attestation, non-env delivery, and rotation",secrets-management-spec.md passes --strict with 0 plaintext values]
+negative_triggers: ["CA/PKI hierarchy or mTLS -> pki-design, mtls-design",KMS -> key-management-architect; law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC 27001:2022",NIST SP 800-57 Rev. 5]
+concerns: [CredentialConfidentiality,KeyRotation]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify secret inventory and trust boundary,Author value-free secrets-management-spec.md,Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [secrets-management-design],delta_only_topics: []}
+triggers: ["specify secret-store integration, delivery, and rotation"]
+inputs: [{name: secret_boundary,type: md,required: true,source: workspace}]
+owns: [architecture/03-cross-cutting/02-security/secrets-management-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/02-security/secrets-management-spec.md,page_class: mechanism,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: secret_policy,from: [secret-management-architect,key-management-architect],stale_policy: warn}
+ produces:
+  - {type: secrets_contract,to: [review-architect,key-management-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Secret inventory or identity issuer absent},{code: ASSUMPTION-LOAD-BEARING,when: Unverified delivery risks credential leak}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 8d8f11eba1784e8ef926e3ca8c8e66dcf0fccff13bce0b2d38350cd7688e5ba0
+  references/domain-rules.md: c3e98bb8393be8368b85dcfb40df3660117c29fe5694a55417ff0546e6d2691f
+  references/output-contract.md: 5f151b2cb74a9457b8443132c143dcbad004a58387e0a29a90e5987c7b04fdc1
+  references/research-basis.md: e29901223a18ddf5e5eeda3f0ccb0ce5c5a75f009d95cc928a2d82704051c3cf
+  references/workflow-deep.md: b2c636594dfac27e65a6afa726c773c2422218f4f7683834d3b0e9052c0d29f6
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

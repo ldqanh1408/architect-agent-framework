@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: integration-adapter-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: integration-adapter
+  basis: named-archetype
+  basis_note: integration-adapter-architect resolved against named archetype `integration-adapter` with 0 fallback.
+slots:
+  - slot_id: integration-adapter-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: INT
+    obligation: required
+    when: always
+    title: integration-adapter-architect Overview
+    authority_role: canonical
+  - slot_id: provider-contract
+    path: 11-provider-contract.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('provider_contract') or evidence.has('domain_fact')
+    title: Provider Contract
+    authority_role: canonical
+  - slot_id: translation
+    path: 12-translation.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('translation') or evidence.has('domain_fact')
+    title: Translation
+    authority_role: canonical
+  - slot_id: failure-mapping
+    path: 13-failure-mapping.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('failure_mapping') or evidence.has('domain_fact')
+    title: Failure Mapping
+    authority_role: canonical
+  - slot_id: credentials
+    path: 20-credentials.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('credentials') or evidence.has('domain_fact')
+    title: Credentials
+    authority_role: canonical
+  - slot_id: idempotency
+    path: 21-idempotency.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('idempotency') or evidence.has('domain_fact')
+    title: Idempotency
+    authority_role: canonical
+  - slot_id: integration-adapter-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: INT-FIT
+    obligation: required
+    when: always
+    title: INT-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: provider-contract
+    stem: provider-contract
+    path: 11-provider-contract.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('provider_contract') or evidence.has('domain_fact')
+    title: Provider Contract
+    authority_role: canonical
+  - module_id: translation
+    stem: translation
+    path: 12-translation.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('translation') or evidence.has('domain_fact')
+    title: Translation
+    authority_role: canonical
+  - module_id: failure-mapping
+    stem: failure-mapping
+    path: 13-failure-mapping.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('failure_mapping') or evidence.has('domain_fact')
+    title: Failure Mapping
+    authority_role: canonical
+  - module_id: credentials
+    stem: credentials
+    path: 20-credentials.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('credentials') or evidence.has('domain_fact')
+    title: Credentials
+    authority_role: canonical
+  - module_id: idempotency
+    stem: idempotency
+    path: 21-idempotency.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('idempotency') or evidence.has('domain_fact')
+    title: Idempotency
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `INT-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

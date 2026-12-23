@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: scalability-architect
+cluster: 08-quality-attribute
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/08-quality-attribute/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: horizontal-scaling
+  basis: named-archetype
+  basis_note: scalability-architect resolved against named archetype `horizontal-scaling` with 0 fallback.
+slots:
+  - slot_id: scalability-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SCA
+    obligation: required
+    when: always
+    title: scalability-architect Overview
+    authority_role: canonical
+  - slot_id: shard-key
+    path: 11-shard-key.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('shard_key') or evidence.has('domain_fact')
+    title: Shard Key
+    authority_role: canonical
+  - slot_id: scale-unit
+    path: 12-scale-unit.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('scale_unit') or evidence.has('domain_fact')
+    title: Scale Unit
+    authority_role: canonical
+  - slot_id: autoscale
+    path: 13-autoscale.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('autoscale') or evidence.has('domain_fact')
+    title: Autoscale
+    authority_role: canonical
+  - slot_id: scale-test
+    path: 20-scale-test.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('scale_test') or evidence.has('domain_fact')
+    title: Scale Test
+    authority_role: canonical
+  - slot_id: scalability-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SCA-FIT
+    obligation: required
+    when: always
+    title: SCA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: shard-key
+    stem: shard-key
+    path: 11-shard-key.md
+    page_class: data_entity
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-data-entity.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('shard_key') or evidence.has('domain_fact')
+    title: Shard Key
+    authority_role: canonical
+  - module_id: scale-unit
+    stem: scale-unit
+    path: 12-scale-unit.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('scale_unit') or evidence.has('domain_fact')
+    title: Scale Unit
+    authority_role: canonical
+  - module_id: autoscale
+    stem: autoscale
+    path: 13-autoscale.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('autoscale') or evidence.has('domain_fact')
+    title: Autoscale
+    authority_role: canonical
+  - module_id: scale-test
+    stem: scale-test
+    path: 20-scale-test.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('scale_test') or evidence.has('domain_fact')
+    title: Scale Test
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 08-quality-attribute
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SCA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

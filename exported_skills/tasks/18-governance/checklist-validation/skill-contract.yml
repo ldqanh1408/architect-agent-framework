@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: checklist-validation
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [arch-review-task, quality-gate-enforcement, compliance-review]
+family_id: 18-governance
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Audit a scoped architecture subject against a readiness checklist.
+pinned_upstream_versions: [{name: ISO 19011, version_or_statute: "2018", effective_date: "2018-07-01"}]
+fast_exit_criteria: [Items bound to evidence or signed N/A rationale, Zero unverified passes and --strict passes]
+negative_triggers: ["CI merge gates -> quality-gate-enforcement", "policy authoring -> policy-definition", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO 19011:2018"]
+concerns: [Auditability, Governance]
+compatible_domain_clusters: [01-business, 09-delivery]
+procedure: ["Verify pack, checklist version, subject SHA", Evaluate items against evidence and N/A proof, "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [checklist-validation], delta_only_topics: []}
+triggers: [Checklist Validation]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns: [architecture/01-global-strategy/07-governance/reviews/quality-gate-pass-fail-audit.md]
+required_outputs:
+  - {path: architecture/01-global-strategy/07-governance/reviews/quality-gate-pass-fail-audit.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: checklist version or subject absent}, {code: ASSUMPTION-LOAD-BEARING, when: pass verdict lacks artifact proof}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: d37caf8e0b528899f93937636e47977bfeb15de07069789e6a62d78052a36852
+    references/domain-rules.md: 370f525cb331879250039e3abe4a984c5107df78bb538dfe41fa2522facaf716
+    references/output-contract.md: c2c8c042c336a4d97333a312313d098df32f6479da99d27ffc1a20b98cc360f3
+    references/research-basis.md: 1a514324b9cd23a581ab64dd55d5ffc0ec1f4ac8184ec47f237dfe93ee3a1fe4
+    references/workflow-deep.md: 5476a3079727fdf11a63c72496b8b8a229203c123dcbb1c56f22e0076c11c57b
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

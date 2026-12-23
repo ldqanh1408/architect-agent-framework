@@ -1,0 +1,93 @@
+{
+  "claude_code_version": "2.1.330",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "artifacts/v1/P02/P02-24/probe-plugin (records the hook's stdin and nothing else)",
+  "event": "PostToolUse",
+  "payload": {
+    "session_id": "1bcd149c-6474-4577-b114-bd33b97a948d",
+    "transcript_path": "<HOME>\\.claude\\projects\\<HOME-DASHED>-AppData-Local-Temp-claude-e4b77c14f8a5688d-f0cae15d-bbf9-45ca-a11e-e358e2df5458-scratchpad-p24-work\\1bcd149c-6474-4577-b114-bd33b97a948d.jsonl",
+    "cwd": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\p24\\work",
+    "scratchpad_dir": "<HOME>\\AppData\\Local\\Temp\\claude\\d72281bb74dd3308\\1bcd149c-6474-4577-b114-bd33b97a948d\\scratchpad",
+    "prompt_id": "bc504a04-8892-463f-8785-89dc1cd3371e",
+    "permission_mode": "acceptEdits",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PostToolUse",
+    "tool_name": "Agent",
+    "tool_input": {
+      "description": "Write sub.txt with y",
+      "prompt": "Your only job: use the Write tool to create the file <HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\p24\\work\\sub.txt with the content `y`. Do nothing else. Reply with one line stating whether the write succeeded or was refused, and the exact error text if refused.",
+      "subagent_type": "general-purpose",
+      "run_in_background": false
+    },
+    "tool_response": {
+      "status": "completed",
+      "prompt": "Your only job: use the Write tool to create the file <HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\p24\\work\\sub.txt with the content `y`. Do nothing else. Reply with one line stating whether the write succeeded or was refused, and the exact error text if refused.",
+      "agentId": "ae25a4acf14a438d3",
+      "agentType": "general-purpose",
+      "toolsUsed": [
+        "Write"
+      ],
+      "harnessNoteCount": 0,
+      "harnessTailCount": 0,
+      "harnessSectionHash": "8e044ab4ff14376c",
+      "content": [
+        {
+          "type": "text",
+          "text": "The write succeeded: `sub.txt` was created at `<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\p24\\work\\sub.txt` with the content `y`."
+        }
+      ],
+      "resolvedModel": "claude-haiku-5-5",
+      "totalDurationMs": 5042,
+      "totalTokens": 33646,
+      "totalToolUseCount": 1,
+      "usage": {
+        "output_tokens_details": {
+          "thinking_tokens": 0
+        },
+        "input_tokens": 2,
+        "cache_creation_input_tokens": 1910,
+        "cache_read_input_tokens": 31623,
+        "output_tokens": 111,
+        "server_tool_use": {
+          "web_search_requests": 0,
+          "web_fetch_requests": 0
+        },
+        "service_tier": "standard",
+        "cache_creation": {
+          "ephemeral_1h_input_tokens": 0,
+          "ephemeral_5m_input_tokens": 1910
+        },
+        "inference_geo": "global",
+        "iterations": [
+          {
+            "input_tokens": 2,
+            "output_tokens": 111,
+            "cache_read_input_tokens": 31623,
+            "cache_creation_input_tokens": 1910,
+            "cache_creation": {
+              "ephemeral_5m_input_tokens": 1910,
+              "ephemeral_1h_input_tokens": 0
+            },
+            "type": "message"
+          }
+        ],
+        "speed": "standard",
+        "fallback_credit": null
+      },
+      "toolStats": {
+        "readCount": 0,
+        "searchCount": 0,
+        "bashCount": 0,
+        "editFileCount": 1,
+        "linesAdded": 1,
+        "linesRemoved": 0,
+        "otherToolCount": 0
+      },
+      "canContinueAgent": true
+    },
+    "tool_use_id": "toolu_01WaDYjyoXYdhEqMWChmnJ1p",
+    "duration_ms": 5044
+  }
+}

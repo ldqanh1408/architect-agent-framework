@@ -1,0 +1,19 @@
+{
+  "models.go": {
+    "target_path": "db/models.go",
+    "index": {"language": "go", "imports": ["gorm.io/gorm"]},
+    "items": [
+      {"kind": "table", "name": "InvoiceRows", "line_start": 5, "line_end": 9, "tokens": ["persistence_requirement", "domain_entity"], "members": ["ID", "CreatedAt", "UpdatedAt", "DeletedAt", "Reference", "Total"], "undecided": false},
+      {"kind": "entity", "name": "Audit", "line_start": 13, "line_end": 16, "tokens": ["domain_entity"], "members": ["ID", "CreatedAt", "UpdatedAt", "DeletedAt", "Note"], "undecided": false},
+      {"kind": "table", "name": "Audit", "line_start": 13, "line_end": 16, "tokens": ["persistence_requirement"], "members": ["ID", "CreatedAt", "UpdatedAt", "DeletedAt", "Note"], "undecided": true},
+      {"kind": "entity", "name": "Purchase", "line_start": 18, "line_end": 20, "tokens": ["domain_entity"], "members": ["Label"], "undecided": false},
+      {"kind": "table", "name": "Purchase", "line_start": 18, "line_end": 20, "tokens": ["persistence_requirement"], "members": ["Label"], "undecided": true}
+    ]
+  },
+  "lookalike.go": {
+    "target_path": "db/lookalike.go",
+    "index": {"language": "go"},
+    "negative_for": ["gorm.table_name", "gorm.model", "gorm.snake_case_table"],
+    "items": []
+  }
+}

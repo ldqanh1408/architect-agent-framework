@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: network-architect
+kind: domain
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect,network-security-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+role: NA-FIT network topology and routing seams.
+fitness_prefix: NA-FIT
+archetype: network-mesh-fabric
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: rfc-4632,version_or_statute: "2006",effective_date: "2006-08-01"}]
+concern_priority_tier: C3
+fast_exit_criteria: [zero CIDR overlap across VPCs,NA-FIT routing and failure domains verified]
+negative_triggers: [firewall rules -> network-security-architect,L7 mesh -> service-mesh-architect]
+standards_refs: [IETF RFC 4632,IEEE 802.1Q]
+concerns: [Segmentation,Cross-Site Routing]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [NA-FIT-seams],delta_only_topics: []}
+triggers: [design NA-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/","architecture/02-domains/06-infrastructure/{submodule}/network-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-vpc-transit-bgp.md,page_class: diagram,diataxis_quadrant: reference}
+- {path: 12-dns-cdn-anycast.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-l7-mesh-routing.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 20-spiffe-mtls.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: CIDR or traffic owner absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: b69ca4cd2c4d1fa5219112d07dd358871ca3934ce4e1422144392ded47ccab8f
+  references/domain-rules.md: 04f4cdc4dc68f7e42f91eeb93398cb01e24a5e6cac7d04f761fe6cb82fc13d1b
+  references/output-contract.md: 7a7554d907784946f4706c1c17eea5618d226904adec06999ed2b8480777a44d
+  references/research-basis.md: f1bd8ea8ae090f630b9579b15bc81e28827979922e185635148332a6483e9210
+  references/workflow-deep.md: f8061eda72853039b794f8bbf6b3ba3dda642e0e044374e5329e51974c0bf055
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: batching-design
+kind: task
+disambiguation_peers: [async-design, queue-performance-design]
+family_id: 11-performance-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: "Specify micro-batching flush triggers, buffer caps, and partial failures."
+concern_priority_tier: C5
+fast_exit_criteria: ["Size/age flush triggers, buffer caps, per-item results defined", Atomicity bounds and batch-processing-spec.md pass strict]
+negative_triggers: ["Async worker decoupling -> async-design", "Queue partitioning and lag -> queue-performance-design"]
+standards_refs: ["ISO/IEC 25010:2023"]
+concerns: [Throughput, Latency Bounds]
+compatible_domain_clusters: [03-application]
+procedure: [Confirm fixed-cost dominance and item independence, Specify size/age flush bounds and partial failures, Author batch-processing-spec.md and run --strict]
+ssot_authority: {canonical_topics: [batching-design], delta_only_topics: []}
+triggers: [design micro-batching and bulk write contract]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/batch-processing-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/batch-processing-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: workload_profile, from: [nfr-discovery], stale_policy: warn}]
+  produces: [{type: batch_contract, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "item independence, latency cap, or limit missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 823336832344ca8baf02698235b4c5e23abe01515233131c9ddf5720e82fda13
+    references/domain-rules.md: 692ba16319aef083a6190ed1e2981d4ba547e162d3ee0ca497192e1d2b63857f
+    references/output-contract.md: 8ae968c7df81fbbaf7470fae73daf58b5161c54bad27151ac7a5acbc8a1fdae4
+    references/research-basis.md: 03983014ec99535389a9c2286eb121d2b0b4cd4524a2145312a490799b1fe83d
+    references/workflow-deep.md: be4afdd6b230c4d7f799d512f6414f1b421a51e2aedad150152b22cc5c41b594
+token_budget: {level1_max_tokens: 2200}

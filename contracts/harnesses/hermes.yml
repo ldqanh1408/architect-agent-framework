@@ -1,0 +1,87 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: hermes
+display_name: Nous Research Hermes Agent CLI
+provenance: documented
+rationale: Declarative descriptor for Nous Research Hermes Agent (open-source self-improving persistent CLI & multi-platform agent).
+config_dirs:
+  - .hermes
+workspace_doc_ignore_files:
+  - hermes.md
+plugin_root_env_vars:
+  - HERMES_PLUGIN_ROOT
+project_dir_env_vars:
+  - HERMES_PROJECT_DIR
+plugin_data_env_vars:
+  - HERMES_HOME
+detect_env_vars:
+  - HERMES_PLUGIN_ROOT
+  - HERMES_SESSION_ID
+subagent_hook_env:
+  session_id_var: HERMES_SESSION_ID
+  parent_session_id_var: HERMES_PARENT_SESSION_ID
+  subagent_flag_var: HERMES_SUBAGENT
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: env
+    name: HERMES_SUBAGENT
+  max_parallel: null
+skill_dirs:
+  workspace_relative:
+    - .hermes/skills
+  home_relative:
+    - .hermes/skills
+  commands_home_relative:
+    - .hermes/commands
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: delegate_task
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no live run recorded"
+  call_shape: one_call
+  call_args: {"tasks": "{jobs}"}
+  job_args: {"goal": "{prompt}", "context": "{label}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In Hermes Agent (`hermes`), call `delegate_task` (`tasks` array of parallel batch prompts as the host allows, or single `goal` + `context`) with isolated context so each subagent authors and verifies its assigned `.aaf/waves/<batch_id>.json` packet synchronously."
+  wave_next_step_hint: "In Hermes Agent (`hermes`), dispatch parallel subagents as the host allows via `delegate_task` (`tasks: [{goal: b.subagent_prompt}]`) or author batches directly via `architect_job_complete`."
+session_log:
+  home_glob_patterns:
+    - ".hermes/sessions/*.jsonl"
+    - ".hermes/sessions/*/*.jsonl"
+    - ".hermes/logs/*.jsonl"
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool_name
+    tool_input: tool_input
+    command: tool_input.command
+    subagent_prompt: tool_input.goal
+mcp_profile:
+  home_patch_rel: ".hermes/config.yaml"
+  client_plugin_key: "mcp_servers.architect-runtime"
+mcp_install: home_patch
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Unverified descriptor (no stored T3 run). Hermes Agent has no verified structured option-id ask tool contract; list options with their option_id in chat and relay the chosen option_id to architect_ask_user. Free text is never accepted as an approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: hermes
+  provider: nousresearch

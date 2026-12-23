@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: global-dns-cdn-multiregion-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [serverless-edge-compute-design, ingress-design, service-mesh-design]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Architect Anycast DNS, DNSSEC, CDN shields, and multi-region failover views.
+fast_exit_criteria: ["authority-provided TTL, DNSSEC, origin lock, 1:1 view", "global-dns-cdn-multiregion-spec.md passes strict check"]
+negative_triggers: ["edge isolates -> serverless-edge-compute-design", "cluster ingress -> ingress-design"]
+standards_refs: [IETF RFC 1034, IETF RFC 9364, IETF RFC 9111]
+concerns: [Global Availability, Edge Routing]
+compatible_domain_clusters: [03-application, 06-infrastructure, 09-delivery]
+procedure: [Verify active pack and RTO/RPO authority, "Define DNSSEC, TTLs, probes, shields, 1:1 view", Author global-dns-cdn-multiregion-spec.md and verify]
+ssot_authority: {canonical_topics: [global-dns-cdn-multiregion-design], delta_only_topics: []}
+triggers: [design global DNS CDN failover topology]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/03-infrastructure/global-dns-cdn-multiregion-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/03-infrastructure/global-dns-cdn-multiregion-spec.md, page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [network-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, ingress-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: RTO/RPO or DB fencing owner absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 5da6fe998c51870fd5af1bd5c087a8e72d3cf3dc39be73680b95bcfa2514ca7a
+    references/domain-rules.md: 041264331e935ca0cca0138d2bdba53c0cfb09b883b1bd860f061bf3aceb3150
+    references/output-contract.md: 27602003b373c0cb967de9e929d3c3b7ec22cd0a33c4506c9c97b5ba4097300f
+    references/research-basis.md: 57d3416eaef1037de0d2982e3b94bb843a4027abbaf19b04a7f85de72b88da7d
+    references/workflow-deep.md: 17cb2d66e7885e0d8221f26e792b77decf3924d49b4c156194c7dec672e78486
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

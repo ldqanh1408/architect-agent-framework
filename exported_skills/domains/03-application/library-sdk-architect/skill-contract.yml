@@ -1,0 +1,83 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: library-sdk-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [api-architect, plugin-extension-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: Semantic Versioning, version_or_statute: "2.0.0", effective_date: "2013-06-19"}]
+role: "Defines SDK surfaces, errors, lifecycles, and SemVer seams."
+fitness_prefix: LSA-FIT
+archetype: library-sdk
+concern_priority_tier: C4
+fast_exit_criteria: [exports/errors/cleanup obey SemVer, language parity passes checks]
+negative_triggers: [HTTP/gRPC API -> api-architect, host plugins -> plugin-extension-architect]
+standards_refs: [SemVer-2.0.0, ISO/IEC-25010-2023, SPDX-2.3]
+concerns: [public-api-surface, semver-compatibility]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [LSA-FIT-seams], delta_only_topics: []}
+triggers: [design LSA-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/", "architecture/02-domains/03-application/{submodule}/library-sdk-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-public-api.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 12-extension-points.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 13-packaging.md, page_class: artifact, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: api-contract, from: [api-architect], stale_policy: warn}
+ produces:
+  - {type: sdk-contract, to: [documentation-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Target languages or API contract missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 869253d36b7a6ebf07ea6061ffecbc5ffcdd6f7a6c781b29af26e7bdf9ecd432
+  references/domain-rules.md: 8e1829ea74cdd2493c8da1f42c961c93d766017cd0966b554139182ffa4e2067
+  references/output-contract.md: 433247ae91b8d885894bae95362035730c09a08440a22354c342d25590ed9cb4
+  references/research-basis.md: 548e62c3d85c4f3979162f6f793f08359cc71617a704caf29ead4fded8ad94cb
+  references/workflow-deep.md: 2fc2339c3e76fda5395758fd9cf58046cc088ad31542c0c62ed32172809b53e1
+jurisdiction_overlay_binding: {required_when_regulated: true}
+selection:
+  conditions:
+  - id: package-build-backend
+    kind: dependency
+    any_of:
+    - hatchling
+    - setuptools
+    - setuptools-scm
+    - flit-core
+    - poetry-core
+    - maturin
+    - pdm-backend
+    - twine
+  - id: library-release-heading
+    kind: heading
+    any_of:
+    - compatibility*
+    - changelog*
+    - public api*
+    - semantic versioning*
+    - deprecat*
+    - api reference*
+    - release notes*
+    - installation*
+document_tree_slots:
+- id: SHARED-LIBRARY-API
+  band: 02-domains
+  path: _shared-contracts/02-apis/library-api-contracts.md
+  page_class: library_api
+  obligation: C
+  when: "evidence.has('exported_symbol')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-library-api.md

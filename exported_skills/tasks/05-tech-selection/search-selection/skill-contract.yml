@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: search-selection
+kind: task
+domain_role: specialist
+disambiguation_peers: [database-selection, cache-selection, storage-selection]
+family_id: 05-tech-selection
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: Compare and pick full-text lexical indexing engines.
+fast_exit_criteria: [matrix scores lexical engines under equal corpus and QPS, "relevance, reindex, and failure tradeoffs are evidenced"]
+negative_triggers: ["OLTP/NoSQL DB -> database-selection", "vector retrieval -> vector-search-architect", "cache selection -> cache-selection"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Query Relevance, Indexing Operations]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm search boundary and corpus profile, "Score analyzers, query latency, and reindex", Author matrix and run strict check]
+ssot_authority: {canonical_topics: [search-selection], delta_only_topics: []}
+triggers: [select full-text lexical search engine]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/search-engine-matrix.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/search-engine-matrix.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [search-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [search-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: corpus volume or relevance contract missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: throughput extrapolated without workload match}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: cc2069886fb7762d8ee399ce4f7e09f1f09993cdbe3ffd885ff85a739d02531e
+    references/domain-rules.md: a38d36e092c9faec7f97cfdf36ac7bdd2e9ad1c8d7e05ddc706cd95324df1f86
+    references/output-contract.md: 5b127e05c14dd396df865541950a7d82a1a7219785c3545221f7197fec47c1a0
+    references/research-basis.md: 85215488c38df5d16e560b1d6133ad07950ce21c427e4c4afb15cf25715f9cb9
+    references/workflow-deep.md: 1578b21ca28eb69f06c62d3e62d6948e5896e2d1cb3daaa84eaaa8c5ac44d365
+token_budget: {level1_max_tokens: 2200}

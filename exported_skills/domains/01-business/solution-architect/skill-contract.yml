@@ -1,0 +1,100 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: solution-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [enterprise-architect, reference-architect]
+cluster_id: 01-business
+profile_pack: core
+role: SOL-FIT bounded solution blueprints.
+fitness_prefix: SOL-FIT
+archetype: solution-architecture
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+fast_exit_criteria: [enterprise->enterprise-architect, SOL-FIT pass]
+negative_triggers: [enterprise->enterprise-architect, internals->backend-service-architect]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Solution Integration]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [SOL-FIT], delta_only_topics: []}
+triggers: [SOL-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/", "architecture/02-domains/01-business/{submodule}/solution-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [workspace-bootstrap-manifest, enterprise-architect], stale_policy: warn}
+ produces:
+  - {type: seam, to: [enterprise-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Owner missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 5847e8c0277fdd880762a235b3842539ee233aa18b459a4407316040b112ac6e
+  references/domain-rules.md: dd94a7ad4133de6a1fd2059fb37edafcf1612aff2bdb38f6c5f7b0687853db1c
+  references/guide-1-context-view-scope.md: b2e345f2b7f847f8210c836225132ea83a1af8fff74d341bdf381a0ec0a28fcd
+  references/guide-2-integration-spine.md: 3130ddea16618a52490e433d9d73e798838f3376cd1e39cff3751a4a1a1b6d77
+  references/guide-3-nfr-tradeoff-matrix.md: c259da502d8b68f7b767766beef38089116ce1e30ec4af2f5023c400519c83b2
+  references/guide-4-solution-adr-spine.md: f5df20c8c12958a43ee8c14016e9a4221b194e01b7f961da50ccd071edab5b52
+  references/guide-5-delivery-wave-plan.md: 6cf4ddbf36ae91c6cfd61d019b772c661e4a822cd792833c55c44327f074abce
+  references/output-contract.md: 95c781b27c8031609d77cfbf523c461bb2dbd30f0480a21e774080d68c5d09b0
+  references/research-basis.md: f1266288880e572aebb66e204c620b5bc0cdfebb3d4cbaef5e64b8336645b4a7
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+selection:
+  conditions:
+  - id: requirements-heading
+    kind: heading
+    any_of:
+    - requirements*
+    - user stories*
+    - use cases*
+    - stakeholders*
+    - non-functional*
+    - constraints*
+    - assumptions*
+  - id: scope-heading
+    kind: heading
+    any_of:
+    - goals*
+    - objectives*
+    - scope*
+    - out of scope*
+    - open questions*
+    - success criteria*
+document_tree_slots:
+- id: STRAT-SOLUTION
+  band: 01-global-strategy
+  path: 02-strategy/solution-strategy.md
+  page_class: overview
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+- id: STRAT-ARCHITECTURE-TOPOLOGY
+  band: 01-global-strategy
+  path: architecture.md
+  page_class: overview
+  obligation: C
+  when: always
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+- id: STRAT-COMPOSITION-ROOT
+  band: 01-global-strategy
+  path: composition-root.md
+  page_class: mechanism
+  obligation: C
+  when: always
+  from_level: maximal
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-mechanism.md

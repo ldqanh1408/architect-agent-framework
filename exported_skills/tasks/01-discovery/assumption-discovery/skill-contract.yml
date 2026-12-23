@@ -1,0 +1,52 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: assumption-discovery
+kind: task
+domain_role: specialist
+disambiguation_peers: [business-goal-analysis, risk-discovery]
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+role: Surface and classify falsifiable architecture assumptions.
+fast_exit_criteria: [zero unverified fatal beliefs in decision, "assumption-log.md has owner, expiry, test"]
+negative_triggers: [risk scoring -> risk-discovery, scope framing -> scope-definition, constraints -> constraint-analysis]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 29148:2018"]
+concerns: [Traceability, Epistemic Integrity]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm scoped decision boundary, Classify beliefs and assign falsification tests, Author assumption-log.md and run strict check]
+ssot_authority: {canonical_topics: [assumption-discovery], delta_only_topics: []}
+triggers: [surface and classify architecture assumptions]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/00-context/assumption-log.md
+required_outputs:
+  - {path: architecture/01-global-strategy/00-context/assumption-log.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: scope or source missing}, {code: ASSUMPTION-LOAD-BEARING, when: untested fatal belief}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 6c9d418f0b693333e5d643bcd34a9ce305b8e6738d0618c3df5c5dc45b20b529
+    references/domain-rules.md: 0259c48f36cdd3311d1255915032c6d5fb1a1593db6956ebda30b81441ddb38b
+    references/output-contract.md: cefde37b3676a7e20b5ec3edeaa9cb2e65627086a6c77416af61c1ab95dce367
+    references/research-basis.md: 18db9c5a426d1f9466c79aa6fbda9576ce6dc21b0ac12c7d7a410f85d21956c5
+    references/workflow-deep.md: 67001c315b4a4147526b7d3534cad3003cf91f2330d15708e13acf9d9367db2b
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-ASSUMPTIONS
+  band: 01-global-strategy
+  path: 00-context/assumptions.md
+  page_class: requirement
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-requirement.md
+  aliases:
+  - architecture/01-global-strategy/00-context/assumption-log.md

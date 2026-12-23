@@ -1,0 +1,33 @@
+{
+  "cli.py": {
+    "index": {
+      "language": "python",
+      "imports": [
+        "argparse"
+      ]
+    },
+    "items": [
+      {
+        "kind": "command",
+        "name": "build",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "tool_surface"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "plain.py": {
+    "index": {
+      "language": "python",
+      "imports": []
+    },
+    "negative_for": [
+      "argparse.subparser"
+    ],
+    "items": []
+  }
+}

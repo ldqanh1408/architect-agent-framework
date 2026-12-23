@@ -1,0 +1,36 @@
+{
+  "kind": "data_pipeline",
+  "primary_skill": "database-architect",
+  "selected_domains": [
+    "database-architect",
+    "workflow-orchestration-architect"
+  ],
+  "page_count": 51,
+  "page_counts_by_class": {
+    "adr": 1,
+    "data_classification": 1,
+    "data_entity": 2,
+    "data_pipeline": 1,
+    "decision": 1,
+    "diagram": 6,
+    "event_message": 1,
+    "glossary": 1,
+    "governance_record": 2,
+    "mechanism": 5,
+    "overview": 13,
+    "planning": 1,
+    "requirement": 7,
+    "runtime_scenario": 1,
+    "standard_entry": 2,
+    "test_strategy": 1,
+    "verification": 2,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "1": 18,
+    "2": 4,
+    "4": 13,
+    "5": 3,
+    "6": 13
+  }
+}

@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: work-breakdown-decomposition
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [delivery-roadmap-planning, transition-migration-planning]
+family_id: 21-delivery-planning
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C6
+role: Decompose a delivery phase into 1-5 day WBS tickets.
+fast_exit_criteria: ["TKT-NNN units are 1-5d (Fib 1..8) with symmetric DAG", "wbs.md, TKT specs, and SDD slices pass graph checks"]
+negative_triggers: ["horizon phasing -> delivery-roadmap-planning", "legacy cutover -> transition-migration-planning"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO 21502:2020"]
+concerns: [Incremental Delivery, Dependency Ordering]
+compatible_domain_clusters: [01-business, 09-delivery]
+procedure: [Verify agreed roadmap horizon baseline, "Author wbs.md and TKT-NNN DAG with SDD slices", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [work-breakdown-decomposition], delta_only_topics: []}
+triggers: [decompose delivery phase into 1-5 day WBS tickets]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/00-planning/wbs.md
+  - "architecture/04-delivery/00-planning/tickets/TKT-{NNN}-{slug}.md"
+required_outputs:
+  - {path: architecture/04-delivery/00-planning/wbs.md, page_class: planning, diataxis_quadrant: reference}
+  - {path: "architecture/04-delivery/00-planning/tickets/TKT-{NNN}-{slug}.md", page_class: planning, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [solution-architect, delivery-roadmap-planning], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: agreed phase scope or baseline missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 664aa9b41107d1afa01836f24e944c6a5c6325bf521854eb7a3434ba45e575a6
+    references/domain-rules.md: 1372316b86ed5b476cd37511c092d3fef6f7ae40bb969512c8feea46d1e10382
+    references/output-contract.md: 72695d0a760b836bd3844649fe3dd6dce8db046d52a58816f7a9bbe55669efed
+    references/research-basis.md: 80508f5ebba0bb0fc4f5de4b0586e3c3bd3ff2b9a388e49ab765c91f1e382f81
+    references/workflow-deep.md: a50df9deab54fa4a14ec1fba5763fd2d4640dadd4514f0b010dce15d826327fe
+evaluations: {tier: tier-1}
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,73 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: codex
+display_name: OpenAI Codex CLI
+provenance: documented
+rationale: Declarative descriptor for Codex CLI plugin host environment.
+plugin_manifest_rel: .codex-plugin/plugin.json
+config_dirs:
+  - .codex
+  - .codex-plugin
+workspace_doc_ignore_files: []
+plugin_root_env_vars:
+  - CODEX_PLUGIN_ROOT
+project_dir_env_vars: []
+plugin_data_env_vars: []
+detect_env_vars:
+  - CODEX_PLUGIN_ROOT
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: none
+  max_parallel: null
+skill_dirs:
+  workspace_relative: []
+  home_relative:
+    - .codex/skills
+  commands_home_relative:
+    - .codex/prompts
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: spawn_agent
+  conformance: supported_unverified
+  conformance_note: "no T3 environment; call shape checked by contract test only"
+  call_shape: per_job
+  call_args: {"prompt": "{prompt}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In Codex CLI, spawn parallel subagent calls as the host allows (`run_in_background: false`)."
+session_log:
+  home_glob_patterns: []
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool_name
+    tool_input: tool_input
+mcp_install: manifest
+enforcement_tier: partial
+hook_events:
+  PreToolUse: declared
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+hook_entrypoint: runtime
+interaction:
+  mode: chat_turn
+  notes: "No live Codex CLI T3 run has measured a structured ask tool yet; the model presents options with their option_id in the chat turn and passes the chosen option_id to architect_ask_user. Free text is never accepted as a product approval."
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: codex
+  provider: openai
+truth_table_exceptions:
+- check: hook-registered-not-verified
+  reason: PreToolUse guard is shipped in the plugin manifest and stays registered (removing it would drop the write guard) until a stored real-host T3 session capture verifies it.

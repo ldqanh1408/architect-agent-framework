@@ -1,0 +1,8 @@
+{
+  "schema_version": "ReviewConsistencyResult/v1",
+  "status": "COMPLETED",
+  "seam_id": "seam-booking-billing",
+  "participating_contexts": ["booking", "billing"],
+  "consistency_verdict": "CONSISTENT",
+  "conflicts_detected": []
+}

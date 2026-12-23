@@ -1,0 +1,11 @@
+asyncapi: 2.6.0
+info:
+  title: Orders Events
+  version: 1.0.0
+channels:
+  user/signedup:
+    subscribe:
+      summary: User signed up event
+  order/paid:
+    publish:
+      summary: Order paid command

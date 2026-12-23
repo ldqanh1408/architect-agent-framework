@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: grpc-api-design
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: IETF RFC 9113, version_or_statute: RFC 9113, effective_date: "2022-06-01"}]
+concern_priority_tier: C3
+disambiguation_peers: [rest-api-design, graphql-api-design, asyncapi-design]
+role: "Design gRPC service and Protobuf wire contracts."
+fast_exit_criteria: ["RPCs specify streaming, presence, status, deadlines", "Proto evolution traces capabilities in owns[]"]
+negative_triggers: ["HTTP/GraphQL -> rest-api-design, graphql-api-design", "Brokers/versioning -> asyncapi-design, api-versioning-design"]
+standards_refs: ["IETF RFC 9113", "ISO/IEC/IEEE 42010:2022"]
+concerns: ["API Contract", "Wire Compatibility"]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Verify approved RPC capabilities and rules, "Author services/messages/errors in owns[]", Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [grpc-api-design], delta_only_topics: []}
+triggers: ["requested work is gRPC & Protobuf Design"]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - "architecture/02-domains/_shared-contracts/02-apis/{api}/protocol-buffer-spec-proto.md"
+required_outputs:
+  - {path: "architecture/02-domains/_shared-contracts/02-apis/{api}/protocol-buffer-spec-proto.md", page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect, backend-service-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [api-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Approved RPC capabilities or error taxonomy missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 278b74d5254b570945fd65de18a1b965ae63103029953f9f697b7c92f2b8c8d8
+    references/domain-rules.md: 2c3c4795bba81ed223401d03b02122bad8c9ad6b1537ebd3936a054b1072ce5f
+    references/output-contract.md: 983e1be5fd6f05523f5de6e6eadbff64d07dff1092c4e6e4491e85d5d2a03f32
+    references/research-basis.md: b479e651dc25823dbcbf8bfed8b59080c709eaf11edb59af3233ec0a5f2df9dd
+    references/workflow-deep.md: 94a0bca851af9a4aedd90f308e50c8886268cdf7d5393f846e573cf1fe8e107d
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,13 @@
+{
+  "schema_version": "ReviewConsistencyResult/v1",
+  "status": "COMPLETED",
+  "seam_id": "seam-unknown",
+  "participating_contexts": [],
+  "consistency_verdict": "CONFLICT",
+  "conflicts_detected": [
+    {
+      "seam_element": "unknown_endpoint",
+      "description": "Ghost endpoint not declared in either domain"
+    }
+  ]
+}

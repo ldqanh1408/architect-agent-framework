@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: network-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: network-mesh-fabric
+  basis: named-archetype
+  basis_note: network-architect resolved against named archetype `network-mesh-fabric` with 0 fallback.
+slots:
+  - slot_id: network-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: NA
+    obligation: required
+    when: always
+    title: network-architect Overview
+    authority_role: canonical
+  - slot_id: vpc-transit-bgp
+    path: 11-vpc-transit-bgp.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('vpc_transit_bgp') or evidence.has('domain_fact')
+    title: Vpc Transit Bgp
+    authority_role: canonical
+  - slot_id: dns-cdn-anycast
+    path: 12-dns-cdn-anycast.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('dns_cdn_anycast') or evidence.has('domain_fact')
+    title: Dns Cdn Anycast
+    authority_role: canonical
+  - slot_id: l7-mesh-routing
+    path: 13-l7-mesh-routing.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('l7_mesh_routing') or evidence.has('domain_fact')
+    title: L7 Mesh Routing
+    authority_role: canonical
+  - slot_id: spiffe-mtls
+    path: 20-spiffe-mtls.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('spiffe_mtls') or evidence.has('domain_fact')
+    title: Spiffe Mtls
+    authority_role: canonical
+  - slot_id: egress-controls
+    path: 21-egress-controls.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('egress_controls') or evidence.has('domain_fact')
+    title: Egress Controls
+    authority_role: canonical
+  - slot_id: network-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: NA-FIT
+    obligation: required
+    when: always
+    title: NA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: vpc-transit-bgp
+    stem: vpc-transit-bgp
+    path: 11-vpc-transit-bgp.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('vpc_transit_bgp') or evidence.has('domain_fact')
+    title: Vpc Transit Bgp
+    authority_role: canonical
+  - module_id: dns-cdn-anycast
+    stem: dns-cdn-anycast
+    path: 12-dns-cdn-anycast.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('dns_cdn_anycast') or evidence.has('domain_fact')
+    title: Dns Cdn Anycast
+    authority_role: canonical
+  - module_id: l7-mesh-routing
+    stem: l7-mesh-routing
+    path: 13-l7-mesh-routing.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('l7_mesh_routing') or evidence.has('domain_fact')
+    title: L7 Mesh Routing
+    authority_role: canonical
+  - module_id: spiffe-mtls
+    stem: spiffe-mtls
+    path: 20-spiffe-mtls.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('spiffe_mtls') or evidence.has('domain_fact')
+    title: Spiffe Mtls
+    authority_role: canonical
+  - module_id: egress-controls
+    stem: egress-controls
+    path: 21-egress-controls.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('egress_controls') or evidence.has('domain_fact')
+    title: Egress Controls
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `NA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

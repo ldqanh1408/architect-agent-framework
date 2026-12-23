@@ -1,0 +1,18 @@
+{
+  "task_id": "ex-harvest.bounded_contexts-valid",
+  "contract_hash": "sha256:e1f382c4aa8039ed69047de8",
+  "payload": {
+    "contexts": "PostgreSQL 16 normative clause",
+    "owned_ids": "sample_owned_ids_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.contexts",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "PostgreSQL 16 normative clause"
+    }
+  ],
+  "unknowns": []
+}

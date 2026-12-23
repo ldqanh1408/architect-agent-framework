@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: key-management-architect
+cluster: 07-security
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/07-security/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: crypto-secrets-kms
+  basis: named-archetype
+  basis_note: key-management-architect resolved against named archetype `crypto-secrets-kms` with 0 fallback.
+slots:
+  - slot_id: key-management-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: KMA
+    obligation: required
+    when: always
+    title: key-management-architect Overview
+    authority_role: canonical
+  - slot_id: kms-hsm-hierarchy
+    path: 11-kms-hsm-hierarchy.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('kms_hsm_hierarchy') or evidence.has('domain_fact')
+    title: Kms Hsm Hierarchy
+    authority_role: canonical
+  - slot_id: envelope-byok-hyok
+    path: 12-envelope-byok-hyok.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('envelope_byok_hyok') or evidence.has('domain_fact')
+    title: Envelope Byok Hyok
+    authority_role: canonical
+  - slot_id: cbom-pqc-agility
+    path: 13-cbom-pqc-agility.md
+    page_class: artifact
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-cbom-pqc.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('cbom_pqc_agility') or evidence.has('domain_fact')
+    title: Cbom Pqc Agility
+    authority_role: canonical
+  - slot_id: dynamic-secrets
+    path: 20-dynamic-secrets.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('dynamic_secrets') or evidence.has('domain_fact')
+    title: Dynamic Secrets
+    authority_role: canonical
+  - slot_id: pki-revocation
+    path: 21-pki-revocation.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-ics-comms.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('pki_revocation') or evidence.has('domain_fact')
+    title: Pki Revocation
+    authority_role: canonical
+  - slot_id: key-management-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: KMA-FIT
+    obligation: required
+    when: always
+    title: KMA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: kms-hsm-hierarchy
+    stem: kms-hsm-hierarchy
+    path: 11-kms-hsm-hierarchy.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('kms_hsm_hierarchy') or evidence.has('domain_fact')
+    title: Kms Hsm Hierarchy
+    authority_role: canonical
+  - module_id: envelope-byok-hyok
+    stem: envelope-byok-hyok
+    path: 12-envelope-byok-hyok.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('envelope_byok_hyok') or evidence.has('domain_fact')
+    title: Envelope Byok Hyok
+    authority_role: canonical
+  - module_id: cbom-pqc-agility
+    stem: cbom-pqc-agility
+    path: 13-cbom-pqc-agility.md
+    page_class: artifact
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-cbom-pqc.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('cbom_pqc_agility') or evidence.has('domain_fact')
+    title: Cbom Pqc Agility
+    authority_role: canonical
+  - module_id: dynamic-secrets
+    stem: dynamic-secrets
+    path: 20-dynamic-secrets.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('dynamic_secrets') or evidence.has('domain_fact')
+    title: Dynamic Secrets
+    authority_role: canonical
+  - module_id: pki-revocation
+    stem: pki-revocation
+    path: 21-pki-revocation.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-ics-comms.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('pki_revocation') or evidence.has('domain_fact')
+    title: Pki Revocation
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 07-security
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `KMA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

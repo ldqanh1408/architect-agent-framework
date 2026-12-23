@@ -1,0 +1,35 @@
+{
+  "kind": "event_driven",
+  "primary_skill": "event-driven-architect",
+  "selected_domains": [
+    "event-driven-architect",
+    "streaming-architect"
+  ],
+  "page_count": 54,
+  "page_counts_by_class": {
+    "adr": 1,
+    "api_contract": 2,
+    "data_entity": 1,
+    "decision": 1,
+    "diagram": 6,
+    "event_message": 2,
+    "glossary": 1,
+    "governance_record": 2,
+    "mechanism": 8,
+    "overview": 13,
+    "planning": 1,
+    "requirement": 7,
+    "runtime_scenario": 1,
+    "standard_entry": 2,
+    "test_strategy": 1,
+    "verification": 2,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "1": 18,
+    "2": 5,
+    "4": 14,
+    "5": 4,
+    "6": 13
+  }
+}

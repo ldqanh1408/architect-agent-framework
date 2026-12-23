@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: storage-selection
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [database-selection, cache-selection]
+family_id: 05-tech-selection
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: "ISO/IEC 25010", version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: "Select block, file, or object storage products for an accepted shape."
+concern_priority_tier: C5
+fast_exit_criteria: ["Candidates scored on durability, retrieval cost, consistency", "storage-selection-spec.md passes --strict with tiering bound"]
+negative_triggers: ["Storage shape or topology -> storage-architect", "Cloud provider or DBMS -> cloud-selection, database-selection"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Durability, Availability, Consistency]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack and storage shape contract, Author storage-selection-spec.md, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [storage-selection], delta_only_topics: []}
+triggers: ["select block, file, or object storage product"]
+inputs: [{name: storage_shape, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/storage-selection-spec.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/storage-selection-spec.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: storage_shape, from: [storage-architect], stale_policy: warn}]
+  produces: [{type: storage_decision, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Accepted storage shape or RPO/RTO absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Unverified retrieval cost or consistency"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 22af0b89424d04b0f675d6e7dbffe038961a40550687a31f2561616bce1120fb
+    references/domain-rules.md: d0f5c417595c42d67cb034ca25a69687210e76995dcab4681aa4655207c12fa2
+    references/output-contract.md: d6fb508b3a876c699e91e124e736107c1ee1cff7481a3ae6278ab2f7b7a192f4
+    references/research-basis.md: 83a5bde20c3842ffd14fc82a6f9c5db7f1438e07181f8150662035156a4ae9ea
+    references/workflow-deep.md: 549b3324df99b93f4cbccbe6fc42c4678fae9ed2cca85fc38045b366915beebe
+token_budget: {level1_max_tokens: 2200}

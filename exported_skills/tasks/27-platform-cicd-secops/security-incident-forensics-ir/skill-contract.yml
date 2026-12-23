@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: security-incident-forensics-ir
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [secops-detection-siem-soar, legal-hold-ediscovery-architect, sre-architect]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+role: Establish security IR triage, snapshot-first forensics, and custody runbooks.
+fast_exit_criteria: ["SEV-1..4 SLAs, snapshot-first containment, and WORM custody bound", "security-incident-response-ir.md passes check_output_docs --strict"]
+negative_triggers: ["SIEM/Sigma -> secops-detection-siem-soar", "Legal hold -> legal-hold-ediscovery-architect", "Breach clocks -> jurisdictional-regulatory-research"]
+standards_refs: [NIST SP 800-61r3, ISO/IEC 27035-1:2023, ISO/IEC 27037:2012, FIRST TLP 2.0]
+concerns: [Incident Forensics]
+compatible_domain_clusters: [06-infrastructure, 07-security, 09-delivery]
+procedure: [Verify core pack, IR commander, and WORM sink, Define SEV-1..4 SLAs, snapshot custody, and recovery gates, Render security-incident-response-ir.md and verify]
+ssot_authority: {canonical_topics: [security-incident-forensics-ir], delta_only_topics: []}
+triggers: [establish security incident triage forensics and IR runbooks]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/03-ops/security-incident-response-ir.md
+required_outputs:
+  - {path: architecture/04-delivery/03-ops/security-incident-response-ir.md, page_class: mechanism, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [secops-detection-siem-soar], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: commander or WORM sink absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 45af538ec0e087c0146991121fea735019dddd473c7f4476c78ecdf95f898ba9
+    references/domain-rules.md: ac49b684c60650b19e988800a70359c1fa0fed87d83ff41c418f7302fadc846a
+    references/output-contract.md: b3a6e7f673b0aae26f3405f897afccc11875d74dd11ee232e6d94b5444966a71
+    references/research-basis.md: d99e54684ae6f9cf843f182c3cd2c76835929c0f12bf2c11530cbdb0c58554ac
+    references/workflow-deep.md: bcfe697d592df4b183ac3f5fdd329c50f43b0bd4deb7b35c314cfc76a500d29f
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

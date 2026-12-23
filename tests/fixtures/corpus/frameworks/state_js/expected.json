@@ -1,0 +1,33 @@
+{
+  "zustand_store.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": [
+        "zustand"
+      ]
+    },
+    "items": [
+      {
+        "kind": "store",
+        "name": "useCart",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "client_state"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "plain.ts": {
+    "index": {
+      "language": "typescript",
+      "imports": []
+    },
+    "negative_for": [
+      "zustand.store"
+    ],
+    "items": []
+  }
+}

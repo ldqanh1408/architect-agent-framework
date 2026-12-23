@@ -1,0 +1,91 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: openclaw
+display_name: OpenClaw Agent Host
+provenance: documented
+rationale: Declarative descriptor for OpenClaw personal/CLI multi-channel agent (.openclaw/openclaw.json, .openclaw/skills, sessions_spawn subagent orchestration).
+config_dirs:
+  - .openclaw
+workspace_doc_ignore_files:
+  - openclaw.md
+plugin_root_env_vars:
+  - OPENCLAW_PLUGIN_ROOT
+project_dir_env_vars:
+  - OPENCLAW_WORKSPACE
+plugin_data_env_vars:
+  - OPENCLAW_HOME
+detect_env_vars:
+  - OPENCLAW_PLUGIN_ROOT
+  - OPENCLAW_WORKSPACE
+  - OPENCLAW_SESSION_KEY
+subagent_hook_env:
+  session_id_var: OPENCLAW_SESSION_KEY
+  parent_session_id_var: OPENCLAW_REQUESTER_SESSION_KEY
+  subagent_flag_var: OPENCLAW_IS_SUBAGENT
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: env
+    name: OPENCLAW_IS_SUBAGENT
+  max_parallel: null
+skill_dirs:
+  workspace_relative:
+    - .openclaw/skills
+  home_relative:
+    - .openclaw/skills
+  commands_home_relative:
+    - .openclaw/commands
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: sessions_spawn
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no live run recorded"
+  call_shape: per_job
+  call_args: {"task": "{prompt}", "label": "{label}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In OpenClaw (`openclaw`), spawn isolated subagent sessions in parallel as the host allows via `sessions_spawn` (`task: batch.subagent_prompt`, `label: batch.batch_id`) to author and verify each `.aaf/waves/<batch_id>.json` packet."
+  wave_next_step_hint: "In OpenClaw (`openclaw`), dispatch wave batches via `sessions_spawn(task=batch.subagent_prompt, label=batch.batch_id)` or author batches via `architect_job_complete`."
+session_log:
+  home_glob_patterns:
+    - ".openclaw/agents/*/sessions/*.jsonl"
+    - ".openclaw/sessions/*/*.jsonl"
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: toolName
+    tool_input: toolInput
+    command: toolInput.command
+    subagent_prompt: toolInput.task
+mcp_profile:
+  home_patch_rel: ".openclaw/openclaw.json"
+  client_plugin_key: "mcp.servers.architect-runtime"
+mcp_install: home_patch
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Unverified on live host (no T3 run recorded): model presents user_view.needs_you options with option_id values in the chat turn and calls architect_ask_user; free text is never accepted as a product approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: OPENCLAW ARCHITECT SYSTEM PROMPT
+    role: You are an OpenClaw Principal Systems Architect running at matrix coordinate **{matrix_id}**.
+    rules_heading: OPENCLAW EXECUTION RULES
+    rules: Dispatch isolated wave subagents via `{tool_name}(task=batch.subagent_prompt, label=batch.batch_id)` and author specification pages via `architect_job_complete`.

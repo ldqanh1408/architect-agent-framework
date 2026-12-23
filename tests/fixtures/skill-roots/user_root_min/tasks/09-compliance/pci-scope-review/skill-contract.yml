@@ -1,0 +1,61 @@
+schema_version: '2026.11'
+contract_version: '2.2'
+extends: _shared/contracts/base-skill-contract.yml
+skill: pci-scope-review
+kind: task
+profile_pack: core
+role: Mark which components handle card data (fixture).
+standards_refs:
+- ISO/IEC/IEEE 42010:2022
+concerns:
+- Primary concerns for pci-scope-review
+fast_exit_criteria:
+- pci-scope-review primary outputs verified against workspace evidence
+negative_triggers:
+- outside pci-scope-review scope
+ssot_authority:
+  canonical_topics:
+  - pci-scope-review-seams
+  delta_only_topics: []
+triggers:
+- scope requires PCI DSS compliance review
+- card
+- PCI
+- PAN
+inputs:
+- name: workspace
+  type: md
+  required: true
+  source: workspace
+- name: output_root
+  type: md
+  required: true
+  source: workspace
+- name: source_paths
+  type: md
+  required: true
+  source: workspace
+- name: active_phase
+  type: md
+  required: true
+  source: workspace
+- name: scope
+  type: md
+  required: true
+  source: workspace
+owns:
+- architecture/03-cross-cutting/**/pci-scope.md
+required_outputs:
+- path: architecture/03-cross-cutting/05-compliance/pci-scope.md
+  page_class: audit_report
+  diataxis_quadrant: reference
+typed_handoffs:
+  consumes: []
+  produces: []
+skill_blocking_conditions:
+- code: MISSING-AUTHORITY
+  when: Context missing
+family_id: 09-compliance
+compatible_domain_clusters:
+- 01-business
+- 11-game-architecture

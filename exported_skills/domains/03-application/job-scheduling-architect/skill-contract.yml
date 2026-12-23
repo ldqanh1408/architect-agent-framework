@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "job-scheduling-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["workflow-orchestration-architect","event-driven-architect","solution-architect"]
+cluster_id: "03-application"
+profile_pack: core
+pack_dependencies: [core]
+edition_tier: paid
+role: "Cron calendars, lease fencing, misfire recovery, and JSA-FIT seams."
+fitness_prefix: "JSA-FIT"
+archetype: "job-scheduler"
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO-8601",version_or_statute: "2019",effective_date: "2019-02-01"}]
+fast_exit_criteria: ["multi-service saga -> workflow-orchestration-architect","JSA-FIT pass"]
+negative_triggers: ["multi-service saga -> workflow-orchestration-architect","pub-sub -> event-driven-architect"]
+standards_refs: ["ISO-8601:2019","IETF-RFC-5545:2009","CloudEvents:1.0.2"]
+concerns: ["job-scheduling","lease-fencing","misfire-recovery"]
+compatible_task_families: ["00-workspace-spine","11-performance-design","12-reliability-design","26-realtime-client-ux"]
+ssot_authority: {canonical_topics: ["JSA-FIT-seams"],delta_only_topics: []}
+triggers: [cron calendar,lease fencing,misfire policy]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+  - {type: context,from: ["jurisdictional-regulatory-research"],stale_policy: warn}
+ produces:
+  - {type: seam,to: ["review-architect","jurisdictional-regulatory-research"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Misfire or lease owner missing}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: 47e8769e9ed5374ab45123a8fe573c4e150ac133262327c1ab5288df0bf8c1e3
+  references/domain-rules.md: 050bd50c1a9f1748ff56eecab0648f02b821012c0515aa02580403ba2d0651ba
+  references/output-contract.md: c85b5430705af851ff3a877149e89106533fb63eb74d883473943a933c868c7e
+  references/research-basis.md: 5618324a71fff3ca932da7d8fa068d09bff0db8c80b0be93c4cd2d5a59f305b2
+  references/workflow-deep.md: e453f19e6b1b1d6364b40ff80b33aa5854b6f164a3a5a42da1aa79dd92670df3
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: "tier-1"}

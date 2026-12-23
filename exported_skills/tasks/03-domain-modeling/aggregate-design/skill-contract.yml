@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: aggregate-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [context-mapping, entity-discovery]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Group domain invariants into atomic DDD Aggregates.
+fast_exit_criteria: [Each root owns a minimal atomic invariant boundary, Cross-aggregate links use IDs only]
+negative_triggers: [inter-context integration -> context-mapping, entity identity discovery -> entity-discovery]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Consistency, Invariants]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify pack and domain invariant authority, "Author aggregate roots and rules in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [aggregate-design], delta_only_topics: []}
+triggers: [author aggregate-design]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/ddd-aggregate-model.md
+  - architecture/02-domains/_shared-contracts/aggregate-boundary-spec.md
+  - architecture/02-domains/_shared-contracts/invariant-rules-documentation.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/ddd-aggregate-model.md, page_class: data_entity, diataxis_quadrant: reference}
+  - {path: architecture/02-domains/_shared-contracts/aggregate-boundary-spec.md, page_class: data_entity, diataxis_quadrant: reference}
+  - {path: architecture/02-domains/_shared-contracts/invariant-rules-documentation.md, page_class: data_entity, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [ddd-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: domain invariants or context owner missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 5b20e0672ad1b7820eaf628d31c8f0f53de9db3b020e3ff6b5140c018ab3354c
+    references/domain-rules.md: ea0e4975b47f830fbf53a7b08d7b3499a18da0534cec77237993bfc877101de3
+    references/output-contract.md: 5656c78abfc2734567809a99197252c4a8903b63025f753f0d4623e87f4e9e3e
+    references/research-basis.md: beac763f0e7e4cfa1c556a8e80f4d5510716953cb0cc3ea7fbe7745883a97924
+    references/workflow-deep.md: 103470b62ab97cc9ad9ca8b950e9fcf1c73654e40dbba364389f7c2030ed1c66
+token_budget: {level1_max_tokens: 2200}

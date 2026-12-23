@@ -1,0 +1,150 @@
+schema_version: "2026.11"
+skill: realtime-communication-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: realtime-media-collab
+  basis: named-archetype
+  basis_note: realtime-communication-architect resolved against named archetype `realtime-media-collab` with 0 fallback.
+slots:
+  - slot_id: realtime-communication-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: RTC
+    obligation: required
+    when: always
+    title: realtime-communication-architect Overview
+    authority_role: canonical
+  - slot_id: realtime-transport
+    path: 11-realtime-transport.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('realtime_transport') or evidence.has('domain_fact')
+    title: Realtime Transport
+    authority_role: canonical
+  - slot_id: crdt-state-tick
+    path: 12-crdt-state-tick.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('crdt_state_tick') or evidence.has('domain_fact')
+    title: Crdt State Tick
+    authority_role: canonical
+  - slot_id: media-sfu-drm-cdn
+    path: 13-media-sfu-drm-cdn.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('media_sfu_drm_cdn') or evidence.has('domain_fact')
+    title: Media Sfu Drm Cdn
+    authority_role: canonical
+  - slot_id: jitter-budget
+    path: 20-jitter-budget.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-slo-burnrate-policy.md
+    id_prefix: SLO
+    obligation: conditional
+    when: evidence.has('jitter_budget') or evidence.has('domain_fact')
+    title: Jitter Budget
+    authority_role: canonical
+  - slot_id: anticheat-abuse
+    path: 21-anticheat-abuse.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('anticheat_abuse') or evidence.has('domain_fact')
+    title: Anticheat Abuse
+    authority_role: canonical
+  - slot_id: realtime-communication-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: RTC-FIT
+    obligation: required
+    when: always
+    title: RTC-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: realtime-transport
+    stem: realtime-transport
+    path: 11-realtime-transport.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('realtime_transport') or evidence.has('domain_fact')
+    title: Realtime Transport
+    authority_role: canonical
+  - module_id: crdt-state-tick
+    stem: crdt-state-tick
+    path: 12-crdt-state-tick.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('crdt_state_tick') or evidence.has('domain_fact')
+    title: Crdt State Tick
+    authority_role: canonical
+  - module_id: media-sfu-drm-cdn
+    stem: media-sfu-drm-cdn
+    path: 13-media-sfu-drm-cdn.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('media_sfu_drm_cdn') or evidence.has('domain_fact')
+    title: Media Sfu Drm Cdn
+    authority_role: canonical
+  - module_id: jitter-budget
+    stem: jitter-budget
+    path: 20-jitter-budget.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-slo-burnrate-policy.md
+    id_prefix: SLO
+    obligation: conditional
+    when: evidence.has('jitter_budget') or evidence.has('domain_fact')
+    title: Jitter Budget
+    authority_role: canonical
+  - module_id: anticheat-abuse
+    stem: anticheat-abuse
+    path: 21-anticheat-abuse.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('anticheat_abuse') or evidence.has('domain_fact')
+    title: Anticheat Abuse
+    authority_role: canonical
+forbidden_slots:
+  - domains outside assigned owns_root
+  - hardcoded regional statutory law
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `RTC-FIT`
+    severity: error

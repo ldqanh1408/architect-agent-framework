@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: database-selection
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [search-selection, storage-selection, cache-selection]
+family_id: 05-tech-selection
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: Compare and select transactional or analytical datastore engines.
+fast_exit_criteria: ["ACID/CAP, throughput, PITR scored per candidate", Exit path documented and --strict passes]
+negative_triggers: ["search engines -> search-selection", "schema DDL -> schema-design", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [DataIntegrity, Scalability]
+compatible_domain_clusters: [05-data]
+procedure: [Verify pack and workload/RPO inputs, Score datastore candidates and exit cost, "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [database-selection], delta_only_topics: []}
+triggers: [Database Selection]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns: [architecture/01-global-strategy/03-strategy/style-assessments/database-selection-report.md]
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/database-selection-report.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: workload or candidates missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: unverified throughput flips ranking}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 34a1059a41fdc63c8a10763ce1dbae7ffc88e8f282507f6e829f3f6953a67f94
+    references/domain-rules.md: ab8413bd106fda2676ba91d89340d652de3f68ed8293e37011bdb7c1f67a340e
+    references/output-contract.md: f062490d2a55eee656ccea54aa1c068213aae79a67d6502fdc97daf2a426ed5c
+    references/research-basis.md: e4f48b6c7d1094cf1c1d6bfa7e4950a1192b1ab87eff44431d2411223b0bf656
+    references/workflow-deep.md: ad27b0a85093fb50a324bc6e35f3e240b3b676b806c1f7bb649349880a089275
+token_budget: {level1_max_tokens: 2200}

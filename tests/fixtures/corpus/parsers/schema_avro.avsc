@@ -1,0 +1,8 @@
+{
+  "type": "record",
+  "name": "PaymentAuthorized",
+  "fields": [
+    {"name": "payment_id", "type": "string"},
+    {"name": "amount_cents", "type": "long"}
+  ]
+}

@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: diagram-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [documentation-architect, specification-architect]
+cluster_id: 10-documentation
+profile_pack: core
+edition_tier: paid
+role: Diagram viewpoints and traceability DIA-FIT seams.
+fitness_prefix: DIA-FIT
+archetype: diagram-viewpoints
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: c4-model, version_or_statute: "1.0", effective_date: "2018-01-01"}]
+concern_priority_tier: C5
+fast_exit_criteria: [one standalone chart -> out of scope, "viewpoints, identities, DIA-FIT pass"]
+negative_triggers: [docs portals -> documentation-architect, schema specs -> specification-architect]
+standards_refs: [C4 Model v1.0]
+concerns: [viewpoints, model-traceability]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [DIA-FIT-seams], delta_only_topics: []}
+triggers: [diagram portfolio governance]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/", "architecture/02-domains/10-documentation/{submodule}/diagram-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-c4-viewpoints.md,page_class: viewpoint,diataxis_quadrant: explanation}
+- {path: 12-diagram-syntax.md,page_class: diagram,diataxis_quadrant: reference}
+- {path: 13-model-link-map.md,page_class: diagram,diataxis_quadrant: reference}
+- {path: 20-diagram-drift.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Source model or viewpoint missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 7f48852e58b10fed0d0b4b59cc31f38afcf7c46abf40c9299059ca7231a814dc
+  references/domain-rules.md: 86d9d1581ff5ecd26633daded1e81608efdf4e9f2d2e0354d1a69bce1f1ce004
+  references/output-contract.md: d002e7e6702059882b3ad930c62bf5da614c913a208585468ba9cefdef9197ed
+  references/research-basis.md: 0c9546d8d5f7006c719198acf6137601d8febca9a7bf0a26df978e2339c9a115
+  references/workflow-deep.md: 95370e2e5d75c7da950e7822e9c05804a3acb9420218d1877bdbd078909bc03c
+jurisdiction_overlay_binding: {required_when_regulated: true}

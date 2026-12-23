@@ -1,0 +1,35 @@
+name: Frame or skill root
+description: Report a rejected leaf frame, custom skill root issue, or frame behaviour bug
+title: "[Frame] "
+labels: ["area:frames"]
+body:
+  - type: textarea
+    id: root_layout
+    attributes:
+      label: Skill root layout
+      description: Show the folder tree under your skill root (`domains/<cluster>/<leaf>/` or `tasks/<family>/<leaf>/`).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: skills_list_output
+    attributes:
+      label: Output of `architect-runtime skills list`
+      description: Run `architect-runtime skills list` and paste its output.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: leaf_details
+    attributes:
+      label: Rejected or misbehaving leaf
+      description: Name the leaf id and describe how it was rejected or behaved unexpectedly, including any error code.
+    validations:
+      required: true
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Include relevant snippets from `skill-contract.yml` or `workspace-template.yml` if applicable.
+    validations:
+      required: false

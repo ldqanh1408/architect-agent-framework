@@ -1,0 +1,45 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: schema-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [normalization-design, partition-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 9075", version_or_statute: "SQL:2023", effective_date: "2023-06-01"}]
+role: "Map logical models to physical schemas."
+concern_priority_tier: C3
+fast_exit_criteria: [Tables/keys trace to logical invariants, "3 outputs pass --strict; 0 extra indexes"]
+negative_triggers: ["3NF/ER -> domain-model-architect, normalization-design", "Sharding -> sharding-design, data-migration-design"]
+standards_refs: ["ISO/IEC 9075:2023"]
+concerns: [DataIntegrity]
+compatible_domain_clusters: [05-data]
+procedure: ["Verify DB version & model", Author 3 schema specs, "Run --strict & handoff"]
+ssot_authority: {canonical_topics: [schema-design], delta_only_topics: []}
+triggers: ["design DB schema & constraints"]
+inputs: [{name: model, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/01-data/sql-ddl-nosql-schema-spec.md
+  - architecture/02-domains/_shared-contracts/01-data/index-design-document.md
+  - architecture/02-domains/_shared-contracts/01-data/constraint-specification.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/01-data/sql-ddl-nosql-schema-spec.md, page_class: data_entity, diataxis_quadrant: reference}
+  - {path: architecture/02-domains/_shared-contracts/01-data/index-design-document.md, page_class: data_entity, diataxis_quadrant: reference}
+  - {path: architecture/02-domains/_shared-contracts/01-data/constraint-specification.md, page_class: data_entity, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: model, from: [database-architect], stale_policy: warn}]
+  produces: [{type: schema, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Model or DB version absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 8c122ea4d599707e3a85fd3e16f6f1626e2b5ad76521e26405e1bfd1be7455b2
+    references/domain-rules.md: e6f8e88a4b1702a970675d06362d0e2196f4d706d59af5f5a25add2ecafc74aa
+    references/output-contract.md: ef67082a4f6d423f0ae38ed293aa3293ca206a7927a5835723b0074d0d53c9af
+    references/research-basis.md: 89824cce4cd6f06e4a0653d3c48f2d95f9a0872422c05a7e72b1e8b25143f4c0
+    references/workflow-deep.md: 3f0f6aa188daaeb687b055ef303f7ee6f303c88e2da14538d91f3dbd3f1e580b
+token_budget: {level1_max_tokens: 2200}

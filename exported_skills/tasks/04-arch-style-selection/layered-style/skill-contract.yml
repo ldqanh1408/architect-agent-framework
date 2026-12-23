@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: layered-style
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [clean-style, hexagonal-style]
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 25010", version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: "Evaluate N-tier layered style fit against coupling and change forces."
+concern_priority_tier: C4
+fast_exit_criteria: ["Forces, call enforcement, reversal triggers cited", "layered-style-assessment.md passes --strict"]
+negative_triggers: ["Use-case rings/ports -> clean-style, hexagonal-style", "Modular/microservices -> modular-monolith-style, microservice-style"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Modifiability, DependencyControl]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack and forces, Author layered-style-assessment.md, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [layered-style], delta_only_topics: []}
+triggers: [evaluate N-tier layered architectural style fit]
+inputs: [{name: architecture_forces, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/layered-style-assessment.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/layered-style-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: style_assessment, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Coupling, change, or deploy forces absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Unverified deploy shape drives fit"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 4310cc004ef24a7bde94893485e2512772dd50bd6602213a89cdd27b5338ba10
+    references/domain-rules.md: 40de88f521b073817e1604c045bd256193bbd82c9a52bcd33a54181b24b84118
+    references/output-contract.md: 03a5a9403252285cbf21f6e7e22ddd36e5b9050fc50d58adc58c58c9bb367c4b
+    references/research-basis.md: 6180a8f230105858cbadf3d6e49d4ad343665b0fe4d5e058776fe527a27769b1
+    references/workflow-deep.md: 625e0b970ee8d264fae2cd3d9546a3fddc87d614d1aa17abf0d4a394104f4e8d
+token_budget: {level1_max_tokens: 2200}

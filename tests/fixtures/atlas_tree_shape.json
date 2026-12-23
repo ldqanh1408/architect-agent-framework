@@ -1,0 +1,42 @@
+{
+  "schema_version": "aaf-console-test-shape/v1",
+  "fixture_only": true,
+  "systems": [
+    {
+      "id": "core_app",
+      "name": "Core Application"
+    }
+  ],
+  "containers": [
+    {
+      "id": "api",
+      "name": "API Service",
+      "system_id": "core_app"
+    },
+    {
+      "id": "web",
+      "name": "Web Console",
+      "system_id": "core_app"
+    },
+    {
+      "id": "worker",
+      "name": "Background Worker",
+      "system_id": "core_app"
+    }
+  ],
+  "relations": [
+    {
+      "from": "web",
+      "to": "api",
+      "type": "uses",
+      "evidence": "documented"
+    },
+    {
+      "from": "worker",
+      "to": "api",
+      "type": "uses",
+      "evidence": "assumed"
+    }
+  ],
+  "document_count": 386
+}

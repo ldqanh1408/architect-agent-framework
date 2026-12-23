@@ -1,0 +1,63 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: security-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [application-security-architect,cloud-security-architect]
+cluster_id: 07-security
+profile_pack: core
+role: "System-wide trust boundaries, controls & SEC-FIT seams."
+fitness_prefix: SEC-FIT
+archetype: identity-access
+concern_priority_tier: C2
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+human_approval_gate: {required: true,risk_tier: L2,approval_evidence_fields: [reviewer_id,decision_timestamp]}
+fast_exit_criteria: [owners bound,L2 risk signed]
+negative_triggers: [single STRIDE,single IAM]
+standards_refs: [ISO27001]
+concerns: [trust]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [SEC-FIT-seams], delta_only_topics: []}
+triggers: [design security architecture seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/","architecture/02-domains/07-security/{submodule}/security-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: c,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: s,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Risk owner or boundary missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 4164cbf30a2e06f239810e5b1de59ea87dae8ecccb87e027ceeeb9fc1677f8ff
+  references/domain-rules.md: 8f007dbb87434cfc15ac11b8b6cde50bbd9a91f67aae02f4c35ad734c4cf625b
+  references/guide-1-authn.md: 08f24d3e115b6e8076ebdb670d088cd5bcd4473235d74589871a67dc640267a2
+  references/guide-2-authz.md: a20a34adfde9b33ae322a49225934cfb7de19ada91b58dfe2f16fc1536374b52
+  references/guide-3-session.md: 6a85d88a4e9746f6f8969d646627080ee9951f4f201053295dfa11eda25a604b
+  references/guide-4-crypto.md: b3364e4c62fca779a03071fbefc60048b095c4865105a76b0ec2f846ad0ca280
+  references/output-contract.md: 08fce8bc62b528655c63d53661a7d8576ad0e2ef968c583defbeca052f55865a
+  references/research-basis.md: 91d3b258b5ed5d90dd949d58612bfed2e7f28eae2bfaa805f72db01c87a0f3d5
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+document_tree_slots:
+- id: XCUT-SECURITY
+  band: 03-cross-cutting
+  path: 02-security/security-and-tenancy-model.md
+  page_class: mechanism
+  obligation: M
+  when: "evidence.has('access_control')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-mechanism.md
+  aliases:
+  - architecture/03-cross-cutting/02-security/security-and-auth.md
+  - architecture/03-cross-cutting/02-security/secrets-and-key-management.md
+  - architecture/03-cross-cutting/02-security/threat-model.md

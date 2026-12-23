@@ -1,0 +1,25 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "unload",
+  "payload": {
+    "kind": "unload",
+    "step": 7,
+    "attempts": [
+      {
+        "label": "ctx.scope.dispose",
+        "error": "Error: cannot get property \"scope\" without inject"
+      },
+      {
+        "label": "ctx.registry.delete",
+        "error": "Error: cannot get property \"scope\" without inject"
+      },
+      {
+        "label": "own disposers",
+        "ok": true
+      }
+    ],
+    "ownKeys": []
+  }
+}

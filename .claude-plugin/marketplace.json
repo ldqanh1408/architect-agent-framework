@@ -1,0 +1,39 @@
+{
+  "name": "architect-agent-framework",
+  "owner": {
+    "name": "Le Dac Quoc Anh",
+    "url": "https://github.com/ldqanh1408"
+  },
+  "metadata": {
+    "description": "Builds and verifies architecture document workspaces anchored to a project's own sources: a CLI, an MCP server with 11 tools and host hooks.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "architect-agent-framework",
+      "source": "./",
+      "description": "Builds and verifies architecture document workspaces anchored to a project's own sources: a CLI, an MCP server with 11 tools and host hooks.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Le Dac Quoc Anh",
+        "url": "https://github.com/ldqanh1408"
+      },
+      "homepage": "https://github.com/ldqanh1408/architect-agent-framework",
+      "repository": "https://github.com/ldqanh1408/architect-agent-framework",
+      "license": "MIT",
+      "keywords": [
+        "architecture",
+        "software-architecture",
+        "iso-42010",
+        "togaf",
+        "domain-driven-design",
+        "c4-model",
+        "arc42",
+        "atam",
+        "agent-skills",
+        "multi-agent",
+        "human-in-the-loop"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "CanonicalProbeReport/v1",
+  "source_roles": [
+    {
+      "source_id": "brief.md",
+      "tier": "tier1_authority",
+      "scope_label": "project_brief",
+      "module_kind": "spec",
+      "creates_bounded_context": true,
+      "evidence": {
+        "verbatim_quote": "A distributed booking system",
+        "span": [1, 28]
+      }
+    }
+  ],
+  "project_passport": {
+    "project_title": "Booking System",
+    "project_slug": "booking-system",
+    "primary_archetype": "microservices_event_driven",
+    "secondary_archetypes": [],
+    "system_topology": "distributed",
+    "isolation_mode": "tenant_isolated",
+    "primary_partition_key": "tenant_id",
+    "scoping_chain": ["tenant", "booking"],
+    "tech_stack_by_tier": {},
+    "adr_hard_bans": [],
+    "scope_exclusions": []
+  },
+  "discovered_id_grammar": {
+    "has_explicit_ids": true,
+    "candidate_prefixes": ["REQ-", "UC-"],
+    "sample_ids": ["REQ-001", "UC-01"]
+  },
+  "candidate_bounded_contexts": [
+    {
+      "context_slug": "booking",
+      "name": "Booking Management",
+      "is_provisional": false,
+      "reverse_engineered_candidate": false,
+      "tier_origin": "tier1_authority"
+    }
+  ],
+  "dimension_probes": [
+    {
+      "dimension_id": "tenancy",
+      "is_clear": true,
+      "evidence": { "verbatim_quote": "Multi-tenant isolation" },
+      "socratic_questions": []
+    }
+  ]
+}

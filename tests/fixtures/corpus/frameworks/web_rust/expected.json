@@ -1,0 +1,136 @@
+{
+  "main.rs": {
+    "target_path": "src/main.rs",
+    "index": {
+      "language": "rust",
+      "imports": [
+        "axum"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /users",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /users",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /users/{id}",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /users/{id}",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /health",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /fetch",
+        "line_start": 18,
+        "line_end": 18,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH /v1/items/{item_id}",
+        "line_start": 27,
+        "line_end": 27,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /v1/items/{item_id}",
+        "line_start": 27,
+        "line_end": 27,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /admin/stats",
+        "line_start": 35,
+        "line_end": 35,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ]
+  },
+  "not_axum.rs": {
+    "target_path": "src/other.rs",
+    "index": {
+      "language": "rust",
+      "imports": [
+        "acme_router"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "axum.route"
+    ]
+  }
+}

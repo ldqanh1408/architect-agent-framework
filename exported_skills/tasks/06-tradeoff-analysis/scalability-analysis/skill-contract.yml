@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: scalability-analysis
+kind: task
+discovery_role: specialist_leaf
+family_id: 06-tradeoff-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 25010", version_or_statute: "2023", effective_date: "2023-11-01"}]
+concern_priority_tier: C4
+disambiguation_peers: [complexity-analysis, cost-analysis, architecture-comparison]
+role: Analyze architecture scalability limits, bottlenecks, and saturation.
+fast_exit_criteria: ["Traces growth across stateful paths, locks, and fan-out", "Saturation points and gaps pass in scalability-limits-report.md"]
+negative_triggers: ["Sizing math -> capacity-planning-task", "Autoscaling or load tests -> autoscaling-design, load-testing-strategy"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Scalability, Bottlenecks]
+compatible_domain_clusters: [01-business, 08-quality-attribute]
+procedure: [Verify baseline revision and growth scenarios, Trace stateful bottlenecks and saturation limits, Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [scalability-analysis], delta_only_topics: []}
+triggers: [requested work is Scalability Bottleneck Analysis]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/06-risks/scalability-limits-report.md]
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/scalability-limits-report.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [solution-architect, scalability-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [scalability-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Architecture revision or growth scenario missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: c2b93f6dccaaaf6701ea6391988eb100cde7e219e8a59565e26b45442bcc3cc7
+    references/domain-rules.md: 0bba12d17e99f5c8179faa1baf40cbf5732f6ea27966dbb711e1e418fe594bff
+    references/output-contract.md: 2bace7268dbcbbddcc132d5bffa2697790c0a236efc24844f1399fff172dfbe5
+    references/research-basis.md: 6535774e365de6a0731ec4cec5089e6440e9db1283d883a48df9a3538d7fd2ac
+    references/workflow-deep.md: dc13c4d2cfcf02d4d4031116d2b5c5bf47d20cdee5d3479b0c5978fb101d28c1
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,463 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://architect-agent-skills.local/schemas/workspace-template.schema.json",
+  "title": "UnifiedArchitectWorkspaceTemplate",
+  "description": "Draft 2020-12 v2 workspace-template.yml schema for all 193 domain packages: locks 30 profile_pack IDs, basis=named-archetype, kebab-case owns_root, 30 page_class values, diataxis_quadrant parity, and Umbrella (4-6) vs Specialist (2-5) module pruning bounds.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "skill",
+    "cluster",
+    "kind",
+    "profile_pack",
+    "domain_role",
+    "owns_root",
+    "slots",
+    "output_module_resolution",
+    "output_modules",
+    "forbidden_slots",
+    "checklist_gates"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "2026.11"
+    },
+    "skill": {
+      "$ref": "#/$defs/kebab_slug"
+    },
+    "cluster": {
+      "$ref": "#/$defs/kebab_slug"
+    },
+    "kind": {
+      "const": "domain"
+    },
+    "profile_pack": {
+      "$ref": "#/$defs/profile_pack"
+    },
+    "domain_role": {
+      "type": "string",
+      "enum": [
+        "umbrella",
+        "specialist"
+      ]
+    },
+    "discovery_role": {
+      "type": "string",
+      "enum": [
+        "cluster_entrypoint",
+        "specialist_leaf"
+      ]
+    },
+    "owns_root": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9/{}-]*$"
+    },
+    "diataxis_quadrant": {
+      "$ref": "#/$defs/diataxis_quadrant"
+    },
+    "jurisdiction_overlay_binding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_when_regulated",
+        "overlay_schema",
+        "provider_skill"
+      ],
+      "properties": {
+        "required_when_regulated": {
+          "type": "boolean"
+        },
+        "overlay_schema": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provider_skill": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "output_module_resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "archetype",
+        "basis",
+        "basis_note"
+      ],
+      "properties": {
+        "archetype": {
+          "$ref": "#/$defs/kebab_slug"
+        },
+        "basis": {
+          "const": "named-archetype"
+        },
+        "basis_note": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "slots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/template_slot"
+      }
+    },
+    "output_modules": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 6,
+      "items": {
+        "$ref": "#/$defs/output_module"
+      }
+    },
+    "forbidden_slots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "checklist_gates": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "gate",
+              "check"
+            ],
+            "properties": {
+              "gate": {
+                "type": "string",
+                "minLength": 1
+              },
+              "check": {
+                "type": "string",
+                "minLength": 1
+              },
+              "when": {
+                "type": "string"
+              },
+              "severity": {
+                "type": "string",
+                "enum": [
+                  "error",
+                  "warning"
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    "archetype": {
+      "type": "string",
+      "minLength": 1
+    },
+    "wave": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase": {
+      "type": "string",
+      "minLength": 1
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "domain_role": {
+            "const": "umbrella"
+          }
+        },
+        "required": [
+          "domain_role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "output_modules": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 6
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "domain_role": {
+            "const": "specialist"
+          }
+        },
+        "required": [
+          "domain_role"
+        ]
+      },
+      "then": {
+        "properties": {
+          "output_modules": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 5
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "kebab_slug": {
+      "type": "string",
+      "pattern": "^([a-z0-9]|[a-z0-9][a-z0-9-]*[a-z0-9])$"
+    },
+    "diataxis_quadrant": {
+      "type": "string",
+      "enum": [
+        "tutorial",
+        "how-to",
+        "reference",
+        "explanation"
+      ]
+    },
+    "profile_pack": {
+      "type": "string",
+      "enum": [
+        "core",
+        "product-saas",
+        "data-ai-gov",
+        "enterprise-grc-finops",
+        "vertical-safety",
+        "vertical-embedded-ot",
+        "vertical-fintech",
+        "vertical-health",
+        "vertical-commerce",
+        "vertical-media",
+        "vertical-gaming",
+        "vertical-gov",
+        "vertical-telco",
+        "vertical-insure",
+        "vertical-energy",
+        "vertical-edtech",
+        "vertical-web3",
+        "vertical-robotics",
+        "vertical-mfg",
+        "vertical-adtech",
+        "eco-cloud-aws",
+        "eco-cloud-gcp-az",
+        "eco-payments",
+        "eco-game-engines",
+        "eco-data-edge",
+        "eco-ent-saas",
+        "eco-ai-inference",
+        "eco-mobile-apps",
+        "eco-data-engines",
+        "decision-science"
+      ]
+    },
+    "page_class": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "template_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "obligation"
+      ],
+      "properties": {
+        "slot_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_class": {
+          "$ref": "#/$defs/page_class"
+        },
+        "diataxis_quadrant": {
+          "$ref": "#/$defs/diataxis_quadrant"
+        },
+        "template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id_prefix": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "obligation": {
+          "type": "string",
+          "enum": [
+            "required",
+            "conditional",
+            "optional",
+            "mandatory"
+          ]
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "form": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "default_section2_heading": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_headings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "authority_role": {
+          "type": "string",
+          "enum": [
+            "canonical",
+            "delta-only",
+            "shard"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "structural",
+            "graph",
+            "folder",
+            "content",
+            "page",
+            "test"
+          ]
+        },
+        "repeat": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "variant_default": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wave": {
+          "type": "string",
+          "minLength": 1
+        },
+        "phase": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "output_module": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "page_class",
+        "diataxis_quadrant",
+        "template",
+        "id_prefix",
+        "obligation"
+      ],
+      "properties": {
+        "module_id": {
+          "$ref": "#/$defs/kebab_slug"
+        },
+        "stem": {
+          "$ref": "#/$defs/kebab_slug"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "page_class": {
+          "$ref": "#/$defs/page_class"
+        },
+        "diataxis_quadrant": {
+          "$ref": "#/$defs/diataxis_quadrant"
+        },
+        "template": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id_prefix": {
+          "type": "string",
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "obligation": {
+          "type": "string",
+          "enum": [
+            "required",
+            "conditional",
+            "optional"
+          ]
+        },
+        "when": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "concern": {
+          "type": "string",
+          "minLength": 1
+        },
+        "guide_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required_headings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "authority_role": {
+          "type": "string",
+          "enum": [
+            "canonical",
+            "delta-only",
+            "shard"
+          ]
+        }
+      }
+    }
+  }
+}

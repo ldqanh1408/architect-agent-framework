@@ -1,0 +1,60 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: adr-authoring
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [rfc-authoring, decision-log-authoring]
+family_id: 17-documentation
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+role: Author formal Architecture Decision Records with immutable rationale.
+fast_exit_criteria: [ADR captures context drivers rejected options and status, adr-markdown-document.md passes strict check]
+negative_triggers: ["pre-decision proposal -> rfc-authoring", "decision index -> decision-log-authoring", "full spec -> arch-spec-authoring"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, MADR 3.0]
+concerns: [Decision Traceability, Governance]
+compatible_domain_clusters: [01-business, 10-documentation]
+procedure: [Confirm decision scope drivers and options, Document context rationale consequences and status, Author adr-markdown-document.md and run --strict]
+ssot_authority: {canonical_topics: [adr-authoring], delta_only_topics: []}
+triggers: [author formal Architecture Decision Record]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/07-governance/decisions/adr-markdown-document.md
+required_outputs:
+  - {path: architecture/01-global-strategy/07-governance/decisions/adr-markdown-document.md, page_class: adr, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [architecture-decision-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [documentation-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: decision owner or considered options missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: f4377779078137717695d712d544ab55a0b1db6dde4d9cd3ebbea40104ed4c39
+    references/domain-rules.md: bda6e95bd1c6a1b0c065998e74fdb81db1a3fc5890241a84a7d0ff733e9fb30c
+    references/output-contract.md: 2afddfed124c6c679cd9e6a50a0474b0a810744fbe610af8999b234103020737
+    references/research-basis.md: 746a8c1270b59b452dfd2218a8a7aaf76aad02d6cdb0d6481fc5f83fbc3036cd
+    references/workflow-deep.md: ad2a57dc88adc2884c00439eaa3ae78914be5bd23aeaffac3cc803528d4305a5
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-ADR-ITEM
+  band: 01-global-strategy
+  path: "05-governance/decisions/{NNNN}-{slug}.md"
+  page_class: adr
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  cardinality: per_decision
+- id: STRAT-ADR-DEFERRED
+  band: 01-global-strategy
+  path: 05-governance/decisions/0000-deferred-register.md
+  page_class: adr
+  obligation: C
+  when: always
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"

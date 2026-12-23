@@ -1,0 +1,13 @@
+# The Architect plugin as a DSH bundle (SPEC_23 S23.2): one group holding the plugin. `launcher` is the command that starts architect-runtime on this
+# machine and carries no workspace path: the folder comes from the session. `architect-runtime install --harness dsh` writes the same entry, with the
+# launcher resolved for this machine, into the home-level patch; the MCP client entry for the Architect server is written there too.
+- insert:
+    - id: architect-agent-framework
+      name: cordis:group
+      group: true
+      config:
+        - id: aaf-dsh-plugin
+          name: aaf-architect-dsh
+          config:
+            launcher:
+              - architect-runtime

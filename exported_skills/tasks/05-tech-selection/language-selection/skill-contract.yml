@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: language-selection
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 05-tech-selection
+profile_pack: core
+concern_priority_tier: C4
+disambiguation_peers: [framework-selection, sdk-selection, container-selection]
+role: Evaluate language and runtime candidates against workload constraints.
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: iso-iec-25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+fast_exit_criteria: ["Each candidate scored on workload, memory/concurrency, team skill", Matrix states rejection criteria and interop costs with zero invented benchmarks]
+negative_triggers: ["framework comparison inside one language -> framework-selection", "client library or SDK evaluation -> sdk-selection"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Technology Fit, Maintainability]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm accepted component and candidates, "Score pinned runtimes on slice, skills, reversal cost", Author language-evaluation-matrix.md and run strict check]
+ssot_authority: {canonical_topics: [language-selection], delta_only_topics: []}
+triggers: [requested work is Programming Language Selection]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/language-evaluation-matrix.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/language-evaluation-matrix.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "workload profile, candidate list, or team skill constraints absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: d2ae089b8869d2bdaf74e71a45395980a86e7180192e7a999a332c15ca934d85
+    references/domain-rules.md: 5883b583cb1617adfd2cb63adf7232eb99b259a8e90abda64f35173736f8cb46
+    references/output-contract.md: 380029fbc09e5773b55ff110e1cdb16826250b204243a1398038a96dff6ae7c2
+    references/research-basis.md: 133e5b22673c96cf365bb8736cef57e09a885644ccbe113be1b8ffadc5c1aa9f
+    references/workflow-deep.md: 63770ec57af10efc8ff6504d28f65edfb5a8257b8433a2a140be96816200896d
+token_budget: {level1_max_tokens: 2200}

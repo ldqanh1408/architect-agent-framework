@@ -1,0 +1,79 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: sequence-diagram
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [activity-diagram, state-diagram]
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "OMG UML", version_or_statute: "2.5.1", effective_date: "2017-12-01"}]
+role: "Project authoritative scenarios or traces into UML 2.5.1 sequence views."
+concern_priority_tier: C4
+fast_exit_criteria: ["Diagram bounds one scenario with lifelines, returns, and timeouts", uml-sequence-diagram.md passes --strict stating contract vs trace]
+negative_triggers: ["Action control flows or pools -> activity-diagram, bpmn-diagram", "Entity states or static topology -> state-diagram, component-diagram"]
+standards_refs: ["OMG UML 2.5.1", "ISO/IEC/IEEE 42010:2022"]
+concerns: [InteractionOrdering, TimeoutSemantics]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack and scenario or trace, Author uml-sequence-diagram.md with lifelines and timeouts, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [sequence-diagram], delta_only_topics: []}
+triggers: [render UML sequence diagram for inter-service interaction]
+inputs: [{name: interaction_scenario, type: md, required: true, source: workspace}]
+owns:
+  - "architecture/00-system-views/06-runtime/sequences/{scenario}/uml-sequence-diagram.md"
+required_outputs:
+  - {path: "architecture/00-system-views/06-runtime/sequences/{scenario}/uml-sequence-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: interaction_contract, from: [diagram-architect], stale_policy: warn}]
+  produces: [{type: uml_sequence_view, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Authoritative scenario or bounded trace absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Unstated order or timeout invents causality"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 38b97f3d00c69b0384ba0ddf5a098cfbb03b4a7b1d259beb33602064ec858a81
+    references/domain-rules.md: c9d25fa163f05dae52d3f63adfad89da4d65f37b044cc75b77a847364bf8014c
+    references/output-contract.md: 40096b1c1150a8c08eb6f7e583d1798c575ba2632cea60e682b5b11f9fc550c3
+    references/research-basis.md: 23a048d02e16e112aab2560ab343b666cb60be0085cc31e0e33826496f8be6f8
+    references/workflow-deep.md: 2bdf4515240d87f83d5b84aa05a13e01f08a28e27ec37645e1bce04e67cf2d8e
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-RUNTIME-INDEX
+  band: 00-system-views
+  path: 06-runtime/00-runtime-scenario-index.md
+  page_class: overview
+  obligation: D
+  when: always
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+  aliases:
+  - architecture/00-system-views/06-runtime/00-scenario-index.md
+- id: VIEW-RUNTIME-SCENARIO
+  band: 00-system-views
+  path: "06-runtime/SCN-{NNN}-{slug}.md"
+  page_class: runtime_scenario
+  obligation: M
+  when: always
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-runtime-scenario.md
+  cardinality: per_scenario
+- id: VIEW-SEQUENCE-PER-SCENARIO
+  band: 00-system-views
+  path: "06-runtime/sequences/{scenario}/uml-sequence-diagram.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('use_case')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_scenario

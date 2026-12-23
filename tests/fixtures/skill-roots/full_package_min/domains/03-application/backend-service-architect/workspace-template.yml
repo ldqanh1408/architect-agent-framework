@@ -1,0 +1,216 @@
+schema_version: '2026.11'
+skill: backend-service-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+owns_root: architecture/02-domains/03-application/{submodule}/backend-service-architect/
+slots:
+- slot_id: slot-01
+  path: README.md
+  page_class: repository_documentation
+  diataxis_quadrant: explanation
+  template: _shared/assets/output-template-overview.md
+  id_prefix: DOC
+  obligation: required
+  when: always
+  kind: structural
+- slot_id: slot-02
+  path: source-map.yml
+  page_class: diagram
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-diagram.md
+  id_prefix: DOC
+  obligation: required
+  when: module_count >= 1
+  kind: graph
+- slot_id: slot-03
+  path: 00-overview/backend-service-architect-overview.md
+  page_class: overview
+  diataxis_quadrant: explanation
+  template: _shared/assets/output-template-domain.md
+  id_prefix: DOC
+  obligation: required
+  when: always
+  kind: content
+- slot_id: slot-04
+  path: 01-{module}/
+  page_class: diagram
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-diagram.md
+  id_prefix: DOC
+  obligation: required
+  when: module_count >= 1
+  kind: folder
+  repeat: per_module
+- slot_id: slot-05
+  path: 01-{module}/{module}-design.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: DOC
+  obligation: required
+  when: module_count >= 1
+  kind: content
+  repeat: per_module
+- slot_id: slot-06
+  path: tests/submodule.feature
+  page_class: test_strategy
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-test-strategy.md
+  id_prefix: DOC
+  obligation: required
+  when: workspace.level in ['maximal', 'portfolio']
+  kind: test
+- slot_id: slot-07
+  path: 01-{module}/11-api/{module}-api.md
+  page_class: api_contract
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-api-contract.md
+  id_prefix: API
+  obligation: required
+  when: evidence.has('inbound_port')
+  kind: content
+  repeat: per_module
+- slot_id: slot-08
+  path: 01-{module}/12-events/{module}-events.md
+  page_class: event_message
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-event-message.md
+  id_prefix: MSG
+  obligation: required
+  when: evidence.has('published_event') or evidence.has('consumed_event')
+  kind: content
+  repeat: per_module
+- slot_id: slot-09
+  path: 01-{module}/13-clients/{module}-clients.md
+  page_class: api_contract
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-api-contract.md
+  id_prefix: DEP
+  obligation: required
+  when: evidence.has('outbound_call')
+  kind: content
+  repeat: per_module
+- slot_id: slot-10
+  path: 01-{module}/14-data/{module}-data.md
+  page_class: artifact
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-artifact.md
+  id_prefix: ENTITY
+  obligation: required
+  when: evidence.has('owned_state')
+  kind: content
+  repeat: per_module
+- slot_id: slot-11
+  path: 01-{module}/20-security/{module}-security.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: SEC
+  obligation: required
+  when: evidence.has('trust_boundary')
+  kind: content
+  repeat: per_module
+- slot_id: slot-12
+  path: 01-{module}/21-observability/{module}-observability.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: OBS
+  obligation: required
+  when: evidence.has('runtime_signal')
+  kind: content
+  repeat: per_module
+- slot_id: slot-13
+  path: 01-{module}/22-resilience/{module}-resilience.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: RES
+  obligation: required
+  when: evidence.has('external_dependency')
+  kind: content
+  repeat: per_module
+- slot_id: slot-14
+  path: verification/fitness-self-check.md
+  page_class: verification
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-fitness.md
+  id_prefix: DOC
+  obligation: required
+  when: always
+  kind: content
+- slot_id: slot-15
+  path: self-audit.md
+  page_class: verification
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-fitness.md
+  id_prefix: DOC
+  obligation: required
+  when: workspace.level in ['maximal', 'portfolio']
+  kind: content
+output_module_resolution:
+  archetype: backend-service
+  basis: named-archetype
+  basis_note: '`backend-service-architect` is declared against the `backend-service`
+    archetype.'
+output_modules:
+- module_id: api
+  path: 01-{module}/11-api/{module}-api.md
+  page_class: api_contract
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-api-contract.md
+  id_prefix: API
+  obligation: conditional
+  when: evidence.has('inbound_port')
+- module_id: events
+  path: 01-{module}/12-events/{module}-events.md
+  page_class: event_message
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-event-message.md
+  id_prefix: MSG
+  obligation: conditional
+  when: evidence.has('published_event') or evidence.has('consumed_event')
+- module_id: clients
+  path: 01-{module}/13-clients/{module}-clients.md
+  page_class: api_contract
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-api-contract.md
+  id_prefix: DEP
+  obligation: conditional
+  when: evidence.has('outbound_call')
+- module_id: data
+  path: 01-{module}/14-data/{module}-data.md
+  page_class: artifact
+  diataxis_quadrant: reference
+  template: _shared/assets/output-template-artifact.md
+  id_prefix: ENTITY
+  obligation: conditional
+  when: evidence.has('owned_state')
+- module_id: security
+  path: 01-{module}/20-security/{module}-security.md
+  page_class: mechanism
+  diataxis_quadrant: how-to
+  template: _shared/assets/output-template-mechanism.md
+  id_prefix: SEC
+  obligation: conditional
+  when: evidence.has('trust_boundary')
+forbidden_slots:
+- architecture/00-system-views/**
+- architecture/01-global-strategy/**
+- architecture/02-domains/03-application/*/
+- architecture/02-domains/_shared-contracts/**
+- architecture/03-cross-cutting/**
+checklist_gates:
+- gate: WT-01
+  check: 'Every `when: always` slot exists under owns_root'
+- gate: WT-02
+  check: Every slot this manifest declares stays inside owns_root and clear of every
+    forbidden slot
+- gate: WT-03
+  check: Every created page validates against its page class
+- gate: WT-04
+  check: source-map.yml declares at least one typed relation
+- gate: WT-05
+  check: Conditional slots that were skipped have a one-line reason in the overview

@@ -1,0 +1,19 @@
+{
+  "task_id": "ex-source.digest-valid",
+  "contract_hash": "sha256:dc1c6ebed4f3e89a99579276",
+  "payload": {
+    "role": "PostgreSQL 16 normative clause",
+    "language": "sample_language_value",
+    "summary_claims": "sample_summary_claims_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.role",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "PostgreSQL 16 normative clause"
+    }
+  ],
+  "unknowns": []
+}

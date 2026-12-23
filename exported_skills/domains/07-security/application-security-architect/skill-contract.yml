@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: application-security-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [security-architect, threat-modeling-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+role: APS-FIT app security seams.
+fitness_prefix: APS-FIT
+archetype: application-threat-security
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: owasp-asvs, version_or_statute: "4.0.3", effective_date: "2021-10-01"}]
+concern_priority_tier: C2
+fast_exit_criteria: [authz covers all trust seams, APS-FIT maps to OWASP ASVS]
+negative_triggers: [threat model -> threat-modeling-architect, enterprise posture -> security-architect]
+standards_refs: [OWASP ASVS 4.0.3]
+concerns: [App Defenses]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [APS-FIT-seams], delta_only_topics: []}
+triggers: [design APS-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/", "architecture/02-domains/07-security/{submodule}/application-security-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-stride-attack-surf.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 12-input-ssrf-sanitize.md, page_class: requirement, diataxis_quadrant: reference}
+- {path: 13-authz-object-check.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: dbe7ef676a7255618934a66be78888e341a7080ae5ee09ae274a2efd66d9ccc2
+  references/domain-rules.md: 6bb1d9ea6c137e8d671f6a9382b502e82502a1a96c84bd295dd0b3ec0d2bbb3f
+  references/output-contract.md: dce4c3481154af0140b9da10e7e3a5fdcb4890e614d47ec90b86f2334f1772f0
+  references/research-basis.md: a75c46be12eec24760af79f033ca2813c44199c3b46b176326cb6d3ed44ba200
+  references/workflow-deep.md: da96579859bc0df4a9010e9d01457ae62458afcfda32bf4b03c928211f023da9
+human_approval_gate: {required: true, risk_tier: L2, approval_evidence_fields: [reviewer_id, decision_timestamp]}
+jurisdiction_overlay_binding: {required_when_regulated: true}

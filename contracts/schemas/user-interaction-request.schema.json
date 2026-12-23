@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aaf-user-interaction/v1",
+  "title": "User interaction request and answer (SPEC_06 S06.1-S06.4)",
+  "description": "A request is raised by the runtime and presented by the model in the harness chat; an answer is a structured choice. Free text is never an approval: an APPROVAL answer may carry text only together with the `reject` option. The runtime raises and stores requests with application/interaction_service.py (P02-11); tests/test_interaction_requests.py validates every stored record against this file.",
+  "$defs": {
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["option_id", "label"],
+      "properties": {
+        "option_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9_.:-]{0,63}$"},
+        "label": {"type": "string", "minLength": 1, "maxLength": 120},
+        "detail": {"type": "string", "maxLength": 600}
+      }
+    },
+    "digest": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "request_id", "type", "question_id", "prompt_intent", "options", "select_many", "allow_text", "subject_kind", "subject_digest", "workspace_id", "run_id", "state_version", "created_at", "expires_at", "idempotency_key", "status"],
+      "properties": {
+        "schema_version": {"const": "aaf-interaction-request/v1"},
+        "request_id": {"type": "string", "pattern": "^req-[A-Za-z0-9_.-]+-[0-9]+$"},
+        "type": {"enum": ["CLARIFICATION", "SELECTION", "APPROVAL", "CONSENT", "INFORMATION"]},
+        "question_id": {"type": "string", "minLength": 1, "maxLength": 128},
+        "prompt_intent": {"type": "string", "minLength": 1, "maxLength": 400},
+        "options": {"type": "array", "items": {"$ref": "#/$defs/option"}, "uniqueItems": true, "maxItems": 64},
+        "select_many": {"type": "boolean"},
+        "allow_text": {"type": "boolean"},
+        "subject_kind": {"enum": ["plan", "decision", "question", "operation", "info"]},
+        "subject_digest": {"$ref": "#/$defs/digest"},
+        "workspace_id": {"type": "string", "minLength": 1},
+        "run_id": {"type": "string", "minLength": 1},
+        "state_version": {"type": "integer", "minimum": 0},
+        "created_at": {"type": "string", "format": "date-time"},
+        "expires_at": {"type": "string", "format": "date-time"},
+        "idempotency_key": {"type": "string", "minLength": 1, "maxLength": 128},
+        "status": {"enum": ["OPEN", "ANSWERED", "EXPIRED", "SUPERSEDED"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"type": {"const": "APPROVAL"}}, "required": ["type"]},
+          "then": {
+            "properties": {
+              "options": {
+                "type": "array",
+                "minItems": 3,
+                "maxItems": 3,
+                "allOf": [
+                  {"contains": {"properties": {"option_id": {"const": "approve"}}, "required": ["option_id"]}},
+                  {"contains": {"properties": {"option_id": {"const": "reject"}}, "required": ["option_id"]}},
+                  {"contains": {"properties": {"option_id": {"const": "defer"}}, "required": ["option_id"]}}
+                ]
+              },
+              "select_many": {"const": false},
+              "allow_text": {"const": false},
+              "subject_kind": {"const": "plan"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "CONSENT"}}, "required": ["type"]},
+          "then": {
+            "properties": {
+              "options": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "allOf": [
+                  {"contains": {"properties": {"option_id": {"const": "allow"}}, "required": ["option_id"]}},
+                  {"contains": {"properties": {"option_id": {"const": "deny"}}, "required": ["option_id"]}}
+                ]
+              },
+              "select_many": {"const": false},
+              "allow_text": {"const": false},
+              "subject_kind": {"const": "operation"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "INFORMATION"}}, "required": ["type"]},
+          "then": {
+            "properties": {
+              "options": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"properties": {"option_id": {"const": "ok"}}, "required": ["option_id"]}},
+              "select_many": {"const": false},
+              "allow_text": {"const": false},
+              "subject_kind": {"const": "info"}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"type": {"const": "SELECTION"}}, "required": ["type"]},
+          "then": {"properties": {"options": {"minItems": 1}, "allow_text": {"const": false}}}
+        },
+        {
+          "if": {"properties": {"type": {"const": "CLARIFICATION"}}, "required": ["type"]},
+          "then": {
+            "properties": {"select_many": {"const": false}},
+            "anyOf": [
+              {"properties": {"allow_text": {"const": true}}},
+              {"properties": {"options": {"minItems": 1}}}
+            ]
+          }
+        }
+      ]
+    },
+    "answer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schema_version", "request_id", "request_type", "option_ids", "answered_at", "assurance", "harness", "idempotency_key"],
+      "properties": {
+        "schema_version": {"const": "aaf-interaction-answer/v1"},
+        "request_id": {"type": "string", "pattern": "^req-[A-Za-z0-9_.-]+-[0-9]+$"},
+        "request_type": {"enum": ["CLARIFICATION", "SELECTION", "APPROVAL", "CONSENT", "INFORMATION"], "description": "Copied from the request by interaction_service when it records the answer, so the type rules below hold on the record alone."},
+        "option_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true, "maxItems": 64},
+        "text": {"type": "string", "minLength": 1, "maxLength": 4000},
+        "answered_at": {"type": "string", "format": "date-time"},
+        "assurance": {"enum": ["model_relayed", "cli_relayed"]},
+        "harness": {"type": "string", "minLength": 1},
+        "idempotency_key": {"type": "string", "minLength": 1, "maxLength": 128}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"request_type": {"const": "APPROVAL"}}, "required": ["request_type"]},
+          "then": {
+            "properties": {"option_ids": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"enum": ["approve", "reject", "defer"]}}},
+            "if": {"required": ["text"]},
+            "then": {"properties": {"option_ids": {"const": ["reject"]}}}
+          }
+        },
+        {
+          "if": {"properties": {"request_type": {"enum": ["SELECTION", "CONSENT", "INFORMATION"]}}, "required": ["request_type"]},
+          "then": {"not": {"required": ["text"]}}
+        },
+        {
+          "if": {"properties": {"request_type": {"const": "CLARIFICATION"}}, "required": ["request_type"]},
+          "then": {"anyOf": [{"required": ["text"]}, {"properties": {"option_ids": {"minItems": 1}}}]}
+        },
+        {
+          "if": {"properties": {"request_type": {"enum": ["CONSENT", "INFORMATION"]}}, "required": ["request_type"]},
+          "then": {"properties": {"option_ids": {"minItems": 1, "maxItems": 1}}}
+        }
+      ]
+    }
+  },
+  "oneOf": [
+    {"$ref": "#/$defs/request"},
+    {"$ref": "#/$defs/answer"}
+  ]
+}

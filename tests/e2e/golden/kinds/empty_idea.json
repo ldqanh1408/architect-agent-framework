@@ -1,0 +1,28 @@
+{
+  "kind": "empty_idea",
+  "primary_skill": "aggregate-architect",
+  "selected_domains": [
+    "aggregate-architect"
+  ],
+  "page_count": 35,
+  "page_counts_by_class": {
+    "adr": 1,
+    "decision": 1,
+    "diagram": 5,
+    "glossary": 1,
+    "governance_record": 2,
+    "overview": 12,
+    "planning": 1,
+    "requirement": 6,
+    "standard_entry": 2,
+    "verification": 1,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "1": 18,
+    "2": 2,
+    "4": 2,
+    "5": 1,
+    "6": 12
+  }
+}

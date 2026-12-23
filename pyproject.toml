@@ -1,0 +1,135 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "architect-agent-framework"
+version = "1.0.0"
+description = "Builds and verifies architecture document workspaces anchored to a project's own sources: a CLI, an MCP server with 11 tools and host hooks."
+readme = "README.md"
+authors = [{ name = "Kyanor Team" }]
+license = { text = "MIT" }
+requires-python = ">=3.12"
+keywords = ["architecture", "documentation", "mcp", "ai-agents", "software-engineering"]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Documentation",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "pydantic>=2.0",
+    "pyyaml>=6.0",
+    "packaging>=24",
+    "markdown-it-py>=3,<5",
+    "jsonschema>=4.20,<5",
+    "httpx>=0.27,<1",
+    "cryptography>=42",
+    "sqlglot>=30.35,<31",
+    "pathspec>=1.1.1,<2",
+    "filelock>=4.3.2,<5",
+    "mdit-py-plugins>=0.7.0,<0.8",
+    "ast-grep-py==0.51.3",
+    "graphql-core==3.3.2",
+    "defusedxml==0.7.1",
+    "dockerfile-parse==2.0.1",
+    "proto-schema-parser==2.1.0",
+    "charset-normalizer==3.5.3",
+]
+
+[project.urls]
+Repository = "https://github.com/ldqanh1408/architect-agent-framework"
+Documentation = "https://github.com/ldqanh1408/architect-agent-framework/tree/main/docs"
+Issues = "https://github.com/ldqanh1408/architect-agent-framework/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8,<10",
+    "pytest-cov>=4",
+    "ruff>=0.14",
+    "mypy>=1.10",
+    "pytest-timeout>=2.3",
+]
+
+[project.scripts]
+architect-cli = "architect_framework.interfaces.cli.main:main"
+architect-runtime = "architect_framework.launcher:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["architect_framework*"]
+exclude = ["architect_framework.console*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.yaml", "*.yml", "*.json", "*.md"]
+
+[tool.aaf.package]
+python_package_roots = ["architect_framework"]
+runtime_data_roots = [
+    "contracts",
+    "exported_skills",
+    "agents",
+]
+excluded_path_parts = [
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    ".git",
+    ".aaf",
+    # The frozen Console (P02-10): not part of 1.0.0, so neither the wheel nor the plugin bundle carries it.
+    # The three Console-named application and interface modules are listed by file name because a path part also matches a file.
+    "console",
+    "console_attested.py",
+    "console_commands.py",
+    "console_composition.py",
+]
+excluded_suffixes = [".pyc", ".pyo"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+markers = ["ui: browser and user-interface experience checks"]
+# pytest-timeout: a hung test fails with a traceback instead of stalling the gate (M0-04).
+timeout = 240
+timeout_method = "thread"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+# Exclude bundled Open Core skill descriptors and synthetic parser fixture corpora.
+extend-exclude = [
+    "exported_skills",
+    "tests/fixtures/corpus",
+]
+
+[tool.ruff.lint]
+# Pyflakes-class findings are release-blocking (program plan M0-04). Style rules are
+# added by a later task, with their own measured baseline.
+select = ["F"]
+
+[tool.mypy]
+files = [
+    "architect_framework/domain",
+    "architect_framework/application/kernel",
+    "architect_framework/application/run_service.py",
+    "architect_framework/application/stages/registry.py",
+    "architect_framework/application/fsm/advance_table.py",
+]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+warn_unused_ignores = true
+
+# Q-03: strict on the domain layer and the kernel from M1; widened by later milestones.
+[[tool.mypy.overrides]]
+module = [
+    "architect_framework.domain.*",
+    "architect_framework.application.kernel.*",
+    "architect_framework.application.run_service",
+    "architect_framework.application.stages.registry",
+    "architect_framework.application.fsm.advance_table",
+]
+strict = true

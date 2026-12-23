@@ -1,0 +1,70 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: helm-design
+kind: task
+family_id: 13-infra-design
+profile_pack: core
+freshness_tier: volatile_90d
+next_review_date: "2027-03-02"
+pinned_upstream_versions:
+  - name: CNCF Helm Chart API
+    version_or_statute: v2
+    effective_date: "2019-11-13"
+concern_priority_tier: C5
+disambiguation_peers: [k8s-design, argocd-design]
+role: "Specify Helm chart packaging, values API, and releases."
+fast_exit_criteria:
+  - "Spec defines Chart v2 layout, values schema, and deterministic rendering"
+  - "Hooks, CRD ownership, and secret bounds match approved K8s manifests"
+negative_triggers:
+  - "K8s manifests/cluster -> k8s-design, kubernetes-architect"
+  - "GitOps or IaC -> argocd-design, terraform-design"
+standards_refs: ["ISO/IEC/IEEE 42010:2022", CNCF Helm Chart API v2]
+concerns: [Deployability, Reproducibility]
+compatible_domain_clusters: [06-infrastructure]
+procedure:
+  - "Verify K8s manifests, tenancy, and secret boundaries"
+  - "Specify chart layout, values schema, hooks, and rollback"
+  - Run check_output_docs.py --strict and emit handoff
+ssot_authority:
+  canonical_topics: [helm-design]
+  delta_only_topics: []
+triggers:
+  - requested work is Helm Chart Design
+inputs:
+  - name: workspace
+    type: markdown_doc
+    required: true
+    source: workspace_or_user
+owns:
+  - architecture/03-cross-cutting/03-infrastructure/helm-chart-package-spec.md
+required_outputs:
+  - path: architecture/03-cross-cutting/03-infrastructure/helm-chart-package-spec.md
+    page_class: artifact
+    diataxis_quadrant: reference
+typed_handoffs:
+  consumes:
+    - type: context
+      from: [kubernetes-architect, infra-platform-architect]
+      stale_policy: warn
+  produces:
+    - type: deliverable
+      to: [deployment-architect, review-architect]
+      schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+  - code: MISSING-AUTHORITY
+    when: Approved Kubernetes workload contract or secret policy absent
+  - code: STALE-UPSTREAM
+    when: Kubernetes resource contract changed without chart sync
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: a2707d9b6606f95eafc64d7c4db51de82b96831b8cc383543438c4e8f8a2c281
+    references/domain-rules.md: 9a89ecb231b0c598826555a1ac0aafab18ed8e132ba1fc8fe543e84baec2b451
+    references/output-contract.md: 359e554e32fe6839fadeb67aaf64ce36bcf3fc9e546c891afc17a78851d78eb4
+    references/research-basis.md: 5468c77f9e388ff52be85204ce200dcba75172b934bf053fc74aa478205e763f
+    references/workflow-deep.md: f946ce2c408063b280f91de4657b056353a6f29b0ac12981ec42a21e051c9ef3
+token_budget:
+  level1_max_tokens: 2200

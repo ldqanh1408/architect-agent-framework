@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: plugin-extension-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [backend-service-architect,library-sdk-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+role: Host extension and sandbox PLG-FIT seams.
+fitness_prefix: PLG-FIT
+archetype: plugin-extension
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: semver,version_or_statute: "2.0.0",effective_date: "2013-06-14"}]
+concern_priority_tier: C3
+fast_exit_criteria: [static module -> modular-monolith-architect,"ABI, sandbox, lifecycle, PLG-FIT pass"]
+negative_triggers: [client SDK -> library-sdk-architect,modular monolith -> modular-monolith-architect]
+standards_refs: [SemVer 2.0.0]
+concerns: [extension-points,sandboxing]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [PLG-FIT-seams],delta_only_topics: []}
+triggers: [third-party host extension points]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/","architecture/02-domains/03-application/{submodule}/plugin-extension-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-host-contract.md,page_class: api_contract,diataxis_quadrant: reference}
+- {path: 12-lifecycle.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 20-sandboxing.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 21-distribution.md,page_class: artifact,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Host compatibility or permissions missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 10f520ad3890eeb8d739b23babd47c4294ef48bdabf038c476a48994c178d41e
+  references/domain-rules.md: 521135303450b6d69ad24b4a78a09d10564152a1ad3d08c3b4d42c96917ceefd
+  references/output-contract.md: 37e879460484f6f2b8b82a2d25848812d72519492f9cbf689ed68feb3560038a
+  references/research-basis.md: bb64c1c993d047b07785f68fd404e12dd28808da02ae7022cd0d3aa630062a6b
+  references/workflow-deep.md: 4739a2287a3813702a99736df8c3d065ede35d38d3112e7342b94f596a74239f
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "HarvestAuditReport",
+  "description": "Stage 1 Independent Harvest Audit report schema (HarvestAuditReport/v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "audit_sample_units",
+    "sampled_claims_count",
+    "verified_claims_count",
+    "disagreements",
+    "precision",
+    "recall"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "HarvestAuditReport/v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["PASS", "REJECT"]
+    },
+    "audit_seed": {
+      "type": "integer"
+    },
+    "audited_at": {
+      "type": "string"
+    },
+    "audit_sample_units": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sampled_claims_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "verified_claims_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "disagreements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "reason"],
+        "properties": {
+          "claim_id": { "type": "string" },
+          "source_id": { "type": "string" },
+          "reason": { "type": "string" },
+          "discrepancy_type": { "type": "string" }
+        }
+      }
+    },
+    "precision": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "recall": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "verified_evidence": {
+      "type": "array",
+      "description": "Optional verbatim-quoted evidence kinds verified directly against workspace source files (for prose SRS / specification sources).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "source_path", "quote"],
+        "properties": {
+          "kind": { "type": "string", "minLength": 1 },
+          "source_path": { "type": "string", "minLength": 1 },
+          "quote": { "type": "string", "minLength": 1 },
+          "context_slug": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

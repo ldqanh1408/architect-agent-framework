@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: audit-logging-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [logging-design, threat-modeling-task, secrets-management-design]
+family_id: 10-security-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+concern_priority_tier: C2
+role: Design tamper-evident security audit schemas and WORM retention sinks.
+pinned_upstream_versions: [{name: ISO/IEC 27001, version_or_statute: "2022", effective_date: "2022-10-25"}]
+fast_exit_criteria: ["Event taxonomy, hash-chain/WORM sink, UTC sync defined", PII redaction and overlay hooks pass --strict]
+negative_triggers: ["app telemetry -> logging-design", "traces -> traces-design", "retention laws -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC 27001:2022", RFC 5424]
+concerns: [Auditability, NonRepudiation, Security]
+compatible_domain_clusters: [02-domain, 07-security]
+procedure: [Verify pack event scope and overlays, Specify 5-tuple schema redaction and WORM, Author audit-logging-specification.md and run --strict]
+ssot_authority: {canonical_topics: [audit-logging-design], delta_only_topics: []}
+triggers: [Security Audit Logging Design]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/02-security/audit-logging-specification.md]
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/audit-logging-specification.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: auditable-event catalog absent}, {code: ASSUMPTION-LOAD-BEARING, when: unbounded PII violates overlay}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 24d96481ac6daca31989f803ad2f96073d1058cc2a814b41e16dd551e688758e
+    references/domain-rules.md: 7a8c5f239e5b125282ca972f07c410c7e2c7479a7bad49df2d2ff793c6a9a043
+    references/output-contract.md: f0a8e8403eddcc9c81e23717a52015235e322e6e0c0cd3b8dbefcfa19221bddf
+    references/research-basis.md: 140dce9af2b781df839ab339dbeccc9bf52dfe84e62857059bf35ca17ce19446
+    references/workflow-deep.md: 8a3b3408d6a0d24e40b165fcb5709cb285942f0c1d516f78ff7852819f88baea
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

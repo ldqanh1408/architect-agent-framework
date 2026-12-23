@@ -1,0 +1,19 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: page.author
+stage: '3'
+contract_version: 1.0.0
+contract_hash: sha256:6621cd49876bd9e3586cc803
+description: Author a polymorphic 10-section specification page covering 100% of accountable
+  source clauses.
+output_schema_ref: contracts/schemas/tasks/page.author.v1.json
+prompt_ref: contracts/tasks/page.author/prompt.md
+required_fields:
+- artifact_id
+- sections
+- covered_clause_ids
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/page.author/examples/valid.json
+  invalid_schema: contracts/tasks/page.author/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/page.author/examples/invalid_anchoring.json

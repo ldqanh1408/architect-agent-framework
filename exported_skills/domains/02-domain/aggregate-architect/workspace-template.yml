@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: aggregate-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: aggregate-boundary
+  basis: named-archetype
+  basis_note: aggregate-architect resolved against named archetype `aggregate-boundary` with 0 fallback.
+slots:
+  - slot_id: aggregate-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: AGG
+    obligation: required
+    when: always
+    title: aggregate-architect Overview
+    authority_role: canonical
+  - slot_id: agg-root-invar
+    path: 11-agg-root-invar.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('agg_root_invar') or evidence.has('domain_fact')
+    title: Aggregate Root Invar
+    authority_role: canonical
+  - slot_id: cmd-tx-scope
+    path: 12-cmd-tx-scope.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('cmd_tx_scope') or evidence.has('domain_fact')
+    title: Cmd Transaction Scope
+    authority_role: canonical
+  - slot_id: optimistic-lock
+    path: 13-optimistic-lock.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('optimistic_lock') or evidence.has('domain_fact')
+    title: Optimistic Lock
+    authority_role: canonical
+  - slot_id: agg-size-bounds
+    path: 20-agg-size-bounds.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('agg_size_bounds') or evidence.has('domain_fact')
+    title: Aggregate Size Bounds
+    authority_role: canonical
+  - slot_id: aggregate-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: AGG-FIT
+    obligation: required
+    when: always
+    title: AGG-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: agg-root-invar
+    stem: agg-root-invar
+    path: 11-agg-root-invar.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('agg_root_invar') or evidence.has('domain_fact')
+    title: Aggregate Root Invar
+    authority_role: canonical
+  - module_id: cmd-tx-scope
+    stem: cmd-tx-scope
+    path: 12-cmd-tx-scope.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('cmd_tx_scope') or evidence.has('domain_fact')
+    title: Cmd Transaction Scope
+    authority_role: canonical
+  - module_id: optimistic-lock
+    stem: optimistic-lock
+    path: 13-optimistic-lock.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('optimistic_lock') or evidence.has('domain_fact')
+    title: Optimistic Lock
+    authority_role: canonical
+  - module_id: agg-size-bounds
+    stem: agg-size-bounds
+    path: 20-agg-size-bounds.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('agg_size_bounds') or evidence.has('domain_fact')
+    title: Aggregate Size Bounds
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `AGG-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

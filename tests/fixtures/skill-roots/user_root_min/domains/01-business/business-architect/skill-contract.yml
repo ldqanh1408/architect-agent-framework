@@ -1,0 +1,96 @@
+schema_version: '2026.11'
+contract_version: '2.2'
+extends: _shared/contracts/base-skill-contract.yml
+skill: business-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers:
+- enterprise-architect
+- business-capability-architect
+cluster_id: 01-business
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: '2027-11-30'
+pinned_upstream_versions:
+- name: iso-42010
+  version_or_statute: '2022'
+  effective_date: '2022-11-01'
+role: User override of the business architect (fixture).
+fitness_prefix: BIZ-FIT
+archetype: business-motivation-model
+concern_priority_tier: C4
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+fast_exit_criteria:
+- outcomes bind metric, baseline, decider
+- capability gaps trace to workspace evidence
+negative_triggers:
+- capability map only -> business-capability-architect
+- system design -> solution-architect
+standards_refs:
+- ISO/IEC/IEEE 42010:2022
+concerns:
+- Outcomes
+- Capabilities
+compatible_task_families:
+- 01-discovery
+- 09-compliance
+ssot_authority:
+  canonical_topics:
+  - BIZ-FIT-seams
+  delta_only_topics: []
+triggers:
+- design BIZ-FIT seams
+inputs:
+- name: scope
+  type: md
+  required: true
+  source: workspace
+owns:
+- architecture/02-domains/01-business/{submodule}/{module}/
+- architecture/02-domains/01-business/{submodule}/business-architect/
+required_outputs:
+- path: 00-overview.md
+  page_class: overview
+  diataxis_quadrant: explanation
+- path: 11-bmm-outcomes.md
+  page_class: overview
+  diataxis_quadrant: explanation
+- path: 12-biz-case-roi.md
+  page_class: artifact
+  diataxis_quadrant: reference
+- path: 99-fitness.md
+  page_class: verification
+  diataxis_quadrant: reference
+typed_handoffs:
+  consumes:
+  - type: context
+    from:
+    - enterprise-architect
+    - roi-analysis
+    stale_policy: warn
+  produces:
+  - type: business_seam
+    to:
+    - enterprise-architect
+    - solution-architect
+    - review-architect
+    schema_ref: _shared/schemas/handoff-envelope.schema.json
+  - type: deliverable
+    to:
+    - roi-analysis
+    schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+- code: MISSING-AUTHORITY
+  when: Context missing
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: ebbba5e1641736c2341d6da464107464b22aae9132bff56c3ee93281e53b201b
+    references/domain-rules.md: 7e0bb21e133ea815ff9d0aa3ea790241cf6edc8403ffe7525992c101c4f6fcfb
+    references/output-contract.md: 1213f3d82c56cfc945f8f2cd25149c804a9643a8926f9264588efeaf7678cc6c
+    references/research-basis.md: 31965d40d8339c4ac10e77e19871cf127bac0dadb03bc650762dc9ac587e67f7
+    references/workflow-deep.md: ffd85ce0921f214dc1c1b186504129b74008a2abe8fe347af3ee317c6f26f3d7

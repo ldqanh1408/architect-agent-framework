@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: business-capability-architect
+cluster: 01-business
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/01-business/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: business-capability
+  basis: named-archetype
+  basis_note: business-capability-architect resolved against named archetype `business-capability` with 0 fallback.
+slots:
+  - slot_id: business-capability-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: BCP
+    obligation: required
+    when: always
+    title: business-capability-architect Overview
+    authority_role: canonical
+  - slot_id: capabilities
+    path: 11-capabilities.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('capabilities') or evidence.has('domain_fact')
+    title: Capabilities
+    authority_role: canonical
+  - slot_id: value-streams
+    path: 12-value-streams.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('value_streams') or evidence.has('domain_fact')
+    title: Value Streams
+    authority_role: canonical
+  - slot_id: cap-tier-invest
+    path: 13-cap-tier-invest.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: FIN
+    obligation: conditional
+    when: evidence.has('cap_tier_invest') or evidence.has('domain_fact')
+    title: Cap Tier Invest
+    authority_role: canonical
+  - slot_id: vst-handoff-ola
+    path: 20-vst-handoff-ola.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('vst_handoff_ola') or evidence.has('domain_fact')
+    title: Vst Handoff Ola
+    authority_role: canonical
+  - slot_id: business-capability-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: BCP-FIT
+    obligation: required
+    when: always
+    title: BCP-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: capabilities
+    stem: capabilities
+    path: 11-capabilities.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('capabilities') or evidence.has('domain_fact')
+    title: Capabilities
+    authority_role: canonical
+  - module_id: value-streams
+    stem: value-streams
+    path: 12-value-streams.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('value_streams') or evidence.has('domain_fact')
+    title: Value Streams
+    authority_role: canonical
+  - module_id: cap-tier-invest
+    stem: cap-tier-invest
+    path: 13-cap-tier-invest.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: FIN
+    obligation: conditional
+    when: evidence.has('cap_tier_invest') or evidence.has('domain_fact')
+    title: Cap Tier Invest
+    authority_role: canonical
+  - module_id: vst-handoff-ola
+    stem: vst-handoff-ola
+    path: 20-vst-handoff-ola.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('vst_handoff_ola') or evidence.has('domain_fact')
+    title: Vst Handoff Ola
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 01-business
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `BCP-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: pipeline-style
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [eda-style, actor-model-style]
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Evaluate pipes-and-filters style fit against transformation forces.
+concern_priority_tier: C4
+fast_exit_criteria: ["Stage independence, granularity, and per-record errors are verified", Alternatives and pipeline-style-assessment.md pass strict checks]
+negative_triggers: ["Event-driven pub-sub style evaluation -> eda-style", "Stateful multi-step domain workflows -> workflow-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Composability, Throughput]
+compatible_domain_clusters: [01-business]
+procedure: [Verify active core pack and flow forces, Compare >= 2 styles with per-stage error and reversal rules, Author pipeline-style-assessment.md and run --strict]
+ssot_authority: {canonical_topics: [pipeline-style], delta_only_topics: []}
+triggers: [requested work is Pipes & Filters Evaluation]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/pipeline-style-assessment.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/pipeline-style-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: flow_forces, from: [nfr-discovery], stale_policy: warn}]
+  produces: [{type: style_assessment, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "transformation, flow, or ordering evidence is missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: b786ceefc617856f3346a0f7b6e58d6f3c9bf7d99a8f5f22cd36b68b5cab6bf8
+    references/domain-rules.md: 412c0c160ebb0febccd3aaf8bd2d365187fbb91f19adfff5af6951baa2ae3860
+    references/output-contract.md: b054cf5bcc5e9e8a5043627810d72a75e6d61cda9cedb89cc1333f003ae5d880
+    references/research-basis.md: 499095bd7ec0218ac8b75eb995adccfc0c526bb2bbd20d6693435f1d0c2f4d8a
+    references/workflow-deep.md: 24a2be928cd195d8389cf4d4b1efbfd46ed7c4ce27dbe2a0ba0bb5004553dba3
+token_budget: {level1_max_tokens: 2200}

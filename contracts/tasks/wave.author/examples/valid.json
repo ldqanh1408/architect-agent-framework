@@ -1,0 +1,10 @@
+{
+  "schema_version": "WaveAuthorResult/v1",
+  "status": "SUCCESS",
+  "page_path": "architecture/02-domains/01_business/overview.md",
+  "headings_authored": ["1. Context", "2. Core Principles", "10. Verification"],
+  "injected_skill_id": null,
+  "word_count": 1200,
+  "normative_ids_declared": ["SPEC-001", "SPEC-002"],
+  "fitness_rows_declared": ["ARCH-FIT-001"]
+}

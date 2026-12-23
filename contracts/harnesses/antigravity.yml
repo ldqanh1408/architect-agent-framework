@@ -1,0 +1,68 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: antigravity
+display_name: Google Antigravity
+provenance: documented
+rationale: "Antigravity CLI and IDE subagents. See https://antigravity.google/docs/hooks/ and https://antigravity.google/docs/subagents/."
+# .agents is shared by several hosts. Require an explicit selection or a session signal.
+config_dirs: []
+workspace_doc_ignore_files: []
+plugin_root_env_vars: [PLUGIN_ROOT]
+project_dir_env_vars: []
+plugin_data_env_vars: [PLUGIN_DATA]
+detect_env_vars: [AGY_SESSION_ID, ANTIGRAVITY_CLI]
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: none
+  max_parallel: null
+skill_dirs:
+  workspace_relative: [.agents/skills]
+  home_relative: [.gemini/config/skills, .gemini/antigravity/skills]
+  commands_home_relative: []
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: invoke_subagent
+  conformance: supported_unverified
+  conformance_note: "Documented call shape, no stored T3 run. Concurrency is host-managed unless AAF_MAX_PARALLEL is set."
+  call_shape: per_job
+  call_args:
+    Subagents:
+      - TypeName: self
+        Role: "{label}"
+        Prompt: "{prompt}"
+        Workspace: inherit
+  run_in_background: true
+  max_parallel: null
+  instruction_summary: "Use invoke_subagent once per job with one Subagents entry. Keep the inherited workspace and pass the full pointer prompt unchanged. Let the host manage subagent concurrency (no artificial fixed worker cap; set AAF_MAX_PARALLEL to override)."
+  wave_next_step_hint: "Wait for workers to submit their leased results using architect_job_complete before requesting the next step."
+session_log:
+  home_glob_patterns: []
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool_name
+    tool_input: tool_input
+mcp_install: manual
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability: [O1, O3]
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Present option IDs in the chat and relay the selected ID to architect_ask_user. Free text cannot grant approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: ANTIGRAVITY ARCHITECT PROMPT
+    role: You are a Principal Software Architect running inside {display_name} at matrix coordinate **{matrix_id}**.
+    rules_heading: ANTIGRAVITY EXECUTION RULES
+    rules: '{instruction_summary}'

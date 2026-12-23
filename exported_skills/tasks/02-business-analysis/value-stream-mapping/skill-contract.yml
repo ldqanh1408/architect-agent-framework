@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: value-stream-mapping
+kind: task
+domain_role: null
+family_id: 02-business-analysis
+profile_pack: core
+disambiguation_peers: [business-process-modeling, capability-mapping, organization-mapping]
+role: "Quantify end-to-end value delivery flow, lead times, and queues."
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-22468, version_or_statute: "2020", effective_date: "2020-02-01"}]
+fast_exit_criteria: ["Every stage records trigger, process/wait time, owner, and evidence source", "Bottlenecks cite supplied flow metrics with zero invented baselines"]
+negative_triggers: ["BPMN task/gateway orchestration -> business-process-modeling", "team topology or org charts -> organization-mapping"]
+standards_refs: [ISO 22468:2020, ISO/IEC/IEEE 42010:2022]
+concerns: [Value Flow, Traceability]
+compatible_domain_clusters: [01-business]
+procedure: ["Confirm trigger, recipient outcome, and measure authorities", "Normalize stages, queues, WIP, and supplied timings in owns[]", "Run check_output_docs.py --strict and emit handoff"]
+ssot_authority: {canonical_topics: [value-stream-mapping], delta_only_topics: []}
+triggers: [requested work is Value Stream Mapping]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/00-system-views/02-functional/value-stream-specification.md
+required_outputs:
+  - {path: architecture/00-system-views/02-functional/value-stream-specification.md, page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "authoritative trigger, outcome, or stage timing evidence is absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1937db0fa8801bb8102a67b1d7f7565f5d29e58e6b7a376f7af5fbd45998c550
+    references/domain-rules.md: 1d5996ec8aa9e34857d68f38f141c2a44fce8a2d0d15f4c0db5f1a3b094c0f9d
+    references/output-contract.md: 991c61150e12ef9772a65b53dc5dc515e11312087c5586d09645c0ca5dcb9ec7
+    references/research-basis.md: 2c5cadc6c093a0ea826d8e1e53b6dec9c23d6b477ee06b708cc7268bd8ac2e68
+    references/workflow-deep.md: b38939851c2eea74d9c9008633d2af6ca000bedb08cce117aed71b9b5a84092d
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-VALUE-STREAM
+  band: 00-system-views
+  path: 02-functional/value-stream-specification.md
+  page_class: overview
+  obligation: C
+  when: "evidence.has('domain_entity')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

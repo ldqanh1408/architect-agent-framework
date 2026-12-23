@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: metrics-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 14-observability-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: OpenTelemetry SemConv, version_or_statute: "1.27.0", effective_date: "2024-08-01"}]
+concern_priority_tier: C5
+disambiguation_peers: [sli-slo-design, alerting-design, traces-design]
+role: "Specify typed RED/USE metric instruments, label schemas, and cardinality budgets."
+fast_exit_criteria: ["Every metric declares kind, unit, cardinality cap, aggregation", Zero PII labels or invented SLOs; trace to ops contracts]
+negative_triggers: ["SLI/SLO error budgets -> sli-slo-design, sla-design", "Alerts, dashboards, spans -> alerting-design, dashboard-design, traces-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", OpenTelemetry SemConv v1.27]
+concerns: [Observability, Cardinality Control]
+compatible_domain_clusters: [03-application]
+procedure: ["Verify authoritative operation, resource, and telemetry inputs", "Define typed RED/USE instruments, units, labels, cardinality caps", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [metrics-design], delta_only_topics: []}
+triggers: [requested work is Prometheus Metrics Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/01-mechanisms/prometheus-metrics-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/01-mechanisms/prometheus-metrics-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [observability-architect, backend-service-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [observability-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Authoritative operation semantics or retention policy absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 4b80c50f357d8a8ab4e048bb33d8f9439648762f1b5ba9614479b82d1f42a55c
+  references/domain-rules.md: 5407adf8eee6bf624f6bd3e5690736425d077d83bdea3499b78b3e0aec58a838
+  references/output-contract.md: c6c873cd3f3dc8c1d06c47da7ffa123b4bb177f2ff1b03997167b591e3cd6f52
+  references/research-basis.md: bd63c7b53267432089d14b10d53949ac580038f97dcbbf2ce1da060a52606cb7
+  references/workflow-deep.md: 93c87649815ba061264df4173734cd9a7be357729138a5afa77f82fe0fcf847a
+token_budget: {level1_max_tokens: 2200}

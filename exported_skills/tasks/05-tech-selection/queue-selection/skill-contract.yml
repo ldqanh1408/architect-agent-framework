@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: queue-selection
+kind: task
+discovery_role: specialist_leaf
+family_id: 05-tech-selection
+profile_pack: core
+concern_priority_tier: C4
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+role: Compare and select asynchronous message brokers and task queues.
+disambiguation_peers: [cache-selection, database-selection, search-selection]
+fast_exit_criteria: ["Brokers scored on ordering, replay, and delivery", Chosen broker traces to throughput and durability SLOs]
+negative_triggers: ["caching engine -> cache-selection", "OLTP/OLAP datastore -> database-selection"]
+standards_refs: ["ISO/IEC 25010:2023", OASIS AMQP 1.0]
+pinned_upstream_versions: [{name: OASIS AMQP, version_or_statute: AMQP 1.0, effective_date: "2012-10-29"}]
+concerns: [Delivery Semantics, Broker Scalability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify core pack and async ordering/replay constraints, Score versioned brokers and author queue-selection-report.md, Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [queue-selection], delta_only_topics: []}
+triggers: [requested work is Message Queue Selection]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/queue-selection-report.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/queue-selection-report.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [event-driven-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [event-driven-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Ordering, retention, or throughput targets missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: bd8c1233b94931bcbab7f55446f259096e96d75386fcc358fd829540408a8f8c
+    references/domain-rules.md: aa722ef156a18b92e1764ee1c27da4b47573c8034c8a99852b839f52ba366933
+    references/output-contract.md: 42803b7d40a343d65f546affac0a37d0e24fb348246266fc603b3a8aa755ebe4
+    references/research-basis.md: 7122863179fa64b2c552096d77dd40b496a006fc6f9fd5f8c8f2f0080990e77e
+    references/workflow-deep.md: 5efdc29fa4339dc1e24277f2670212d71827b8db6ffbafeea1b17e2740ab515c
+token_budget: {level1_max_tokens: 2200}

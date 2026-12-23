@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: resource-planning-task
+kind: task
+family_id: 19-cost-operations
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-12-02"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 16326, version_or_statute: "2019", effective_date: "2019-12-01"}]
+concern_priority_tier: C6
+disambiguation_peers: [capacity-planning-task, cost-estimation-task]
+role: Map scoped work packages to engineering roles, effort ranges, and staffing options.
+fast_exit_criteria: [Plan traces every role and effort range to work packages and team supply, Scenarios expose skill bottlenecks without inventing org charts or binding dates]
+negative_triggers: ["Compute or infrastructure capacity -> capacity-planning-task", "Cloud budgets or org charts -> cost-estimation-task, organization-mapping"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 16326:2019"]
+concerns: [Workforce Capacity, Competency Alignment]
+compatible_domain_clusters: [01-business]
+procedure: ["Verify approved work packages, competencies, and supply baseline", "Model role effort ranges, utilization bounds, and staffing scenarios", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [resource-planning-task], delta_only_topics: []}
+triggers: [requested work is Engineering Resource Planning]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/06-risks/engineering-resource-plan.md
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/engineering-resource-plan.md, page_class: planning, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, cost-optimization-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Approved work-breakdown scope or team supply baseline absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: a36459d378783d7778bca39b601ed392abdd8d3ed90a94c61d7730e2e09ba6c3
+    references/domain-rules.md: 103046e29c780246e7147fbc6917a0d138a6a5ef35f73709b6403391fbd98e64
+    references/output-contract.md: 4651163857197a2b3020bdda1405fc93a17970dcade47945edfd80f41d4f94f4
+    references/research-basis.md: 34a2bffe8408a5f32d97b5fac2f9941066131ff38a48a91dc8a028fb0ffe287f
+    references/workflow-deep.md: ecd52f87324087ac4b9b7d5395b8bc335513905470998890ae5dea2d25f0d512
+token_budget: {level1_max_tokens: 2200}

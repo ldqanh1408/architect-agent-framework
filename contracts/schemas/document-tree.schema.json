@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "contracts/document-tree.yml",
+  "description": "The global document tree (SPEC_10 S10.5). The root, the five levels and the universal job inputs and outputs are code constants, so a file that sets any of them is rejected.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "waves", "domain_wave", "bands"],
+  "properties": {
+    "schema_version": {"const": "aaf-document-tree/v1"},
+    "waves": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["id", "name"], "properties": {"id": {"$ref": "#/$defs/wave"}, "name": {"type": "string", "minLength": 1}}}},
+    "domain_wave": {"$ref": "#/$defs/wave"},
+    "bands": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/band"}},
+    "module_slots": {"type": "array", "items": {"$ref": "#/$defs/module_slot"}}
+  },
+  "$defs": {
+    "wave": {"type": "string", "pattern": "^w[0-9]+$"},
+    "level": {"enum": ["seed", "minimal", "standard", "maximal", "portfolio"]},
+    "obligation": {"enum": ["M", "C", "D", "S"]},
+    "band": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "from_level", "slots"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "pattern": "^([a-zA-Z0-9][a-zA-Z0-9_-]*/)?$"},
+        "from_level": {"$ref": "#/$defs/level"},
+        "domains_from_frames": {"type": "boolean"},
+        "slots": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/slot"}}
+      }
+    },
+    "slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "page_class", "obligation", "when", "from_level", "wave", "owner"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[A-Z0-9]+(-[A-Z0-9]+)*$"},
+        "path": {"type": "string", "minLength": 1, "pattern": "^[^/]"},
+        "page_class": {"type": "string", "minLength": 1},
+        "obligation": {"$ref": "#/$defs/obligation"},
+        "when": {"type": "string", "minLength": 1},
+        "from_level": {"$ref": "#/$defs/level"},
+        "wave": {"$ref": "#/$defs/wave"},
+        "template": {"type": "string", "minLength": 1},
+        "owner": {"type": "string", "pattern": "^(\\{[a-z][a-z0-9_]*\\}|[a-z][a-z0-9-]*)$"},
+        "cardinality": {"type": "string", "minLength": 1},
+        "aliases": {"type": "array", "items": {"type": "string", "minLength": 1}},
+        "variant_key": {"type": "string", "minLength": 1},
+        "variant_default": {"type": "string", "minLength": 1}
+      }
+    },
+    "module_slot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "path", "obligation", "when", "owner"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "page_class": {"type": ["string", "null"]},
+        "obligation": {"$ref": "#/$defs/obligation"},
+        "when": {"type": "string", "minLength": 1},
+        "template": {"type": "string", "minLength": 1},
+        "owner": {"type": "string", "pattern": "^(\\{[a-z][a-z0-9_]*\\}|[a-z][a-z0-9-]*)$"},
+        "variant_key": {"type": "string", "minLength": 1},
+        "variant_default": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

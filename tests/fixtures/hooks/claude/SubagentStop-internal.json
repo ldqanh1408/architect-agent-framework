@@ -1,0 +1,25 @@
+{
+  "claude_code_version": "2.1.330",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "synthetic hook fixture (mirrors Claude Code SubagentStop payload shape)",
+  "event": "SubagentStop",
+  "payload": {
+    "session_id": "00000000-0000-4000-8000-000000000001",
+    "transcript_path": "<HOME>/.claude/projects/sample-project/00000000-0000-4000-8000-000000000001.jsonl",
+    "cwd": "<WORKSPACE>/sample-project",
+    "scratchpad_dir": "<TEMP>/claude/sample-scratchpad",
+    "prompt_id": "00000000-0000-4000-8000-000000000002",
+    "permission_mode": "default",
+    "agent_id": "subagent-sample-01",
+    "agent_type": "",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "SubagentStop",
+    "stop_hook_active": false,
+    "agent_transcript_path": "<HOME>/.claude/projects/sample-project/00000000-0000-4000-8000-000000000001/subagents/agent-subagent-sample-01.jsonl",
+    "last_assistant_message": "Subagent finished its leased task and submitted the result.",
+    "background_tasks": [],
+    "session_crons": []
+  }
+}

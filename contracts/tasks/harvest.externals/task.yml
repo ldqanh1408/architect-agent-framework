@@ -1,0 +1,18 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: harvest.externals
+stage: 1B
+contract_version: 1.0.0
+contract_hash: sha256:4212856385f7a8efff58cb1f
+description: Extract external actors/systems and candidate synonymous pairs for DP-IMPACT
+  arbitration.
+output_schema_ref: contracts/schemas/tasks/harvest.externals.v1.json
+prompt_ref: contracts/tasks/harvest.externals/prompt.md
+required_fields:
+- externals
+- candidate_pairs
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/harvest.externals/examples/valid.json
+  invalid_schema: contracts/tasks/harvest.externals/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/harvest.externals/examples/invalid_anchoring.json

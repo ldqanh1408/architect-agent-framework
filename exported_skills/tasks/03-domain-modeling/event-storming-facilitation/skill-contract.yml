@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: event-storming-facilitation
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, domain-event-design]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Facilitate Event Storming canvases with events, commands, policies, and hotspots.
+fast_exit_criteria: ["events, policies, hotspots trace to owners", "canvas passes check_output_docs --strict"]
+negative_triggers: ["aggregate invariants -> aggregate-design", "event schemas -> domain-event-design", "laws -> jurisdictional-regulatory-research"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO/IEC 19510:2013, CloudEvents v1.0.2]
+concerns: [Correctness]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Confirm level and owners, "Map events, commands, policies, hotspots", Render canvas and verify]
+ssot_authority: {canonical_topics: [event-storming-facilitation], delta_only_topics: []}
+triggers: [facilitate event storming canvas]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/00-system-views/02-functional/event-storming-canvas.md
+required_outputs:
+  - {path: architecture/00-system-views/02-functional/event-storming-canvas.md, page_class: diagram, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [ddd-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: domain scope or owner missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 7149f52a089fbd78cb02ec9e302b6ea5a040c0beb3a84ce103c6f3b7bb3ad369
+    references/domain-rules.md: 16166b39a513e1ba31a670adcecbe17898df2a744584dfb3d1dcd3dd27231a66
+    references/output-contract.md: 7ca871e745a1a900a74d7d8e43beb177bdb7c56a1708fc2fdf67c4fe0c7a1956
+    references/research-basis.md: 02777ff157fd6b42672f717cd5b0a8e74c6a6fc6841309706ba6c971d758dc3e
+    references/workflow-deep.md: 6d5f2502a44f36956e8fa39ffa17d7174b4fd067f277f35bb5bfba3e1e3eac8e
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

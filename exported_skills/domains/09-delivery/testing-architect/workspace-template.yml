@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: testing-architect
+cluster: 09-delivery
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/09-delivery/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: verification-strategy
+  basis: named-archetype
+  basis_note: testing-architect resolved against named archetype `verification-strategy` with 0 fallback.
+slots:
+  - slot_id: testing-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: TST
+    obligation: required
+    when: always
+    title: testing-architect Overview
+    authority_role: canonical
+  - slot_id: iso29119-strat
+    path: 11-iso29119-strat.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-iso29119-lifecycle.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('iso29119_strat') or evidence.has('domain_fact')
+    title: ISO 29119 Strat
+    authority_role: canonical
+  - slot_id: contract-tests
+    path: 12-contract-tests.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('contract_tests') or evidence.has('domain_fact')
+    title: Contract Tests
+    authority_role: canonical
+  - slot_id: synth-test-data
+    path: 13-synth-test-data.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('synth_test_data') or evidence.has('domain_fact')
+    title: Synth Test Data
+    authority_role: canonical
+  - slot_id: flake-oracle
+    path: 20-flake-oracle.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('flake_oracle') or evidence.has('domain_fact')
+    title: Flake Oracle
+    authority_role: canonical
+  - slot_id: testing-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: TST-FIT
+    obligation: required
+    when: always
+    title: TST-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: iso29119-strat
+    stem: iso29119-strat
+    path: 11-iso29119-strat.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-iso29119-lifecycle.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('iso29119_strat') or evidence.has('domain_fact')
+    title: ISO 29119 Strat
+    authority_role: canonical
+  - module_id: contract-tests
+    stem: contract-tests
+    path: 12-contract-tests.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('contract_tests') or evidence.has('domain_fact')
+    title: Contract Tests
+    authority_role: canonical
+  - module_id: synth-test-data
+    stem: synth-test-data
+    path: 13-synth-test-data.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('synth_test_data') or evidence.has('domain_fact')
+    title: Synth Test Data
+    authority_role: canonical
+  - module_id: flake-oracle
+    stem: flake-oracle
+    path: 20-flake-oracle.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: EVAL
+    obligation: conditional
+    when: evidence.has('flake_oracle') or evidence.has('domain_fact')
+    title: Flake Oracle
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 09-delivery
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `TST-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

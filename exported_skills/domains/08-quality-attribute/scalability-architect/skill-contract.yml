@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: scalability-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [reliability-architect,capacity-planning-architect]
+cluster_id: 08-quality-attribute
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: iso-iec-25010,version_or_statute: "2023",effective_date: "2023-11-01"}]
+role: Scaling units and partitioning SCA-FIT seams.
+fitness_prefix: SCA-FIT
+archetype: horizontal-scaling
+concern_priority_tier: C5
+fast_exit_criteria: [node sizing -> capacity-planning-architect,"units, partition keys, SCA-FIT pass"]
+negative_triggers: [resource sizing -> capacity-planning-architect,latency -> performance-architect]
+standards_refs: ["ISO/IEC 25010:2023"]
+concerns: [scaling-units,partitioning]
+compatible_task_families: [11-performance-design]
+ssot_authority: {canonical_topics: [SCA-FIT-seams],delta_only_topics: []}
+triggers: [growth and state partitioning]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/08-quality-attribute/{submodule}/{module}/","architecture/02-domains/08-quality-attribute/{submodule}/scalability-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-shard-key.md,page_class: data_entity,diataxis_quadrant: reference}
+- {path: 12-scale-unit.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 13-autoscale.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 20-scale-test.md,page_class: test_strategy,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Growth scenarios or state owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 0288284085364dd1bbdf1060cc3e7f498393d64fee1fd725bc86504a4fa819fd
+  references/domain-rules.md: b178aa1ef1d24593e516081f772628200e7617afb981a56f0e2620ed4bf72dcd
+  references/output-contract.md: b63f9a0e983383dd7e2e9242a5c31d2762f06b1663306b91a15c071570fcbea3
+  references/research-basis.md: d0d1e38ae791e5501c348e400d4dbb8e74475a74489498b698e83af962ea88c0
+  references/workflow-deep.md: ff7623bd8fdd0e102bf61662c0016afc7f9d6b31d96e709c080eca83f8006b91
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: compliance-review
+kind: task
+disambiguation_peers: [arch-review-task, policy-definition]
+family_id: 18-governance
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO/IEC 27701, version_or_statute: "2019", effective_date: "2019-08-01"}]
+role: Evaluate one subject against authorized technical control baselines.
+concern_priority_tier: C2
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: ["Obligations map to evidence, gaps, dispositions", Overlay TTL and audit report pass checks]
+negative_triggers: [Enterprise policy prose -> policy-definition, Statutory schedules -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC 27701:2019", "ISO/IEC 27799:2016"]
+concerns: [Compliance Assurance, Control Evidence]
+compatible_domain_clusters: [01-business]
+procedure: [Verify pack and overlay TTL, Author compliance audit report, Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [compliance-review], delta_only_topics: []}
+triggers: [requested work is Regulatory Compliance Review]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/07-governance/reviews/regulatory-compliance-audit-report.md]
+required_outputs:
+- {path: architecture/01-global-strategy/07-governance/reviews/regulatory-compliance-audit-report.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: jurisdiction_overlay, from: [jurisdictional-regulatory-research], stale_policy: block}
+ produces:
+  - {type: compliance_report, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [jurisdictional-regulatory-research], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: scope or baseline missing}, {code: JUR-OVERLAY-TTL-EXPIRED, when: overlay TTL expired}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 9ea8edf094811af6fe88db9b2bdcd0a64e36ceec424800252e13bb4ae30365dc
+  references/domain-rules.md: 64ed1f04864789de1c4720711a094f157e5fabd702fe1c117bcec37ab3758a0c
+  references/output-contract.md: a431dd52fa5be2f0e652a82916c7b8c8794375a4964fb8ffa50672a7e9d2d228
+  references/research-basis.md: cda9ccc0a51f4a97ce4f235e15e4e5a185c22ff996b9bda89624a867a4464ddf
+  references/workflow-deep.md: 4d87694916a81533ac2136a2926584ad101ec2838963d580f1454690374315e6
+token_budget: {level1_max_tokens: 2200}

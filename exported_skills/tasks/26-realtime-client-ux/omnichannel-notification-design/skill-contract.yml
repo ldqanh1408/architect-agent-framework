@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: omnichannel-notification-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [cli-sdk-devportal-dx-design, webhook-design, websocket-sse-realtime-design]
+family_id: 26-realtime-client-ux
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Architect omnichannel alert routing, dedupe, failover, and suppression.
+fast_exit_criteria: ["tiers bind 24h dedupe, failover, bounce suppression", "spec passes check_output_docs --strict"]
+negative_triggers: ["B2B callbacks -> webhook-design", "WS/SSE -> websocket-sse-realtime-design", "curfews -> jurisdictional-regulatory-research"]
+standards_refs: [IETF RFC 8030, IETF RFC 8291, IETF RFC 8292, IETF RFC 6376, IETF RFC 7489]
+concerns: [Notification Reliability]
+compatible_domain_clusters: [03-application]
+procedure: [Verify urgency and preference bounds, "Pin fallbacks, 24h dedupe, push/email security, suppression", Author spec and verify]
+ssot_authority: {canonical_topics: [omnichannel-notification-design], delta_only_topics: []}
+triggers: [design omnichannel notification routing]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/omnichannel-notification-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/omnichannel-notification-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [notification-messaging-architect, event-driven-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: urgency tiers or opt-out authority missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 089723606ba348a3b2f7feb1f6d8bade9cecd155fc0593569dd653cd9393ded5
+    references/domain-rules.md: 4deb90f6812d21aa6fda366bab44663e5b64c92e7b1bcb43d58bd0442bc26b7f
+    references/output-contract.md: 1b939fe3c796ed441eb6d73bb75137c90c92ae9696bb697dad40fc5377175af6
+    references/research-basis.md: 3cfc5cc3645a240f79b1b2c75555948738fbcf946cc7214a43ae893b0912c00c
+    references/workflow-deep.md: e3a44564c05f53f9b6cc7bd7e912cde940ac1e349fd36c1c77d21db1171e06b9
+jurisdiction_overlay_binding: {required_when_regulated: true}
+token_budget: {level1_max_tokens: 2200}

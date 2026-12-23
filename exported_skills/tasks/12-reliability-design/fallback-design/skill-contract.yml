@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: fallback-design
+kind: task
+domain_role: null
+family_id: 12-reliability-design
+profile_pack: core
+concern_priority_tier: C5
+disambiguation_peers: [circuit-breaker-design, retry-design, timeout-design]
+role: "Specify graceful degradation fallbacks, safety bounds, and recovery."
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+fast_exit_criteria: ["Each fallback declares trigger, staleness cap, exit path", Security and billing ops marked fail-fast]
+negative_triggers: ["trip thresholds -> circuit-breaker-design", "backoff and retry budgets -> retry-design"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Fault Tolerance, Graceful Degradation]
+compatible_domain_clusters: [03-application]
+procedure: [Verify active profile pack, "Author fallback-strategy-spec.md per template", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [fallback-design], delta_only_topics: []}
+triggers: [requested work is Fallback Mechanism Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/05-exceptions/fallback-strategy-spec.md]
+required_outputs:
+  - {path: architecture/03-cross-cutting/05-exceptions/fallback-strategy-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: operation correctness or staleness bounds absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1370a480daa23a5b2e0c038fa47a6dcbc68effe323db011302b59486a7718af8
+    references/domain-rules.md: 79d8d7e6490a6a1591e1370e8ca141e32b9bdde598cc639b3eb8bb0639596d1e
+    references/output-contract.md: 5861ecd7de12080f7eda2e09324f7add23a5b751bd68f1496f4800fef9c0b9a1
+    references/research-basis.md: e8f3826f374e28c3ec0e9ccaa23f223d10e6822c3995974edfcc643bf7080b12
+    references/workflow-deep.md: acd9377d6643af0abb6d6e8dd4f3af1a841bdb2aab94d28344cf23fbfb0ca8b3
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: XCUT-EXCEPTIONS
+  band: 03-cross-cutting
+  path: 05-exceptions/exception-handling-and-error-codes.md
+  page_class: mechanism
+  obligation: M
+  when: "evidence.has('outbound_call')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-mechanism.md

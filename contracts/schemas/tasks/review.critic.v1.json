@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReviewCriticResult",
+  "description": "Stage 4 Adversarial Critic review schema (ReviewCriticResult/v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "target_page",
+    "verdict",
+    "findings"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "ReviewCriticResult/v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["COMPLETED"]
+    },
+    "target_page": {
+      "type": "string"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "BLOCKED"]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["severity", "error_code", "message"],
+        "properties": {
+          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] },
+          "error_code": { "type": "string" },
+          "message": { "type": "string" },
+          "line": { "type": "integer" }
+        }
+      }
+    },
+    "rubric_scores": {
+      "type": "object"
+    }
+  }
+}

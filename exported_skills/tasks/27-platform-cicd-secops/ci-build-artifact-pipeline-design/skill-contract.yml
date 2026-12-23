@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: ci-build-artifact-pipeline-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [supply-chain-slsa12-vex, idp-golden-path-scaffolder, argocd-design]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Design hermetic CI build DAGs, isolated runners, and immutable digest registries.
+fast_exit_criteria: ["pipeline pins digests, OIDC TTL authority-provided, PR cache isolation", "ci-build-artifact-pipeline.md passes strict check"]
+negative_triggers: ["SLSA/VEX dossier -> supply-chain-slsa12-vex", "GitOps cluster rollout -> argocd-design"]
+standards_refs: [ISO/IEC/IEEE 12207:2017, NIST SP 800-218, SLSA v1.2, OCI Image Spec v1.1]
+concerns: [Build Determinism, Artifact Integrity]
+compatible_domain_clusters: [03-application, 06-infrastructure, 09-delivery]
+procedure: [Verify active pack and build/registry authority, "Specify hermetic DAG, runner OIDC, cache tiers, digest promotion", Author ci-build-artifact-pipeline.md and run strict gate]
+ssot_authority: {canonical_topics: [ci-build-artifact-pipeline-design], delta_only_topics: []}
+triggers: [design hermetic CI build and artifact promotion pipeline]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/02-release/ci-build-artifact-pipeline.md
+required_outputs:
+  - {path: architecture/04-delivery/02-release/ci-build-artifact-pipeline.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, release-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, argocd-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: build SLO or registry owner absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 2b60de1d5612157c6cbf9d30c97fe71e83477730beabdacda8a9f421f1682374
+    references/domain-rules.md: c965ff8241f9796c6b9ce694cdf4537a03bd5ced9f1e792284383bd3158928b2
+    references/output-contract.md: 5a54ddc459f323eeb1b8716c613c7dd95e96b9ea32a50ad24a73fc6eba05f04d
+    references/research-basis.md: 0223f6b5504a4566e01c50b5fd7c69bb164dccc6bfae4369e2b289d94735d003
+    references/workflow-deep.md: 35d51c48a1e84c0fb364ee3eb9a876e7e8e88e3b83d1e0105a291accefc3dd62
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

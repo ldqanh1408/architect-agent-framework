@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: network-security-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [security-architect,zero-trust-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: RFC 8446,version_or_statute: "TLS 1.3",effective_date: "2018-08-01"}]
+role: Architects zone segmentation and NSA-FIT seams.
+fitness_prefix: NSA-FIT
+archetype: network-security-zones
+concern_priority_tier: C2
+human_approval_gate: {required: true,risk_tier: L2,approval_evidence_fields: [reviewer_id,decision_timestamp]}
+fast_exit_criteria: [zones and default-deny defined,TLS 1.3 and WAF bind NSA-FIT]
+negative_triggers: [authz -> zero-trust-architect,IAM -> identity-access-architect]
+standards_refs: [IETF RFC 8446,NIST SP 800-207]
+concerns: [zone-segmentation,perimeter-defense]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [NSA-FIT-seams],delta_only_topics: []}
+triggers: [architect zone segmentation and WAF]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-zone-microseg.md,page_class: diagram,diataxis_quadrant: explanation}
+- {path: 12-waf-ddos-shield.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-egress-firewall.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 20-netflow-detect.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: netsec-policy,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Zone owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: c9b06db4d12e3d4d8623995b3b8750c48460af63390c9b45dca5a96a23f22ad1
+  references/domain-rules.md: 4cd5667f37b92fbef930a71040110f6df9403df52281050b90c84ca9e819b53b
+  references/output-contract.md: 6f36c9a95f3cb438a35f49bc1a4dbbf28ab91cc56b23768fca790b13c8f1e0a7
+  references/research-basis.md: 1e357b8924df0ccf2091d426cd7ca75b5bc6029911511bfbd20dde771d0b34ac
+  references/workflow-deep.md: 2737ce3b56219083312443dce73f719bcf02faed1e8f0f960969bcb9be4251c5
+jurisdiction_overlay_binding: {required_when_regulated: true}

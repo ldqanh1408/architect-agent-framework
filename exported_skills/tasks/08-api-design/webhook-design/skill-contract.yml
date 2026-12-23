@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: webhook-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: CNCF CloudEvents, version_or_statute: "1.0.2", effective_date: "2022-01-14"}]
+concern_priority_tier: C3
+disambiguation_peers: [asyncapi-design, idempotency-design, api-auth-design]
+role: "Specify outbound webhook subscriptions, signing, retries, and delivery."
+fast_exit_criteria: ["Contract specifies subscriptions, signing, replay, backoff", "Idempotency, DLQ disable, and versioning trace to schemas"]
+negative_triggers: ["Internal brokers -> asyncapi-design, event-driven-architect", "Inbound API keys/auth -> idempotency-design, api-auth-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", CNCF CloudEvents v1.0, IETF RFC 9457]
+concerns: [API Security, Delivery Reliability, Compatibility]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify approved outbound events and subscriber SLAs, "Specify scope, raw-body signing, replay, retry, and DLQ", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [webhook-design], delta_only_topics: []}
+triggers: [requested work is Webhook Architecture Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/02-domains/_shared-contracts/02-apis/webhook-architecture-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/02-apis/webhook-architecture-spec.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect, event-driven-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [api-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Approved event catalog or subscriber SLA absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: fcaf6085d258c32f979664bf3d660d67f8f294024c1169914e38ecc4ba92f448
+    references/domain-rules.md: 150047c7b536dca73dd65d86bb90addde7092e17856cfc4684dc353e2a5cf2ef
+    references/output-contract.md: 72476a1322cca7d184844ccc9ea1ff67017a2cc039e54c43c0b4dc3f5eee346a
+    references/research-basis.md: 742d87bd75f98b7b55efedc4689ad39062052b68861210ae6db13b70b7ca415b
+    references/workflow-deep.md: 8d9698627d3a875e2f812a7273caa4533b4dc768f0b79cb561f12d80a72380de
+token_budget: {level1_max_tokens: 2200}

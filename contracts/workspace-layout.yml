@@ -1,0 +1,95 @@
+schema_version: aaf-workspace-layout/v1
+artifact_roots:
+  - architecture/
+  - .v32-implementation/
+# The single authority for every path under the workspace control directory (decision D-14). Code asks the
+# layout for a name; a path never appears as a string literal outside application/workspace_layout.py.
+# Outputs the runtime writes outside the control directory and the artifact roots; never a source (task M7-01).
+# The folders whose Markdown pages a reader or an offline snapshot shows, and the text that replaces a credential in
+# them (P02-07). The snapshot export reads both from here; it no longer loads the Console's contract.
+document_roots:
+  - architecture
+  - documents
+redaction_marker: '[credential removed by the secret scanner]'
+generated_files:
+  - COMPLETION-STATUS.md
+  - architecture/RUN-REPORT.md
+aaf_root: .aaf
+legacy_archive_root: .aaf-legacy-v4
+ignore_file: .gitignore
+ignore_entry: .aaf/
+paths:
+  run_lock: run.lock
+  run_state_seal: run_state_seal.json
+  lease_store: leases.json
+  commit_journal: .commit_journal.jsonl
+  receipts_dir: receipts
+  run_fsm_state: run_fsm_state.json
+  pipeline_state: pipeline-state.json
+  events: events.jsonl
+  # Host hook observations (P02-25, SPEC_22 S22.4): one line per hook event, written only by interfaces/hook_protocol.py; never the run journal.
+  harness_events: harness-events.jsonl
+  runs_dir: runs
+  run_index: runs/index.json
+  # The derived catalog of a run, one folder per catalog digest (P04-06, SPEC_10 S10.7); written once, never edited.
+  derived_dir: derived
+  # Records of a person (task M10-13): one layout key per record kind; the schema is record_<kind> in run-surface.schema.json.
+  revisions_dir: records/revisions
+  comments_log: records/comments.jsonl
+  notes_log: records/notes.jsonl
+  proposals_dir: records/proposals
+  manual_evidence_log: records/manual-evidence.jsonl
+  labels_dir: records/labels
+  requests_log: records/requests.jsonl
+  # Enrolled passkeys (task M10-14); written only by the class E enroll command, write-denied to host agents.
+  passkey_registry: records/passkeys.json
+  # Public halves of the workspace signing key (task M12-07); the private key lives outside the workspace.
+  public_keys_dir: keys
+  session_log: session-log.jsonl
+  locks_dir: locks
+  stage_execution: stage-execution.json
+  workspace_identity: workspace.json
+  workspace_config: workspace-config.json
+  workspace_profile: workspace-profile.json
+  skill_registry: skill-registry.json
+  harness_profile: harness-profile.json
+  source_inventory: source-inventory.json
+  source_snapshot: source-snapshot.json
+  source_units: source-units.json
+  project_passport: project-passport.json
+  source_facts: source-facts.json
+  # The code-only mirror CodeGraph indexes and its database under .cg_aaf (P06-64, SPEC_25 S25.60); rebuilt each run.
+  code_index_dir: code-index
+  frame_projection: frame-projection.json
+  decision_traces: decision-traces.jsonl
+  clarifications: clarifications.jsonl
+  # Structured interaction requests and the answers to them (P02-11, SPEC_06 S06.1): append-only, the current view is derived.
+  interaction_requests: interaction/requests.jsonl
+  interaction_answers: interaction/answers.jsonl
+  decisions_dir: decisions
+  jev_telemetry: jev-telemetry.jsonl
+  jev_blocked_dir: jev-blocked
+  harvest_dir: harvest
+  secrets: secrets.json
+  harvest_demand: harvest-demand.json
+  canonical_ledger: canonical-architecture-ledger.json
+  coverage_ledger: coverage-ledger.json
+  harvest_audit_report: harvest-audit-report.json
+  tree_preview: tree-preview.json
+  plan_allocation: plan-allocation.json
+  completion_receipt: completion-receipt.json
+  blocked_dir: blocked
+  tasks_dir: tasks
+  waves_dir: waves
+  jobs_dir: jobs
+  reviews_dir: reviews
+  critic_lineage: reviews/critic-lineage.json
+  page_lineage: page-lineage.json
+  checkpoint: checkpoint.json
+  traceability_graph: traceability-graph.json
+  repair_state: repair-state.json
+  change_ledger: change-ledger.json
+  blocked_marker: blocked/{name}.json
+  task_marker: tasks/{name}.json
+  jev_blocked_marker: jev-blocked/{name}.json
+  job_file: jobs/{name}.json

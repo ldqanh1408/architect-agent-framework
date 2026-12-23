@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: organization-mapping
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [value-stream-mapping, stakeholder-mapping, business-process-modeling]
+family_id: 02-business-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C4
+role: "Chart team topologies, reporting lines, and ownership mandates."
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+fast_exit_criteria: [Team mandates and interaction modes mapped, Cross-team seams verified and --strict passes]
+negative_triggers: ["value flow -> value-stream-mapping", "stakeholder map -> stakeholder-mapping", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Traceability, ConwayAlignment]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm HR charters and structure state, Normalize team mandates and interaction channels, Author team-topology-map.md and verify]
+ssot_authority: {canonical_topics: [organization-mapping], delta_only_topics: []}
+triggers: [Organization Mapping]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/00-overview/team-topology-map.md
+required_outputs:
+  - {path: architecture/02-domains/00-overview/team-topology-map.md, page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: approved org mandate missing}, {code: STALE-UPSTREAM, when: reorg invalidated org digest}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 8e893fa012fa3d7e99bf64880886444752878148839b4ac7a218aa4505c4a3c1
+    references/domain-rules.md: f13f0398747ee3ea06fa7a5aa53920366716506339f033976e3d6d7fc5e3ed6a
+    references/output-contract.md: ef6ee379f75dfb23e011a38299ba5f7eed55ba74bce2ad99ad012033889ad68e
+    references/research-basis.md: f546ea3361259cb07c32fe5cafdf9f9e1cf1fad3e9536334a70503932ba6b6a9
+    references/workflow-deep.md: 6036452eceff8c96121247e88c3ae6ba4046d8e596b7c1baed601ff2bd065f21
+token_budget: {level1_max_tokens: 2200}

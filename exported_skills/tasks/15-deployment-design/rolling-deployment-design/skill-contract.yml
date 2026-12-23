@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: rolling-deployment-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [blue-green-design, canary-design]
+family_id: 15-deployment-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: "ISO/IEC 20000-1", version_or_statute: "2018", effective_date: "2018-09-01"}]
+role: "Specify rolling update maxSurge, maxUnavailable, drain, and stall rollback."
+concern_priority_tier: C5
+fast_exit_criteria: ["maxSurge, maxUnavailable, drain, progressDeadline derived", "rolling-deployment-spec.md passes --strict"]
+negative_triggers: ["Env cutover or canary -> blue-green-design, canary-design", "Runbooks/flags/probes -> rollback-design, feature-flag-design"]
+standards_refs: ["ISO/IEC 20000-1:2018", "ISO/IEC 25010:2023"]
+concerns: [ReleaseAvailability, GracefulDrain]
+compatible_domain_clusters: [06-infrastructure]
+procedure: ["Verify core pack, quotas, coexistence", Author rolling-deployment-spec.md, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [rolling-deployment-design], delta_only_topics: []}
+triggers: ["design rolling update surge, drain, and stall contract"]
+inputs: [{name: release_baseline, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/02-release/rolling-deployment-spec.md
+required_outputs:
+  - {path: architecture/04-delivery/02-release/rolling-deployment-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: release_topology, from: [deployment-architect], stale_policy: warn}]
+  produces: [{type: rolling_contract, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Quota, coexistence, or drain timing absent"}, {code: ASSUMPTION-LOAD-BEARING, when: "Unverified drain drops traffic"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 8679c412def9a69e6bedc35b6090baae2bc7f08e50ed4ba751be84a047063ac2
+    references/domain-rules.md: 05084c53067dfed2428adb883814a3fab6fc689fd35d2f9fc5fa56862105a03b
+    references/output-contract.md: 536ebc31577dc4f51b039cc3eb049f4b63aa74c40b6de293a0f3f9c1c2a5378a
+    references/research-basis.md: fc945b97b26556ddc93fb02fe3c905cb565a162836f60bc3e5f2561c4c7d5ad0
+    references/workflow-deep.md: f040753dfe202f3a986fb7344e17bbbf315f8b308b3e81fddd6d74ce02b0a9eb
+token_budget: {level1_max_tokens: 2200}

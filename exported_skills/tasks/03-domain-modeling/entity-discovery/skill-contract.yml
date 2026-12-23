@@ -1,0 +1,69 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: entity-discovery
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, value-object-design, context-mapping]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions:
+  - {name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}
+concern_priority_tier: C4
+role: Identify core domain entities and continuity rules.
+fast_exit_criteria: [entity spec defines stable identity keys and continuity rules, lifecycle transitions bounded with zero schema derivation]
+negative_triggers: ["consistency bounds -> aggregate-design", "immutable values -> value-object-design", "context maps -> context-mapping"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Traceability, Identity Continuity]
+compatible_domain_clusters: [02-domain]
+procedure: [Confirm bounded context language authority, Classify entity identity and transitions, Author entity spec and run strict check]
+ssot_authority: {canonical_topics: [entity-discovery], delta_only_topics: []}
+triggers: [identify core domain entities and identities]
+inputs:
+  - {name: workspace, type: markdown_doc, required: true, source: workspace_or_user}
+owns:
+  - architecture/02-domains/_shared-contracts/domain-entity-specification.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/domain-entity-specification.md, page_class: data_entity, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes:
+    - {type: context, from: [ddd-architect, bounded-context-architect], stale_policy: warn}
+  produces:
+    - {type: deliverable, to: [aggregate-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: bounded context or language authority missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: entity identity inferred from DB schema}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 8929be6336edba0818e001eb7e4f447b8587d6053dde26713bbf5486eee24acf
+    references/domain-rules.md: 3918c24d0dc2f44fde1cebe41f75167159bc4f95c1aa7a87eb47e7d72db6b203
+    references/output-contract.md: a6b40b43876bafd2020dded407128097f3808fc88919163f66d4301925db6934
+    references/research-basis.md: eba909f7df63702b8ffc8fd40593d634291ce3d0cefbd4918f504cc45be3f410
+    references/workflow-deep.md: ce8a26109583f30b6ad7ab469ee7440920a081b0027aec185fc1b97e63e8e21f
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: SHARED-DATA-SCHEMAS
+  band: 02-domains
+  path: _shared-contracts/01-data/shared-data-entities.md
+  page_class: data_entity
+  obligation: M
+  when: "evidence.has('persistence_requirement')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-data-entity.md
+- id: SHARED-DATA-ENTITY-ITEM
+  band: 02-domains
+  path: "_shared-contracts/01-data/ENT-{slug}.md"
+  page_class: data_entity
+  obligation: C
+  when: "evidence.has('persistence_requirement')"
+  from_level: maximal
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-data-entity.md
+  cardinality: per_entity_group

@@ -1,0 +1,18 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: qa.findings
+stage: '4'
+contract_version: 1.0.0
+contract_hash: sha256:407c957380d5faf42ca16159
+description: Propose evidence-anchored quality findings and section-level remediation
+  prescriptions.
+output_schema_ref: contracts/schemas/tasks/qa.findings.v1.json
+prompt_ref: contracts/tasks/qa.findings/prompt.md
+required_fields:
+- findings
+- remediation_steps
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/qa.findings/examples/valid.json
+  invalid_schema: contracts/tasks/qa.findings/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/qa.findings/examples/invalid_anchoring.json

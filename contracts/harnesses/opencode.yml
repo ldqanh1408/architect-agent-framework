@@ -1,0 +1,61 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: opencode
+display_name: OpenCode Host
+provenance: documented
+rationale: Declarative descriptor for OpenCode skill discovery paths.
+config_dirs:
+  - .opencode
+workspace_doc_ignore_files: []
+plugin_root_env_vars:
+  - OPENCODE_PLUGIN_ROOT
+project_dir_env_vars: []
+plugin_data_env_vars: []
+detect_env_vars:
+  - OPENCODE_PLUGIN_ROOT
+skill_dirs:
+  workspace_relative:
+    - .opencode/skills
+  home_relative:
+    - .config/opencode/skills
+  commands_home_relative: []
+dispatch_strategy:
+  kind: direct
+  tool_name: mcp__architect_runtime__architect_job_complete
+  conformance: supported_unverified
+  conformance_note: "no subagent tool: the leader authors through the write tools itself"
+  run_in_background: false
+  # Direct dispatch declares a single concurrent batch.
+  max_parallel: 1
+  instruction_summary: "In OpenCode, invoke `mcp__architect_runtime__architect_job_complete` for each batch."
+session_log:
+  home_glob_patterns: []
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool_name
+    tool_input: tool_input
+mcp_install: manual
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O3
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Unverified descriptor (no stored T3 run). OpenCode has no verified structured option-id ask tool contract and currently declares dispatch_strategy.kind=direct with no subagents block (refused by run start with ERR-HARNESS-NO-SUBAGENTS). Free text is never accepted as an approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: OPENCODE ARCHITECT PROMPT
+    role: You are a Principal Software Architect running inside {display_name} at matrix coordinate **{matrix_id}**.
+    rules_heading: OPENCODE EXECUTION RULES
+    rules: '{instruction_summary}'

@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: capacity-planning-task
+kind: task
+discovery_role: specialist_leaf
+family_id: 19-cost-operations
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: "FinOps Framework", version_or_statute: "2024", effective_date: "2024-03-01"}]
+concern_priority_tier: C6
+disambiguation_peers: [resource-planning-task, cost-estimation-task, finops-optimization]
+role: "Build demand-to-resource capacity models for CPU, RAM, storage."
+fast_exit_criteria: ["Maps demand scenarios to headroom, gaps, sizing options", "Separates measurements from assumptions in model"]
+negative_triggers: ["Scaling/autoscaling -> scalability-analysis, autoscaling-design", "Billing/FinOps -> cost-estimation-task, finops-optimization"]
+standards_refs: ["ISO/IEC 25010:2023", "FinOps Framework 2024"]
+concerns: ["Capacity Sizing", FinOps]
+compatible_domain_clusters: [01-business, 08-quality-attribute]
+procedure: ["Verify forecasts, baselines, headroom policy", "Calculate drivers, gaps, options in owns[]", "Run check_output_docs.py --strict and emit handoff"]
+ssot_authority: {canonical_topics: [capacity-planning-task], delta_only_topics: []}
+triggers: ["requested work is Capacity Planning Modeling"]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/06-risks/infrastructure-capacity-model.md
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/infrastructure-capacity-model.md, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [capacity-planning-architect, enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [capacity-planning-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Forecast, baseline, or headroom policy missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 6988986a3068139abf09956fffd3305af00fc11247caf1f40c4a820ca72148dd
+    references/domain-rules.md: cf2e918d1ee8522d098bfcd5bf9b1cb0ee40a62627dd4c93b368071824e4b103
+    references/output-contract.md: da7e8f5027ad978639fd041a484b9e0a044c7e65e344937b91a41dcf41524872
+    references/research-basis.md: 26dbcf66ebf3ed0e60dc2728c2b061310209b0bb697e8532fdc49a9b5cbb4242
+    references/workflow-deep.md: b5a6b89ddd0ffdbe0e30fe30f9861d8b099a8a3b8a080c829e03de2c69d3bf8e
+token_budget: {level1_max_tokens: 2200}

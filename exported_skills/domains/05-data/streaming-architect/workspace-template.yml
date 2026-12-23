@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: streaming-architect
+cluster: 05-data
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/05-data/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: streaming-cdc-realtime
+  basis: named-archetype
+  basis_note: streaming-architect resolved against named archetype `streaming-cdc-realtime` with 0 fallback.
+slots:
+  - slot_id: streaming-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: ST
+    obligation: required
+    when: always
+    title: streaming-architect Overview
+    authority_role: canonical
+  - slot_id: cdc-source-capture
+    path: 11-cdc-source-capture.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('cdc_source_capture') or evidence.has('domain_fact')
+    title: Cdc Source Capture
+    authority_role: canonical
+  - slot_id: watermarks-windows
+    path: 12-watermarks-windows.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('watermarks_windows') or evidence.has('domain_fact')
+    title: Watermarks Windows
+    authority_role: canonical
+  - slot_id: exactly-once-state
+    path: 13-exactly-once-state.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('exactly_once_state') or evidence.has('domain_fact')
+    title: Exactly Once State
+    authority_role: canonical
+  - slot_id: backpressure-lag
+    path: 20-backpressure-lag.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('backpressure_lag') or evidence.has('domain_fact')
+    title: Backpressure Lag
+    authority_role: canonical
+  - slot_id: schema-replay
+    path: 21-schema-replay.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-odcs-contract.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('schema_replay') or evidence.has('domain_fact')
+    title: Schema Replay
+    authority_role: canonical
+  - slot_id: streaming-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: ST-FIT
+    obligation: required
+    when: always
+    title: ST-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: cdc-source-capture
+    stem: cdc-source-capture
+    path: 11-cdc-source-capture.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('cdc_source_capture') or evidence.has('domain_fact')
+    title: Cdc Source Capture
+    authority_role: canonical
+  - module_id: watermarks-windows
+    stem: watermarks-windows
+    path: 12-watermarks-windows.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STREAM
+    obligation: conditional
+    when: evidence.has('watermarks_windows') or evidence.has('domain_fact')
+    title: Watermarks Windows
+    authority_role: canonical
+  - module_id: exactly-once-state
+    stem: exactly-once-state
+    path: 13-exactly-once-state.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('exactly_once_state') or evidence.has('domain_fact')
+    title: Exactly Once State
+    authority_role: canonical
+  - module_id: backpressure-lag
+    stem: backpressure-lag
+    path: 20-backpressure-lag.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('backpressure_lag') or evidence.has('domain_fact')
+    title: Backpressure Lag
+    authority_role: canonical
+  - module_id: schema-replay
+    stem: schema-replay
+    path: 21-schema-replay.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-odcs-contract.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('schema_replay') or evidence.has('domain_fact')
+    title: Schema Replay
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 05-data
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `ST-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

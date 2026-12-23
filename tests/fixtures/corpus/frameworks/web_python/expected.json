@@ -1,0 +1,325 @@
+{
+  "fastapi_app.py": {
+    "target_path": "app/main.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "fastapi"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /health",
+        "line_start": 8,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /api/v1/items/{item_id}",
+        "line_start": 13,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /api/v1/items",
+        "line_start": 18,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /admin/cache",
+        "line_start": 23,
+        "line_end": 25,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /ping",
+        "line_start": 28,
+        "line_end": 30,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "HEAD /ping",
+        "line_start": 28,
+        "line_end": 30,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /echo",
+        "line_start": 33,
+        "line_end": 35,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /unbound",
+        "line_start": 38,
+        "line_end": 40,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "flask.route",
+      "flask.method_route",
+      "flask.add_url_rule",
+      "django.urlconf"
+    ]
+  },
+  "flask_app.py": {
+    "target_path": "app/views.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "flask"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /",
+        "line_start": 8,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /orders/<int:order_id>",
+        "line_start": 13,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /orders/<int:order_id>",
+        "line_start": 13,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /orders",
+        "line_start": 18,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /users/<name>",
+        "line_start": 23,
+        "line_end": 25,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "METHODS /dyn",
+        "line_start": 28,
+        "line_end": 30,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "UserAPI.as_view(\"users\") /users",
+        "line_start": 33,
+        "line_end": 33,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /about",
+        "line_start": 34,
+        "line_end": 34,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /plain",
+        "line_start": 35,
+        "line_end": 35,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "fastapi.route",
+      "fastapi.api_route",
+      "django.urlconf"
+    ]
+  },
+  "no_framework.py": {
+    "target_path": "billing/service.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "functools"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "fastapi.route",
+      "fastapi.api_route",
+      "flask.route",
+      "flask.method_route",
+      "flask.add_url_rule",
+      "django.urlconf"
+    ]
+  },
+  "urls.py": {
+    "target_path": "shop/urls.py",
+    "index": {
+      "language": "python",
+      "imports": [
+        "django.urls",
+        "."
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "ANY /",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /orders/<int:pk>",
+        "line_start": 7,
+        "line_end": 7,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /archive/(?P<year>[0-9]{4})",
+        "line_start": 8,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/items",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/items/<slug:slug>",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /extra",
+        "line_start": 21,
+        "line_end": 21,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "fastapi.route",
+      "fastapi.api_route",
+      "flask.route",
+      "flask.method_route",
+      "flask.add_url_rule"
+    ]
+  }
+}

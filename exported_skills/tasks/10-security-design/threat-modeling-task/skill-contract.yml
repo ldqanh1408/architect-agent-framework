@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: threat-modeling-task
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [abac-design, audit-logging-design]
+family_id: 10-security-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+concern_priority_tier: C2
+role: Perform STRIDE threat modeling, DFDs, and control mappings.
+fast_exit_criteria: [trust crossings map STRIDE threats to controls, "report, DFD, matrix pass strict check"]
+negative_triggers: ["IAM policy -> abac-design", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC 27005:2022", NIST SP 800-154]
+concerns: [Threat Mitigation]
+compatible_domain_clusters: [07-security]
+procedure: ["Load assets, flows, trust boundaries", Map per-element STRIDE to controls, "Author report, DFD, matrix; check"]
+ssot_authority: {canonical_topics: [threat-modeling-task], delta_only_topics: []}
+triggers: [perform STRIDE threat modeling]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/02-security/stride-threat-model-report.md
+  - architecture/00-system-views/05-information/dfd-diagram.md
+  - architecture/03-cross-cutting/02-security/threat-to-control-mapping-matrix.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/stride-threat-model-report.md, page_class: mechanism, diataxis_quadrant: reference}
+  - {path: architecture/00-system-views/05-information/dfd-diagram.md, page_class: diagram, diataxis_quadrant: reference}
+  - {path: architecture/03-cross-cutting/02-security/threat-to-control-mapping-matrix.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [security-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: assets or boundaries missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 8e7b603bec4c6d3b7bdff4b59e23f7e7a2861434c87e5d0c4e3d64002d73fa8c
+    references/domain-rules.md: 3854d8983de771b972ce0d5659e9c9c5f97a5f359950220594d811124fe37c48
+    references/output-contract.md: d3941a5cb357e11bb577f5a1b03b17e786d0893d0a9ac1383b168273d52aa2b7
+    references/research-basis.md: ae496b65b59cc73ac96838ec8e2cee3da44c942f50111738a9365c51bc099d57
+    references/workflow-deep.md: cc408d37509fe2e963fe0ffd35fb3a8ece11c71e2b3c92b6fb0739745084a551
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

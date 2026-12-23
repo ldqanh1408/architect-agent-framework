@@ -1,0 +1,67 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: clean-style
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C4
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+role: Evaluate Clean Architecture inward-dependency fit.
+disambiguation_peers: [hexagonal-style, layered-style]
+fast_exit_criteria:
+  - Inward dependency fit evaluated against change forces
+  - Alternative styles and reversal triggers documented
+negative_triggers:
+  - ports-and-adapters style -> hexagonal-style
+  - horizontal tier layering -> layered-style
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO/IEC 25010:2023]
+concerns: [Dependency Inversion, Maintainability]
+compatible_domain_clusters: [01-business]
+procedure:
+  - Verify pack and policy-isolation forces
+  - "Assess Clean fit and reversal triggers in owns[]"
+  - Run check_output_docs.py --strict
+ssot_authority:
+  canonical_topics: [clean-style]
+  delta_only_topics: []
+triggers: [requested work is Clean Architecture Evaluation]
+inputs:
+  - name: workspace
+    type: markdown_doc
+    required: true
+    source: workspace_or_user
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/clean-architecture-assessment.md
+required_outputs:
+  - path: architecture/01-global-strategy/03-strategy/style-assessments/clean-architecture-assessment.md
+    page_class: decision
+    diataxis_quadrant: explanation
+typed_handoffs:
+  consumes:
+    - type: context
+      from: [solution-architect]
+      stale_policy: warn
+  produces:
+    - type: deliverable
+      to: [review-architect]
+      schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+  - code: MISSING-AUTHORITY
+    when: change forces or style scope missing
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: 18e34e526967f6f69f768f37e50664395192c8680c2fc009d76e74b0e5cedadb
+    references/domain-rules.md: 85e34e5c71db5c0d38b3f5f9c3a24e8da1d7db8f6ec1a958da0e0eff52df1e77
+    references/output-contract.md: 7288e6d09a2b7d5e00245df7e5de50741cc94cf75d3596322398f2529878af26
+    references/research-basis.md: 631ec969af22242d29f36a5302633ff5fc74b5a846249f12e25b8c826979df59
+    references/workflow-deep.md: 56280f6fc7f48330a903fbecd02dfe00ace52cf962409d6365523391f643a293
+token_budget:
+  level1_max_tokens: 2200

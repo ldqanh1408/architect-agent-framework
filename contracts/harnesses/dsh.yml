@@ -1,0 +1,205 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: dsh
+display_name: DeepSeek Harness (dsh)
+provenance: documented
+rationale: 'Declarative descriptor for DeepSeek Harness CLI. Checked against installed 0.2.1-rc.4 packages,
+  keeping only names present in that release: DSH_PLUGIN_ROOT, DSH_PROJECT_DIR, DSH_PLUGIN_DATA, DSH_HOOK_SESSION_ID,
+  DSH_HOOK_PARENT_SESSION_ID, DSH_HOOK_SUBAGENT, the PreToolUse event and the subagent_bridge entrypoint are absent.
+  DSH_SESSION_ID exists only in the environment of terminals and bash commands DSH starts, so it is kept for detection
+  and nothing more. DSH has no command hooks; its enforcement point is the Cordis plugin under integrations/dsh/.
+  The session.jsonl.zstd layout below is documented, not measured here.'
+config_dirs:
+- .dsh
+workspace_doc_ignore_files: []
+plugin_root_env_vars: []
+# Measured on DSH 0.2.1-rc.4: the MCP process gets no DSH_* variable and the client offers no MCP roots; its cwd is the folder dsh was launched in.
+project_dir_env_vars: []
+plugin_data_env_vars: []
+detect_env_vars:
+- DSH_SESSION_ID
+subagents:
+  dispatch: script_parallel
+  named_agents: false
+  marker:
+    kind: plugin_agent_identity
+    name: agent.session.header.origin
+  max_parallel: null
+write_tools:
+- write
+- edit
+- str_replace_editor
+- bash
+- pwsh
+- terminal_open
+- terminal_send
+skill_dirs:
+  workspace_relative:
+  - .dsh/skills
+  home_relative:
+  - .dsh/skills
+  commands_home_relative:
+  - .dsh/commands
+dispatch_strategy:
+  kind: script_parallel
+  tool_name: workflow
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no stored T3 run (live host run pending)"
+  call_shape: one_call
+  call_args:
+    description: Run AAF jobs
+    run_in_background: false
+    args:
+      batches: '{jobs}'
+    code: 'return await parallel(args.batches.map(b => () => agent(b.p, { label: b.id })));'
+  job_args:
+    id: '{label}'
+    p: '{prompt}'
+  run_in_background: false
+  max_parallel: null
+  script_template: 'return await parallel(args.batches.map(b => () => agent(b.p, { label: b.id })));'
+  instruction_summary: 'In DeepSeek Harness (`dsh`), NEVER call `wait_agent`, `list_agents`, `job_output`,
+    or `interrupt_agent` on a `subagent` ID (`wait_agent` only tracks `spawn_teammate` and immediately
+    returns `no-active-peer`!). Instead, use the `workflow` tool (`run_in_background: false`) as a synchronous
+    barrier: `return await parallel(args.batches.map(b => () => agent(b.p, { label: b.id })));`'
+  wave_next_step_hint: 'In DeepSeek Harness (`dsh`), use the `workflow` tool (`run_in_background: false`)
+    with `return await parallel(args.batches.map(b => () => agent(b.p, { label: b.id })));` (NEVER call
+    `wait_agent` after `subagent`), or author batches via `architect_job_complete`.'
+session_log:
+  home_glob_patterns:
+  - .dsh/sessions/*/*/session.jsonl.zstd
+  - .dsh/sessions/*/*/session.v4.jsonl
+  - .dsh/sessions/*/*/session.jsonl
+  compression: auto
+  field_paths:
+    event_type: type
+    tool_call_type_value: tool/call
+    tool_name: data.name
+    tool_input: data.arguments
+    tool_input_encoding: json_string
+    timestamp_ms: time
+    command: data.arguments.command
+    subagent_prompt: data.arguments.prompt
+  subagent_logs_glob: subagents/*/session.v4.jsonl
+mcp_profile:
+  home_patch_rel: .dsh/cordis.patch.yml
+  client_plugin_key: '@deepseek-ai/dsh-mcp-client'
+mcp_install: home_patch
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: deepseek
+  provider: deepseek
+# Measured on DSH 0.2.1-rc.4: DSH has a model-facing `ask_user_question` tool, but an option is `{label, description?}` and the answer
+# carries the selected LABELS (and a free-text `custom`), never an option id, so the chosen option is not a structured id. The model lists the options with their ids
+# in the chat turn and passes the chosen option_id to architect_ask_user.
+interaction:
+  mode: chat_turn
+  notes: "DSH ask_user_question returns selected option labels, not ids. The web profile loads that tool; the headless profile has none. A `custom` free-text answer is never accepted as a product approval."
+# Host capability profile. Every row starts unknown with no evidence: a row becomes hard only when each id in `evidence` names a passed
+# case of a conformance record from a run on the real host, inside host_versions. Rows are this host's own; none is copied from another harness.
+capabilities:
+- id: session.context
+  support: unknown
+  enforcement: none
+  native: 'ctx.systemPrompt.section(...) in the Cordis plugin'
+  coverage: 'the prompt section is assembled before every model step'
+  failure: n/a
+  limits: 'Not proven on a real run of the product plugin yet; initial spike checked the section visible in the assembly only.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: tool.pre.block_write
+  support: unknown
+  enforcement: none
+  native: "ctx.on('tools/pre-execute') deny + ctx.tools.guard (fail-closed when no decision is stored)"
+  coverage: 'file write and edit tools and shell tools of the host (write_tools in this descriptor); shell writes judged by hook_scope'
+  failure: fail_closed
+  limits: 'Unproven until a real-host conformance run; a guard runs after every pre-execute listener, keyed by the registry token.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: tool.pre.block_leader_job
+  support: unknown
+  enforcement: none
+  native: 'the same pre-execute listener, on architect_job_complete and page writes by the root agent'
+  coverage: 'root agent calls; the subagent marker is agent.session.header.origin'
+  failure: fail_closed
+  limits: 'Unproven until a real-host conformance run; DSH exposes no parent agent id, so the marker is derived.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: agent.identity
+  support: unknown
+  enforcement: none
+  native: 'agent/created plus agent.session.header.origin and delegationDepth (the Agent object has no parentAgent)'
+  coverage: 'child agents made by the subagent tool'
+  failure: n/a
+  limits: 'Observed in an initial spike; parent id is not visible to a plugin.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: interaction.ask
+  support: unknown
+  enforcement: none
+  native: 'the ask-user tool of the Architect MCP server'
+  coverage: 'structured questions to the person'
+  failure: n/a
+  limits: 'Measured on 0.2.1-rc.4: the host tool answers with option labels, not ids, so the model passes the option_id (interaction.mode chat_turn); the web profile loads it, the headless profile does not.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: session.observe
+  support: unknown
+  enforcement: none
+  native: 'session/created, session/disposed, agent/created, agent/disposed events'
+  coverage: 'session and agent lifecycle'
+  failure: n/a
+  limits: 'Events are recorded, never decided on.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: compact.keep_loop
+  support: unknown
+  enforcement: none
+  native: 'the systemPrompt registry is assembled again before every model step'
+  coverage: 'run loop instructions after compaction'
+  failure: n/a
+  limits: 'To be proven by a real-host test after /compact.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: plugin.dispose
+  support: unknown
+  enforcement: none
+  native: 'Cordis disposers returned by every registration'
+  coverage: 'section, listener and guard'
+  failure: n/a
+  limits: 'Whole-plugin unload was not exercised in a headless run.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: file_mention.intercept
+  support: unknown
+  enforcement: none
+  native: 'none: an @ file mention is not a tool call on DSH'
+  coverage: 'not applicable'
+  failure: n/a
+  limits: 'No hook point; the commit and audit layers are the enforcement.'
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []
+- id: approval.native_grant
+  support: unknown
+  enforcement: none
+  native: 'none: Architect does not answer a Cordis ctx.approval'
+  coverage: 'not used'
+  failure: n/a
+  limits: "Architect denies what it must; the host's permission system stays the person's."
+  host_versions: '>=0.2.1-rc.4 <0.3'
+  evidence: []

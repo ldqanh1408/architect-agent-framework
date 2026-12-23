@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: edge-infrastructure-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect, edge-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: iec-62443-3-3,version_or_statute: "1.0",effective_date: "2013-08-01"}]
+role: Distributed edge fleet EIA-FIT seams.
+fitness_prefix: EIA-FIT
+archetype: edge-fleet-infra
+concern_priority_tier: C3
+fast_exit_criteria: [CDN/edge function -> edge-architect, "offline, sync, trust, EIA-FIT pass"]
+negative_triggers: [edge compute/CDN -> edge-architect, central infra -> infra-platform-architect]
+standards_refs: ["IEC 62443-3-3:2013"]
+concerns: [offline-autonomy, fleet-sync]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [EIA-FIT-seams],delta_only_topics: []}
+triggers: [disconnected edge fleet sync]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/", "architecture/02-domains/06-infrastructure/{submodule}/edge-infrastructure-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-edge-pop-hw.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 12-edge-off-sync.md,page_class: runtime_scenario,diataxis_quadrant: how-to}
+- {path: 13-fleet-ota.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 20-edge-tamper.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}]
+ produces: [{type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Site hardware or connectivity missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 1678b47f8b57a751e994b8c2c2c2a4c5ca14faf49bd5be43a3b86d2038bdff1d
+  references/domain-rules.md: ebcc134f7b06fbbe48cae766c1e5e9709ba01841f8ffd54e0ac89a2f1afbcf71
+  references/output-contract.md: a1f5306db3d8c61c155496ec62604a0136c9cf9274d425f5a52ef673ab0a7039
+  references/research-basis.md: ef4f292b687556acfaada2fa604a32e904fa2d2cf2905ffb86163b9fc4e51d8f
+  references/workflow-deep.md: 42bde3f880ae2b1b90d0a53ab54c0092a40e91585e1d8c6a5cb949bb925fcf70
+jurisdiction_overlay_binding: {required_when_regulated: true}

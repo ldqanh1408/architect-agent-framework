@@ -1,0 +1,26 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "agent-created-root",
+  "payload": {
+    "kind": "agent/created",
+    "step": 5,
+    "agent": {
+      "id": "session-e6611949-efe3-4d1c-9342-95aeb8384f51",
+      "view": {
+        "id": "session-e6611949-efe3-4d1c-9342-95aeb8384f51",
+        "agentKeysWithParent": [],
+        "parentAgentProperty": null,
+        "sessionMeta": {
+          "origin": null,
+          "delegationDepth": null,
+          "parentSession": null,
+          "isSeeded": false,
+          "cwd": "set"
+        }
+      }
+    },
+    "source": "string"
+  }
+}

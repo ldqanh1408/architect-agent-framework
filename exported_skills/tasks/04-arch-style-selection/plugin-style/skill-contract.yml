@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: plugin-style
+kind: task
+domain_role: null
+family_id: 04-arch-style-selection
+profile_pack: core
+disambiguation_peers: [modular-monolith-style, hexagonal-style, clean-style]
+role: Evaluate microkernel and plugin architecture fit and trust seams.
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+fast_exit_criteria: ["Core seam, sandbox trust, ABI compatibility evaluated", Fit weighs publisher autonomy vs SDK governance]
+negative_triggers: ["in-process modules -> modular-monolith-style", "ports-and-adapters -> hexagonal-style"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Extensibility, Modularity]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm recurring variability and trust forces, Compare microkernel vs alternatives and reversal trigger, Author plugin-style-assessment.md and run --strict]
+ssot_authority: {canonical_topics: [plugin-style], delta_only_topics: []}
+triggers: [evaluate microkernel plugin architecture fit]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/plugin-style-assessment.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/plugin-style-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: variability or publisher trust model absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 4b5ec55aedca5a79f28ecd1e25bedacc25ccddf7b5d7a531e0df35688af8f8cb
+    references/domain-rules.md: 79f2a23bb7d864c7b9855b4cf75163cbb1c4d4508539196a05a6d81f757664a5
+    references/output-contract.md: d3bb9059c45c917a97dd2247e9310c8516b36b1cb009b49c0c7647503f7a57ec
+    references/research-basis.md: ab72b5766cc6ba178bba29a8ecd2751af8026f21aa684bfaf77887f05d713df7
+    references/workflow-deep.md: ec239321457dbb65dca4624096f5cc223c83e03ddd57b365ac877b16ed7cd669
+token_budget: {level1_max_tokens: 2200}

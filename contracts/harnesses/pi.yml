@@ -1,0 +1,91 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: pi
+display_name: Pi Coding Agent CLI
+provenance: documented
+rationale: Declarative descriptor for pi (@mariozechner/pi-coding-agent) CLI harness (.pi/settings.json, ~/.pi/agent/skills, ~/.pi/agent/prompts, ~/.pi/agent/sessions/**/*.jsonl).
+config_dirs:
+  - .pi
+workspace_doc_ignore_files: []
+plugin_root_env_vars:
+  - PI_PLUGIN_ROOT
+project_dir_env_vars:
+  - PI_PROJECT_DIR
+plugin_data_env_vars:
+  - PI_CODING_AGENT_DIR
+detect_env_vars:
+  - PI_PLUGIN_ROOT
+  - PI_CODING_AGENT_DIR
+  - PI_SESSION_ID
+subagent_hook_env:
+  session_id_var: PI_SESSION_ID
+  parent_session_id_var: PI_PARENT_SESSION_ID
+  subagent_flag_var: PI_SUBAGENT
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: env
+    name: PI_SUBAGENT
+  max_parallel: null
+skill_dirs:
+  workspace_relative:
+    - .pi/skills
+  home_relative:
+    - .pi/agent/skills
+  commands_home_relative:
+    - .pi/agent/prompts
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: subagent
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no live run recorded"
+  call_shape: one_call
+  call_args: {"tasks": "{jobs}"}
+  job_args: {"agent": "system-architect-agent", "task": "{prompt}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In `pi` (`pi-coding-agent`), call `subagent` (`tasks: [{agent: 'system-architect-agent', task: b.subagent_prompt}]` in parallel as the host allows, or single `{task: batch.subagent_prompt}`) with isolated context window."
+  wave_next_step_hint: "In `pi` (`pi-coding-agent`), dispatch parallel wave batches as the host allows via `subagent(tasks=[...])` or author batches directly via `architect_job_complete`."
+session_log:
+  home_glob_patterns:
+    - ".pi/agent/sessions/*/*.jsonl"
+    - ".pi/agent/sessions/*.jsonl"
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: toolName
+    tool_input: args
+    command: args.command
+    subagent_prompt: args.task
+mcp_profile:
+  home_patch_rel: ".pi/agent/mcp.json"
+  client_plugin_key: "mcpServers.architect-runtime"
+mcp_install: home_patch
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Unverified descriptor (no stored T3 run). Pi Coding Agent has no verified structured option-id ask tool contract; list options with their option_id in chat and relay the chosen option_id to architect_ask_user. Free text is never accepted as an approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: PI CODING AGENT ARCHITECT PROMPT
+    role: You are a Principal Software Architect running inside `pi` (`pi-coding-agent`) at matrix coordinate **{matrix_id}**.
+    rules_heading: PI EXECUTION RULES
+    rules: Spawn isolated subagent workers via `{tool_name}(tasks=[...])` (subject to the configured parallelism limit, if any) and write specification pages via `architect_job_complete`.

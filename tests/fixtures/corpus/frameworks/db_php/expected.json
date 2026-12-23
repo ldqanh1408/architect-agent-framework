@@ -1,0 +1,25 @@
+{
+  "Flight.php": {
+    "target_path": "app/Models/Flight.php",
+    "index": {"language": "php", "imports": ["Illuminate\\Database\\Eloquent\\Model", "Illuminate\\Foundation\\Auth\\User"]},
+    "items": [
+      {"kind": "table", "name": "Flights", "line_start": 5, "line_end": 9, "tokens": ["persistence_requirement", "domain_entity"], "members": [], "undecided": false},
+      {"kind": "entity", "name": "Member", "line_start": 11, "line_end": 13, "tokens": ["domain_entity"], "members": [], "undecided": false},
+      {"kind": "table", "name": "Member", "line_start": 11, "line_end": 13, "tokens": ["persistence_requirement"], "members": [], "undecided": true}
+    ]
+  },
+  "create_flights.php": {
+    "target_path": "database/migrations/2026_01_01_create_flights.php",
+    "index": {"language": "php", "imports": ["Illuminate\\Support\\Facades\\Schema"]},
+    "items": [
+      {"kind": "table", "name": "Flights", "line_start": 4, "line_end": 13, "tokens": ["persistence_requirement", "domain_entity", "schema_migration"], "members": ["id", "label", "owner_id", "owner_type", "created_at", "updated_at", "retired_at", "remember_token"], "undecided": false},
+      {"kind": "table", "name": "Flights", "line_start": 15, "line_end": 17, "tokens": ["persistence_requirement", "domain_entity", "schema_migration"], "members": ["customer_id"], "undecided": false}
+    ]
+  },
+  "Lookalike.php": {
+    "target_path": "app/Lookalike.php",
+    "index": {"language": "php", "imports": ["Other\\Library\\Model"]},
+    "negative_for": ["eloquent.model", "eloquent.entity", "eloquent.snake_case_table", "laravel.migration"],
+    "items": []
+  }
+}

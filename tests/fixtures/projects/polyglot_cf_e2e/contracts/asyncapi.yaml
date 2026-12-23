@@ -1,0 +1,25 @@
+asyncapi: "3.0.0"
+info:
+  title: Orders Events
+  version: "1.0.0"
+channels:
+  ordersCreated:
+    address: orders.created
+operations:
+  emitOrderCreated:
+    action: send
+    channel:
+      $ref: "#/channels/ordersCreated"
+  consumeOrderCreated:
+    action: receive
+    channel:
+      $ref: "#/channels/ordersCreated"
+components:
+  schemas:
+    OrderCreatedEvent:
+      type: object
+      properties:
+        order_id:
+          type: string
+        status:
+          type: string

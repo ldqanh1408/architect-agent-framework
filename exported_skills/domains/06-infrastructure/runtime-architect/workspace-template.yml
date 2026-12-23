@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: runtime-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: process-runtime-oci
+  basis: named-archetype
+  basis_note: runtime-architect resolved against named archetype `process-runtime-oci` with 0 fallback.
+slots:
+  - slot_id: runtime-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: RTM
+    obligation: required
+    when: always
+    title: runtime-architect Overview
+    authority_role: canonical
+  - slot_id: proc-superv
+    path: 11-proc-superv.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('proc_superv') or evidence.has('domain_fact')
+    title: Proc Superv
+    authority_role: canonical
+  - slot_id: graceful-drn
+    path: 12-graceful-drn.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('graceful_drn') or evidence.has('domain_fact')
+    title: Graceful Drn
+    authority_role: canonical
+  - slot_id: mem-oom-cap
+    path: 13-mem-oom-cap.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('mem_oom_cap') or evidence.has('domain_fact')
+    title: Mem OOM Cap
+    authority_role: canonical
+  - slot_id: cgroup-quota
+    path: 20-cgroup-quota.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('cgroup_quota') or evidence.has('domain_fact')
+    title: Cgroup Quota
+    authority_role: canonical
+  - slot_id: runtime-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: RTM-FIT
+    obligation: required
+    when: always
+    title: RTM-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: proc-superv
+    stem: proc-superv
+    path: 11-proc-superv.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('proc_superv') or evidence.has('domain_fact')
+    title: Proc Superv
+    authority_role: canonical
+  - module_id: graceful-drn
+    stem: graceful-drn
+    path: 12-graceful-drn.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('graceful_drn') or evidence.has('domain_fact')
+    title: Graceful Drn
+    authority_role: canonical
+  - module_id: mem-oom-cap
+    stem: mem-oom-cap
+    path: 13-mem-oom-cap.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('mem_oom_cap') or evidence.has('domain_fact')
+    title: Mem OOM Cap
+    authority_role: canonical
+  - module_id: cgroup-quota
+    stem: cgroup-quota
+    path: 20-cgroup-quota.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('cgroup_quota') or evidence.has('domain_fact')
+    title: Cgroup Quota
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `RTM-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

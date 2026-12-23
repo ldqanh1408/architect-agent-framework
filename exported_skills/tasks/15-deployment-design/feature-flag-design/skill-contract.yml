@@ -1,0 +1,38 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: feature-flag-design
+kind: task
+family_id: 15-deployment-design
+profile_pack: core
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: OpenFeature, version_or_statute: "0.7.0", effective_date: "2024-01-15"}]
+concern_priority_tier: C5
+disambiguation_peers: [canary-design, blue-green-design, deprecation-sunset-policy]
+role: "Design runtime feature flag evaluation, fallback, and retirement."
+fast_exit_criteria: ["Defines context, bucketing, static fallback, TTL gates", Separates release toggles from authz in spec]
+negative_triggers: ["Traffic shift or rollback -> canary-design, rollback-design", "Permissions/entitlements -> rbac-design, abac-design"]
+standards_refs: ["OpenFeature 0.7.0", "ISO/IEC 25010:2023"]
+concerns: [Progressive Delivery, Fallback Safety]
+compatible_domain_clusters: [09-delivery]
+procedure: ["Verify variants, context privacy, fallback authority", "Specify targeting, kill-switch, retirement rules", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [feature-flag-design], delta_only_topics: []}
+triggers: [design runtime feature flag evaluation contract]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/02-release/feature-flag-architecture-spec.md
+required_outputs:
+  - {path: architecture/04-delivery/02-release/feature-flag-architecture-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [deployment-architect, release-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [release-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "variants, fallback default, or cleanup owner absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 856507de5b51d260e729d982f45062310f4590ef2f6e3fb080b9aaa120f07c74
+    references/domain-rules.md: 34c7458900a2e2a5007090ef65c2ebecd556ee160a64787d3048452326d8bf2e
+    references/output-contract.md: 54aa337d0d60ca86306049b6d96cc599243b82cd6ae2350977e5cf5317821dce
+    references/research-basis.md: f1205c74943c75a4c4fd0faf4f672ab2689fe5abb6e73d208b994ff77e7eba0f
+    references/workflow-deep.md: d9eec1b4b90276755a87328daddd9ccc204ec6cfde84dc8e15e029f525f778e0
+token_budget: {level1_max_tokens: 2200}

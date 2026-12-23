@@ -1,0 +1,77 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: enterprise-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [solution-architect]
+cluster_id: 01-business
+profile_pack: core
+role: Enterprise landscape and ENT-FIT seams.
+fitness_prefix: ENT-FIT
+archetype: enterprise-governance
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: [single unit->solution-architect,ENT-FIT pass]
+negative_triggers: [single unit->solution-architect,motivation->business-architect]
+standards_refs: ["ISO-38500:2024","ISO-42010:2022"]
+concerns: [landscape]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [ENT-FIT],delta_only_topics: []}
+triggers: [enterprise landscape]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/","architecture/02-domains/01-business/{submodule}/enterprise-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [workspace-bootstrap-manifest,business-architect,solution-architect,business-capability-architect,roi-analysis,business-goal-analysis],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect,business-architect,solution-architect,business-capability-architect,roi-analysis,business-goal-analysis],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Owner missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 1115bbf33f3d8c90731a220492021a1b5b46d48523c84002991f94c7b549d411
+  references/domain-rules.md: 5a4c22f51aaba3acb979990da5c1756880b2460fe4b3c38400852b0e4cad5a19
+  references/guide-1-portfolio-roadmap.md: d7a4026defd59663c5f114d831277304094e9756def592dfba654b5f52036328
+  references/guide-2-arb-review-charter.md: a6cb8a0ac5d863292c2f8dfe0c9e336f9a47f25676107fa38be14175b859d328
+  references/guide-3-capability-heatmap.md: 798a5eafa4a6ccffa1c0b9fe1019e5cdcde1d3623516bfcfe775475f5641f740
+  references/guide-4-org-conway-bounds.md: cc1c6beeb005e22c6bd303f1ff317098cf89e93ce07c6496c6c456b413de242f
+  references/guide-5-std-exception-log.md: 724686860f30cbdf8f8fe87219366c91c8eda2e05d07400be69bc84a75a9e06c
+  references/output-contract.md: 2966cba74ec93dc43313cd1cc0abd575f0a70857afbead2ff8c4b17e359b09f3
+  references/research-basis.md: 6473783ef558d81c5f06356bd0b19c5346b9757ac71b0588987a1d5dc784387c
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+document_tree_slots:
+- id: VIEW-C0-LANDSCAPE
+  band: 00-system-views
+  path: 01-context/c0-landscape.md
+  page_class: diagram
+  obligation: C
+  when: "workspace.level == 'portfolio'"
+  from_level: portfolio
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+- id: STRAT-PRINCIPLES
+  band: 01-global-strategy
+  path: 02-strategy/architecture-principles.md
+  page_class: standard_entry
+  obligation: M
+  when: always
+  from_level: minimal
+  wave: w1
+  owner: "{stage3_default_owner}"
+- id: DOM-SEGMENTS
+  band: 02-domains
+  path: 00-overview/segments.md
+  page_class: overview
+  obligation: C
+  when: "workspace.level == 'portfolio'"
+  from_level: portfolio
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: distributed-job-scheduler-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [cli-sdk-devportal-dx-design, idempotency-design, crdt-offline-sync-design]
+family_id: 26-realtime-client-ux
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Engineer distributed cron/delayed scheduler fencing, DST, and quotas.
+fast_exit_criteria: ["jobs bind fence_id, IANA DST, misfire caps, DLQ", "spec passes check_output_docs --strict"]
+negative_triggers: ["saga DAGs -> workflow-orchestration-architect", "HTTP keys -> idempotency-design", "holidays -> jurisdictional-regulatory-research"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO 8601:2019, IANA TZDB]
+concerns: [Distributed Fencing Safety]
+compatible_domain_clusters: [03-application]
+procedure: [Verify jobs and sink idempotency, "Pin fencing, DST, misfire caps, DLQ, quotas", Author spec and verify]
+ssot_authority: {canonical_topics: [distributed-job-scheduler-design], delta_only_topics: []}
+triggers: [design distributed job scheduler]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/distributed-job-scheduler-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/distributed-job-scheduler-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [job-scheduling-architect, workflow-orchestration-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: job inventory or sink idempotency missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 186975832a3af8b4313ad0d27d1275a394ff3625ba0446d97a328cf8871453f5
+    references/domain-rules.md: a9694d21864fb602f1204ec7c1bc42807429f6e7fb2542b3e63702ad8a9828ee
+    references/output-contract.md: c8a9d2f05acdb159f23916b9de23444e812b6b91f22cccad5d92071bed6d0c12
+    references/research-basis.md: a7b09e83aa121dc37b4aa64c7bdbc6c2014187b74771b9f8897429d25323e820
+    references/workflow-deep.md: 4796988e845c8ae2bb972cc63ce173e604799575f0ca9a9e86860998d0e974cc
+jurisdiction_overlay_binding: {required_when_regulated: true}
+token_budget: {level1_max_tokens: 2200}

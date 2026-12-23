@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: iso29119-test-lifecycle
+kind: task
+disambiguation_peers: [chaos-testing-strategy]
+family_id: 16-testing-strategy
+profile_pack: core
+role: "Authors ISO 29119 policy, strategy, plan, and reports."
+fast_exit_criteria: ["100% P1 REQ linkage", valid exit gates]
+negative_triggers: ["chaos -> chaos-testing-strategy", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 29119-2:2021"]
+concerns: [Correctness]
+compatible_domain_clusters: [03-application]
+procedure: [Verify, Author 5 files, Check]
+ssot_authority: {canonical_topics: [iso29119], delta_only_topics: []}
+triggers: [author ISO 29119]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/04-delivery/01-quality/iso29119-test-policy.md, architecture/04-delivery/01-quality/iso29119-test-strategy.md, architecture/04-delivery/01-quality/iso29119-release-test-plan.md, architecture/04-delivery/01-quality/iso29119-test-status-report.md, architecture/04-delivery/01-quality/iso29119-test-completion-report.md]
+required_outputs:
+- {path: architecture/04-delivery/01-quality/iso29119-test-policy.md, page_class: test_strategy, diataxis_quadrant: reference}
+- {path: architecture/04-delivery/01-quality/iso29119-test-strategy.md, page_class: test_strategy, diataxis_quadrant: reference}
+- {path: architecture/04-delivery/01-quality/iso29119-release-test-plan.md, page_class: test_strategy, diataxis_quadrant: how-to}
+- {path: architecture/04-delivery/01-quality/iso29119-test-status-report.md, page_class: test_strategy, diataxis_quadrant: reference}
+- {path: architecture/04-delivery/01-quality/iso29119-test-completion-report.md, page_class: test_strategy, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+ produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: REQ missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 3b314b2addbaac4299c85f64b46652b7c90bc99569bebb5ed3f44c435bff9e58
+  references/domain-rules.md: c9448797d7302147f959857cecddaa1511c4567bb1712e560acd8d1c649306a7
+  references/output-contract.md: 7f5f0cf59b561cc2c481633c9cfcdde4e22d7bf9a0d6b499672b2e1520b54ed6
+  references/workflow-deep.md: 8b18781696fe702094400c9a0feb469141172b0c1b163b96d69d5bb0ec5960a0
+  references/research-basis.md: ea8348d4ec8f4bd0828eea255a30a7d5c8179ec0dd1fd8c1c707ef76362490eb
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"

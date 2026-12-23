@@ -1,0 +1,65 @@
+schema_version: '2026.11'
+contract_version: '2.2'
+extends: _shared/contracts/base-skill-contract.yml
+skill: commercial-architect
+kind: domain
+profile_pack: core
+role: Commercial architecture, pricing models and revenue streams (fixture).
+standards_refs:
+- ISO/IEC/IEEE 42010:2022
+concerns:
+- Primary concerns for commercial-architect
+fast_exit_criteria:
+- commercial-architect primary outputs verified against workspace evidence
+negative_triggers:
+- required authority, scope, or ownership evidence is missing
+ssot_authority:
+  canonical_topics:
+  - commercial-architect-seams
+  delta_only_topics: []
+triggers:
+- scope requires Commercial Architect authority
+- commercial
+- pricing
+- revenue
+inputs:
+- name: workspace
+  type: md
+  required: true
+  source: workspace
+- name: output_root
+  type: md
+  required: true
+  source: workspace
+- name: source_paths
+  type: md
+  required: true
+  source: workspace
+- name: active_phase
+  type: md
+  required: true
+  source: workspace
+- name: scope
+  type: md
+  required: true
+  source: workspace
+owns:
+- architecture/02-domains/01-business/{submodule}/commercial-architect/
+required_outputs:
+- path: 00-overview/commercial-overview.md
+  page_class: overview
+  diataxis_quadrant: explanation
+typed_handoffs:
+  consumes: []
+  produces: []
+skill_blocking_conditions:
+- code: MISSING-AUTHORITY
+  when: Context missing
+cluster_id: 01-business
+domain_role: specialist
+discovery_role: specialist_leaf
+compatible_task_families:
+- 01-discovery
+- 04-arch-style-selection
+- 09-compliance
+phase: phase-agnostic; caller must declare active phase

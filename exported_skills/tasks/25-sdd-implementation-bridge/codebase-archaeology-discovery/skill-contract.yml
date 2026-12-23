@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: codebase-archaeology-discovery
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [spec-code-drift-reconciliation, tech-debt-refactoring-plan]
+family_id: 25-sdd-implementation-bridge
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: "Reverse-engineer brownfield codebases into component maps, coupling hotspots, and strangler seams."
+fast_exit_criteria: [all DEP-NNN hotspots pinned to commit_sha, as-is-codebase-archaeology.md passes strict check]
+negative_triggers: [spec vs code diff -> spec-code-drift-reconciliation, debt backlog ROI -> tech-debt-refactoring-plan]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023", "ISO/IEC/IEEE 12207:2017"]
+concerns: [Maintainability, Analyzability]
+compatible_domain_clusters: [01-business]
+procedure: [Pin baseline commit_sha and blind spots, "Map DEP-NNN components, hotspots, and shared stores", Author strangler seams and run strict checks]
+ssot_authority: {canonical_topics: [codebase-archaeology-discovery], delta_only_topics: []}
+triggers: [reverse engineer brownfield codebase archaeology and strangler seams]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/00-system-views/07-development/as-is-codebase-archaeology.md]
+required_outputs:
+- {path: architecture/00-system-views/07-development/as-is-codebase-archaeology.md, page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, sdd-brownfield-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, sdd-brownfield-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: repository root or commit SHA missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 198a09a4e73b0cb1aee13617aa500bb55faaa8aef47f4134f9eccfb3944b0a3a
+  references/domain-rules.md: 9c7c77e97c28a07e49bdab7081002e99587d7062ba9aaebf902aa88e39fdf5cd
+  references/output-contract.md: 853f6dd3bac93b2c86c82690ca517fa0d451e19746d3afb041a35758b73abe69
+  references/research-basis.md: 95685742407dc8baa6dfb88783647e76b2a768a672ad7849450309957a493473
+  references/workflow-deep.md: 62f39cab3abf8879992b449798c4ca573983ca5064dbff92a354f767255a93c1
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

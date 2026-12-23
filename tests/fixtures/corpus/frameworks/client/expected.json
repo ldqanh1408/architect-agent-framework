@@ -1,0 +1,211 @@
+{
+  "Clients.cs": {
+    "target_path": "Clients.cs",
+    "index": {"language": "csharp", "imports": ["System", "System.Net.Http"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test/orders", "line_start": 6, "line_end": 6, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET https://billing.example.test/v1/open-orders", "line_start": 7, "line_end": 7, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 9, "line_end": 9, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "Clients.java": {
+    "target_path": "Clients.java",
+    "index": {"language": "java", "imports": ["java.net.URI", "java.net.http.HttpRequest", "org.springframework.web.client.RestClient", "org.springframework.web.client.RestTemplate", "org.springframework.web.reactive.function.client.WebClient", "org.springframework.web.service.annotation.GetExchange", "org.springframework.web.service.annotation.HttpExchange"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test", "line_start": 12, "line_end": 12, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 13, "line_end": 13, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET https://rest.example.test/v1/orders", "line_start": 15, "line_end": 15, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 16, "line_end": 16, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET https://web.example.test/v2/users", "line_start": 18, "line_end": 18, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PATCH target", "line_start": 19, "line_end": 19, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "POST https://jdk.example.test", "line_start": 20, "line_end": 20, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET target", "line_start": 21, "line_end": 21, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET /shipping/orders", "line_start": 28, "line_end": 29, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PUT Paths.TARGET", "line_start": 30, "line_end": 31, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "Clients.kt": {
+    "target_path": "Clients.kt",
+    "index": {"language": "kotlin", "imports": ["java.net.URI", "java.net.http.HttpRequest", "org.springframework.web.client.RestClient", "org.springframework.web.client.RestTemplate", "org.springframework.web.reactive.function.client.WebClient", "org.springframework.web.service.annotation.GetExchange", "org.springframework.web.service.annotation.HttpExchange"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test", "line_start": 11, "line_end": 11, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 12, "line_end": 12, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET https://rest.example.test/v1/orders", "line_start": 14, "line_end": 14, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 15, "line_end": 15, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET https://web.example.test/v2/users", "line_start": 17, "line_end": 17, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PATCH target", "line_start": 18, "line_end": 18, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "POST https://jdk.example.test", "line_start": 19, "line_end": 19, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET target", "line_start": 20, "line_end": 20, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET /shipping/orders", "line_start": 26, "line_end": 27, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PUT Paths.TARGET", "line_start": 28, "line_end": 29, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "NotClients.cs": {
+    "target_path": "NotClients.cs",
+    "index": {"language": "csharp", "imports": ["System.Net.Http"]},
+    "negative_for": ["dotnet.httpclient"],
+    "items": []
+  },
+  "NotClients.java": {
+    "target_path": "NotClients.java",
+    "index": {"language": "java", "imports": ["java.net.http.HttpRequest", "org.springframework.web.client.RestTemplate", "org.springframework.web.reactive.function.client.WebClient", "org.springframework.web.service.annotation.HttpExchange"]},
+    "negative_for": ["spring.resttemplate", "spring.restclient", "spring.webclient", "spring.http_interface", "jdk.httpclient"],
+    "items": []
+  },
+  "NotClients.kt": {
+    "target_path": "NotClients.kt",
+    "index": {"language": "kotlin", "imports": ["java.net.http.HttpRequest", "org.springframework.web.client.RestTemplate", "org.springframework.web.reactive.function.client.WebClient", "org.springframework.web.service.annotation.HttpExchange"]},
+    "negative_for": ["spring.resttemplate.kotlin", "spring.restclient.kotlin", "spring.webclient.kotlin", "spring.http_interface.kotlin", "jdk.httpclient.kotlin"],
+    "items": []
+  },
+  "axios_client.ts": {
+    "target_path": "axios_client.ts",
+    "index": {"language": "typescript", "imports": ["axios"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test/v1/invoices", "line_start": 5, "line_end": 5, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST /checkout", "line_start": 6, "line_end": 6, "tokens": ["backend_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PUT target", "line_start": 7, "line_end": 7, "tokens": ["outbound_call", "backend_call"], "members": [], "undecided": true}
+    ]
+  },
+  "browser.ts": {
+    "target_path": "browser.ts",
+    "index": {"language": "typescript"},
+    "items": [
+      {"kind": "call", "name": "GET /orders", "line_start": 4, "line_end": 4, "tokens": ["backend_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET https://accounts.example.test", "line_start": 5, "line_end": 5, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET /api/orders/{id}", "line_start": 6, "line_end": 6, "tokens": ["backend_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "DELETE https://archive.example.test", "line_start": 7, "line_end": 7, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET target", "line_start": 8, "line_end": 8, "tokens": ["outbound_call", "backend_call"], "members": [], "undecided": true}
+    ]
+  },
+  "client.go": {
+    "target_path": "client.go",
+    "index": {"language": "go", "imports": ["context", "net/http"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test", "line_start": 9, "line_end": 9, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET /configured", "line_start": 10, "line_end": 10, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PATCH target", "line_start": 11, "line_end": 11, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "POST /orders", "line_start": 13, "line_end": 13, "tokens": ["outbound_call"], "members": [], "undecided": false}
+    ]
+  },
+  "client.php": {
+    "target_path": "client.php",
+    "index": {"language": "php", "imports": ["Illuminate\\Support\\Facades\\Http"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test/v1/orders", "line_start": 4, "line_end": 4, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST $target", "line_start": 5, "line_end": 5, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "PATCH https://feeds.example.test", "line_start": 6, "line_end": 6, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET $target", "line_start": 7, "line_end": 7, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET https://storage.example.test", "line_start": 8, "line_end": 8, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "ANY $target", "line_start": 9, "line_end": 9, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "client.rb": {
+    "target_path": "client.rb",
+    "index": {"language": "ruby", "imports": ["net/http", "uri"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test", "line_start": 4, "line_end": 4, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST /orders", "line_start": 6, "line_end": 6, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET target", "line_start": 7, "line_end": 7, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "client.rs": {
+    "target_path": "client.rs",
+    "index": {"language": "rust", "imports": ["reqwest"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test", "line_start": 5, "line_end": 5, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 6, "line_end": 6, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "DELETE /orders", "line_start": 7, "line_end": 7, "tokens": ["outbound_call"], "members": [], "undecided": false}
+    ]
+  },
+  "client.swift": {
+    "target_path": "client.swift",
+    "index": {"language": "swift", "imports": ["Foundation"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test", "line_start": 4, "line_end": 4, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 7, "line_end": 7, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "clients.py": {
+    "target_path": "clients.py",
+    "index": {"language": "python", "imports": ["httpx", "requests", "urllib.request"]},
+    "items": [
+      {"kind": "call", "name": "GET https://billing.example.test", "line_start": 6, "line_end": 6, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PATCH target", "line_start": 7, "line_end": 7, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "POST /relative", "line_start": 9, "line_end": 9, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET https://shipping.example.test/v2/orders", "line_start": 11, "line_end": 11, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET target", "line_start": 12, "line_end": 12, "tokens": ["outbound_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET https://reports.example.test", "line_start": 13, "line_end": 13, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "DELETE target", "line_start": 14, "line_end": 14, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "legacy.js": {
+    "target_path": "legacy.js",
+    "index": {"language": "javascript", "refs": [["require", "calls", 1]]},
+    "items": [
+      {"kind": "call", "name": "POST /legacy", "line_start": 4, "line_end": 4, "tokens": ["backend_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET target", "line_start": 5, "line_end": 5, "tokens": ["outbound_call", "backend_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET /orders", "line_start": 6, "line_end": 6, "tokens": ["backend_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "PUT target", "line_start": 7, "line_end": 7, "tokens": ["outbound_call", "backend_call"], "members": [], "undecided": true},
+      {"kind": "call", "name": "GET https://legacy.example.test/ping", "line_start": 8, "line_end": 8, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST target", "line_start": 9, "line_end": 9, "tokens": ["outbound_call"], "members": [], "undecided": true}
+    ]
+  },
+  "not_clients.go": {
+    "target_path": "not_clients.go",
+    "index": {"language": "go", "imports": ["net/http"]},
+    "negative_for": ["nethttp.client"],
+    "items": []
+  },
+  "not_clients.js": {
+    "target_path": "not_clients.js",
+    "index": {"language": "javascript", "refs": [["require", "calls", 1]]},
+    "negative_for": ["jquery.ajax", "angularjs.http", "node.http_request"],
+    "items": []
+  },
+  "not_clients.php": {
+    "target_path": "not_clients.php",
+    "index": {"language": "php", "imports": ["Illuminate\\Support\\Facades\\Http"]},
+    "negative_for": ["laravel.http", "wordpress.remote", "php.stream"],
+    "items": []
+  },
+  "not_clients.py": {
+    "target_path": "not_clients.py",
+    "index": {"language": "python", "imports": ["httpx", "requests", "urllib.request"]},
+    "negative_for": ["requests.call", "httpx.call", "urllib.call"],
+    "items": []
+  },
+  "not_clients.rb": {
+    "target_path": "not_clients.rb",
+    "index": {"language": "ruby", "imports": ["net/http"]},
+    "negative_for": ["ruby.nethttp"],
+    "items": []
+  },
+  "not_clients.rs": {
+    "target_path": "not_clients.rs",
+    "index": {"language": "rust", "imports": ["reqwest"]},
+    "negative_for": ["reqwest.call"],
+    "items": []
+  },
+  "not_clients.swift": {
+    "target_path": "not_clients.swift",
+    "index": {"language": "swift", "imports": ["Foundation"]},
+    "negative_for": ["swift.urlsession"],
+    "items": []
+  },
+  "not_clients.ts": {
+    "target_path": "not_clients.ts",
+    "index": {"language": "typescript"},
+    "negative_for": ["fetch.call", "axios.call", "angular.httpclient"],
+    "items": []
+  },
+  "orders.service.ts": {
+    "target_path": "orders.service.ts",
+    "index": {"language": "typescript", "imports": ["@angular/common/http", "@angular/core"]},
+    "items": [
+      {"kind": "call", "name": "GET /orders", "line_start": 7, "line_end": 7, "tokens": ["backend_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "POST https://shipping.example.test", "line_start": 8, "line_end": 8, "tokens": ["outbound_call"], "members": [], "undecided": false},
+      {"kind": "call", "name": "GET target", "line_start": 9, "line_end": 9, "tokens": ["outbound_call", "backend_call"], "members": [], "undecided": true}
+    ]
+  }
+}

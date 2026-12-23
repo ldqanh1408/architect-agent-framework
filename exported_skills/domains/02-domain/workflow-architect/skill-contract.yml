@@ -1,0 +1,46 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "workflow-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["ddd-architect","workflow-orchestration-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "omg-bpmn",version_or_statute: "2.0.2",effective_date: "2014-01-01"}]
+role: "WA-FIT state-machine and saga seams."
+fitness_prefix: "WA-FIT"
+archetype: "workflow-state-saga"
+concern_priority_tier: C3
+fast_exit_criteria: [transitions declare guards and compensations,saga steps bind idempotency to domain owners]
+negative_triggers: ["runtime engine -> workflow-orchestration-architect","org process map -> business-process-architect"]
+standards_refs: [OMG BPMN 2.0.2]
+concerns: [State Machines,Saga Compensation]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["WA-FIT-seams"],delta_only_topics: []}
+triggers: ["design WA-FIT seams"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/workflow-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["ddd-architect","durable-execution-workflow-design","saga-design"],stale_policy: warn}
+ produces:
+  - {type: workflow_seam,to: ["workflow-orchestration-architect","review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+  - {type: deliverable,to: ["durable-execution-workflow-design","saga-design"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Context missing}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: 91f89259266efbacb28bf7912bf3c699b53b32bbaeff5c6d71ccdfed237372e0
+  references/domain-rules.md: 33b018c02bb88ba8c6bcd511135ab74540432c4db34c4bf400fb0daaa82e103f
+  references/output-contract.md: 217fcdf6892666231581fb6a4b633e70a9bc02ad2beb81e16f6cca59a9f97135
+  references/research-basis.md: f62c4c0dc94494d31f920a3deba7f460696f40f89c558fd544ddacb3527b79f4
+  references/workflow-deep.md: c585f2403369ad9b9b8b0af591b758f44bea3e90128759035c79d33df2e9eb2d
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,9 @@
+services:
+  orders-api:
+    image: orders-api:1.0.0
+    ports:
+      - "8080:8080"
+  orders-worker:
+    image: orders-worker:1.0.0
+volumes:
+  orders_data: {}

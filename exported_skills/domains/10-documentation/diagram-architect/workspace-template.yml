@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: diagram-architect
+cluster: 10-documentation
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/10-documentation/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: diagram-viewpoints
+  basis: named-archetype
+  basis_note: diagram-architect resolved against named archetype `diagram-viewpoints` with 0 fallback.
+slots:
+  - slot_id: diagram-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: DIA
+    obligation: required
+    when: always
+    title: diagram-architect Overview
+    authority_role: canonical
+  - slot_id: c4-viewpoints
+    path: 11-c4-viewpoints.md
+    page_class: viewpoint
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-viewpoint.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('c4_viewpoints') or evidence.has('domain_fact')
+    title: C4 Viewpoints
+    authority_role: canonical
+  - slot_id: diagram-syntax
+    path: 12-diagram-syntax.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('diagram_syntax') or evidence.has('domain_fact')
+    title: Diagram Syntax
+    authority_role: canonical
+  - slot_id: model-link-map
+    path: 13-model-link-map.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('model_link_map') or evidence.has('domain_fact')
+    title: Model Link Map
+    authority_role: canonical
+  - slot_id: diagram-drift
+    path: 20-diagram-drift.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('diagram_drift') or evidence.has('domain_fact')
+    title: Diagram Drift
+    authority_role: canonical
+  - slot_id: diagram-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: DIA-FIT
+    obligation: required
+    when: always
+    title: DIA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: c4-viewpoints
+    stem: c4-viewpoints
+    path: 11-c4-viewpoints.md
+    page_class: viewpoint
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-viewpoint.md
+    id_prefix: VIEW
+    obligation: conditional
+    when: evidence.has('c4_viewpoints') or evidence.has('domain_fact')
+    title: C4 Viewpoints
+    authority_role: canonical
+  - module_id: diagram-syntax
+    stem: diagram-syntax
+    path: 12-diagram-syntax.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('diagram_syntax') or evidence.has('domain_fact')
+    title: Diagram Syntax
+    authority_role: canonical
+  - module_id: model-link-map
+    stem: model-link-map
+    path: 13-model-link-map.md
+    page_class: diagram
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('model_link_map') or evidence.has('domain_fact')
+    title: Model Link Map
+    authority_role: canonical
+  - module_id: diagram-drift
+    stem: diagram-drift
+    path: 20-diagram-drift.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('diagram_drift') or evidence.has('domain_fact')
+    title: Diagram Drift
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 10-documentation
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `DIA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

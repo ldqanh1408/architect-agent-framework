@@ -1,0 +1,54 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cost-estimation-task
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [tco-analysis, roi-analysis, finops-optimization]
+family_id: 19-cost-operations
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: FinOps FOCUS, version_or_statute: "1.0", effective_date: "2024-06-01"}]
+concern_priority_tier: C6
+role: Estimate monthly cloud infrastructure cost ranges.
+fast_exit_criteria: [estimate ties every line item to dated regional rates, sensitivity ranges and exclusions are explicitly declared]
+negative_triggers: ["multi-year TCO -> tco-analysis", "payback ROI -> roi-analysis", "waste reduction -> finops-optimization"]
+standards_refs: [FinOps FOCUS 1.0, "ISO/IEC/IEEE 42010:2022"]
+concerns: [Cost Reproducibility, Transparency]
+compatible_domain_clusters: [01-business]
+procedure: ["Confirm scenarios, regions, dated rate cards", Compute low/expected/high ranges and exclusions, Author cost estimate and run strict check]
+ssot_authority: {canonical_topics: [cost-estimation-task], delta_only_topics: []}
+triggers: [estimate monthly cloud infrastructure bill]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/06-risks/monthly-cloud-cost-estimate.md
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/monthly-cloud-cost-estimate.md, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, capacity-planning-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: resource scenarios or rate cards missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: discount or egress assumed without proof}
+jurisdiction_overlay_binding: {required_when_regulated: true}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 54cad6c03a88c7c74733d3e9ad08438ce1c80808584a928c6b8a22f3d9bc5a66
+    references/domain-rules.md: f520f16200598cdb96187025b7f5d216d8008e528fbdfe00eb6cdbdf1dc86fe1
+    references/output-contract.md: 90dd6300bb0e977bba06a9c3df6d61157caec84886a6d8c4092de12c204cae73
+    references/research-basis.md: 1f1eb0b0fa7c9246e0c916548e6323c2b96c89db3db5c62b0b643da3f5bc6d3e
+    references/workflow-deep.md: 888862f189a1a3d98120b7726683d8bdf2abad6e662d135fade5ae4778c07e13
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-COST-MODEL
+  band: 01-global-strategy
+  path: 04-risks/cost-model.md
+  page_class: planning
+  obligation: C
+  when: "evidence.has('managed_resource')"
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"

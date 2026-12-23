@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: onboarding-tutorials-cookbook
+kind: task
+domain_role: specialist
+disambiguation_peers: [documentation-architect, testing-architect, support-tiering-diagnostics-design]
+family_id: 28-ops-adoption-dx
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Author Diataxis onboarding tutorials and zero-PII local seed guides.
+fast_exit_criteria: ["Diataxis quadrants and zero-PII seeds bound", "3 _onboarding docs pass strict checks"]
+negative_triggers: ["doc taxonomy -> documentation-architect", "CI tests -> testing-architect"]
+standards_refs: [ISO/IEC/IEEE 26514:2022, ISO/IEC/IEEE 29119-2:2021, Diataxis]
+concerns: [Developer Onboarding, Diataxis Clarity]
+compatible_domain_clusters: [03-application, 09-delivery, 10-documentation]
+procedure: [Freeze domain/trace/fixture digests, Author 3 _onboarding guides, Verify strict gates]
+ssot_authority: {canonical_topics: [onboarding-tutorials-cookbook], delta_only_topics: []}
+triggers: [author onboarding tutorials and local seed guide]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/_onboarding/tutorials/04-domain-contract-walkthrough.md
+  - architecture/_onboarding/tutorials/05-production-debug-tutorial.md
+  - architecture/_onboarding/how-to/local-test-seed-guide.md
+required_outputs:
+  - {path: architecture/_onboarding/tutorials/04-domain-contract-walkthrough.md, page_class: overview, diataxis_quadrant: tutorial}
+  - {path: architecture/_onboarding/tutorials/05-production-debug-tutorial.md, page_class: mechanism, diataxis_quadrant: tutorial}
+  - {path: architecture/_onboarding/how-to/local-test-seed-guide.md, page_class: test_strategy, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: upstream schema missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 20d00d24fcddda440a6f575b567bc7401ea5db9db699fdaa0faf9b13b5254cf2
+    references/domain-rules.md: 24a3048d781229af5f363c2b3ad76e19b8838f48bae05e0a4a8cbd5759ccb316
+    references/output-contract.md: 69bb002bf5d6feca010582625e528908c12a7500711da9936c9612ba6ed443d9
+    references/research-basis.md: 9a77e8c70509f51b41d1adf51efec43f8ec8c7feb54e6fca908e3d5bbd2df992
+    references/workflow-deep.md: eba649af5e50dfe8447fc32ad6aebf37cb37435909141154f8ba83e373679ddf
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

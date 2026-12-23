@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: quality-gate-enforcement
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 18-governance
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C3
+role: Bind approved quality gates and CI blocking rules.
+disambiguation_peers: [policy-definition, standards-enforcement]
+fast_exit_criteria: ["transitions, evidence, blocking, waivers bound", "cites approved policies without inventing rules"]
+negative_triggers: ["new policy -> policy-definition", "code style -> standards-enforcement"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Governance Enforcement, Auditability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify pack and approved gate oracles, Author CI blocking and waiver rules, Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [quality-gate-enforcement], delta_only_topics: []}
+triggers: [requested work is Quality Gate Rule Definition]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/07-governance/reviews/quality-gate-rule-config.md
+required_outputs:
+  - {path: architecture/01-global-strategy/07-governance/reviews/quality-gate-rule-config.md, page_class: standard_entry, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "approved policy, oracle, or owner missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 0d4368c855bf9e2593e9d5067012782b89d90fef4b3377e5541be9fc3a67e9a1
+    references/domain-rules.md: 3776535c008213248b728cb06e95a98ec16908bcd1f9e68086ddf5c60fbe58e4
+    references/output-contract.md: 5d24827268d195acc8f1b18c34d28062fcaae4b5dc3c6096ff2faf61727c8c97
+    references/research-basis.md: aaecc5feac09da577e466361a39a2e66dba61c2a82f789926689b2dbce29139e
+    references/workflow-deep.md: cab04ec702be6838a15a01e74d9b2aebf254a9656c408e76c7574b0ffec968e4
+token_budget: {level1_max_tokens: 2200}

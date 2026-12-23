@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: stream-processing-topology
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [lakehouse-medallion-pipeline, data-quality-observability, replication-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: CloudEvents, version_or_statute: "v1.0.2", effective_date: "2022-04-01"}]
+role: Specify stateful event-time stream topologies and EOS fencing.
+concern_priority_tier: C3
+fast_exit_criteria: ["Watermarks, windows, state TTL, and EOS sinks bounded", stream-processing-topology-spec.md passes --strict]
+negative_triggers: [Lakehouse layers -> lakehouse-medallion-pipeline, DB lag -> replication-design, DQ SLOs -> data-quality-observability]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", CloudEvents v1.0.2, AsyncAPI 3.0.0]
+concerns: [Stream Processing, State Consistency]
+compatible_domain_clusters: [03-application, 05-data]
+procedure: [Verify event contracts and SLOs, "Bound watermarks, windows, state TTL, and EOS sinks", Author stream spec and run --strict]
+ssot_authority: {canonical_topics: [stream-processing-topology], delta_only_topics: []}
+triggers: [design stateful event-time stream processing topology]
+inputs: [{name: event_contract, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/01-mechanisms/stream-processing-topology-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/01-mechanisms/stream-processing-topology-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [event-driven-architect, data-pipeline-architect, streaming-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, streaming-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: event schema or delivery SLO absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 28d0bc6a90a765ad0ff73ba000771d4fa2789f7a7a81a68c94ff9e4afb2736fa
+  references/domain-rules.md: 1ed5b4498e4d3b40c4884f6d2c50c240dbb4294ffdec18940e2ab0dba4eb455e
+  references/output-contract.md: 843cefa1bcb0cf6ace3278c3e365c5f65fdbded1195d9a56fc99ad931b3ff38a
+  references/research-basis.md: 37898175711fd3976df84b3168dc529bcf98d709e8a8f94b9d692df02796f723
+  references/workflow-deep.md: b245872429603688faefc9f4f2eb9d5c610d41437b6ee60f9d1cbb519a412047
+jurisdiction_overlay_binding: {required_when_regulated: true}
+token_budget: {level1_max_tokens: 2200}

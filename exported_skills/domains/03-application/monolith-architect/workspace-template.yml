@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: monolith-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: unified-monolith
+  basis: named-archetype
+  basis_note: monolith-architect resolved against named archetype `unified-monolith` with 0 fallback.
+slots:
+  - slot_id: monolith-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: MO
+    obligation: required
+    when: always
+    title: monolith-architect Overview
+    authority_role: canonical
+  - slot_id: layer-packages
+    path: 11-layer-packages.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('layer_packages') or evidence.has('domain_fact')
+    title: Layer Packages
+    authority_role: canonical
+  - slot_id: shared-tx-unit
+    path: 12-shared-tx-unit.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('shared_tx_unit') or evidence.has('domain_fact')
+    title: Shared Transaction Unit
+    authority_role: canonical
+  - slot_id: deploy-artifact
+    path: 13-deploy-artifact.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('deploy_artifact') or evidence.has('domain_fact')
+    title: Deploy Artifact
+    authority_role: canonical
+  - slot_id: seam-extract
+    path: 20-seam-extract.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: MIG
+    obligation: conditional
+    when: evidence.has('seam_extract') or evidence.has('domain_fact')
+    title: Seam Extract
+    authority_role: canonical
+  - slot_id: monolith-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: MO-FIT
+    obligation: required
+    when: always
+    title: MO-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: layer-packages
+    stem: layer-packages
+    path: 11-layer-packages.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: CAP
+    obligation: conditional
+    when: evidence.has('layer_packages') or evidence.has('domain_fact')
+    title: Layer Packages
+    authority_role: canonical
+  - module_id: shared-tx-unit
+    stem: shared-tx-unit
+    path: 12-shared-tx-unit.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DB
+    obligation: conditional
+    when: evidence.has('shared_tx_unit') or evidence.has('domain_fact')
+    title: Shared Transaction Unit
+    authority_role: canonical
+  - module_id: deploy-artifact
+    stem: deploy-artifact
+    path: 13-deploy-artifact.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('deploy_artifact') or evidence.has('domain_fact')
+    title: Deploy Artifact
+    authority_role: canonical
+  - module_id: seam-extract
+    stem: seam-extract
+    path: 20-seam-extract.md
+    page_class: planning
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-roadmap.md
+    id_prefix: MIG
+    obligation: conditional
+    when: evidence.has('seam_extract') or evidence.has('domain_fact')
+    title: Seam Extract
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `MO-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

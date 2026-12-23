@@ -1,0 +1,53 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: microservice-style
+kind: task
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+disambiguation_peers: [modular-monolith-style, actor-model-style]
+role: Evaluate microservice fit vs monolith cost.
+fast_exit_criteria: [Matrix scores autonomy/coupling, Outputs cite NFRs with 0 invented SLOs]
+negative_triggers: ["Monolith/EDA -> modular-monolith-style", "Service design -> microservice-architect"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Modularity]
+compatible_domain_clusters: [03-application]
+procedure: [Verify forces, Price floor vs monolith, Author 3 docs and check]
+ssot_authority: {canonical_topics: [microservice-style], delta_only_topics: []}
+triggers: [author microservice-style]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/microservices-tradeoff-assessment.md
+  - architecture/01-global-strategy/03-strategy/style-assessments/service-boundary-map.md
+  - architecture/01-global-strategy/03-strategy/style-assessments/inter-service-communication-plan.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/microservices-tradeoff-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/service-boundary-map.md, page_class: overview, diataxis_quadrant: explanation}
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/inter-service-communication-plan.md, page_class: mechanism, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Domain/NFR evidence missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: b5ae3449827c60e5ff234e4999b72901875799dcda3d2cf877a2ea57b81da684
+    references/domain-rules.md: bf33c8a462e4fada6c88ae5405164502dd982be9e01cc4b80b99feb6251b89e4
+    references/output-contract.md: 54f4d8c5eeffc722bc1355e76b16267c6154c8682acf6b1cca21e41f077e8814
+    references/workflow-deep.md: 29a7a5496af5a901e82f5aa4282ec758430bfb0ac30d740b782ab03d2a5a2cfc
+    references/research-basis.md: a9c9b1755a03cf07365a8af8f835c4aa3a36b0b15838710fdc7ca54f56cb7e4e
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-SERVICE-BOUNDARY
+  band: 00-system-views
+  path: 03-structure/service-boundary-map.md
+  page_class: overview
+  obligation: C
+  when: "evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

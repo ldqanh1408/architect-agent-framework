@@ -1,0 +1,64 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cloud-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [infra-platform-architect,cloud-security-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+freshness_tier: volatile_90d
+next_review_date: "2027-02-28"
+pinned_upstream_versions: [{name: iso-22123-2,version_or_statute: "2023",effective_date: "2023-09-01"}]
+role: "Cloud landing zones, isolation, and CL-FIT seams."
+fitness_prefix: CL-FIT
+archetype: cloud-network-compute
+concern_priority_tier: C3
+fast_exit_criteria: [IaC->iac-architect, CL-FIT pass]
+negative_triggers: [ctrl->infra-platform-architect,IAM->cloud-security-architect]
+standards_refs: ["ISO 22123-2:2023"]
+concerns: [Cloud]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [CL-FIT-seams], delta_only_topics: []}
+triggers: [design cloud landing zone seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/","architecture/02-domains/06-infrastructure/{submodule}/cloud-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [solution-architect],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Cloud owner or tenancy missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 3653f2f4bdaa934ed2cd42c50fdff50a21042770475db12ed488904eb9bb0f92
+  references/domain-rules.md: ce6f892ebc84576913f5f768247a2cf9b747bb9f19ffad6c81e8bd7177031340
+  references/guide-1-region-az-plan.md: ad8eb18e516c640dd348c3f0ced4e272671a52c589d5cc6a08058f173fb7f45a
+  references/guide-2-subnet-cidr.md: cf41560b63fb23b07ea22ec684b5d0fce0a4728740f0da7245e1752ae4437ddf
+  references/guide-3-nat-egress-map.md: ecc793806b3b7659f01c60da95b3d844be2e56aafe8dce0f7d09003db9a6fc92
+  references/guide-4-compute-rights.md: cc0e405f1352d4eede6b645304977e378f4b989e3b1b2d24a830386e6c950f89
+  references/guide-5-transit-gw-map.md: 1370de6e3b598e26fa209d9bf8000ef7fbd8ff19fc0b87db87ae678f44e40c0c
+  references/output-contract.md: 65dce4381247d15a3876f24c9ef1850684def99f694626234b061f87923c96d0
+  references/research-basis.md: 7ef8cd960068118ffcbc04bb8612eaa90c9b41257c47756775577d9dfb417410
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+selection:
+  conditions:
+  - id: cloud-resource
+    kind: infra_resource
+    any_of:
+    - aws_*
+    - azurerm_*
+    - google_*
+  - id: cloud-sdk-dependency
+    kind: dependency
+    any_of:
+    - boto3
+    - azure-*
+    - google-cloud-*
+    - '@aws-sdk/*'

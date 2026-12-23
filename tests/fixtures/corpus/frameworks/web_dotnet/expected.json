@@ -1,0 +1,424 @@
+{
+  "BooksController.cs": {
+    "target_path": "src/Library.Api/Controllers/BooksController.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "System.Web.Http"
+      ],
+      "refs": [
+        [
+          "ApiController",
+          "extends",
+          6
+        ],
+        [
+          "ApiController",
+          "extends",
+          23
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/books",
+        "line_start": 8,
+        "line_end": 9,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /api/books/{id:int}",
+        "line_start": 11,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /api/books",
+        "line_start": 15,
+        "line_end": 16,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/authors/{authorId:int}/books",
+        "line_start": 18,
+        "line_end": 19,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "controller",
+        "name": "ValuesController",
+        "line_start": 22,
+        "line_end": 25,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "aspnetcore.controller",
+      "aspnetcore.conventional",
+      "aspnetcore.minimal"
+    ]
+  },
+  "HomeController.cs": {
+    "target_path": "src/Shop.Web/Controllers/HomeController.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "Microsoft.AspNetCore.Mvc"
+      ],
+      "refs": [
+        [
+          "Controller",
+          "extends",
+          5
+        ],
+        [
+          "Controller",
+          "extends",
+          9
+        ],
+        [
+          "Controller",
+          "extends",
+          14
+        ],
+        [
+          "Controller",
+          "extends",
+          22
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "controller",
+        "name": "HomeController",
+        "line_start": 9,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "controller",
+        "name": "AccountController",
+        "line_start": 14,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "controller",
+        "name": "CartController",
+        "line_start": 22,
+        "line_end": 25,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "aspnetcore.controller",
+      "aspnetcore.minimal",
+      "aspnet.attribute_routing",
+      "aspnet.conventional"
+    ]
+  },
+  "NotAspNet.cs": {
+    "target_path": "src/Acme.Sample/NotAspNet.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "Acme.Web"
+      ],
+      "refs": [
+        [
+          "Controller",
+          "extends",
+          6
+        ],
+        [
+          "GadgetBase",
+          "extends",
+          16
+        ],
+        [
+          "Endpoints",
+          "references",
+          24
+        ]
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "aspnetcore.controller",
+      "aspnetcore.conventional",
+      "aspnetcore.minimal",
+      "aspnet.attribute_routing",
+      "aspnet.conventional"
+    ]
+  },
+  "OrdersController.cs": {
+    "target_path": "src/Shop.Api/Controllers/OrdersController.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [
+        "Microsoft.AspNetCore.Mvc"
+      ],
+      "refs": [
+        [
+          "ControllerBase",
+          "extends",
+          7
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /api/[controller]",
+        "line_start": 9,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /api/[controller]/{id:int}",
+        "line_start": 12,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /orders/import",
+        "line_start": 15,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /api/[controller]/search",
+        "line_start": 19,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH /api/[controller]/{id:int}",
+        "line_start": 22,
+        "line_end": 22,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /api/[controller]/{id:int}",
+        "line_start": 22,
+        "line_end": 22,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /admin/orders/{id}",
+        "line_start": 25,
+        "line_end": 26,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET Routes.Archive",
+        "line_start": 28,
+        "line_end": 29,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "aspnetcore.conventional",
+      "aspnetcore.minimal",
+      "aspnet.attribute_routing",
+      "aspnet.conventional"
+    ]
+  },
+  "Program.cs": {
+    "target_path": "src/Shop.Api/Program.cs",
+    "index": {
+      "language": "csharp",
+      "imports": [],
+      "refs": [
+        [
+          "app.MapGet",
+          "calls",
+          4
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /orders",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /api/todos",
+        "line_start": 9,
+        "line_end": 9,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /api/todos/{id}",
+        "line_start": 10,
+        "line_end": 10,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE /api/cache",
+        "line_start": 11,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /ping",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "HEAD /ping",
+        "line_start": 13,
+        "line_end": 13,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /any",
+        "line_start": 14,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET Routes.Health",
+        "line_start": 15,
+        "line_end": 15,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": [
+      "aspnetcore.controller",
+      "aspnetcore.conventional",
+      "aspnet.attribute_routing",
+      "aspnet.conventional"
+    ]
+  }
+}

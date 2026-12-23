@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: sharding-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [partition-design, replication-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+concern_priority_tier: C4
+role: Design horizontal database sharding keys, routing, and resharding.
+fast_exit_criteria: [shard key avoids hot spots and bounds cross-shard queries, sharding-architecture-spec.md defines routing and resharding]
+negative_triggers: ["single-node partitioning -> partition-design", "read-replica failover lag -> replication-design", "entity schema modeling -> schema-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Horizontal Scalability, Data Locality]
+compatible_domain_clusters: [02-domain, 05-data]
+procedure: ["Confirm access patterns, cardinality, and tenancy bounds", "Select shard key, placement, routing, and rebalancing", Author sharding-architecture-spec.md and run strict check]
+ssot_authority: {canonical_topics: [sharding-design], delta_only_topics: []}
+triggers: [design horizontal database sharding strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/sharding-architecture-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/sharding-architecture-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [database-architect, enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [database-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: workload cardinality or consistency SLO missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: dcf8c0744f1cf0eea752ef3ff5986681bb0ed2693dd93464ff30c4c477b1e71b
+    references/domain-rules.md: 824bd802a5f826bceee29d4c2bb667040ca9cd41d831b5221984c8395431eefb
+    references/output-contract.md: 052b04d56cdaf2cf968d238af5034411e58dec86a25579b85bd4f742845ccefa
+    references/research-basis.md: ae1d8472282ed3c4b94d8a9a95b1d377d36071be0dbb9e38397baf22a7b580b6
+    references/workflow-deep.md: c8df1cfa97b7366385ad8bd91650b044263540fc7b0f2271eacf045b0150645e
+token_budget: {level1_max_tokens: 2200}

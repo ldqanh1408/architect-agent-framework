@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: graphql-api-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [rest-api-design, grpc-api-design, api-versioning-design]
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: GraphQL Specification, version_or_statute: October 2021, effective_date: "2021-10-01"}]
+role: "Design GraphQL schema types, queries, mutations, and evolution contracts."
+fast_exit_criteria: ["SDL types, Relay pagination, error unions match domain", "Query depth, complexity limits, auth directives bound"]
+negative_triggers: ["RESTful HTTP/OpenAPI -> rest-api-design", "Protobuf/gRPC -> grpc-api-design"]
+standards_refs: [GraphQL Spec (Oct 2021), "ISO/IEC/IEEE 42010:2022"]
+concerns: [Schema Evolution, Query Complexity]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify pack and approved graph capabilities, Author GraphQL SDL and schema definition, Run check_output_docs.py --strict and handoff]
+ssot_authority: {canonical_topics: [graphql-api-design], delta_only_topics: []}
+triggers: [requested work is GraphQL Schema Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: ["architecture/02-domains/_shared-contracts/02-apis/{api}/graphql-schema-definition.md"]
+required_outputs:
+  - {path: "architecture/02-domains/_shared-contracts/02-apis/{api}/graphql-schema-definition.md", page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect, domain-model-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [api-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Approved domain model or auth boundary missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: e128c6cca2e8cd915ed1585d34f5d29adc62f24a8231ec7307a7c10af316ca5e
+    references/domain-rules.md: 2b2acd3aa4e25cc37721f39a6754abd2c0ffe76899408ba199cf6501318730b7
+    references/output-contract.md: 22be8a46d43afb02327129ce416e28a01b87608d627541728e840887e65bd350
+    references/research-basis.md: 20b715167c19ce9e11fa0970b123d944e233c87b0e7f936a96f1b3142364b6b4
+    references/workflow-deep.md: 6b5bd9c27d0ff2beb53f8d1ca0b4fd606d01ae4b154d2b3f2477df345f37137d
+token_budget: {level1_max_tokens: 2200}

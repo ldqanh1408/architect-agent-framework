@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: resilience-architect
+cluster: 08-quality-attribute
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/08-quality-attribute/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: resilience-availability
+  basis: named-archetype
+  basis_note: resilience-architect resolved against named archetype `resilience-availability` with 0 fallback.
+slots:
+  - slot_id: resilience-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: RES
+    obligation: required
+    when: always
+    title: resilience-architect Overview
+    authority_role: canonical
+  - slot_id: quorum-spec
+    path: 11-quorum-spec.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('quorum_spec') or evidence.has('domain_fact')
+    title: Quorum Spec
+    authority_role: canonical
+  - slot_id: cell-split
+    path: 12-cell-split.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('cell_split') or evidence.has('domain_fact')
+    title: Cell Split
+    authority_role: canonical
+  - slot_id: load-shed
+    path: 13-load-shed.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RUN
+    obligation: conditional
+    when: evidence.has('load_shed') or evidence.has('domain_fact')
+    title: Load Shed
+    authority_role: canonical
+  - slot_id: chaos-plan
+    path: 20-chaos-plan.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('chaos_plan') or evidence.has('domain_fact')
+    title: Chaos Plan
+    authority_role: canonical
+  - slot_id: carbon-cap
+    path: 21-carbon-cap.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: METRIC
+    obligation: conditional
+    when: evidence.has('carbon_cap') or evidence.has('domain_fact')
+    title: Carbon Cap
+    authority_role: canonical
+  - slot_id: resilience-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: RES-FIT
+    obligation: required
+    when: always
+    title: RES-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: quorum-spec
+    stem: quorum-spec
+    path: 11-quorum-spec.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('quorum_spec') or evidence.has('domain_fact')
+    title: Quorum Spec
+    authority_role: canonical
+  - module_id: cell-split
+    stem: cell-split
+    path: 12-cell-split.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('cell_split') or evidence.has('domain_fact')
+    title: Cell Split
+    authority_role: canonical
+  - module_id: load-shed
+    stem: load-shed
+    path: 13-load-shed.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RUN
+    obligation: conditional
+    when: evidence.has('load_shed') or evidence.has('domain_fact')
+    title: Load Shed
+    authority_role: canonical
+  - module_id: chaos-plan
+    stem: chaos-plan
+    path: 20-chaos-plan.md
+    page_class: test_strategy
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('chaos_plan') or evidence.has('domain_fact')
+    title: Chaos Plan
+    authority_role: canonical
+  - module_id: carbon-cap
+    stem: carbon-cap
+    path: 21-carbon-cap.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: METRIC
+    obligation: conditional
+    when: evidence.has('carbon_cap') or evidence.has('domain_fact')
+    title: Carbon Cap
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 08-quality-attribute
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `RES-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

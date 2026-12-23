@@ -1,0 +1,19 @@
+{
+  "task_id": "ex-harvest.partitioning-valid",
+  "contract_hash": "sha256:57eb0288570e2f2aec4eee59",
+  "payload": {
+    "isolation_mode": "PostgreSQL 16 normative clause",
+    "partition_key": "sample_partition_key_value",
+    "scoping_chain": "sample_scoping_chain_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.isolation_mode",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "PostgreSQL 16 normative clause"
+    }
+  ],
+  "unknowns": []
+}

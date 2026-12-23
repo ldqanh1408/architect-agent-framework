@@ -1,0 +1,38 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: jurisdictional-regulatory-research
+kind: task
+disambiguation_peers: [compliance-review]
+family_id: 18-governance
+profile_pack: core
+concern_priority_tier: C2
+jurisdiction_overlay_binding: {required_when_regulated: true}
+role: Resolve active territory statutes into ephemeral C2.
+fast_exit_criteria: ["active ttl<=90d, 5 bindings", strict gates pass]
+negative_triggers: [seam -> domain architect, legal -> slot521]
+standards_refs: ["ISO/IEC 27001:2022", "ISO/IEC 27701:2019"]
+concerns: [Regulatory]
+compatible_domain_clusters: [01-business, 04-ai]
+procedure: [Verify core/date, Resolve active ttl<=90d statutes, Validate outputs]
+ssot_authority: {canonical_topics: [jurisdictional-regulatory-research], delta_only_topics: []}
+triggers: [resolve C2 territory overlay]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/04-delivery/04-audit/regulatory/jurisdiction-overlay-registry.md]
+required_outputs:
+- {path: architecture/04-delivery/04-audit/regulatory/jurisdiction-overlay-registry.md, page_class: grc_compliance_dossier, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: overlay_req,from: [ai-high-risk-technical-dossier,privacy-architect,privacy-iso27701-pia-ropa,enterprise-carbon-mrv-ledger,legal-hold-worm-archiving,wcag22-accessibility-standard,billing-subscription-ledger-spec,cyber-resilience-iso22301-audit,safety-case-traceability,ot-zones-conduits-iec62443,accessibility-ux-architect,anti-abuse-fraud-architect,content-media-asset-architect,job-scheduling-architect,monetization-billing-architect,notification-messaging-architect,realtime-communication-architect,data-residency-sovereign-exit-plan,compliance-review,stripe-billing-connect-architect],stale_policy: warn}
+ produces:
+  - {type: jurisdiction_overlay,to: [review-architect,compliance-review,content-media-asset-architect,job-scheduling-architect,notification-messaging-architect,realtime-communication-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: JUR-OVERLAY-TTL-EXPIRED, when: expired}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: c7d72eb4a498ce9d421289a08a34327ad3b5e1ce9b33971a8fd57695e7dc27a3
+  references/domain-rules.md: 74664e3885a0a18134123ec55412cfde4eabb0fc34f3de614e456b29120426f6
+  references/output-contract.md: 8424fa503470e42ec62e179b7cb6185e8ed1bc6b54280cdbf1bff5193437b309
+  references/research-basis.md: 72826f04bde816afcabef1187a1822d610fbc30e042eaf2f39eadeb0b40bf6a3
+  references/workflow-deep.md: a76fc9ec1a415fabde2fd35463f486b127e6fa341eba1d526f36f31a9738b249
+token_budget: {level1_max_tokens: 2200}

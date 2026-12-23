@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+spec:
+  replicas: 2
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: nightly-sync
+spec:
+  schedule: "0 2 * * *"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+spec:
+  ports:
+    - port: 80
+---
+apiVersion: example.com/v1
+kind: Deployment
+metadata:
+  name: custom-rollout
+spec:
+  paused: false

@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: peak-event-load-shedding-plan
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-autoscaling-design, circuit-breaker-design, slo-burnrate-blast-radius]
+family_id: 28-ops-adoption-dx
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Design peak-event readiness, priority load shedding, and brownouts.
+fast_exit_criteria: [P0/P1/P2 shedding and brownouts bound, readiness plan passes strict check]
+negative_triggers: ["node scaling -> infra-autoscaling-design", "breakers -> circuit-breaker-design", "SLO burn -> slo-burnrate-blast-radius"]
+standards_refs: [ISO/IEC 25010:2023, ISO 22301:2019, IETF RFC 9110:2022]
+concerns: [Operational Resilience]
+compatible_domain_clusters: [06-infrastructure, 08-quality-attribute, 09-delivery]
+procedure: [Confirm peak RPS forecast and P0/P1/P2 tiers, Specify pre-warm and shedding thresholds, Record 1.25x load proof and verify]
+ssot_authority: {canonical_topics: [peak-event-load-shedding-plan], delta_only_topics: []}
+triggers: [design peak-event readiness and load-shedding plan]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/03-ops/peak-event-readiness-plan.md
+required_outputs:
+  - {path: architecture/04-delivery/03-ops/peak-event-readiness-plan.md, page_class: mechanism, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [resilience-architect, capacity-planning-task], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: peak forecast or tier owner missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: a38228906debd9bc34b9c44adc8cd4e237371a8d5b64863d7a7238921948ea24
+    references/domain-rules.md: 5d6b869ea241372c9520fe65fc09c24a3f41166e59593073ef4d421ceb348276
+    references/output-contract.md: 7b02b66646db3e0b5ff1a404dbe6a8a895600bdbf9b3d727ec3384b4a78f3465
+    references/research-basis.md: c53833c1fcb3354a3ef05ace60ac7976371f53cceb5bfeac18979d52b0b93dd0
+    references/workflow-deep.md: d6319cecc0cbe0880c76e5b878973d97a8479ddc2ac03ac6f8e81fa81d57adef
+token_budget: {level1_max_tokens: 2200}

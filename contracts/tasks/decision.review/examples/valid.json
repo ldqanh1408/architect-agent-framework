@@ -1,0 +1,19 @@
+{
+  "schema_version": "jev-verdict-contract/v16.4",
+  "dp_id": "DP-01",
+  "contract_hash": "sha256:408543933ba356af2d3ee7cd",
+  "engine_kind": "harness_llm_subagent",
+  "model_id": "reviewer-model",
+  "verdicts": {
+    "DP-01": {
+      "question_id": "DP-01",
+      "choice": "candidate-key",
+      "confidence": 0.82,
+      "probabilities": {"candidate-key": 0.82, "abstain": 0.18},
+      "abstained": false,
+      "low_confidence": false,
+      "evidence_quotes": [{"doc_path": "README.md", "quote": "A small REST backend."}],
+      "rationale": "The README and the route modules describe the same service boundary."
+    }
+  }
+}

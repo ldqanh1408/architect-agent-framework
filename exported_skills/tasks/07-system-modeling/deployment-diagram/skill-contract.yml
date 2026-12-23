@@ -1,0 +1,77 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: deployment-diagram
+kind: task
+discovery_role: specialist_leaf
+family_id: 07-system-modeling
+profile_pack: core
+concern_priority_tier: C4
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Render approved physical and cloud node topology as a UML deployment view.
+disambiguation_peers: [network-diagram, container-diagram, component-diagram]
+fast_exit_criteria:
+  - "Execution nodes, artifacts, and links map 1:1 to approved infra specs."
+  - "Environment {env} and UML 2.5.1 notation pass strict output checks."
+negative_triggers:
+  - "L3/L4 subnet and firewall routing diagrams -> network-diagram"
+  - "C4 logical container boundary modeling -> container-diagram"
+standards_refs: [OMG UML 2.5.1, "ISO/IEC/IEEE 42010:2022"]
+pinned_upstream_versions:
+  - {name: OMG UML, version_or_statute: UML 2.5.1, effective_date: "2017-12-01"}
+concerns: [Artifact Placement, Runtime Topology]
+compatible_domain_clusters: [01-business]
+procedure:
+  - Verify core pack and approved node placement inputs
+  - Model environment nodes and author uml-deployment-diagram.md
+  - Run check_output_docs.py --strict and emit handoff
+ssot_authority: {canonical_topics: [deployment-diagram], delta_only_topics: []}
+triggers: [requested work is Deployment Diagram Modeling]
+inputs:
+  - {name: workspace, type: markdown_doc, required: true, source: workspace_or_user}
+owns:
+  - "architecture/00-system-views/04-deployment/environments/{env}/uml-deployment-diagram.md"
+required_outputs:
+  - {path: "architecture/00-system-views/04-deployment/environments/{env}/uml-deployment-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes:
+    - {type: context, from: [cloud-architect, deployment-architect], stale_policy: warn}
+  produces:
+    - {type: deliverable, to: [diagram-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: Target environment or node placement inventory is missing}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 889e001d2d692626ff1bb043d87fb93ae5c49e2f87b456019f9e9989c4452c6d
+    references/domain-rules.md: 0d24f160fb0768355b016d0c253da345a2c1335c0d7ccf5018d665caa05ac432
+    references/output-contract.md: c25cfc157c70d45b6d15a8d33296c5e8b9463395793e0b0a2da41a6479684462
+    references/research-basis.md: 81272f1e5a4624f0296c1fac306c8e6f838cc200337d47396141f1c6879da151
+    references/workflow-deep.md: e2a02a16959ce787820c80869c22d436abfe85aab2affdcc7a4e7875ad81ae5d
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-DEPLOYMENT
+  band: 00-system-views
+  path: 04-deployment/deployment-topology.md
+  page_class: diagram
+  obligation: M
+  when: "evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  aliases:
+  - architecture/00-system-views/04-deployment/c4-deployment.md
+  - architecture/00-system-views/04-deployment/deployment-and-network-topology.md
+- id: VIEW-DEPLOYMENT-ENV
+  band: 00-system-views
+  path: "04-deployment/environments/{env}/uml-deployment-diagram.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('deployable_unit')"
+  from_level: maximal
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_environment

@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: queue-performance-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [async-design, batching-design]
+family_id: 11-performance-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: "ISO/IEC 25010", version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: "Specify queue prefetch, batching, concurrency, backpressure, and ack bounds."
+concern_priority_tier: C5
+fast_exit_criteria: [Telemetry separates lag from poison messages and bounds prefetch, queue-performance-spec.md passes --strict capping concurrency to downstream]
+negative_triggers: ["Broker selection or topology -> queue-selection, event-driven-architect", "Async jobs or batching -> async-design, batching-design, autoscaling-design"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Throughput, Backpressure]
+compatible_domain_clusters: [03-application]
+procedure: [Verify core pack and measured queue telemetry, Author queue-performance-spec.md, Run --strict and emit handoff]
+ssot_authority: {canonical_topics: [queue-performance-design], delta_only_topics: []}
+triggers: ["tune queue prefetch, batch size, concurrency, and backpressure"]
+inputs: [{name: queue_telemetry, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/queue-performance-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/queue-performance-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: messaging_baseline, from: [event-driven-architect], stale_policy: warn}]
+  produces: [{type: queue_perf_spec, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Arrival rate, latency, or downstream cap absent"}
+  - {code: ASSUMPTION-LOAD-BEARING, when: "Unconfirmed ack order risks message loss"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 588dcf58d701ab780966c7ba207b1adaa2f37f4321b4eb8046efaf671430c63e
+    references/domain-rules.md: 1fc36670846c2063834fa5f8dd286667401149c1289982efe0999545216ec8b5
+    references/output-contract.md: 0f8fd4a55e8f76a0bac8cd49a9c851ad57a2141ffe64bb86c0c3afa505622804
+    references/research-basis.md: 3e08208ea5cb00d57134cd6950f9964e02e1436dd5b14e5e367cf04a77b350d8
+    references/workflow-deep.md: bd40aa90078427733da720b56c68471526718b3a2615553b723ffaa4b3a52a89
+token_budget: {level1_max_tokens: 2200}

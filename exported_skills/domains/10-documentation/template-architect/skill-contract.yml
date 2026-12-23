@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: template-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [documentation-architect, specification-architect]
+cluster_id: 10-documentation
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 26514, version_or_statute: "2022", effective_date: "2022-01-01"}]
+role: Architects document template schemas and TPL-FIT seams.
+fitness_prefix: TPL-FIT
+archetype: doc-template-schema
+concern_priority_tier: C5
+fast_exit_criteria: [every slot classifies required or optional, guidance separation and migrations bound]
+negative_triggers: [single spec draft -> arch-spec-authoring, spec grammar -> specification-architect]
+standards_refs: ["ISO/IEC/IEEE 26514:2022"]
+concerns: [slot-semantics, template-versioning]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [TPL-FIT-seams], delta_only_topics: []}
+triggers: [architect template portfolio and slots]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/", "architecture/02-domains/10-documentation/{submodule}/template-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-slot-taxonomy.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 12-anchor-rules.md,page_class: standard_entry,diataxis_quadrant: reference}
+- {path: 20-tpl-versioning.md,page_class: verification,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: template-spec, to: [specification-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Template portfolio owner or scope missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: c883ac5b7073530417a8e4865c9c5c963316dc96b2096220d9584aa923038e95
+  references/domain-rules.md: 38f6cd1203a0c949f48afd72815c8b013b9d93bdbbd45a8b3a6dfc44141419df
+  references/output-contract.md: b11b8ec6d40745de1fa44fc6ae288e42479de94e6c7daef43194b18a34441111
+  references/research-basis.md: 411c4404f903d0044ef3edfaf6c12af95535754b07cf1a7c15c7fcb5689d3ffa
+  references/workflow-deep.md: f3c432dc7c3a2b8ed2a101d4b738a79dfb05eef6bb40efaefcca9412880e8c5d
+jurisdiction_overlay_binding: {required_when_regulated: true}

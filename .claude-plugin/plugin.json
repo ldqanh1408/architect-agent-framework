@@ -1,0 +1,44 @@
+{
+  "name": "architect-agent-framework",
+  "displayName": "Architect Agent Framework",
+  "version": "1.0.0",
+  "description": "Builds and verifies architecture document workspaces anchored to a project's own sources: a CLI, an MCP server with 11 tools and host hooks.",
+  "icon": "./.claude-plugin/icon.svg",
+  "author": {
+    "name": "Le Dac Quoc Anh",
+    "url": "https://github.com/ldqanh1408"
+  },
+  "homepage": "https://github.com/ldqanh1408/architect-agent-framework",
+  "documentationUrl": "https://github.com/ldqanh1408/architect-agent-framework/blob/main/README.md",
+  "supportUrl": "https://github.com/ldqanh1408/architect-agent-framework/issues",
+  "privacyPolicyUrl": "https://github.com/ldqanh1408/architect-agent-framework/blob/main/PRIVACY.md",
+  "termsOfServiceUrl": "https://github.com/ldqanh1408/architect-agent-framework/blob/main/LICENSE",
+  "repository": "https://github.com/ldqanh1408/architect-agent-framework",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "software-architecture",
+    "iso-42010",
+    "togaf",
+    "domain-driven-design",
+    "c4-model",
+    "arc42",
+    "atam",
+    "agent-skills",
+    "multi-agent",
+    "human-in-the-loop"
+  ],
+  "commands": "./commands/",
+  "agents": [
+    "./agents/architect-leader.md",
+    "./agents/consistency-auditor-agent.md",
+    "./agents/harvest-auditor-agent.md",
+    "./agents/harvester-analyst-agent.md",
+    "./agents/requirement-clarifier-agent.md",
+    "./agents/spec-critic-agent.md",
+    "./agents/system-architect-agent.md"
+  ],
+  "hooks": "./hooks/hooks.json",
+  "mcpServers": "./.mcp.json",
+  "_generated_by": "scripts/generate_plugin_agents.py from agents/*.md — do not edit"
+}

@@ -1,0 +1,23 @@
+openapi: 3.0.3
+info: {title: Catalogue, version: "1.0"}
+paths:
+  /items:
+    get:
+      summary: list items
+    post:
+      security:
+        - bearerAuth: []
+      callbacks:
+        onItemCreated:
+          "{$request.body#/webhookUrl}": {}
+components:
+  securitySchemes:
+    bearerAuth: {type: http, scheme: bearer}
+  schemas:
+    Item:
+      type: object
+      properties:
+        id: {type: string}
+        state: {type: string, enum: [draft, published]}
+    ItemId:
+      type: string

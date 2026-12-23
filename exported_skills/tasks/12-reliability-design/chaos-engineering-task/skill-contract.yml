@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: chaos-engineering-task
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [chaos-testing-strategy, bulkhead-design, circuit-breaker-design]
+family_id: 12-reliability-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+concern_priority_tier: C5
+role: Specify one falsifiable chaos experiment with steady-state oracle and abort gates.
+fast_exit_criteria: ["Defines steady-state oracle, fault, blast radius, auto-abort", Rollback and post-fault cleanup bind to telemetry]
+negative_triggers: ["Game-day portfolio -> chaos-testing-strategy", "Load/bulkhead -> load-testing-strategy, bulkhead-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Resilience, Fault Tolerance, Safety Envelope]
+compatible_domain_clusters: [03-application]
+procedure: ["Verify hypothesis, steady-state metrics, blast cap", "Author fault, safety envelope, abort/rollback", Run check_output_docs.py --strict and handoff]
+ssot_authority: {canonical_topics: [chaos-engineering-task], delta_only_topics: []}
+triggers: [requested work is Chaos Engineering Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/04-delivery/01-quality/chaos-experiment-plan.md]
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/chaos-experiment-plan.md, page_class: test_strategy, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [reliability-architect, resilience-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Steady-state baseline, blast cap, or abort owner absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: d1ac262287ee7b2530e8fda56d58d0642009c293911b587cec158ac86c2f8fe2
+    references/domain-rules.md: 839060f5db186eb342154294ca62565a4e9841de03603a0217fc7412708010ea
+    references/output-contract.md: 8a8c13982ef2309595c3c84cb11120c95d38725e664df70341d38cf1e12258d9
+    references/research-basis.md: 88c4900bdf2e8f2d9ed84045f18ef07695b60acaccb2206ebc6e254694a4927f
+    references/workflow-deep.md: 3c902c056e56ab70f0d3053dd2dde00ae6fd6efcfefce22a5e571185551de8de
+token_budget: {level1_max_tokens: 2200}

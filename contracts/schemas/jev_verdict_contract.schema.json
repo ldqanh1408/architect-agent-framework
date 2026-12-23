@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "JevVerdictContract",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dp_id",
+    "contract_hash",
+    "engine_kind",
+    "model_id",
+    "verdicts"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "jev-verdict-contract/v16.4"
+    },
+    "dp_id": {
+      "type": "string",
+      "minLength": 4
+    },
+    "contract_hash": {
+      "type": "string",
+      "minLength": 8
+    },
+    "engine_kind": {
+      "type": "string",
+      "enum": [
+        "type_safe_jev",
+        "harness_llm_subagent",
+        "cassette_replay"
+      ]
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verdicts": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/JevQuestionVerdict"
+      }
+    }
+  },
+  "$defs": {
+    "EvidenceQuote": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "doc_path",
+        "quote"
+      ],
+      "properties": {
+        "doc_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "JevQuestionVerdict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "choice",
+        "confidence",
+        "probabilities",
+        "abstained",
+        "low_confidence"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "choice": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "probabilities": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0.0,
+            "maximum": 1.0
+          }
+        },
+        "abstained": {
+          "type": "boolean"
+        },
+        "low_confidence": {
+          "type": "boolean"
+        },
+        "margin": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "evidence_quotes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/EvidenceQuote"
+          }
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "ranking": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "choice",
+              "evidence_quotes"
+            ],
+            "properties": {
+              "choice": {
+                "type": "string",
+                "minLength": 1
+              },
+              "evidence_quotes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/$defs/EvidenceQuote"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

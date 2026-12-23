@@ -1,0 +1,74 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: state-diagram
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [activity-diagram, bpmn-diagram]
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: OMG UML, version_or_statute: "2.5.1", effective_date: "2017-12-05"}]
+concern_priority_tier: C4
+role: Render entity and aggregate lifecycles as UML 2.5 state diagrams.
+fast_exit_criteria: ["all states have reachable entry, guards, terminal states", "uml-state-diagram.md validates lifecycle invariants"]
+negative_triggers: ["action flows -> activity-diagram", "collaboration pools -> bpmn-diagram", "compensating tx -> saga-design"]
+standards_refs: [OMG UML 2.5.1, "ISO/IEC/IEEE 42010:2022"]
+concerns: [Lifecycle Integrity, State Determinism]
+compatible_domain_clusters: [02-domain, 10-documentation]
+procedure: [Load approved lifecycle states and invariants, "Encode pseudostates, guards, triggers, transitions", Author uml-state-diagram.md and run strict check]
+ssot_authority: {canonical_topics: [state-diagram], delta_only_topics: []}
+triggers: [render UML 2.5 state-machine diagram]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - "architecture/02-domains/_shared-contracts/05-state-machines/{aggregate}/uml-state-diagram.md"
+required_outputs:
+  - {path: "architecture/02-domains/_shared-contracts/05-state-machines/{aggregate}/uml-state-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [ddd-architect, enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [documentation-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: approved lifecycle transition rules missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 1426344937808386fd9efa8a2cb7c86c92b937d0256f9f08072cd81ce49ac79b
+    references/domain-rules.md: b772c2bf8bd19a27e9c993d341c4bd2361b3d1f3fb41fdfe2db30e52b654d729
+    references/output-contract.md: 9754b74a90bc7bdba87d6f60059aaf8508adb4d246382866bd7a84e64e36bb2d
+    references/research-basis.md: 07c37e2173c42ca761dc920ea5c5a20243c76ba4ad20a4c9d302afe12071759f
+    references/workflow-deep.md: 28ed0c06179233f16d64c08d111aacc47dac530b36595b7f19a9ccfc283c81fa
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-STATE-PER-AGGREGATE
+  band: 00-system-views
+  path: "06-runtime/state-machines/{aggregate}/uml-state-diagram.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('lifecycle_state')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_aggregate
+- id: SHARED-STATE-MACHINES
+  band: 02-domains
+  path: _shared-contracts/05-state-machines/cross-context-state-machines.md
+  page_class: mechanism
+  obligation: M
+  when: "evidence.has('lifecycle_state')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-mechanism.md
+- id: SHARED-STATE-MACHINE-ITEM
+  band: 02-domains
+  path: "_shared-contracts/05-state-machines/SM-{slug}.md"
+  page_class: mechanism
+  obligation: C
+  when: "evidence.has('lifecycle_state')"
+  from_level: maximal
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-mechanism.md
+  cardinality: per_state_machine

@@ -1,0 +1,18 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: delta.semantic_impact
+stage: 5/6
+contract_version: 1.0.0
+contract_hash: sha256:7d730c8c36384e928caa4a22
+description: Identify semantic change-impact edges beyond the static link graph across
+  all candidate nodes.
+output_schema_ref: contracts/schemas/tasks/delta.semantic_impact.v1.json
+prompt_ref: contracts/tasks/delta.semantic_impact/prompt.md
+required_fields:
+- impacts
+- evaluated_node_count
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/delta.semantic_impact/examples/valid.json
+  invalid_schema: contracts/tasks/delta.semantic_impact/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/delta.semantic_impact/examples/invalid_anchoring.json

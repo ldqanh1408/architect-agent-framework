@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: decision-log-authoring
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [adr-authoring, rfc-authoring, arch-spec-authoring]
+family_id: 17-documentation
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Maintain chronological index of project ADRs and supersession chains.
+concern_priority_tier: C4
+fast_exit_criteria: ["Indexed ADRs record ID, status, owner, date, link", Supersession graph has zero cycles and --strict passes]
+negative_triggers: ["full ADR authoring -> adr-authoring", "RFC proposal draft -> rfc-authoring", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Traceability, Governance]
+compatible_domain_clusters: [01-business, 10-documentation]
+procedure: [Verify pack and scan accepted ADRs, Reconcile index and supersession links, "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [decision-log-authoring], delta_only_topics: []}
+triggers: [Decision Log Authoring]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - "architecture/tasks/{run-id}/decision-log-authoring/adr-index-log.md"
+required_outputs:
+  - {path: "architecture/tasks/{run-id}/decision-log-authoring/adr-index-log.md", page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: ADR lacks owner or status}, {code: STALE-UPSTREAM, when: ADR files drifted from index}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 2d5594ffbe233b98f88e08d15356264568d17da68c607f0d115efcac47bfd143
+    references/domain-rules.md: da1dd333a99e448a63f7127cdf99fb03345365a0521a061d80def080630ca558
+    references/output-contract.md: 16c63c847cb51edfe8341c3ef5becaf86c859c04e5eb30ce96deb2f49543c90f
+    references/research-basis.md: 031881668194c631dbb2b65028d896aeb671e3810c9cd39f636968a9bc4f152e
+    references/workflow-deep.md: da14213cba7d1a92c46cf3cb71d3df21ba9781294bab0ed7ee9b41acaa52e2ac
+token_budget: {level1_max_tokens: 2200}

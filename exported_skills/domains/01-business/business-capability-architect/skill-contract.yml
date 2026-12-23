@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: business-capability-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [enterprise-architect,business-process-architect]
+cluster_id: 01-business
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010,version_or_statute: "2022",effective_date: "2022-11-01"}]
+role: "Governs capability models, owners, and BCP-FIT seams."
+fitness_prefix: BCP-FIT
+archetype: business-capability
+concern_priority_tier: C4
+fast_exit_criteria: ["every capability has outcome, owner, and ID",systems link by ID without internals]
+negative_triggers: [one-off map -> capability-mapping,process flow -> business-process-architect]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [capability-identity,accountability]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [BCP-FIT-seams],delta_only_topics: []}
+triggers: [govern business capability model seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/","architecture/02-domains/01-business/{submodule}/business-capability-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-capabilities.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 12-value-streams.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest,enterprise-architect,roi-analysis],stale_policy: warn}
+ produces:
+  - {type: capability-seam,to: [enterprise-architect,solution-architect,review-architect,roi-analysis],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Capability sponsor or owner missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 3da474a41bfce79fe1b0ec6bab81547e3eb5c8bad478dd1a6f00c6e5f4b10e38
+    references/domain-rules.md: dcdbb3ff44058fd96fe60867ac52df35659457ca396b105a1658f06d6770a24b
+    references/output-contract.md: ea8b0e0128aa80ad1a48dcfb709f5da8f8384e54e34bf2d75fbae2e244a1fff9
+    references/research-basis.md: 4923bec5848f8a9e22fdf53bf950deca6dedf56e8dfe9b8eb781b25c98c6ff3e
+    references/workflow-deep.md: 081718cc633748e8fa5e5ab1487b8c87c0cead87131e25d01f3f4622f6b26eef
+jurisdiction_overlay_binding: {required_when_regulated: true}

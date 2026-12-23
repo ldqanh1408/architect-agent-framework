@@ -1,0 +1,44 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "pre-execute-write-by-subagent",
+  "payload": {
+    "kind": "pre-execute",
+    "step": 3,
+    "exec": {
+      "name": "write",
+      "callId": "spike-child",
+      "rootCallId": "spike-child",
+      "hasToken": true,
+      "tokenDescription": "dsh.tool.execution",
+      "agent": {
+        "id": "session-spike-child-1795257816918",
+        "agentKeysWithParent": [],
+        "parentAgentProperty": null,
+        "sessionMeta": {
+          "origin": "subagent",
+          "delegationDepth": 1,
+          "parentSession": null,
+          "isSeeded": false,
+          "cwd": "set"
+        }
+      },
+      "keys": [
+        "token",
+        "callId",
+        "rootCallId",
+        "name",
+        "signal",
+        "agent",
+        "deferContext",
+        "concludeTurn",
+        "arguments"
+      ]
+    },
+    "argKeys": [
+      "file_path",
+      "content"
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "architect-agent-framework",
+  "version": "1.0.0",
+  "description": "Builds and verifies architecture document workspaces anchored to a project's own sources: a CLI, an MCP server with 11 tools and host hooks.",
+  "author": {
+    "name": "Le Dac Quoc Anh",
+    "url": "https://github.com/ldqanh1408"
+  },
+  "homepage": "https://github.com/ldqanh1408/architect-agent-framework",
+  "repository": "https://github.com/ldqanh1408/architect-agent-framework",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "multi-agent",
+    "human-in-the-loop"
+  ],
+  "interface": {
+    "displayName": "Architect Agent Framework",
+    "shortDescription": "Prepare scoped architecture candidates and review exact revisions",
+    "longDescription": "Answer a few questions about a project, receive an architecture document workspace whose pages are anchored to its sources. The CLI and the 11 MCP tools drive the same runtime.",
+    "developerName": "Kyanor Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use architect-runtime to plan the agents for this workspace.",
+      "Use architect-runtime to continue the current run."
+    ]
+  },
+  "skills": "./exported_skills/",
+  "mcpServers": "./codex.mcp.json",
+  "hooks": {
+    "hooks": {
+      "PreToolUse": [
+        {
+          "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|apply_patch|write_file|edit_file|shell|exec_command|local_shell|pwsh|bash|sh|write|edit|multiedit|create_file|replace_in_file|notebookedit|zsh|cmd|terminal|mcp__.*architect_job_complete",
+          "hooks": [
+            {
+              "type": "command",
+              "command": "${AAF_PYTHON:-python3} \"${CODEX_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook pre-tool-use --harness codex",
+              "timeout": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "commands": "./commands/",
+  "agents": "./agents/"
+}

@@ -1,0 +1,12 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "mcp-result",
+  "payload": {
+    "kind": "mcp-result",
+    "step": 6,
+    "isError": false,
+    "text": "{\"isError\":false,\"content\":[{\"type\":\"text\",\"text\":\"echo: hi\"}],\"value\":{\"content\":[{\"type\":\"text\",\"text\":\"echo: hi\"}]}}"
+  }
+}

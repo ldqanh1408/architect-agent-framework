@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: durable-execution-workflow-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [bulkhead-design]
+family_id: 12-reliability-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: "Specify deterministic durable execution workflows, sagas, and replay bounds."
+fast_exit_criteria: ["activities bind idempotency, timeouts, sagas, rollover", durable-execution-workflow-spec.md passes strict checks]
+negative_triggers: [thread/queue isolation -> bulkhead-design, settlement statutes -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Reliability, Fault Tolerance]
+compatible_domain_clusters: [03-application]
+procedure: [Confirm workflow stages and pivot boundary, "Bind idempotency, timeouts, sagas, rollover, versioning", Author durable workflow spec and verify]
+ssot_authority: {canonical_topics: [durable-execution-workflow-design], delta_only_topics: []}
+triggers: [design durable execution workflow and saga specification]
+inputs: [{name: target_task_scope, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/01-mechanisms/durable-execution-workflow-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/01-mechanisms/durable-execution-workflow-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workflow-orchestration-architect, enterprise-architect, workflow-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, bulkhead-design, workflow-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Pivot transaction or compensation owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: fdaf17bbee2ad9c4b13b16ac2e2dc063ccf550db8733bd5e7dede7ed898b04f3
+  references/domain-rules.md: ffd279291604114b3b7c2407845a4f6b4d4b877d3a773dd09ce7b01ee5811e52
+  references/output-contract.md: 06d239ed5ddebc730765f2ea87fa2cd229733afe8c613d74a3575c7d80701172
+  references/research-basis.md: a4cc03dc89e9c12fd0aea5f1ef1027cd9cccddfb9b4214bbb5164ed1b91eadc2
+  references/workflow-deep.md: 2cb8c4c2d138479a15c46c6e4b0ee692db2e81d02235964fa679942e9a2b0f3d
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,52 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: change-impact-analysis
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [arch-review-task, dependency-discovery]
+family_id: 18-governance
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-12-02"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Compute change request impact graphs for stable ID changes.
+fast_exit_criteria: ["CR-NNN lists reached IDs, modules, and owners", "Compatibility, migration, and decider verified"]
+negative_triggers: ["Conformance audits -> arch-review-task", "Baseline discovery -> dependency-discovery"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 12207:2017"]
+concerns: [Change Governance, Impact Traceability]
+compatible_domain_clusters: [01-business, 02-domain, 03-application, 05-data, 06-infrastructure, 07-security, 08-quality-attribute, 09-delivery, 10-documentation]
+procedure: [Identify touched IDs and baseline digests, Compute CR-NNN graph and migration owners, Verify CR doc and emit handoff]
+ssot_authority: {canonical_topics: [change-impact-analysis], delta_only_topics: []}
+triggers: [compute CR impact graph for stable ID delta]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - "architecture/01-global-strategy/07-governance/change-requests/CR-{NNN}-{slug}.md"
+required_outputs:
+  - {path: "architecture/01-global-strategy/07-governance/change-requests/CR-{NNN}-{slug}.md", page_class: change_request, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, review-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, solution-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Target ID or baseline plan missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 96c8aaf4c016a6c2cb4ef7c5660613c03813dd143c56f11d0f1cdcb10dddacad
+    references/domain-rules.md: d37e07f1372143565b736ba0b50cdaf6809cf40f5accc44578192b5f59d025b0
+    references/output-contract.md: 1bf2cb9d1457fa6f5d85e5ad0429c78c2098ae002dbd962796819a6db968c7a8
+    references/research-basis.md: 33bb6d9700395ce8c4f5d643d431e81c0d54779f27d0a3eed0b75c64c3725955
+    references/workflow-deep.md: 5a4b07a2aff043ff1cb97f8b1cb25fe0ef95d55d564713e44ae44fffbc12880f
+evaluations: {tier: tier-1}
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-CHANGE-REQUEST
+  band: 01-global-strategy
+  path: "05-governance/change-requests/CR-{NNN}-{slug}.md"
+  page_class: change_request
+  obligation: C
+  when: "evidence.has('change_request')"
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"
+  cardinality: per_change_request

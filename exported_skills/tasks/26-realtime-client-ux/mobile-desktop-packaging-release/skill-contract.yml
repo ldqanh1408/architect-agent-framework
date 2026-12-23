@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: mobile-desktop-packaging-release
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [release-architect, cli-sdk-devportal-dx-design]
+family_id: 26-realtime-client-ux
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Design mobile and desktop binary packaging, HSM signing, and staged store release pipelines.
+fast_exit_criteria: ["targets bind SLSA v1.0, SPDX 2.3, HSM signing, TUF updates, and rollout rings", "client-store-packaging-spec.md passes check_output_docs --strict"]
+negative_triggers: ["server CD trains -> release-architect", "developer CLI/SDK guides -> cli-sdk-devportal-dx-design", "statutory schedules -> jurisdictional-regulatory-research"]
+standards_refs: ["SLSA v1.0", "ISO/IEC 5962:2021", "TUF", "ISO/IEC/IEEE 15288:2023"]
+concerns: [Supply Chain Integrity, Release Safety]
+compatible_domain_clusters: [03-application]
+procedure: [Verify core pack and OS target/HSM authorities, "Map SLSA/SPDX, HSM notarization, TUF anti-rollback, and rollout rings", Author client-store-packaging-spec.md and run strict verification]
+ssot_authority: {canonical_topics: [mobile-desktop-packaging-release], delta_only_topics: []}
+triggers: [design mobile and desktop packaging and store release pipeline]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/02-release/client-store-packaging-spec.md
+required_outputs:
+  - {path: architecture/04-delivery/02-release/client-store-packaging-spec.md, page_class: mechanism, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, release-architect, key-management-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, release-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: target OS matrix or HSM signing authority missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: bd1f6710814722d3fdf3ce508b7af2e07e573328bee2da88a06464dd156768ce
+    references/domain-rules.md: 94c4e56eedb45c0671b92d653dc8c0a4dbd2a8b53b0e4b33986f97f9b3f2cfd4
+    references/output-contract.md: 53c42934f122160bc7e0890c01625848308d5e062b3a2e6ebf8baeafaf423fd7
+    references/research-basis.md: de1bb2069fa130f9f64a759a34d08ae5045ebe9e3a7f449f344e253a4b082a58
+    references/workflow-deep.md: c72022a52a050fa06d81bed41b02843b6aa09f19298b381039a36d2d5d2ddbf5
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,54 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: engineering-standards-conventions
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [arch-conformance-fitness-rules,sdd-vertical-slice-blueprint]
+family_id: 25-sdd-implementation-bridge
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: "Author coding, API/event style, and FOCUS cloud tagging standards."
+fast_exit_criteria: [MUST rules bind linters,3 slots pass strict check]
+negative_triggers: [fitness -> arch-conformance-fitness-rules,slices -> sdd-vertical-slice-blueprint]
+standards_refs: ["ISO/IEC 25010:2023",RFC 9457,FOCUS 1.0]
+concerns: [Maintainability,Interoperability]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm stacks and FinOps taxonomy,"Author coding, API, and tag slots",Bind linters and verify]
+ssot_authority: {canonical_topics: [engineering-standards-conventions],delta_only_topics: []}
+triggers: [author coding standards API style guide and cloud tags]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: [architecture/01-global-strategy/04-standards/engineering-coding-standards.md,architecture/01-global-strategy/04-standards/api-event-style-guide.md,architecture/01-global-strategy/04-standards/cloud-tagging-naming-standard.md]
+required_outputs:
+- {path: architecture/01-global-strategy/04-standards/engineering-coding-standards.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: architecture/01-global-strategy/04-standards/api-event-style-guide.md,page_class: api_contract,diataxis_quadrant: reference}
+- {path: architecture/01-global-strategy/04-standards/cloud-tagging-naming-standard.md,page_class: artifact,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [enterprise-architect,sdd-brownfield-architect],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect,sdd-brownfield-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: stacks or taxonomy missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 35baf0abb2d605736391e2d791986f6c97dcbfdc14d14dda660f8f10187a46cd
+  references/domain-rules.md: 641d676d8b91726c569cc4d0d3740de7088c6c260defa3658b7d6956ce010ea7
+  references/output-contract.md: 6ce8f372fd223ae93342452a72f692f02ca9f8140ec4f285cfeaa5ffb243f6bb
+  references/research-basis.md: c2ad4fc1943dbeb2e583abaf0bbf96e8c04d327ad2932759251dc6be9bb4db02
+  references/workflow-deep.md: b3d3a71372ccffb2120ca14262cf593126b2198c6c468eb47d833d9955bab993
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-STANDARDS
+  band: 01-global-strategy
+  path: 03-standards/engineering-standards.md
+  page_class: standard_entry
+  obligation: M
+  when: always
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"
+  aliases:
+  - architecture/01-global-strategy/03-standards/standards-register.md

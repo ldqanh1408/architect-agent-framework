@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: data-encryption-design
+kind: task
+disambiguation_peers: [backup-design, retention-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO/IEC 19772, version_or_statute: "2020", effective_date: "2020-10-01"}]
+role: Map data classes and trust boundaries to encryption contracts.
+concern_priority_tier: C3
+fast_exit_criteria: ["Sensitive fields, AAD bindings, and fail-closed decrypt rules set", "Cipher profiles and data-encryption-spec.md pass strict checks"]
+negative_triggers: ["KMS vaults, HSMs, or key rotation -> secrets-management-design", "Backup schedules and restore RPO -> backup-design"]
+standards_refs: ["ISO/IEC 19772:2020", "NIST SP 800-57 Rev 5"]
+concerns: [Confidentiality, Cryptographic Integrity]
+compatible_domain_clusters: [02-domain]
+procedure: ["Confirm data classes, threats, and crypto_profile authority", "Bind layer, AAD, derivative redaction, and fail-closed rules", "Author data-encryption-spec.md and run strict check"]
+ssot_authority: {canonical_topics: [data-encryption-design], delta_only_topics: []}
+triggers: [requested work is Data Encryption at Rest Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/02-security/data-encryption-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/data-encryption-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: crypto_profile, from: [secrets-management-design], stale_policy: block}]
+  produces: [{type: encryption_contract, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: data classification or approved cryptographic profile is missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 3fe038e92af3cfb1af9f12b567bf43047238196669524fa5f68e065c228d27ad
+    references/domain-rules.md: 5a07006a06ac2996999acd0417ccbf9967c0e1b36d26886781ba5a78d326de5c
+    references/output-contract.md: 279f4a9810bcd1a78ede396d7d9f7e9cdbe1c4c5a75cc4f71befce4ccc037caf
+    references/research-basis.md: 3d1bcb6256c724212e53d14f76058878ffc2b20e18b5713f8bd8d29bc6740809
+    references/workflow-deep.md: 9f3ba203b219b1319f6622058dacbb947d82444c80d689155bfbf32e48eead96
+token_budget: {level1_max_tokens: 2200}

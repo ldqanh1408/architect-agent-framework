@@ -1,0 +1,18 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: harvest.bounded_contexts
+stage: 1B
+contract_version: 1.0.0
+contract_hash: sha256:64eb2974712c55eb54c4d109
+description: Partition normative clauses into mutually exclusive bounded contexts
+  with evidence-anchored ownership.
+output_schema_ref: contracts/schemas/tasks/harvest.bounded_contexts.v1.json
+prompt_ref: contracts/tasks/harvest.bounded_contexts/prompt.md
+required_fields:
+- contexts
+- owned_ids
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/harvest.bounded_contexts/examples/valid.json
+  invalid_schema: contracts/tasks/harvest.bounded_contexts/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/harvest.bounded_contexts/examples/invalid_anchoring.json

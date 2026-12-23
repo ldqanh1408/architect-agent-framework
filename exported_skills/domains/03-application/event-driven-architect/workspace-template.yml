@@ -1,0 +1,158 @@
+schema_version: "2026.11"
+skill: event-driven-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: distributed-event-mesh
+  basis: named-archetype
+  basis_note: event-driven-architect resolved against named archetype `distributed-event-mesh` with 0 fallback.
+slots:
+  - slot_id: event-driven-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: EDA
+    obligation: required
+    when: always
+    title: event-driven-architect Overview
+    authority_role: canonical
+  - slot_id: asyncapi-contracts
+    path: 11-asyncapi-contracts.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('asyncapi_contracts') or evidence.has('domain_fact')
+    title: Asyncapi Contracts
+    authority_role: canonical
+  - slot_id: part-key-order
+    path: 12-part-key-order.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('part_key_order') or evidence.has('domain_fact')
+    title: Part Key Order
+    authority_role: canonical
+  - slot_id: saga-compensations
+    path: 13-saga-compensations.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('saga_compensations') or evidence.has('domain_fact')
+    title: Saga Compensations
+    authority_role: canonical
+  - slot_id: idempotent-inbox
+    path: 20-idempotent-inbox.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('idempotent_inbox') or evidence.has('domain_fact')
+    title: Idempotent Inbox
+    authority_role: canonical
+  - slot_id: dlq-poison-triage
+    path: 21-dlq-poison-triage.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('dlq_poison_triage') or evidence.has('domain_fact')
+    title: Dlq Poison Triage
+    authority_role: canonical
+  - slot_id: event-driven-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: EDA-FIT
+    obligation: required
+    when: always
+    title: EDA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: asyncapi-contracts
+    stem: asyncapi-contracts
+    path: 11-asyncapi-contracts.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('asyncapi_contracts') or evidence.has('domain_fact')
+    title: Asyncapi Contracts
+    authority_role: canonical
+    guide_ref: references/guide-1-asyncapi-contracts.md
+  - module_id: part-key-order
+    stem: part-key-order
+    path: 12-part-key-order.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('part_key_order') or evidence.has('domain_fact')
+    title: Part Key Order
+    authority_role: canonical
+    guide_ref: references/guide-2-part-key-order.md
+  - module_id: saga-compensations
+    stem: saga-compensations
+    path: 13-saga-compensations.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('saga_compensations') or evidence.has('domain_fact')
+    title: Saga Compensations
+    authority_role: canonical
+    guide_ref: references/guide-3-saga-compensations.md
+  - module_id: idempotent-inbox
+    stem: idempotent-inbox
+    path: 20-idempotent-inbox.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('idempotent_inbox') or evidence.has('domain_fact')
+    title: Idempotent Inbox
+    authority_role: canonical
+    guide_ref: references/guide-4-idempotent-inbox.md
+  - module_id: dlq-poison-triage
+    stem: dlq-poison-triage
+    path: 21-dlq-poison-triage.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('dlq_poison_triage') or evidence.has('domain_fact')
+    title: Dlq Poison Triage
+    authority_role: canonical
+    guide_ref: references/guide-5-dlq-poison-triage.md
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `EDA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

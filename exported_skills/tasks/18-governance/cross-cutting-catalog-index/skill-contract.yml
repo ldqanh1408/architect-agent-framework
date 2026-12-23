@@ -1,0 +1,53 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cross-cutting-catalog-index
+kind: task
+domain_role: null
+disambiguation_peers: [arch-review-task, bcp-bia-drp-drill, pentest-retest-cve-sla, prr-orr-readiness]
+family_id: 18-governance
+profile_pack: core
+role: "Curates the central 03-cross-cutting index linking systemic concerns, owners, and freshness."
+fast_exit_criteria: [0 broken links and 0 duplicate owners, Index passes --strict]
+negative_triggers: [drills -> bcp-bia-drp-drill, law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 42020:2019"]
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+concerns: [Governance, Traceability]
+compatible_domain_clusters: [01-business, 02-domain, 07-security, 08-quality-attribute]
+procedure: [Verify pack and 03-cross-cutting digests, Audit owners/links/staleness, Author index and run --strict]
+ssot_authority: {canonical_topics: [cross-cutting-catalog-index], delta_only_topics: []}
+triggers: [refresh 03-cross-cutting master concern index]
+inputs: [{name: cross_cutting_manifest, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/00-cross-cutting-index.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/00-cross-cutting-index.md, page_class: overview, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, appendix-architect], stale_policy: warn}
+ produces:
+  - {type: cross_cutting_index, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [appendix-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Unowned concern}, {code: OWNERSHIP-VIOLATION, when: Escape}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 4a20a7ab93912e5aa2829c27640eb69f9969d93e73b20ce34a2be31bb4ab716a
+  references/domain-rules.md: 21c0e9cb29f8f0d9477d1caf8edfaf9b6aa9116545a0dbef4d08bd4dd6bbdfc5
+  references/output-contract.md: 22cde22446cd49f2eea917cc61a5b1a9c45bbe4248e94b493d59c8c165d9835c
+  references/research-basis.md: 08e7c31b2365c430db0dc5bb51ff283840ace5dbbd707dc3829a844fe3c18ac8
+  references/workflow-deep.md: 170fe060a2b3aea41a7cd0c0ef4f2ba2120193bf5aad2ae0b57521cec2736929
+token_budget: {level1_max_tokens: 2200}
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: XCUT-OVERVIEW
+  band: 03-cross-cutting
+  path: 00-overview.md
+  page_class: overview
+  obligation: M
+  when: always
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

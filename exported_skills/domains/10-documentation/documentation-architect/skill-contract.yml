@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: documentation-architect
+kind: domain
+domain_role: specialist
+discovery_role: cluster_entrypoint
+disambiguation_peers: [appendix-architect, specification-architect]
+cluster_id: 10-documentation
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 26514, version_or_statute: "2022", effective_date: "2022-01-01"}]
+role: "Governs docs portfolios, Diataxis journeys, and drift."
+fitness_prefix: DOC-FIT
+archetype: documentation-surface
+concern_priority_tier: C4
+fast_exit_criteria: [doc classes declare owner/quadrant/cycle, CI flags drift without overwriting prose]
+negative_triggers: [machine schemas -> specification-architect, RFC/ADR templates -> template-architect]
+standards_refs: [ISO/IEC/IEEE-26514-2022, ISO/IEC/IEEE-42010-2022]
+concerns: [knowledge-taxonomy, drift-invalidation]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [DOC-FIT-seams], delta_only_topics: []}
+triggers: [design DOC-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/", "architecture/02-domains/10-documentation/{submodule}/documentation-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-audience.md, page_class: viewpoint, diataxis_quadrant: explanation}
+- {path: 12-information-architecture.md, page_class: artifact, diataxis_quadrant: how-to}
+- {path: 20-freshness.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: portfolio-context, from: [enterprise-architect], stale_policy: warn}
+ produces:
+  - {type: docs-governance, to: [template-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Content owners or audience taxonomy missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: e0b374e37acab6d0b4878485cd42b955a6ac09169d79cbbadd6dff7ead42dc79
+  references/domain-rules.md: 32c29ab843661de19f84d469547cb3267b800629e493d42ebb1048ade8f4df6b
+  references/output-contract.md: 01e7e3a062859d8ad6b27a68ab50ec0116063cf66cddb27d9edd60d7d2fd8f51
+  references/research-basis.md: e9179d5b92dacf2a5ebb01ec534c3248e9d24bc6f507c10a7bf96dcb6e887470
+  references/workflow-deep.md: 25c57ba29d2f68a6cc1c64df181e386fc7548291d89f63b3b3c81092da6a7447
+jurisdiction_overlay_binding: {required_when_regulated: true}

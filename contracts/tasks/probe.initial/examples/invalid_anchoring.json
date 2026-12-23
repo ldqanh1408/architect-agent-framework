@@ -1,0 +1,24 @@
+{
+  "schema_version": "CanonicalProbeReport/v1",
+  "source_roles": [
+    {
+      "source_id": "brief.md",
+      "tier": "tier1_authority",
+      "creates_bounded_context": true,
+      "evidence": {
+        "verbatim_quote": "THIS TEXT DOES NOT EXIST ANYWHERE IN SOURCES"
+      }
+    }
+  ],
+  "project_passport": {
+    "project_title": "Booking System",
+    "project_slug": "booking-system",
+    "primary_archetype": "microservices",
+    "system_topology": "distributed"
+  },
+  "discovered_id_grammar": {
+    "has_explicit_ids": false
+  },
+  "candidate_bounded_contexts": [],
+  "dimension_probes": []
+}

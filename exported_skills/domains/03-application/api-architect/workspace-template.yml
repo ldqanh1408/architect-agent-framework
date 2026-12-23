@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: api-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: api-gateway-contract
+  basis: named-archetype
+  basis_note: api-architect resolved against named archetype `api-gateway-contract` with 0 fallback.
+slots:
+  - slot_id: api-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: API
+    obligation: required
+    when: always
+    title: api-architect Overview
+    authority_role: canonical
+  - slot_id: openapi-contract
+    path: 11-openapi-contract.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('openapi_contract') or evidence.has('domain_fact')
+    title: Openapi Contract
+    authority_role: canonical
+  - slot_id: api-auth-scopes
+    path: 12-api-auth-scopes.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('api_auth_scopes') or evidence.has('domain_fact')
+    title: Api Auth Scopes
+    authority_role: canonical
+  - slot_id: rate-quota-burst
+    path: 13-rate-quota-burst.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('rate_quota_burst') or evidence.has('domain_fact')
+    title: Rate Quota Burst
+    authority_role: canonical
+  - slot_id: schema-version-evo
+    path: 20-schema-version-evo.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('schema_version_evo') or evidence.has('domain_fact')
+    title: Schema Version Evo
+    authority_role: canonical
+  - slot_id: gateway-cap-plan
+    path: 21-gateway-cap-plan.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('gateway_cap_plan') or evidence.has('domain_fact')
+    title: Gateway Cap Plan
+    authority_role: canonical
+  - slot_id: api-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: API-FIT
+    obligation: required
+    when: always
+    title: API-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: openapi-contract
+    stem: openapi-contract
+    path: 11-openapi-contract.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('openapi_contract') or evidence.has('domain_fact')
+    title: Openapi Contract
+    authority_role: canonical
+  - module_id: api-auth-scopes
+    stem: api-auth-scopes
+    path: 12-api-auth-scopes.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('api_auth_scopes') or evidence.has('domain_fact')
+    title: Api Auth Scopes
+    authority_role: canonical
+  - module_id: rate-quota-burst
+    stem: rate-quota-burst
+    path: 13-rate-quota-burst.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('rate_quota_burst') or evidence.has('domain_fact')
+    title: Rate Quota Burst
+    authority_role: canonical
+  - module_id: schema-version-evo
+    stem: schema-version-evo
+    path: 20-schema-version-evo.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('schema_version_evo') or evidence.has('domain_fact')
+    title: Schema Version Evo
+    authority_role: canonical
+  - module_id: gateway-cap-plan
+    stem: gateway-cap-plan
+    path: 21-gateway-cap-plan.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('gateway_cap_plan') or evidence.has('domain_fact')
+    title: Gateway Cap Plan
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `API-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

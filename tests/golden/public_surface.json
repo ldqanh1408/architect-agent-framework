@@ -1,0 +1,426 @@
+{
+  "cli": {
+    "change_actions": {
+      "detect": "detect",
+      "impact": "impact",
+      "reopen": "reopen_change"
+    },
+    "exit_codes": {
+      "0": "success / verified / healthy",
+      "1": "domain, runtime, or verification failure",
+      "2": "usage, configuration, or hook blocking deny"
+    },
+    "global_flags": ["--version", "--workspace"],
+    "ok_statuses": {
+      "ask-user": ["ANSWER_RECORDED"],
+      "change": ["SUCCESS", "CHANGE_OPEN", "NO_DRIFT"],
+      "control": ["SUCCESS"],
+      "finalize": ["FINALIZED"],
+      "start": ["STARTED", "RESUMED", "PARTIAL"],
+      "step": ["STEPPED", "STEP_NOOP", "AWAITING_USER"]
+    },
+    "settable_config": ["decision-rail", "decision-model", "document-language"],
+    "verbs": {
+      "ask-user": {
+        "flags": ["--idempotency-key", "--option", "--request-id", "--text"]
+      },
+      "change": {
+        "flags": ["--idempotency-key", "--json"],
+        "positionals": [
+          {
+            "choices": ["detect", "impact", "reopen"],
+            "name": "change_action"
+          }
+        ]
+      },
+      "config": {
+        "flags": ["--base-url", "--here", "--model", "--setting", "--stdin"],
+        "positionals": [
+          {
+            "name": "words"
+          }
+        ]
+      },
+      "control": {
+        "flags": ["--idempotency-key"],
+        "positionals": [
+          {
+            "choices": ["stop", "resume", "repair", "reopen", "archive_legacy"],
+            "name": "control_action"
+          }
+        ]
+      },
+      "doctor": {
+        "flags": ["--harness"]
+      },
+      "finalize": {
+        "flags": ["--idempotency-key"]
+      },
+      "hook": {
+        "flags": ["--harness"],
+        "positionals": [
+          {
+            "name": "event"
+          }
+        ]
+      },
+      "install": {
+        "flags": ["--dry-run", "--harness", "--uninstall"]
+      },
+      "mcp": {
+        "flags": ["--harness"]
+      },
+      "observe": {
+        "flags": []
+      },
+      "onboard": {
+        "flags": ["--archive-legacy", "--harness", "--json"]
+      },
+      "repair": {
+        "flags": ["--idempotency-key"]
+      },
+      "skills": {
+        "flags": ["--overrides", "--root"],
+        "positionals": [
+          {
+            "name": "words"
+          }
+        ]
+      },
+      "snapshot": {
+        "flags": [],
+        "subcommands": {
+          "export": {
+            "flags": ["--idempotency-key", "--out"]
+          },
+          "verify": {
+            "flags": [],
+            "positionals": [
+              {
+                "name": "path"
+              }
+            ]
+          }
+        }
+      },
+      "start": {
+        "flags": ["--goal", "--harness", "--idempotency-key", "--profile", "--sources"]
+      },
+      "step": {
+        "flags": ["--harness", "--idempotency-key", "--rerun"]
+      },
+      "verify": {
+        "flags": ["--receipt-id"],
+        "positionals": [
+          {
+            "name": "workspace_path"
+          }
+        ]
+      }
+    }
+  },
+  "frame_descriptor_schemas": {
+    "skill_contract": {
+      "properties": [
+        "activation_limits", "anti_triggers", "archetype", "authority_precedence_hierarchy",
+        "base_anti_triggers", "base_blocking_conditions", "base_completion_evidence",
+        "base_forbidden_inputs", "base_forbidden_writes", "base_read_only", "blocking_conditions",
+        "breaking_changes_from", "capabilities_and_hitl", "cluster_id", "compatibility_and_discovery",
+        "compatible_domain_clusters", "compatible_task_families", "completion_evidence",
+        "concern_priority_hierarchy", "concern_priority_tier", "concerns", "content_sha256",
+        "context_injection_contract", "context_loading", "contract_role", "contract_version",
+        "data_catalog_bindings", "deep_escalation_triggers", "default_phase", "delivery_modes",
+        "diataxis_quadrant", "disambiguation_peers", "discovery_role", "document_tree_slots",
+        "document_tree_waves", "domain_role", "edition_tier", "engineering_discipline", "evaluations",
+        "extends", "family_id", "fast_exit_criteria", "fitness_prefix", "forbidden_inputs",
+        "forbidden_writes", "freshness_cadence_days", "freshness_tier", "governance_source",
+        "handoff_contract", "harness_hooks", "human_approval_gate", "inputs",
+        "inter_skill_handoff_bindings", "interactions", "iso_aspects", "jurisdiction_overlay_binding",
+        "kind", "lifecycle_state", "migration_notes_ref", "negative_triggers", "next_review_date",
+        "option_b_jurisdiction_rules", "optional_capabilities", "optional_inputs",
+        "output_contract_standard", "output_module_resolution", "output_readability_profile", "owns",
+        "pack_dependencies", "page_blueprint_bindings", "path_policy", "phase", "pinned_upstream_versions",
+        "platform_freshness_binding", "plugin_bridge_handshake", "procedure", "profile", "profile_pack",
+        "profile_packs", "prompt_contract_source", "provenance", "read_only", "release_profile",
+        "repair_loop_bounds", "required_capabilities", "required_inputs", "required_outputs",
+        "resume_policy", "role", "role_separation_axes", "routing_decision", "routing_tier",
+        "saturation_tier", "schema_version", "selection", "semver", "skill", "skill_blocking_conditions",
+        "ssot_authority", "standards_refs", "superseded_by", "template_and_asset_bindings", "token_budget",
+        "token_budget_limits", "tree_expansion_contract", "triggers", "typed_handoffs",
+        "upstream_dependencies", "validators", "verification_and_jev_bindings", "viewpoints", "wave"
+      ],
+      "required": [
+        "breaking_changes_from", "concern_priority_tier", "concerns", "context_loading",
+        "contract_version", "deep_escalation_triggers", "disambiguation_peers", "discovery_role",
+        "edition_tier", "evaluations", "extends", "fast_exit_criteria", "freshness_tier",
+        "human_approval_gate", "inputs", "iso_aspects", "jurisdiction_overlay_binding", "kind",
+        "lifecycle_state", "migration_notes_ref", "negative_triggers", "next_review_date", "owns",
+        "pack_dependencies", "path_policy", "pinned_upstream_versions", "profile", "profile_pack",
+        "required_capabilities", "required_outputs", "role", "routing_tier", "schema_version", "semver",
+        "skill", "skill_blocking_conditions", "ssot_authority", "standards_refs", "superseded_by",
+        "token_budget", "triggers", "typed_handoffs", "upstream_dependencies", "validators", "viewpoints"
+      ],
+      "required_output_fields": ["diataxis_quadrant", "page_class", "path"],
+      "schema_version_pattern": "^(?:2026\\.11|2026\\.12)$"
+    },
+    "workspace_template": {
+      "properties": [
+        "archetype", "checklist_gates", "cluster", "diataxis_quadrant", "discovery_role", "domain_role",
+        "forbidden_slots", "jurisdiction_overlay_binding", "kind", "output_module_resolution",
+        "output_modules", "owns_root", "phase", "profile_pack", "schema_version", "skill", "slots", "wave"
+      ],
+      "required": [
+        "checklist_gates", "cluster", "domain_role", "forbidden_slots", "kind", "output_module_resolution",
+        "output_modules", "owns_root", "profile_pack", "schema_version", "skill", "slots"
+      ],
+      "schema_version_pattern": "^2026\\.11$",
+      "slot_required_fields": ["obligation", "path"]
+    }
+  },
+  "harness_descriptor_schema": {
+    "properties": [
+      "capabilities", "config_dirs", "default_for_detection", "detect_env_vars", "dispatch_strategy",
+      "display_name", "enforcement_tier", "evidence", "evidence_ref", "hook_entrypoint", "hook_events",
+      "host_verified", "id", "interaction", "mcp_install", "mcp_profile", "model_adapter", "observability",
+      "plugin_data_env_vars", "plugin_manifest_rel", "plugin_root_env_vars", "project_dir_env_vars",
+      "provenance", "rationale", "schema_version", "session_log", "skill_dirs", "subagent_hook_env",
+      "subagents", "truth_table_exceptions", "workspace_doc_ignore_files", "write_tools"
+    ],
+    "required": [
+      "detect_env_vars", "dispatch_strategy", "display_name", "evidence_ref", "host_verified", "id",
+      "plugin_root_env_vars", "provenance", "schema_version", "session_log", "skill_dirs"
+    ],
+    "schema_version": "aaf-harness-descriptor/v18.1"
+  },
+  "mcp_tools": {
+    "architect_ask_user": {
+      "capability": "run_control",
+      "properties": {
+        "idempotency_key": "string",
+        "option_id": "string",
+        "option_ids": "array",
+        "request_id": "string",
+        "text": "string"
+      },
+      "required": ["request_id"]
+    },
+    "architect_capabilities": {
+      "capability": "read",
+      "properties": {},
+      "required": []
+    },
+    "architect_doctor": {
+      "capability": "read",
+      "properties": {},
+      "required": []
+    },
+    "architect_harness_probe": {
+      "capability": "read",
+      "properties": {
+        "harness": "string"
+      },
+      "required": []
+    },
+    "architect_job_complete": {
+      "capability": "guarded_write",
+      "properties": {
+        "agent_id": "string",
+        "idempotency_key": "string",
+        "job_id": "string",
+        "lease_token": "object",
+        "pages": "object",
+        "payload": "object"
+      },
+      "required": ["job_id"]
+    },
+    "architect_run_finalize": {
+      "capability": "review_evidence",
+      "properties": {
+        "idempotency_key": "string"
+      },
+      "required": []
+    },
+    "architect_run_start": {
+      "capability": "run_control",
+      "properties": {
+        "goal": "string",
+        "idempotency_key": "string",
+        "profile": "string",
+        "sources": "array"
+      },
+      "required": []
+    },
+    "architect_run_step": {
+      "capability": "run_control",
+      "properties": {
+        "harness": "string",
+        "idempotency_key": "string",
+        "rerun": "boolean",
+        "stage_output": "object"
+      },
+      "required": []
+    },
+    "architect_runs_control": {
+      "capability": "run_control",
+      "properties": {
+        "action": "string",
+        "idempotency_key": "string"
+      },
+      "required": ["action"]
+    },
+    "architect_runs_observe": {
+      "capability": "read",
+      "properties": {},
+      "required": []
+    },
+    "architect_skill": {
+      "capability": "read",
+      "properties": {
+        "action": "string",
+        "skill_id": "string"
+      },
+      "required": []
+    }
+  },
+  "page_layout": {
+    "bands": {
+      "00-plan": "00-plan/",
+      "00-system-views": "00-system-views/",
+      "01-global-strategy": "01-global-strategy/",
+      "02-domains": "02-domains/",
+      "03-cross-cutting": "03-cross-cutting/",
+      "04-delivery": "04-delivery/",
+      "root": ""
+    },
+    "module_slots": {},
+    "page_classes_schema_version": "aaf-page-classes/v1.0",
+    "schema_version": "aaf-document-tree/v1",
+    "slots": {
+      "CONCERN-INV": "00-plan/concern-inventory.md",
+      "DELIV-AUDIT": "04-delivery/04-audit/traceability-and-gap-audit.md",
+      "DELIV-OPERATIONS": "04-delivery/02-operations/operational-runbook-and-dr.md",
+      "DELIV-PLANNING": "04-delivery/00-planning/implementation-roadmap-and-wbs.md",
+      "DELIV-QUALITY": "04-delivery/01-quality/verification-and-acceptance-gates.md",
+      "DELIV-RELEASE": "04-delivery/02-release/release-and-rollback-strategy.md",
+      "DELIV-REMEDIATION-REGISTER": "04-delivery/defect-and-remediation-register.md",
+      "DOM-CONTEXT-MAP": "02-domains/00-overview/context-map.md",
+      "DOM-OVERVIEW": "02-domains/00-overview/domain-landscape.md",
+      "DOM-SEGMENTS": "02-domains/00-overview/segments.md",
+      "SHARED-API-CONTRACTS": "02-domains/_shared-contracts/02-apis/cross-domain-api-contracts.md",
+      "SHARED-API-FOLDER": "02-domains/_shared-contracts/02-apis/{api}/{api}.md",
+      "SHARED-CLI-COMMANDS": "02-domains/_shared-contracts/02-apis/cli-commands.md",
+      "SHARED-CORE-TYPES": "02-domains/_shared-contracts/00-core/core-types-and-error-envelope.md",
+      "SHARED-DATA-ENTITY-ITEM": "02-domains/_shared-contracts/01-data/ENT-{slug}.md",
+      "SHARED-DATA-PIPELINES": "02-domains/_shared-contracts/01-data/data-pipelines.md",
+      "SHARED-DATA-SCHEMAS": "02-domains/_shared-contracts/01-data/shared-data-entities.md",
+      "SHARED-EVENT-MESSAGES": "02-domains/_shared-contracts/03-messages/domain-events-and-messages.md",
+      "SHARED-EXTERNAL-CONTRACTS": "02-domains/_shared-contracts/04-external/external-provider-contracts.md",
+      "SHARED-LIBRARY-API": "02-domains/_shared-contracts/02-apis/library-api-contracts.md",
+      "SHARED-STATE-MACHINE-ITEM": "02-domains/_shared-contracts/05-state-machines/SM-{slug}.md",
+      "SHARED-STATE-MACHINES": "02-domains/_shared-contracts/05-state-machines/cross-context-state-machines.md",
+      "SRC-MANIFEST": "00-plan/source-manifest.md",
+      "STRAT-ADR-DEFERRED": "01-global-strategy/05-governance/decisions/0000-deferred-register.md",
+      "STRAT-ADR-ITEM": "01-global-strategy/05-governance/decisions/{NNNN}-{slug}.md",
+      "STRAT-ARCHITECTURE-TOPOLOGY": "01-global-strategy/architecture.md",
+      "STRAT-ASSUMPTIONS": "01-global-strategy/00-context/assumptions.md",
+      "STRAT-CHANGE-REQUEST": "01-global-strategy/05-governance/change-requests/CR-{NNN}-{slug}.md",
+      "STRAT-COMPOSITION-ROOT": "01-global-strategy/composition-root.md",
+      "STRAT-CONSTRAINTS": "01-global-strategy/01-requirements/constraints.md",
+      "STRAT-CONTEXT": "01-global-strategy/00-context/problem-brief-and-goals.md",
+      "STRAT-COST-MODEL": "01-global-strategy/04-risks/cost-model.md",
+      "STRAT-GAP-REGISTER": "01-global-strategy/05-governance/gap-register/{gap}.md",
+      "STRAT-GLOSSARY": "01-global-strategy/00-context/glossary.md",
+      "STRAT-PRINCIPLES": "01-global-strategy/02-strategy/architecture-principles.md",
+      "STRAT-QUALITY-ATTRIBUTES": "01-global-strategy/01-requirements/quality-attributes.md",
+      "STRAT-REQUIREMENTS": "01-global-strategy/01-requirements/requirements-baseline.md",
+      "STRAT-REVIEWS": "01-global-strategy/05-governance/reviews/{review}.md",
+      "STRAT-RISKS": "01-global-strategy/04-risks/risk-and-debt-register.md",
+      "STRAT-SCOPE": "01-global-strategy/00-context/system-scope-specification.md",
+      "STRAT-SOLUTION": "01-global-strategy/02-strategy/solution-strategy.md",
+      "STRAT-STANDARDS": "01-global-strategy/03-standards/engineering-standards.md",
+      "STRAT-STYLE-ASSESSMENTS": "01-global-strategy/02-strategy/style-assessments/{assessment}.md",
+      "STRAT-TECH-SELECTION": "01-global-strategy/02-strategy/technology-selection.md",
+      "STRAT-TRACEABILITY": "01-global-strategy/01-requirements/traceability-matrix.md",
+      "SYS-INDEX": "index.md",
+      "TARGET-PLAN": "00-plan/document-tree-plan.md",
+      "VIEW-ACTIVITY-DIAGRAM": "00-system-views/02-functional/activities/{use-case}/uml-activity-diagram.md",
+      "VIEW-BPMN-PROCESS": "00-system-views/02-functional/processes/{process}/bpmn-2-0-process-diagram.md",
+      "VIEW-C0-LANDSCAPE": "00-system-views/01-context/c0-landscape.md",
+      "VIEW-C1-CONTEXT": "00-system-views/01-context/c1-system-context.md",
+      "VIEW-C2-CONTAINERS": "00-system-views/03-structure/c2-container-view.md",
+      "VIEW-C3-COMPONENTS": "00-system-views/03-structure/c3-component-and-module-map.md",
+      "VIEW-CAPABILITY-MAP": "00-system-views/02-functional/business-capability-map.md",
+      "VIEW-CLASS-PER-CONTEXT": "00-system-views/03-structure/classes/{context}/uml-class-diagram.md",
+      "VIEW-COMPONENT-PER-CONTAINER": "00-system-views/03-structure/components/{container}/c4-component-diagram-mermaid-plantuml.md",
+      "VIEW-CORRESPONDENCE": "00-system-views/00-viewpoints/correspondence-rules.md",
+      "VIEW-DEPENDENCY-MAP": "00-system-views/01-context/dependency-map.md",
+      "VIEW-DEPLOYMENT": "00-system-views/04-deployment/deployment-topology.md",
+      "VIEW-DEPLOYMENT-ENV": "00-system-views/04-deployment/environments/{env}/uml-deployment-diagram.md",
+      "VIEW-ENTITY-ATTRIBUTES": "00-system-views/05-information/entity-attribute-spec.md",
+      "VIEW-INDEX-CANDIDATES": "00-system-views/05-information/index-candidate-list.md",
+      "VIEW-INFORMATION-ERD": "00-system-views/05-information/erd-and-information-model.md",
+      "VIEW-NETWORK-ENV": "00-system-views/04-deployment/environments/{env}/network-architecture-diagram.md",
+      "VIEW-OPERATIONAL-CONTEXT": "00-system-views/01-context/operational-context-profile.md",
+      "VIEW-RUNTIME-INDEX": "00-system-views/06-runtime/00-runtime-scenario-index.md",
+      "VIEW-RUNTIME-SCENARIO": "00-system-views/06-runtime/SCN-{NNN}-{slug}.md",
+      "VIEW-SEQUENCE-PER-SCENARIO": "00-system-views/06-runtime/sequences/{scenario}/uml-sequence-diagram.md",
+      "VIEW-SERVICE-BOUNDARY": "00-system-views/03-structure/service-boundary-map.md",
+      "VIEW-STAKEHOLDER-MATRIX": "00-system-views/00-viewpoints/stakeholder-concern-matrix.md",
+      "VIEW-STATE-PER-AGGREGATE": "00-system-views/06-runtime/state-machines/{aggregate}/uml-state-diagram.md",
+      "VIEW-SYSTEM-BOUNDARY": "00-system-views/01-context/system-boundary-specification.md",
+      "VIEW-UI-SCREEN-FLOW": "00-system-views/02-functional/ui-screen-flows.md",
+      "VIEW-USE-CASE-ITEM": "00-system-views/02-functional/use-cases/UC-{NNN}-{slug}.md",
+      "VIEW-USE-CASES": "00-system-views/02-functional/use-case-map.md",
+      "VIEW-VALUE-STREAM": "00-system-views/02-functional/value-stream-specification.md",
+      "VIEW-VIEWPOINTS": "00-system-views/00-viewpoints/viewpoint-catalogue.md",
+      "VIEW-VISUAL-SOURCE-MAP": "00-system-views/visual-source-map.md",
+      "XCUT-DATA-CLASSIFICATION": "03-cross-cutting/02-security/data-classification-and-retention.md",
+      "XCUT-EXCEPTIONS": "03-cross-cutting/05-exceptions/exception-handling-and-error-codes.md",
+      "XCUT-FITNESS": "03-cross-cutting/04-fitness-functions/fitness-functions-catalog.md",
+      "XCUT-FITNESS-ITEM": "03-cross-cutting/04-fitness-functions/FIT-{NNN}-{slug}.md",
+      "XCUT-INFRA": "03-cross-cutting/03-infrastructure/runtime-and-network-baseline.md",
+      "XCUT-MECHANISMS": "03-cross-cutting/01-mechanisms/resilience-and-idempotency.md",
+      "XCUT-OVERVIEW": "03-cross-cutting/00-overview.md",
+      "XCUT-REFERENCE-LIBRARY": "03-cross-cutting/06-reference-library/{pattern}.md",
+      "XCUT-SECURITY": "03-cross-cutting/02-security/security-and-tenancy-model.md"
+    }
+  },
+  "schema_version": "aaf-public-surface-snapshot/v1",
+  "user_view": {
+    "doctor_view_keys": ["lines", "user_view"],
+    "error_view_keys": ["command", "files", "headline", "needs_you", "next", "progress", "workspace"],
+    "interaction_kinds": {
+      "APPROVAL": "approval",
+      "CLARIFICATION": "question",
+      "CONSENT": "approval",
+      "INFORMATION": "info",
+      "SELECTION": "choice"
+    },
+    "needs_you_keys": ["allow_text", "kind", "options", "request_id", "text", "why"],
+    "optional_keys": ["plan"],
+    "view_keys": ["command", "files", "headline", "needs_you", "next", "progress", "workspace"]
+  },
+  "workspace_schemas": {
+    "bootstrap_schemas": ["aaf-harness-profile/v1", "aaf-workspace-profile/v1", "aaf-workspace/v1"],
+    "completion_receipt": "aaf-completion-receipt/v2",
+    "contract_index": "aaf-contract-index/v1",
+    "error_catalog": "aaf-error-catalog/v1",
+    "interaction_answer": {
+      "required": [
+        "answered_at", "assurance", "harness", "idempotency_key", "option_ids", "request_id",
+        "request_type", "schema_version"
+      ],
+      "schema_version": "aaf-interaction-answer/v1"
+    },
+    "interaction_request": {
+      "required": [
+        "allow_text", "created_at", "expires_at", "idempotency_key", "options", "prompt_intent",
+        "question_id", "request_id", "run_id", "schema_version", "select_many", "state_version", "status",
+        "subject_digest", "subject_kind", "type", "workspace_id"
+      ],
+      "schema_version": "aaf-interaction-request/v1"
+    },
+    "pipeline_fsm": "aaf-pipeline-fsm/v18.1",
+    "workspace_layout": "aaf-workspace-layout/v1"
+  }
+}

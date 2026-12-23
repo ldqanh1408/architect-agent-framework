@@ -1,0 +1,18 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: harvest.entity_model
+stage: 1B
+contract_version: 1.0.0
+contract_hash: sha256:c0d9d7c4d597994888a2133f
+description: Extract domain entities, primary keys (or unknown), and columns aligned
+  with DDL AST when present.
+output_schema_ref: contracts/schemas/tasks/harvest.entity_model.v1.json
+prompt_ref: contracts/tasks/harvest.entity_model/prompt.md
+required_fields:
+- entities
+- ddl_aligned
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/harvest.entity_model/examples/valid.json
+  invalid_schema: contracts/tasks/harvest.entity_model/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/harvest.entity_model/examples/invalid_anchoring.json

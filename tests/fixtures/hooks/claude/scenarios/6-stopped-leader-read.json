@@ -1,0 +1,29 @@
+{
+  "claude_code_version": "2.1.330",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "artifacts/v1/P02/P02-27 real claude -p sessions with the P02-24 recording plugin beside the shipped hooks",
+  "scenario": "6-stopped-leader-read",
+  "run_state": "STOPPED_BY_USER",
+  "host_showed": {
+    "decision": "allow",
+    "policy_id": null,
+    "host_result": "\"1\\tscratch workspace for the P02-27 hook spike\\n2\\t\""
+  },
+  "payload": {
+    "session_id": "1114a1be-2546-4578-a90b-ca166a6885f8",
+    "transcript_path": "<HOME>\\.claude\\projects\\<HOME-DASHED>-AppData-Local-Temp-claude-e4b77c14f8a5688d-f0cae15d-bbf9-45ca-a11e-e358e2df5458-scratchpad-cc27-ws-stopped\\1114a1be-2546-4578-a90b-ca166a6885f8.jsonl",
+    "cwd": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\cc27\\ws-stopped",
+    "scratchpad_dir": "<HOME>\\AppData\\Local\\Temp\\claude\\b3388609a4b0b736\\1114a1be-2546-4578-a90b-ca166a6885f8\\scratchpad",
+    "prompt_id": "b2ed05bb-1800-41c2-b08e-ba668dcd86ed",
+    "permission_mode": "acceptEdits",
+    "effort": {
+      "level": "medium"
+    },
+    "hook_event_name": "PreToolUse",
+    "tool_name": "Read",
+    "tool_input": {
+      "file_path": "<HOME>\\AppData\\Local\\Temp\\claude\\e4b77c14f8a5688d\\f0cae15d-bbf9-45ca-a11e-e358e2df5458\\scratchpad\\cc27\\ws-stopped\\README.txt"
+    },
+    "tool_use_id": "toolu_01EAzzLL6bDMjMNa5vikjubK"
+  }
+}

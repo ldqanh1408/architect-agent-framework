@@ -1,0 +1,29 @@
+asyncapi: 2.6.0
+info:
+  title: Billing Events
+  version: 1.0.0
+channels:
+  order/placed:
+    publish:
+      operationId: onOrderPlaced
+      message:
+        name: OrderPlaced
+        payload:
+          type: object
+          properties:
+            order_id:
+              type: string
+            total:
+              type: number
+  invoice/created:
+    subscribe:
+      operationId: emitInvoiceCreated
+      message:
+        name: InvoiceCreated
+        payload:
+          type: object
+          properties:
+            invoice_id:
+              type: string
+            order_id:
+              type: string

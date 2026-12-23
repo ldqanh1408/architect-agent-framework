@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: threat-modeling-architect
+cluster: 07-security
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/07-security/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: threat-modeling
+  basis: named-archetype
+  basis_note: threat-modeling-architect resolved against named archetype `threat-modeling` with 0 fallback.
+slots:
+  - slot_id: threat-modeling-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: TMA
+    obligation: required
+    when: always
+    title: threat-modeling-architect Overview
+    authority_role: canonical
+  - slot_id: trust-boundaries
+    path: 11-trust-boundaries.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: THREAT
+    obligation: conditional
+    when: evidence.has('trust_boundaries') or evidence.has('domain_fact')
+    title: Trust Boundaries
+    authority_role: canonical
+  - slot_id: stride-dfds
+    path: 12-stride-dfds.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-threat-model.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('stride_dfds') or evidence.has('domain_fact')
+    title: STRIDE DFDs
+    authority_role: canonical
+  - slot_id: mitigation-map
+    path: 13-mitigation-map.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: CTRL
+    obligation: conditional
+    when: evidence.has('mitigation_map') or evidence.has('domain_fact')
+    title: Mitigation Map
+    authority_role: canonical
+  - slot_id: threat-drift-rev
+    path: 20-threat-drift-rev.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('threat_drift_rev') or evidence.has('domain_fact')
+    title: Threat Drift Rev
+    authority_role: canonical
+  - slot_id: threat-modeling-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: TMA-FIT
+    obligation: required
+    when: always
+    title: TMA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: trust-boundaries
+    stem: trust-boundaries
+    path: 11-trust-boundaries.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: THREAT
+    obligation: conditional
+    when: evidence.has('trust_boundaries') or evidence.has('domain_fact')
+    title: Trust Boundaries
+    authority_role: canonical
+  - module_id: stride-dfds
+    stem: stride-dfds
+    path: 12-stride-dfds.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-threat-model.md
+    id_prefix: RISK
+    obligation: conditional
+    when: evidence.has('stride_dfds') or evidence.has('domain_fact')
+    title: STRIDE DFDs
+    authority_role: canonical
+  - module_id: mitigation-map
+    stem: mitigation-map
+    path: 13-mitigation-map.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: CTRL
+    obligation: conditional
+    when: evidence.has('mitigation_map') or evidence.has('domain_fact')
+    title: Mitigation Map
+    authority_role: canonical
+  - module_id: threat-drift-rev
+    stem: threat-drift-rev
+    path: 20-threat-drift-rev.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('threat_drift_rev') or evidence.has('domain_fact')
+    title: Threat Drift Rev
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 07-security
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `TMA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

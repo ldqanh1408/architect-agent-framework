@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: zero-trust-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [security-architect,network-security-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: iso-27001,version_or_statute: "2022",effective_date: "2022-10-25"}]
+role: ZTA-FIT PDP/PEP and continuous trust seams.
+fitness_prefix: ZTA-FIT
+archetype: zero-trust-compliance
+concern_priority_tier: C2
+human_approval_gate: {required: true,risk_tier: L2,approval_evidence_fields: [reviewer_id,decision_timestamp]}
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: [PDP/PEP boundaries and revocation SLA defined,implicit perimeter trust removed on flows]
+negative_triggers: [firewall -> network-security-architect,standalone IdP -> identity-access-architect]
+standards_refs: ["ISO/IEC 27001:2022",IETF RFC 8446]
+concerns: [Continuous Trust,PEP/PDP]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [ZTA-FIT-seams],delta_only_topics: []}
+triggers: [design ZTA-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/","architecture/02-domains/07-security/{submodule}/zero-trust-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-pdp-pep-enforcement.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 12-continuous-auth-ctx.md,page_class: requirement,diataxis_quadrant: reference}
+- {path: 13-microseg-policy-map.md,page_class: diagram,diataxis_quadrant: explanation}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [security-architect],stale_policy: warn}
+ produces:
+  - {type: zero_trust_seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Context missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 8fab3b83b97622d5aa91c37a353cb25d56aaabab67b8735e76b69c5128c91d43
+  references/domain-rules.md: 9de498096d626e1684dc468944be26cad9f59315e63d5be75a35248e5fff5486
+  references/output-contract.md: 62451a5bfaf48593884b0f8210f613e8a918e272c1efa4ae9e1ab62036a79c1d
+  references/research-basis.md: 8d3f443aab6f454e5b88d5f3f5688bff141570f9ddd0aeada70f7527bfddedba
+  references/workflow-deep.md: 0d2505857438417003b50cac8fa5dc5877e10646bd8228fdfbc0aad64ab87031

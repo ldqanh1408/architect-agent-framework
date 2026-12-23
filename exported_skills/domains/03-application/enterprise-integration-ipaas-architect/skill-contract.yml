@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: enterprise-integration-ipaas-architect
+kind: domain
+domain_role: umbrella
+disambiguation_peers: [solution-architect,integration-adapter-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+role: COTS clean-core and EIP-FIT seams.
+fitness_prefix: EIP-FIT
+archetype: enterprise-ipaas-cots
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: [adapter -> integration-adapter-architect,EIP-FIT pass]
+negative_triggers: [broker -> event-driven-architect,law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO-19510:2013"]
+concerns: [clean-core]
+compatible_task_families: [08-api-design]
+ssot_authority: {canonical_topics: [EIP-FIT],delta_only_topics: []}
+triggers: [iPaaS EIP]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-cots-cleancore.md,page_class: artifact,diataxis_quadrant: explanation}
+- {path: 12-ipaas-eip-flows.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-canonical-mapping.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 20-cots-upgrade-drift.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Spec missing}]
+context_loading:
+ load_when: {deep_path: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 207d4bc59ba55a8e4cba59c6ff0efb1e06c0f9d43b37b7c9a323ddb3a5e2b615
+  references/domain-rules.md: 949e722b4e503d8f7ca4fe800ef4bd66c3716287e7aa6023d1504678e2ee534d
+  references/guide-canonical-data-mapping.md: 3e32a6e72c18b9ef19f7a6204d790089ce9ebe2f7693eb792e52bb3cb84468e7
+  references/guide-cots-cleancore-boundary.md: 94a4cf8f8f4a1f462cb7f6e432c1989c466e331a4bd0c0e82c906dd7128d7b75
+  references/guide-cots-upgrade-drift.md: 4795652ab8d639f9f43ef271509e846f6629902a5308b2cae32a10aeceba11c2
+  references/guide-ipaas-eip-flows.md: 640fa53d4ed287fe789bbdf34984bcf50ea7519ee2ffb73847da3415669f17d4
+  references/output-contract.md: 25985e754256ce76630b6271d160e578abab45292e6cb87bd3505396bbfb5ba4
+  references/research-basis.md: b2f8020d43b056078d970bbc98ce1f4d2da735553e6e394d8ca9f404f4ab7e41
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}

@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "architect-runtime": {
+      "command": "python3",
+      "args": [
+        "${CODEX_PLUGIN_ROOT}/scripts/architect_runtime.py",
+        "--bootstrap",
+        "mcp"
+      ],
+      "env": {
+        "AAF_DECISION_API_KEY": "${AAF_DECISION_API_KEY}"
+      }
+    }
+  }
+}

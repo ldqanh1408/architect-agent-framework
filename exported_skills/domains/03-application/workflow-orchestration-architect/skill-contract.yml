@@ -1,0 +1,65 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "workflow-orchestration-architect"
+kind: domain
+domain_role: umbrella
+disambiguation_peers: ["workflow-architect","event-driven-architect"]
+cluster_id: "03-application"
+profile_pack: core
+edition_tier: paid
+role: "WOA-FIT workflow seams."
+fitness_prefix: "WOA-FIT"
+archetype: "durable-workflow-orch"
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: ["policy -> workflow-architect","WOA-FIT pass"]
+negative_triggers: ["rules -> workflow-architect","LLM -> agent-architect"]
+standards_refs: ["ISO/IEC 19510:2013"]
+concerns: [replay]
+compatible_task_families: ["04-arch-style-selection"]
+ssot_authority: {canonical_topics: ["WOA-FIT"],delta_only_topics: []}
+triggers: [durable workflow]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/","architecture/02-domains/03-application/{submodule}/workflow-orchestration-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-dag-execution.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "12-durable-replay.md",page_class: runtime_scenario,diataxis_quadrant: "how-to"}
+- {path: "13-activity-retry.md",page_class: mechanism,diataxis_quadrant: "how-to"}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: ["workflow-architect"],stale_policy: warn}
+ produces:
+  - {type: seam,to: ["review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Owner missing}]
+context_loading:
+ load_when: {deep: "references/guide-*.md"}
+ content_sha256:
+  references/distinctions.md: 6b4a5b93343d70acbfba53409ca7e369c3bac78a33feb887bbb6c0e93862bc8f
+  references/domain-rules.md: 29a6bd0243d4732886e1af19b4020bda9c0f7e5dd49f6f61750e836da62a094e
+  references/guide-1-dag-execution.md: 93353738136dd648998f02a694182ee72bd4e9808b98e3c8fb93374d3fb25d07
+  references/guide-2-durable-replay.md: ae89153e84e35087f81b048299b76f9eda5f71082f267cb0f109a4bb93310985
+  references/guide-3-activity-retry.md: 1bd185eff27a0dd22917ba31adf036e22c39c913a9e0a63d2e6e190bff5d9d5e
+  references/guide-4-signal-timers.md: fbbe40775fc65ae69017d2c1db41f1a96962c9e2f514b65f9bcc7c004c70359f
+  references/output-contract.md: 4ccbceb7a6225524f031d56fcc0cb6cb6303af85269b5b5533b9623175893995
+  references/research-basis.md: 1de1d4d56fc05c8c47d82f738fb55228647079dca2b9311cc7a7e9e2728326ab
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: "tier-1"}
+selection:
+  conditions:
+  - id: workflow-dependency
+    kind: dependency
+    any_of:
+    - temporalio
+    - '@temporalio/*'
+    - apache-airflow
+    - camunda-*
+    - conductor-*
+  - id: workflow-import
+    kind: import
+    any_of:
+    - temporalio
+    - airflow
+    - camunda

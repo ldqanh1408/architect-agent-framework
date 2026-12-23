@@ -1,0 +1,55 @@
+{
+  "schema_version": "CanonicalHarvestShard/v1",
+  "mode": "context",
+  "shard_slug": "booking-core",
+  "bounded_context": {
+    "context_slug": "booking",
+    "name": "Booking Management",
+    "cluster_id": "example_cluster",
+    "archetype_hint": "aggregate_root",
+    "tech_stack_summary": {},
+    "responsibilities": ["Manage reservations"],
+    "owned_id_prefixes": ["REQ-BOOK", "UC-BOOK"]
+  },
+  "normative_clauses": [
+    {
+      "clause_id": "REQ-BOOK-001",
+      "category": "functional",
+      "title": "Reservation Creation",
+      "statement_normalized": "The system shall create reservations atomically.",
+      "owning_context_slug": "booking",
+      "evidence_tags": ["inbound_port"],
+      "evidence": {
+        "verbatim_quote": "Reservations must be created atomically"
+      }
+    }
+  ],
+  "entities_and_tables": [
+    {
+      "entity_name": "Reservation",
+      "table_name": "reservations",
+      "source_kind": "ddl_table",
+      "owning_context_slug": "booking",
+      "primary_key": "id",
+      "partition_key": "tenant_id",
+      "columns": [],
+      "indexes_and_rls": [],
+      "domain_invariants": ["Cannot book expired slots"],
+      "evidence": { "verbatim_quote": "CREATE TABLE reservations" }
+    }
+  ],
+  "behaviors": {
+    "use_cases": [],
+    "state_machines": [],
+    "runtime_scenarios": []
+  },
+  "adrs": [],
+  "integrations_and_seams": {
+    "externals": [],
+    "internal_seams": []
+  },
+  "code_and_test_mappings": {
+    "code_surfaces": [],
+    "test_mappings": []
+  }
+}

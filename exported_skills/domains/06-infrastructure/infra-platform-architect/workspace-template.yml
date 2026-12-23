@@ -1,0 +1,158 @@
+schema_version: "2026.11"
+skill: infra-platform-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: infra-platform
+  basis: named-archetype
+  basis_note: infra-platform-architect resolved against named archetype `infra-platform` with 0 fallback.
+slots:
+  - slot_id: infra-platform-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: IPA
+    obligation: required
+    when: always
+    title: infra-platform-architect Overview
+    authority_role: canonical
+  - slot_id: topology
+    path: 11-topology.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('topology') or evidence.has('domain_fact')
+    title: Topology
+    authority_role: canonical
+  - slot_id: provisioning
+    path: 12-provisioning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('provisioning') or evidence.has('domain_fact')
+    title: Provisioning
+    authority_role: canonical
+  - slot_id: networking
+    path: 13-networking.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('networking') or evidence.has('domain_fact')
+    title: Networking
+    authority_role: canonical
+  - slot_id: infra-secrets
+    path: 20-infra-secrets.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('infra_secrets') or evidence.has('domain_fact')
+    title: Infra Secrets
+    authority_role: canonical
+  - slot_id: cost
+    path: 21-cost.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('cost') or evidence.has('domain_fact')
+    title: Cost
+    authority_role: canonical
+  - slot_id: infra-platform-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: IPA-FIT
+    obligation: required
+    when: always
+    title: IPA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: topology
+    stem: topology
+    path: 11-topology.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('topology') or evidence.has('domain_fact')
+    title: Topology
+    authority_role: canonical
+    guide_ref: references/guide-1-topology.md
+  - module_id: provisioning
+    stem: provisioning
+    path: 12-provisioning.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('provisioning') or evidence.has('domain_fact')
+    title: Provisioning
+    authority_role: canonical
+    guide_ref: references/guide-2-provisioning.md
+  - module_id: networking
+    stem: networking
+    path: 13-networking.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('networking') or evidence.has('domain_fact')
+    title: Networking
+    authority_role: canonical
+    guide_ref: references/guide-3-networking.md
+  - module_id: infra-secrets
+    stem: infra-secrets
+    path: 20-infra-secrets.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('infra_secrets') or evidence.has('domain_fact')
+    title: Infra Secrets
+    authority_role: canonical
+    guide_ref: references/guide-4-secrets.md
+  - module_id: cost
+    stem: cost
+    path: 21-cost.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('cost') or evidence.has('domain_fact')
+    title: Cost
+    authority_role: canonical
+    guide_ref: references/guide-4-secrets.md
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `IPA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

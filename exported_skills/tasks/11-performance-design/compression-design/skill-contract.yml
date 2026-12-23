@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: compression-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 11-performance-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C5
+role: Specify payload compression codecs and safety limits.
+disambiguation_peers: [caching-design, batching-design]
+fast_exit_criteria: ["Codec, level, headers fit CPU and latency budgets", "Decompression-bomb expansion limits explicit"]
+negative_triggers: ["HTTP/distributed caching -> caching-design", "request/message batching -> batching-design"]
+standards_refs: [RFC 9110, RFC 7932, RFC 8878]
+concerns: [Bandwidth Efficiency, Decompression Safety]
+compatible_domain_clusters: [03-application]
+procedure: [Verify pack and payload CPU/latency budgets, "Author codec contract and bomb limits in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [compression-design], delta_only_topics: []}
+triggers: [requested work is Payload Compression Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/compression-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/compression-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: payload profiles or CPU/latency budgets missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: d452101be7add659592ac35225b0cb7d0bf39c10d1bb3dee5c42603246f9ac59
+    references/domain-rules.md: e73cb6445f70ef11d19b5178ed5451faa2104651ea073a8147ff68099e46aff5
+    references/output-contract.md: a6c4d7ed6034c8639ddd0de2ddf27c644cb5d2e6f4b82f932ce5209d55ee1420
+    references/research-basis.md: 19a3a92958e3dc58bfab6ba90528682e99a2fa3f89c1aa858ac8339a32f73ee5
+    references/workflow-deep.md: 821a95bfd757feded2d0e2a8a2fcfc39de36739d02b3374f212fc97e5f689fea
+token_budget: {level1_max_tokens: 2200}

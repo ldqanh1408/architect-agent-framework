@@ -1,0 +1,18 @@
+{
+  "task_id": "ex-harvest.externals-valid",
+  "contract_hash": "sha256:c9756ffdc22609ad5d501039",
+  "payload": {
+    "externals": "PostgreSQL 16 normative clause",
+    "candidate_pairs": "sample_candidate_pairs_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.externals",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "FABRICATED QUOTE NOT IN SOURCE"
+    }
+  ],
+  "unknowns": []
+}

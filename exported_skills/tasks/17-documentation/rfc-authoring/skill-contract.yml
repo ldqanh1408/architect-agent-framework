@@ -1,0 +1,51 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: rfc-authoring
+kind: task
+discovery_role: specialist_leaf
+family_id: 17-documentation
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Author structured technical RFC proposals for cross-team deliberation.
+disambiguation_peers: [adr-authoring, arch-spec-authoring, decision-log-authoring]
+fast_exit_criteria:
+  - "RFC separates problem, options, open questions, and review sign-off."
+  - Proposal remains draft/proposed with zero premature commitment.
+negative_triggers:
+  - "recording an accepted architecture decision -> adr-authoring"
+  - "authoring canonical post-approval specs -> arch-spec-authoring"
+standards_refs: ["ISO/IEC/IEEE 42010:2022", IETF RFC 7322]
+pinned_upstream_versions:
+  - {name: IETF RFC 7322, version_or_statute: RFC 7322, effective_date: "2014-09-01"}
+concerns: [Proposal Deliberation, Decision Traceability]
+compatible_domain_clusters: [01-business]
+procedure:
+  - "Verify core pack, problem statement, proposer, and reviewers"
+  - Draft options and open questions in technical-rfc-document.md
+  - Run check_output_docs.py --strict and emit handoff
+ssot_authority: {canonical_topics: [rfc-authoring], delta_only_topics: []}
+triggers: [requested work is Request for Comments (RFC) Authoring]
+inputs:
+  - {name: workspace, type: markdown_doc, required: true, source: workspace_or_user}
+owns:
+  - architecture/01-global-strategy/07-governance/decisions/technical-rfc-document.md
+required_outputs:
+  - {path: architecture/01-global-strategy/07-governance/decisions/technical-rfc-document.md, page_class: adr, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes:
+    - {type: context, from: [solution-architect, documentation-architect], stale_policy: warn}
+  produces:
+    - {type: deliverable, to: [architecture-decision-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: "Proposer, decision process, or reviewer scope is missing"}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: ecae7cb2b2231d82d1d64b541e0637f3dc7805233e8862831c7a90d200282ae4
+    references/domain-rules.md: 03c00bd11d9b0559b2e1294e21a354763234a8ee2cc2ee63f8521173e6964255
+    references/output-contract.md: f29b3089e97a81534e424f61f001dbcf580f1ede4b591d66ed94f958c59c3739
+    references/research-basis.md: b7eeded1540acf5b7625aac291193fa92021b3baa086eace2d42ee000435cb03
+    references/workflow-deep.md: 877b11530aa9ca04ef49598646abda3e5557ba7508b0868d5d475c2881d0b153
+token_budget: {level1_max_tokens: 2200}

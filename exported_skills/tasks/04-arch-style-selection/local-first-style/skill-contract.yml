@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: local-first-style
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [actor-model-style, event-sourcing-style, crdt-offline-sync-design]
+family_id: 04-arch-style-selection
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Evaluate local-first style fit against server-authoritative baselines.
+fast_exit_criteria: ["compares >= 2 baselines with merge and lease caps", "local-first-assessment.md passes strict check"]
+negative_triggers: ["CRDT wire sync -> crdt-offline-sync-design", "event logs -> event-sourcing-style"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO/IEC 25010:2023, W3C IndexedDB 3.0]
+concerns: [Offline Availability, Convergence]
+compatible_domain_clusters: [01-business, 02-domain]
+procedure: [Confirm client surfaces and offline forces, "Score local-first vs >= 2 baselines and lease caps", Author assessment and verify]
+ssot_authority: {canonical_topics: [local-first-style], delta_only_topics: []}
+triggers: [evaluate local-first offline-primary style fit]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/local-first-assessment.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/local-first-assessment.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: offline metrics or entity owners missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 9f5a8f70c756db359aad37295cd871193824db1ace64e407b0fa561709f00d8d
+    references/domain-rules.md: d9083743bf0cef56cd2cc7c33a3f1e10c3ff0d507fca04c57694582c858a3cf1
+    references/output-contract.md: 0f608d6e3a089934640372d93f14da5253a2e9a94d0f1411470770ef6191d4cf
+    references/research-basis.md: f0a8da178cfe7ca6c8c0b3817fe83a389a47aeaec132c2391d88b4bc9e52be75
+    references/workflow-deep.md: fb9d34bc4dac2af0df7ad01ca7ee970064e65532a0f4eb481526a1542eef47b3
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

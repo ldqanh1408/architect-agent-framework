@@ -1,0 +1,35 @@
+{
+  "kind": "cli_library",
+  "primary_skill": "library-sdk-architect",
+  "selected_domains": [
+    "library-sdk-architect"
+  ],
+  "page_count": 47,
+  "page_counts_by_class": {
+    "adr": 1,
+    "api_contract": 2,
+    "artifact": 1,
+    "cli_command": 1,
+    "data_entity": 1,
+    "decision": 2,
+    "diagram": 6,
+    "glossary": 1,
+    "governance_record": 2,
+    "library_api": 1,
+    "mechanism": 1,
+    "overview": 14,
+    "planning": 1,
+    "requirement": 6,
+    "standard_entry": 2,
+    "test_strategy": 1,
+    "verification": 1,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "1": 18,
+    "2": 5,
+    "4": 7,
+    "5": 2,
+    "6": 15
+  }
+}

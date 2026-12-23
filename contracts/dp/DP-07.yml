@@ -1,0 +1,23 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-07
+slug: phase4_leaf_checklist_item_verification
+class: C
+stage: phase4_leaf_checklist_item_verification
+stage_code: stage4
+module: architect_framework/application/stages/stage4_verify.py
+task_kind: verify.checklist_item
+owner: stage4_verification
+description: Evaluate whether a specification page satisfies each item of its owning leaf checklist and completion_evidence; validators are shown only and never executed.
+contract_hash: sha256:8f4c1a9e2b7d04c5a3e6f1b8
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-07/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: met
+  description: The specification page concretely satisfies the checklist item or completion evidence requirement with grounded content.
+- key: not_met
+  description: The specification page omits, contradicts, or fails to satisfy the checklist item or completion evidence requirement.
+- key: abstain
+  description: Insufficient or ambiguous evidence to judge this checklist item; escalate to a reviewer job.

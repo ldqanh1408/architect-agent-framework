@@ -1,0 +1,1147 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+contract_role: shared-base
+governance_source: agent.md
+prompt_contract_source: _shared/references/prompt-contract.md
+
+default_phase: "phase-agnostic; caller must declare active_phase"
+
+activation_limits:
+  max_domains_per_phase: 3
+  max_l1_atomic_rules: 8
+  require_fast_exit_criteria: true
+  require_negative_triggers: true
+  zero_mutable_external_urls: true
+
+role_separation_axes:
+  routing_tier_enum: [leaf, router_index]
+  domain_role_enum: [umbrella, specialist]
+  discovery_role_enum: [cluster_entrypoint, specialist_leaf]
+
+authority_precedence_hierarchy:
+  - "P1: Stop-Line Safety, Privacy & AG-SEC-01..14 Hard Blocks (NON-OVERRIDABLE)"
+  - "P2: Deterministic Validators, JSON Schemas & Anti-Rot AR-01..08 Proof"
+  - "P3: User Explicit Constraint & Live Jurisdiction Overlay (jurisdiction-overlay-*.json)"
+  - "P4: Pack & Domain Contract SSOT (skill-contract.yml v2.2 + workspace-template.yml v2)"
+  - "P5: Context Ledger & OCC Lease (context-ledger.schema.json)"
+  - "P6: Level-2/3 Reference Heuristics (references/*.md)"
+
+concern_priority_hierarchy:
+  scope_note: "Cross-skill trade-off priority inside P4 after P1..P3 pass"
+  tiers:
+    - "C1: Human Safety & Life-Critical (NON-OVERRIDABLE)"
+    - "C2: Active Statutory Overlay bound at P3 (jurisdiction-overlay-*.json)"
+    - "C3: Security, Cryptographic & Data Integrity Invariants"
+    - "C4: Hard Functional & Domain Correctness"
+    - "C5: Reliability, Latency SLOs & Operational Resilience"
+    - "C6: FinOps Cost Optimization, Developer Experience & Style"
+  same_tier_tie_breaker:
+    - "specialized pack (vertical-*/eco-*/decision-science) overrides core on owns_root (owned_root)"
+    - "irresolvable equal-tier clash emits CONFLICT-PRECEDENCE-ESCALATION + HITL ADR"
+
+repair_loop_bounds:
+  fast_path_max_iterations: 3
+  deep_path_max_iterations: 5
+  halt_on_identical_findings_fingerprint: true
+  receipt_filename: "repair-receipt.json"
+  receipt_schema: "_shared/schemas/repair-receipt.schema.json"
+  blocker_filename: "blocker-payload.yml"
+  blocker_schema: "_shared/schemas/blocker-payload.schema.json"
+  escalation_state: "TASK_STATE_AUTH_REQUIRED"
+
+freshness_cadence_days:
+  evergreen_365d: 365
+  standard_180d: 180
+  volatile_90d: 90
+
+base_anti_triggers:
+  - "required authority, scope, or ownership evidence is missing"
+  - "requested write escapes assigned output_root or targets sibling-owned subtrees"
+  - "target profile_pack is inactive in sdd-workspace.yml (PROFILE_PACK_INACTIVE)"
+  - "concurrent multi-agent write has stale ledger_revision, mismatched slot_etags, or invalid write_scope_lease (OCC-LEDGER-REVISION-CONFLICT / OCC-SLOT-ETAG-MISMATCH / OCC-WRITE-LEASE-VIOLATION)"
+
+base_forbidden_inputs:
+  - "future-phase material treated as current authority"
+  - "worked examples or defaults treated as production specifications"
+  - "uncited sibling prose without an accepted typed_handoff or stable contract"
+  - "mutable external HTTP/HTTPS URLs fetched as authoritative runtime rules (INV-12)"
+  - "expired or unverified regional statute claims bypassing jurisdictional-regulatory-research"
+
+base_read_only:
+  - "source_paths"
+  - "accepted upstream contracts"
+  - "sibling architecture outputs"
+
+base_forbidden_writes:
+  - "paths outside assigned output_root"
+  - "upstream source_paths"
+  - "sibling-owned architecture subtrees"
+  - "secrets, keys, or credential files"
+  - "platform identity and memory files (AGENTS.md, CLAUDE.md, SOUL.md, MEMORY.md)"
+
+base_completion_evidence:
+  - "all declared required_outputs exist inside owns with {#summary}..{#verification} anchors"
+  - "source hashes, 10-key provenance/anti-rot frontmatter, diataxis_quadrant, and stable IDs resolve"
+  - "all declared validators and AR-01..08 checks exit 0 on the unmodified final artifact tree"
+  - "no hidden blocker or unresolved load-bearing assumption remains"
+
+base_blocking_conditions:
+  - code: "MISSING-AUTHORITY"
+    when: "authoritative source, decision owner, or required upstream handoff is absent"
+  - code: "ASSUMPTION-LOAD-BEARING"
+    when: "a silent assumption would alter topology, security boundary, ownership, compatibility, cost, or SLO"
+  - code: "OWNERSHIP-VIOLATION"
+    when: "write target escapes owns or overlaps another owner without precedence"
+  - code: "STALE-UPSTREAM"
+    when: "upstream source digest changed without an accepted regeneration route"
+  - code: "PROFILE_PACK_INACTIVE"
+    when: "skill belongs to an optional, vertical, eco, or specialist pack not enabled in sdd-workspace.yml"
+  - code: "OCC-LEDGER-REVISION-CONFLICT"
+    when: "multi_agent write lacks monotonic ledger_revision or expected_ledger_revision != current_ledger_revision"
+  - code: "OCC-SLOT-ETAG-MISMATCH"
+    when: "target artifact SHA-256 on disk drifted from pre-write slot_etags[path]"
+  - code: "OCC-WRITE-LEASE-VIOLATION"
+    when: "multi_agent write lacks active write_scope_lease or escapes allowed_paths[]"
+  - code: "CONFLICT-PRECEDENCE-ESCALATION"
+    when: "equal-tier priority clash (e.g., C2 erasure vs C2 legal-hold overlay) requires signed ADR & HITL"
+  - code: "STAGNANT-REPAIR-LOOP"
+    when: "findings_fingerprint_sha256 repeats across repair attempts or exceeds max_repair_iterations"
+
+provenance:
+  frontmatter:
+    - generated
+    - primary_layer
+    - produced_by
+    - run
+    - source_digest
+    - source_hashes
+    - last_reviewed
+    - review_cycle_days
+    - ssot_topic
+    - authority_role
+  conditional_sharding_keys:
+    hub: [shards]
+    shard: [parent_canonical]
+  progressive_spec_sharding:
+    mode: "link-preserving-hub-and-shards"
+    single_file_max_lines: 350
+    single_file_max_tokens: 2500
+    hub_target_lines: "100-180"
+    shard_target_lines: "100-300"
+    shard_target_tokens: "500-1500"
+    shard_max_heading_depth: 3
+    authority_role_enum: [canonical, delta-only, shard]
+    flat_one_level_shard_dir: true
+    shard_dir_forbid_leading_digits: true
+    allow_machine_readable_sidecars: true
+    allowed_sidecar_extensions: [json, yaml, yml, mmd, puml]
+    allowed_on_domain_seams: false
+    applies_to_task_ssot_slots_only: true
+  diataxis_quadrant_cross_check:
+    enabled: true
+    allowed_quadrants: [tutorial, how-to, reference, explanation]
+    enforce_rule: "AR-07"
+  default_review_cycle_days: 90
+  rule: "Every authored markdown artifact must carry all 10 canonical provenance and Anti-Rot keys, declare authority_role in {canonical, delta-only, shard}, and pass diataxis_quadrant cross-check."
+
+resume_policy:
+  strategy: "resume-from-validated-artifact-manifest"
+  ledger_schema: "_shared/schemas/context-ledger.schema.json"
+  states: [blocked, resumable, revising, validating, complete]
+  complete_only_after_postflight: true
+  never_repeat_external_side_effect: true
+  occ_multi_agent_guard: "required when multi_agent == true (INV-11 / ODG-06)"
+
+context_loading:
+  always_load:
+    - "SKILL.md"
+    - "skill-contract.yml"
+    - "_shared/references/prompt-contract.md"
+  never_load_as_authority:
+    - "future phase artifacts"
+    - "uncited sibling prose"
+    - "historical examples"
+    - "mutable external URLs (INV-12)"
+  load_when:
+    rules: "references/domain-rules.md"
+    distinctions: "references/distinctions.md"
+    output_contract: "references/output-contract.md"
+
+engineering_discipline:
+  source: "_shared/references/engineering-discipline.md"
+  invariants:
+    - think_before_action
+    - simplicity_first
+    - surgical_scope
+    - goal_driven_execution
+
+# Canonical uniform leaf defaults inherited by skill-contract.yml via deep_merge_contract()
+semver: "3.2.0"
+lifecycle_state: "active"
+superseded_by: null
+breaking_changes_from: []
+migration_notes_ref: null
+routing_tier: "leaf"
+discovery_role: "specialist_leaf"
+disambiguation_peers: []
+pack_dependencies:
+  - "core"
+edition_tier: "free"
+freshness_tier: "standard_180d"
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+concern_priority_tier: "C4"
+required_capabilities:
+  - "fs.read"
+  - "fs.write_workspace"
+  - "exec.python_stdlib"
+  - "net.none"
+human_approval_gate:
+  required: false
+  risk_tier: "L1"
+  approval_evidence_fields: []
+jurisdiction_overlay_binding:
+  required_when_regulated: false
+  overlay_schema: "_shared/schemas/jurisdiction-overlay.schema.json"
+  provider_skill: "jurisdictional-regulatory-research"
+deep_escalation_triggers:
+  - "missing_canonical_input"
+  - "cross_domain_handoff"
+  - "strict_validator_failure"
+iso_aspects:
+  - "Behavior"
+  - "Structure"
+viewpoints:
+  - "Logical Viewpoint"
+path_policy:
+  max_rel_path_chars: 140
+  max_depth: 7
+upstream_dependencies:
+  required: []
+  optional: []
+token_budget:
+  level0_front_load_max_chars: 220
+  mode_b_front_load_max_chars: 130
+  level0_max_chars: 420
+  level1_max_tokens: 2500
+  contract_max_tokens: 700
+validators:
+  - "_shared/scripts/check_output_docs.py"
+  - "_shared/scripts/check_skill_package.py"
+  - "_shared/scripts/validators/check_docs_antirot_v2.py"
+evaluations:
+  tier: "tier-2"
+  golden: "evaluations/golden.yml"
+  adversarial: "evaluations/adversarial.yml"
+  routing_queries_min: 5
+profile:
+  focus: "deterministic architecture specification and seam verification"
+  mechanisms:
+    - "deterministic-output-contract"
+    - "provenance-tracking"
+  failure_modes:
+    - "ungrounded-claims"
+    - "boundary-drift"
+  evidence:
+    - "verification-validator-receipt"
+
+routing_decision:
+  intent_summary_max_chars: 130
+  positive_signals_from:
+    - "triggers"
+    - "SKILL.md#When to Use"
+  negative_routes_from:
+    - "negative_triggers"
+    - "anti_triggers"
+  disambiguation_from:
+    - "disambiguation_peers"
+  fast_exit_from:
+    - "fast_exit_criteria"
+  escalation_predicates_from:
+    - "deep_escalation_triggers"
+    - "jurisdiction_overlay_binding"
+
+harness_hooks:
+  pre_trigger_checks:
+    - "profile_pack_active_in_sdd_workspace"
+    - "inputs_required_present"
+    - "occ_write_scope_lease_valid"
+    - "upstream_dependencies_fresh"
+  write_lease_owns_from:
+    - "owns"
+  forbidden_paths_from:
+    - "base_forbidden_writes"
+    - "forbidden_writes"
+  companion_sidecars_auto_matched: true
+  postflight_validators_from:
+    - "validators"
+    - "_shared/scripts/check_output_docs.py"
+    - "_shared/scripts/validators/check_docs_antirot_v2.py"
+  blocker_policy_ref: "_shared/contracts/base-skill-contract.yml#base_blocking_conditions"
+
+output_readability_profile:
+  bluf_lines_max: 15
+  portfolio_ssot_dry: true
+  decision_memory_required: true
+  anti_theater_zero_na_filler: true
+
+profile_packs:
+  total_count: 30
+  mandatory_pack: core
+  inactive_pack_blocker_code: PROFILE_PACK_INACTIVE
+  core_isolation_rules:
+    zero_vendor_bloat: true
+    zero_national_law_bloat: true
+  enum:
+    - core
+    - product-saas
+    - data-ai-gov
+    - enterprise-grc-finops
+    - vertical-safety
+    - vertical-embedded-ot
+    - vertical-fintech
+    - vertical-health
+    - vertical-commerce
+    - vertical-media
+    - vertical-gaming
+    - vertical-gov
+    - vertical-telco
+    - vertical-insure
+    - vertical-energy
+    - vertical-edtech
+    - vertical-web3
+    - vertical-robotics
+    - vertical-mfg
+    - vertical-adtech
+    - eco-cloud-aws
+    - eco-cloud-gcp-az
+    - eco-payments
+    - eco-game-engines
+    - eco-data-edge
+    - eco-ent-saas
+    - eco-ai-inference
+    - eco-mobile-apps
+    - eco-data-engines
+    - decision-science
+
+compatibility_and_discovery:
+  compatibility_matrix_dimensions: "36x55"
+  domain_clusters_count: 36
+  task_families_count: 55
+  require_bidirectional_symmetry: true
+  workflow_presets_count: 25
+  kind_enum: [domain, task]
+  edition_tier_enum: [free, paid]
+  task_procedure_steps_min: 3
+  task_procedure_steps_max: 8
+  max_rel_path_chars: 140
+  new_vertical_eco_ds_max_rel_path_chars: 127
+  max_depth: 7
+  require_named_archetype_basis: true
+  domain_role_bounds:
+    umbrella_count: 24
+    umbrella_output_modules_range: "4-6"
+    umbrella_guide_files_range: "3-5"
+    specialist_count: 169
+    specialist_output_modules_range: "2-3"
+    cluster_entrypoint_count: 20
+  disambiguation_thresholds:
+    max_sibling_jaccard: 0.35
+    max_sibling_tfidf_bigram_cosine: 0.55
+
+capabilities_and_hitl:
+  capability_enum: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+  default_required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+  default_optional_capabilities: []
+  human_approval_gate_defaults:
+    required: false
+    risk_tier_enum: [L1, L2, L3]
+    default_risk_tier: L1
+    approval_evidence_fields: []
+    a2a_auth_state: TASK_STATE_AUTH_REQUIRED
+
+option_b_jurisdiction_rules:
+  pure_international_standards_only: true
+  zero_national_law_hardcoding: true
+  anti_rot_rule: "AR-05"
+  jurisdiction_overlay_binding:
+    overlay_schema: "_shared/schemas/jurisdiction-overlay.schema.json"
+    provider_skill: "jurisdictional-regulatory-research"
+    provider_cluster: "18-governance"
+    provider_pack: core
+    provider_slot_id: 521
+    max_ttl_days: 90
+    require_legal_disclaimer: true
+    external_source_urls_runtime_overlay_only: true
+    blocking_codes: [JUR-OVERLAY-TTL-EXPIRED, JUR-NONACTIVE-STATUTE-BOUND]
+    validator: "_shared/scripts/validators/check_jurisdiction_overlay.py"
+
+handoff_contract:
+  schema_ref: "_shared/schemas/handoff-envelope.schema.json"
+  envelope_version: "2.2"
+  required_fields_count: 19
+  status_enum: [complete, blocked]
+  stale_behavior_enum: [block, warn]
+  side_effect_class_enum: [read_only, idempotent_write, non_idempotent_external]
+  default_side_effect_class: idempotent_write
+  occ_multi_agent_required_fields: [ledger_revision, slot_etags, write_scope_lease]
+  non_idempotent_external_required_fields: [idempotency_key, compensation_policy]
+  min_idempotency_key_length: 8
+  shared_runtime_contracts:
+    prompt_contract: "_shared/references/prompt-contract.md"
+    context_ledger_schema: "_shared/references/context-ledger-schema.yml"
+    inter_skill_pipelines: "_shared/references/inter-skill-pipelines.md"
+    template_standard: "_shared/references/template-standard.md"
+
+output_contract_standard:
+  b_template_count: 89
+  page_class_count: 30
+  page_class_enum:
+    - overview
+    - repository_documentation
+    - mechanism
+    - runtime_scenario
+    - api_contract
+    - event_message
+    - data_entity
+    - decision
+    - adr
+    - change_request
+    - diagram
+    - viewpoint
+    - requirement
+    - standard_entry
+    - artifact
+    - planning
+    - verification
+    - test_strategy
+    - audit_report
+    - blocked_seam
+    - reliability_slo_policy
+    - supply_chain_dossier
+    - sustainability_mrv_dossier
+    - grc_compliance_dossier
+    - vertical_audit_dossier
+    - vertical_safety_case
+    - ai_inference_spec
+    - mobile_store_compliance
+    - data_engine_ops_runbook
+    - decision_science_model
+  bilingual_h2_anchors:
+    core_required:
+      - "{#summary}"
+      - "{#context}"
+      - "{#decisions}"
+      - "{#interfaces}"
+      - "{#risks}"
+      - "{#verification}"
+    extended_allowed:
+      - "{#detailed-description}"
+      - "{#traceability}"
+  required_output_contract_sections:
+    - "## Provenance & Anti-Rot Frontmatter"
+    - "## Blocker Output Contract"
+  validators:
+    - "_shared/scripts/check_output_docs.py"
+    - "_shared/scripts/validators/check_docs_antirot_v2.py"
+  anti_rot_rules: [AR-01, AR-02, AR-03, AR-04, AR-05, AR-06, AR-07, AR-08]
+  page_class_profiles:
+    overview:
+      base_class: overview
+      clause_categories:
+      - functional
+    viewpoint:
+      base_class: diagram
+      clause_categories:
+      - functional
+    diagram:
+      base_class: diagram
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#interfaces}"
+      form_default: c4_container
+      forms:
+        c4_context:
+          when: "evidence.has('c4_context')"
+          fence: mermaid
+          describe: System context C4 diagram showing actors and boundary
+          label: C4 context
+          fence_aliases:
+          - mermaid
+        c4_container:
+          when: always
+          fence: mermaid
+          describe: Container C4 diagram showing services, datastores and APIs
+          label: C4 container
+          fence_aliases:
+          - mermaid
+        c4_component:
+          when: "evidence.has('c4_component')"
+          fence: mermaid
+          describe: Component C4 diagram showing internal module decomposition
+          label: C4 component
+          fence_aliases:
+          - mermaid
+        sequence:
+          when: "evidence.has('sequence_diagram')"
+          fence: mermaid
+          describe: Sequence diagram of runtime component interactions
+          label: sequence
+          fence_aliases:
+          - mermaid
+        state:
+          when: "evidence.has('state_diagram')"
+          fence: mermaid
+          describe: State diagram of entity lifecycle states and transitions
+          label: state
+          fence_aliases:
+          - mermaid
+          required_pattern: "(?i)\\bstateDiagram(-v2)?\\b"
+          required_message: "Mermaid block must contain 'stateDiagram'"
+        deployment:
+          when: "evidence.has('deployment_diagram')"
+          fence: mermaid
+          describe: Deployment topology diagram showing nodes and infrastructure
+          label: deployment
+          fence_aliases:
+          - mermaid
+        dataflow:
+          when: "evidence.has('dataflow_diagram')"
+          fence: mermaid
+          describe: Data flow diagram showing pipelines, sources and sinks
+          label: dataflow
+          fence_aliases:
+          - mermaid
+      label: diagram pages
+      clause_categories:
+      - integration_event
+    requirement:
+      base_class: contract
+      clause_categories:
+      - functional
+      - invariant
+    use_case:
+      base_class: requirement
+      clause_categories:
+      - functional
+    runtime_scenario:
+      base_class: mechanism
+      clause_categories:
+      - functional
+    decision:
+      base_class: decision
+      clause_categories:
+      - decision
+    adr:
+      template: output-template-decision.md
+      base_class: decision
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#decisions}"
+      - "{#interfaces}"
+      form_default: madr
+      forms:
+        madr:
+          when: always
+          fence: markdown
+          describe: Markdown Architectural Decision Record with context and outcome
+          label: MADR
+          fence_aliases:
+          - markdown
+          - md
+        tradeoff_matrix:
+          fence: markdown
+          describe: Option comparison and trade-off evaluation matrix
+          label: trade-off matrix
+          fence_aliases:
+          - markdown
+          - md
+          selection_mode: jev_or_human
+      label: decision records
+      clause_categories:
+      - decision
+    api_contract:
+      base_class: contract
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#interfaces}"
+      form_default: rest_openapi
+      forms:
+        rest_openapi:
+          when: always
+          fence: yaml
+          describe: OpenAPI 3.1 REST API specification and endpoint contracts
+          label: OpenAPI
+          fence_aliases:
+          - yaml
+          - yml
+          required_pattern: "(?i)\\bopenapi\\s*:"
+          required_message: "YAML block must contain 'openapi:'"
+        async_event:
+          when: "evidence.has('asyncapi')"
+          fence: yaml
+          describe: AsyncAPI specification and message payload schemas
+          label: AsyncAPI
+          fence_aliases:
+          - yaml
+          - yml
+          required_pattern: "(?i)\\basyncapi\\s*:"
+          required_message: "YAML block must contain 'asyncapi:'"
+        grpc_proto:
+          when: "evidence.has('grpc_proto')"
+          fence: protobuf
+          describe: gRPC Protocol Buffer interface definitions and RPC service methods
+          label: gRPC
+          fence_aliases:
+          - protobuf
+          - proto
+        graphql_schema:
+          when: "evidence.has('graphql_schema')"
+          fence: graphql
+          describe: GraphQL schema definition with queries, mutations and types
+          label: GraphQL
+          fence_aliases:
+          - graphql
+          - gql
+        webhook_adapter:
+          when: "evidence.has('webhook_adapter')"
+          fence: yaml
+          describe: Outbound webhook signature and delivery contract
+          label: Webhook
+          fence_aliases:
+          - yaml
+          - yml
+      label: API pages
+      clause_categories:
+      - functional
+      - integration_event
+    event_message:
+      base_class: contract
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#interfaces}"
+      form_default: cloud_events
+      forms:
+        cloud_events:
+          when: always
+          fence: json
+          describe: CloudEvents JSON envelope specification and attributes
+          label: CloudEvents
+          fence_aliases:
+          - json
+          - jsonc
+          - jsonschema
+        broker_native:
+          when: "evidence.has('consumed_event')"
+          fence: yaml
+          describe: Native message broker payload schema and routing keys
+          label: broker native
+          fence_aliases:
+          - yaml
+          - yml
+      label: event pages
+      clause_categories:
+      - integration_event
+    data_entity:
+      base_class: data
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#interfaces}"
+      form_default: aggregate_invariants
+      forms:
+        relational_ddl:
+          when: "evidence.has('sql_schema')"
+          fence: sql
+          describe: Relational SQL DDL schema with keys, indexes and isolation
+          label: SQL
+          fence_aliases:
+          - sql
+        document_schema:
+          fence: json
+          describe: Document store collection schema, validation and indexes
+          label: document
+          fence_aliases:
+          - json
+          - jsonc
+          - jsonschema
+          required_pattern: "(?i)(\"?\\$?schema\"?|\"?\\$?jsonSchema\"?)\\s*:"
+          required_message: "JSON block must contain schema definition ('$schema' or '$jsonSchema')"
+          selection_mode: jev_or_human
+        event_stream_schema:
+          when: "evidence.has('published_event')"
+          fence: yaml
+          describe: Event stream topic schemas, partitioning and serialization
+          label: event stream
+          fence_aliases:
+          - yaml
+          - yml
+        aggregate_invariants:
+          when: always
+          fence: text
+          describe: Domain aggregate root invariants and state transition rules
+          label: aggregate invariants
+          fence_aliases:
+          - text
+          - txt
+          - plain
+          - ''
+      label: data pages
+      clause_categories:
+      - invariant
+      - data
+    mechanism:
+      base_class: mechanism
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#interfaces}"
+      form_default: typed_service
+      forms:
+        typed_service:
+          when: always
+          fence: text
+          describe: Typed service boundary interface, handlers and invariants
+          label: typed service
+          fence_aliases:
+          - text
+          - txt
+          - plain
+          - ''
+        state_machine:
+          when: "evidence.has('state_machine')"
+          fence: mermaid
+          describe: Deterministic finite state machine transitions and guards
+          label: state machine
+          fence_aliases:
+          - mermaid
+          required_pattern: "(?i)\\bstateDiagram(-v2)?\\b"
+          required_message: "Mermaid block must contain 'stateDiagram'"
+        concurrency_lock:
+          fence: text
+          describe: Concurrency control, optimistic locking and lease fencing
+          label: concurrency lock
+          fence_aliases:
+          - text
+          - txt
+          - plain
+          - ''
+          selection_mode: jev_or_human
+        resilience_rollback:
+          fence: text
+          describe: Circuit breaker, retry budgets and compensating rollbacks
+          label: resilience rollback
+          fence_aliases:
+          - text
+          - txt
+          - plain
+          - ''
+          selection_mode: jev_or_human
+        observability_alerts:
+          fence: yaml
+          describe: OpenTelemetry metrics, trace spans and alerting thresholds
+          label: observability alerts
+          fence_aliases:
+          - yaml
+          - yml
+          selection_mode: jev_or_human
+        migration_retention:
+          when: "evidence.has('schema_migration')"
+          fence: sql
+          describe: Schema migration evolution, backfills and retention lifecycle
+          label: migration retention
+          fence_aliases:
+          - sql
+        ui_state_store:
+          when: "evidence.has('client_state')"
+          fence: typescript
+          describe: Client UI state store actions, mutations and selectors
+          label: UI state store
+          fence_aliases:
+          - typescript
+          - ts
+        view_routing:
+          when: "evidence.has('user_facing_view')"
+          fence: typescript
+          describe: Client view routes, hierarchy and navigation guards
+          label: view routing
+          fence_aliases:
+          - typescript
+          - ts
+        design_system_a11y:
+          fence: css
+          describe: Design system token bindings and WCAG accessibility rules
+          label: design system accessibility
+          fence_aliases:
+          - css
+          selection_mode: jev_or_human
+        risk_compliance:
+          when: "evidence.has('authorization_rule')"
+          fence: text
+          describe: Threat mitigations, risk register and compliance gate checks
+          label: risk compliance
+          fence_aliases:
+          - text
+          - txt
+          - plain
+          - ''
+      label: mechanism pages
+      clause_categories:
+      - functional
+      - invariant
+    verification:
+      template: output-template-fitness.md
+      base_class: verification
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#verification}"
+      - "{#interfaces}"
+      form_default: slo_oracle
+      forms:
+        slo_oracle:
+          when: always
+          fence: yaml
+          describe: Quantified SLO/SLI latency, throughput and availability budgets
+          label: SLO oracle
+          fence_aliases:
+          - yaml
+          - yml
+        acceptance_scenarios:
+          fence: gherkin
+          describe: Executable Gherkin acceptance criteria and scenario tests
+          label: acceptance scenarios
+          fence_aliases:
+          - gherkin
+          - feature
+          selection_mode: jev_or_human
+        chaos_recovery:
+          fence: yaml
+          describe: Failure injection scenarios, blast radius and recovery playbooks
+          label: chaos recovery
+          fence_aliases:
+          - yaml
+          - yml
+          selection_mode: jev_or_human
+      label: verification pages
+      clause_categories:
+      - quality
+      - invariant
+    test_strategy:
+      base_class: verification
+      clause_categories:
+      - quality
+    fitness_function:
+      base_class: verification
+      clause_categories:
+      - quality
+    governance_record:
+      base_class: decision
+      clause_categories:
+      - decision
+    artifact:
+      base_class: catalogue
+      clause_categories:
+      - functional
+      - decision
+      - data
+    planning:
+      template: output-template-roadmap.md
+      base_class: catalogue
+      clause_categories:
+      - decision
+    audit_report:
+      template: output-template-acceptance-report.md
+      base_class: verification
+      clause_categories:
+      - quality
+    change_request:
+      template: output-template-decision.md
+      base_class: decision
+      clause_categories:
+      - decision
+    repository_documentation:
+      template: output-template-domain.md
+      base_class: overview
+      clause_categories:
+      - functional
+    standard_entry:
+      template: output-template-artifact.md
+      base_class: contract
+      clause_categories:
+      - decision
+    ui_screen_flow:
+      base_class: diagram
+      clause_categories:
+      - functional
+    cli_command:
+      base_class: contract
+      clause_categories:
+      - functional
+    library_api:
+      base_class: contract
+      clause_categories:
+      - functional
+    data_pipeline:
+      base_class: data
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#interfaces}"
+      form_default: batch_dag
+      forms:
+        batch_dag:
+          when: always
+          fence: yaml
+          describe: Batch DAG stages, task dependencies and execution schedules
+          label: batch DAG
+          fence_aliases:
+          - yaml
+          - yml
+        streaming:
+          when: "evidence.has('source_feed')"
+          fence: yaml
+          describe: Continuous streaming pipeline topology, watermarks and windows
+          label: streaming
+          fence_aliases:
+          - yaml
+          - yml
+      label: data pipeline pages
+      clause_categories:
+      - data
+    infrastructure_topology:
+      base_class: mechanism
+      contract_section: "## 3. Executable Boilerplate"
+      contract_section_anchors:
+      - "{#interfaces}"
+      form_default: iac_modules
+      forms:
+        iac_modules:
+          when: always
+          fence: terraform
+          describe: Infrastructure-as-Code modules, cloud resources and parameters
+          label: IaC modules
+          fence_aliases:
+          - terraform
+          - tf
+          - hcl
+        cluster_manifests:
+          when: "evidence.has('kubernetes')"
+          fence: yaml
+          describe: Cluster container manifests, resource limits and ingress
+          label: cluster manifests
+          fence_aliases:
+          - yaml
+          - yml
+      label: infrastructure pages
+      clause_categories:
+      - quality
+    operations_runbook:
+      base_class: mechanism
+      clause_categories:
+      - quality
+    integration_contract:
+      base_class: contract
+      clause_categories:
+      - integration_event
+    data_classification:
+      base_class: data
+      clause_categories:
+      - data
+    glossary:
+      base_class: catalogue
+      clause_categories:
+      - data
+    acceptance_report:
+      base_class: audit_report
+      clause_categories:
+      - quality
+    asvs_controls:
+      base_class: verification
+      clause_categories:
+      - quality
+      - invariant
+    blocked_seam:
+      base_class: contract
+      clause_categories:
+      - decision
+    cbom_pqc:
+      base_class: catalogue
+      clause_categories:
+      - quality
+      - invariant
+    codebase_archaeology:
+      base_class: overview
+      clause_categories:
+      - functional
+    control_soa:
+      base_class: audit_report
+      clause_categories:
+      - quality
+      - invariant
+    decommission:
+      base_class: mechanism
+      clause_categories:
+      - decision
+    doc_control:
+      base_class: overview
+      clause_categories:
+      - decision
+    dora_dx:
+      base_class: verification
+      clause_categories:
+      - quality
+    finops_unit:
+      base_class: decision
+      clause_categories:
+      - quality
+    handoff_report:
+      base_class: audit_report
+      clause_categories:
+      - decision
+    ics_comms:
+      base_class: mechanism
+      clause_categories:
+      - quality
+    idp_golden_path:
+      base_class: mechanism
+      clause_categories:
+      - decision
+    ipaas_cots:
+      base_class: contract
+      clause_categories:
+      - functional
+    iso29119_lifecycle:
+      base_class: verification
+      clause_categories:
+      - quality
+    jurisdiction_overlay:
+      base_class: audit_report
+      clause_categories:
+      - quality
+      - invariant
+    odcs_contract:
+      base_class: data
+      clause_categories:
+      - data
+      - integration_event
+    postmortem_coe:
+      base_class: audit_report
+      clause_categories:
+      - quality
+    prr_orr:
+      base_class: verification
+      clause_categories:
+      - quality
+    quality_scenario:
+      base_class: requirement
+      clause_categories:
+      - quality
+    risk_register_row:
+      base_class: catalogue
+      clause_categories:
+      - quality
+    roadmap:
+      base_class: decision
+      clause_categories:
+      - decision
+    sdd_slice:
+      base_class: requirement
+      clause_categories:
+      - functional
+    service_blueprint:
+      base_class: diagram
+      clause_categories:
+      - functional
+    slo_burnrate_policy:
+      base_class: verification
+      clause_categories:
+      - quality
+    slsa12_vex_attestation:
+      base_class: audit_report
+      clause_categories:
+      - quality
+      - invariant
+    threat_model:
+      base_class: verification
+      clause_categories:
+      - quality
+      - invariant
+    transition_arch:
+      base_class: decision
+      clause_categories:
+      - decision
+    wbs:
+      base_class: decision
+      clause_categories:
+      - decision
+    grc_compliance_dossier:
+      template: output-template-oscal-poam-package.md
+      base_class: audit_report
+      clause_categories:
+      - quality
+      - invariant
+    reliability_slo_policy:
+      base_class: requirement
+      clause_categories:
+      - quality
+    supply_chain_dossier:
+      base_class: audit_report
+      clause_categories:
+      - quality
+      - invariant
+    sustainability_mrv_dossier:
+      template: output-template-carbon-mrv-ledger.md
+      base_class: catalogue
+      clause_categories:
+      - decision
+      - data
+    vertical_audit_dossier:
+      template: output-template-acceptance-report.md
+      base_class: audit_report
+      clause_categories:
+      - quality
+    vertical_safety_case:
+      template: output-template-robotics-iso10218-safety.md
+      base_class: verification
+      clause_categories:
+      - quality
+      - invariant
+    ai_inference_spec:
+      template: output-template-eco-ai-api-routing-blueprint.md
+      base_class: mechanism
+      clause_categories:
+      - functional
+      - invariant
+    mobile_store_compliance:
+      template: output-template-eco-mobile-iap-entitlement-spec.md
+      base_class: audit_report
+      clause_categories:
+      - quality
+    data_engine_ops_runbook:
+      template: output-template-eco-postgres-production-runbook.md
+      base_class: mechanism
+      clause_categories:
+      - functional
+      - invariant
+    decision_science_model:
+      template: output-template-spec-experimentation-design-doc.md
+      base_class: verification
+      clause_categories:
+      - quality
+      - invariant
+
+token_budget_limits:
+  leaf_contract_max_tokens: 700
+  leaf_contract_max_bytes: 2800
+  domain_level1_max_tokens: 2500
+  task_level1_max_tokens: 2200
+  level0_front_load_max_chars: 220
+  mode_b_front_load_max_chars: 130
+  level0_max_chars: 420
+
+document_tree_waves:
+  domain_wave: w4
+  waves:
+    - {id: w1, name: global-strategy}
+    - {id: w2, name: shared-contracts}
+    - {id: w3, name: frontend-contexts}
+    - {id: w4, name: domain-contexts}
+    - {id: w5, name: cross-cutting-delivery}
+    - {id: w6, name: system-views-index}

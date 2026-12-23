@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: idp-golden-path-scaffolder
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [ephemeral-devcontainer-env-design, ci-build-artifact-pipeline-design, idp-iac-platform-selection]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Author IDP golden-path catalog templates, safe defaults, and escape-hatch rules.
+fast_exit_criteria: ["catalog caps <= 7 inputs, <= 30m PR SLO, drift sync", "idp-golden-paths-spec.md passes strict check"]
+negative_triggers: ["portal/IaC vendor selection -> idp-iac-platform-selection", "devcontainers -> ephemeral-devcontainer-env-design"]
+standards_refs: [ISO/IEC/IEEE 12207:2017, NIST SP 800-218, ISO/IEC 25010:2023]
+concerns: [Developer Experience, Platform Governance]
+compatible_domain_clusters: [03-application, 06-infrastructure, 09-delivery]
+procedure: [Verify active pack and archetype owners, "Bound <= 7 catalog inputs, drift sync, and escape hatches", Author idp-golden-paths-spec.md and run strict gate]
+ssot_authority: {canonical_topics: [idp-golden-path-scaffolder], delta_only_topics: []}
+triggers: [author IDP golden path scaffolder specification]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/03-infrastructure/idp-golden-paths-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/03-infrastructure/idp-golden-paths-spec.md, page_class: mechanism, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [platform-engineering-architect, idp-iac-platform-selection], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, ci-build-artifact-pipeline-design, ephemeral-devcontainer-env-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: archetype owner or baseline guardrails absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: f0595ecd9d7fe89aced645a91056ad1fcd303d722130005de1ad90fd0a8c9a7f
+    references/domain-rules.md: b036d306b77124d90ee2baba71b3612c6d626e39ab2cfe8e45c22af04d5b6ddc
+    references/output-contract.md: cda43b82803b7125bbfb425ddcd7672e8fb1ae6b0288e167114dcdc7c7fa2e5a
+    references/research-basis.md: b70498a552e4846d4cbb2e5f0489b67b57a2f8e91cd9ead0a2bbc065eda69e1c
+    references/workflow-deep.md: e60043ed0859bf38837a1755d74ccdd11a3bbcb622cd215ee3c891c8da8bfbd3
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

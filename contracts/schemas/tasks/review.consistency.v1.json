@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ReviewConsistencyResult",
+  "description": "Stage 4 Cross-Domain Consistency review schema (ReviewConsistencyResult/v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "seam_id",
+    "participating_contexts",
+    "conflicts_detected",
+    "consistency_verdict"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "ReviewConsistencyResult/v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["COMPLETED"]
+    },
+    "seam_id": {
+      "type": "string"
+    },
+    "participating_contexts": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "consistency_verdict": {
+      "type": "string",
+      "enum": ["CONSISTENT", "CONFLICT"]
+    },
+    "conflicts_detected": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["seam_element", "description"],
+        "properties": {
+          "seam_element": { "type": "string" },
+          "description": { "type": "string" },
+          "severity": { "type": "string", "enum": ["blocker", "major", "minor"] }
+        }
+      }
+    }
+  }
+}

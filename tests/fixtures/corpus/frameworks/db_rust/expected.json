@@ -1,0 +1,17 @@
+{
+  "schema.rs": {
+    "target_path": "src/schema.rs",
+    "index": {"language": "rust"},
+    "items": [
+      {"kind": "table", "name": "Orders", "line_start": 1, "line_end": 9, "tokens": ["persistence_requirement", "domain_entity"], "members": ["id", "customer-id", "label"], "undecided": false},
+      {"kind": "entity", "name": "Order", "line_start": 13, "line_end": 13, "tokens": ["domain_entity"], "members": [], "undecided": false},
+      {"kind": "table", "name": "payments", "line_start": 18, "line_end": 18, "tokens": ["persistence_requirement", "domain_entity"], "members": ["id", "amount"], "undecided": false}
+    ]
+  },
+  "lookalike.rs": {
+    "target_path": "src/lookalike.rs",
+    "index": {"language": "rust"},
+    "negative_for": ["diesel.table", "diesel.entity"],
+    "items": []
+  }
+}

@@ -1,0 +1,150 @@
+schema_version: "2026.11"
+skill: secops-detection-architect
+cluster: 07-security
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/07-security/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: secops-anti-abuse
+  basis: named-archetype
+  basis_note: secops-detection-architect resolved against named archetype `secops-anti-abuse` with 0 fallback.
+slots:
+  - slot_id: secops-detection-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SOD
+    obligation: required
+    when: always
+    title: secops-detection-architect Overview
+    authority_role: canonical
+  - slot_id: detection-attack-map
+    path: 11-detection-attack-map.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-threat-model.md
+    id_prefix: THREAT
+    obligation: conditional
+    when: evidence.has('detection_attack_map') or evidence.has('domain_fact')
+    title: Detection Attack Map
+    authority_role: canonical
+  - slot_id: siem-soar-pipelines
+    path: 12-siem-soar-pipelines.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('siem_soar_pipelines') or evidence.has('domain_fact')
+    title: Siem Soar Pipelines
+    authority_role: canonical
+  - slot_id: abuse-fraud-signals
+    path: 13-abuse-fraud-signals.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('abuse_fraud_signals') or evidence.has('domain_fact')
+    title: Abuse Fraud Signals
+    authority_role: canonical
+  - slot_id: ir-forensics-csf
+    path: 20-ir-forensics-csf.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-ics-comms.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('ir_forensics_csf') or evidence.has('domain_fact')
+    title: Ir Forensics Csf
+    authority_role: canonical
+  - slot_id: friction-killswitch
+    path: 21-friction-killswitch.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-ics-comms.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('friction_killswitch') or evidence.has('domain_fact')
+    title: Friction Killswitch
+    authority_role: canonical
+  - slot_id: secops-detection-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SOD-FIT
+    obligation: required
+    when: always
+    title: SOD-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: detection-attack-map
+    stem: detection-attack-map
+    path: 11-detection-attack-map.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-threat-model.md
+    id_prefix: THREAT
+    obligation: conditional
+    when: evidence.has('detection_attack_map') or evidence.has('domain_fact')
+    title: Detection Attack Map
+    authority_role: canonical
+  - module_id: siem-soar-pipelines
+    stem: siem-soar-pipelines
+    path: 12-siem-soar-pipelines.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('siem_soar_pipelines') or evidence.has('domain_fact')
+    title: Siem Soar Pipelines
+    authority_role: canonical
+  - module_id: abuse-fraud-signals
+    stem: abuse-fraud-signals
+    path: 13-abuse-fraud-signals.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('abuse_fraud_signals') or evidence.has('domain_fact')
+    title: Abuse Fraud Signals
+    authority_role: canonical
+  - module_id: ir-forensics-csf
+    stem: ir-forensics-csf
+    path: 20-ir-forensics-csf.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-ics-comms.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('ir_forensics_csf') or evidence.has('domain_fact')
+    title: Ir Forensics Csf
+    authority_role: canonical
+  - module_id: friction-killswitch
+    stem: friction-killswitch
+    path: 21-friction-killswitch.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-ics-comms.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('friction_killswitch') or evidence.has('domain_fact')
+    title: Friction Killswitch
+    authority_role: canonical
+forbidden_slots:
+  - domains outside assigned owns_root
+  - hardcoded regional statutory law
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SOD-FIT`
+    severity: error

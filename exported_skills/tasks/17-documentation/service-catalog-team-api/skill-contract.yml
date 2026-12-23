@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: service-catalog-team-api
+kind: task
+domain_role: null
+disambiguation_peers: [adr-authoring, arch-spec-authoring, postmortem-coe-authoring]
+family_id: 17-documentation
+profile_pack: core
+role: Maintains Backstage catalog-info.yaml descriptors, Team Topologies, and RACI tables.
+fast_exit_criteria: ["Components bind owner, system, lifecycle, RACI", "Both slots pass --strict"]
+negative_triggers: ["COE -> postmortem-coe-authoring", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 19770-1:2017"]
+pinned_upstream_versions: [{name: "ISO/IEC 19770-1", version_or_statute: "2017", effective_date: "2017-12-01"}]
+concerns: [Ownership, Interoperability]
+compatible_domain_clusters: [01-business, 03-application, 06-infrastructure]
+procedure: [Verify pack and inventory digests, Author catalog-info.yaml and Team API, Validate schema and doc --strict]
+ssot_authority: {canonical_topics: [service-catalog-team-api, catalog-info-manifest], delta_only_topics: []}
+triggers: [generate Backstage catalog-info.yaml and Team API]
+inputs: [{name: structure_inventory, type: md, required: true, source: workspace}]
+owns:
+  - architecture/00-system-views/03-structure/service-catalog-team-api.md
+  - architecture/00-system-views/03-structure/catalog-info.yaml
+required_outputs:
+  - {path: architecture/00-system-views/03-structure/service-catalog-team-api.md, page_class: artifact, diataxis_quadrant: reference}
+  - {path: architecture/00-system-views/03-structure/catalog-info.yaml, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: service_catalog, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Owner/RACI missing}, {code: OWNERSHIP-VIOLATION, when: Escape}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 27cb417ae35b8a7007050b4a5235863e98764842322183409bb8ab12179e17db
+    references/domain-rules.md: 65f03fcb3f530595734e6440e1fb530a8cc1dade53381d4b04f84cc37120095a
+    references/output-contract.md: 3e379d5cc8e5f63247823b1ba169abba7c33f3147c8927ac3c426ad5be6ed510
+    references/research-basis.md: 385c0d99e6671983f0ddd3ed6ea5784dc575808a3211bb3e69d30b6e84f9bbdd
+    references/workflow-deep.md: 55b81713879ca2ea42a973a3f8d4a3b8a1c45f65991df277196a4f94302b6c6d
+token_budget: {level1_max_tokens: 2200}
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: domain-capability-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [ddd-architect, bounded-context-architect]
+cluster_id: 02-domain
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Governs DCA-FIT problem-space capability and subdomain seams.
+fitness_prefix: DCA-FIT
+archetype: domain-capability
+concern_priority_tier: C3
+fast_exit_criteria: [subdomains classified without overlap, DCA-FIT bounds trace to strategy]
+negative_triggers: [enterprise map -> business-capability-architect, bounded contexts -> bounded-context-architect]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Subdomain Portfolio]
+compatible_task_families: [03-domain-modeling]
+ssot_authority: {canonical_topics: [DCA-FIT-seams], delta_only_topics: []}
+triggers: [design DCA-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/", "architecture/02-domains/02-domain/{submodule}/domain-capability-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-aggregates.md, page_class: artifact, diataxis_quadrant: how-to}
+- {path: 12-domain-events.md, page_class: event_message, diataxis_quadrant: reference}
+- {path: 13-invariants.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 20-policies.md, page_class: decision, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Domain scope or strategy owner absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 7285988c520f302675429ec662396b2b040a2bb9adabd4692ccb6a97215db2c5
+  references/domain-rules.md: d83addd1c78a4a0d852d0427177317947cc340bb9e2ae03276f9b46b82d5b777
+  references/output-contract.md: 4f419e3ea75fe0110a6e27c9d1734971cf117aed02143bb314438bbef23175c8
+  references/research-basis.md: 1a9f2426d2e50dfb31658ac12ac5ec5f6b1bc41e43d45687055dbb107a1fe479
+  references/workflow-deep.md: 2b7422f235c43792ce465d2d19e991f68245709d27a0a5f3d935bd94ecfa54eb
+edition_tier: paid
+jurisdiction_overlay_binding: {required_when_regulated: true}

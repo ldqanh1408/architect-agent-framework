@@ -1,0 +1,23 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-COHERE
+slug: phase4_cross_page_coherence_audit
+class: C
+stage: phase4_cross_page_coherence_audit
+stage_code: stage4
+module: architect_framework/application/stages/stage4_dag.py
+task_kind: verify.cross_page_coherence
+owner: stage4_consistency
+description: Audit page pairs sharing a ledger identifier or entity name for mutual consistency and flag cross-page semantic drift.
+contract_hash: sha256:7493f7a7209baacc905a726c
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-COHERE/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: coherent
+  description: Both pages state mutually consistent and grounded facts about the shared entity or identifier.
+- key: drift
+  description: Contradiction or ungrounded drift detected between the paired pages on the shared entity or identifier.
+- key: abstain
+  description: Insufficient context to verify cross-page coherence; escalate to consistency auditor.

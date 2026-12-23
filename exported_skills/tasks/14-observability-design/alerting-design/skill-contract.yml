@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: alerting-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 14-observability-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: OpenSLO, version_or_statute: "1.0", effective_date: "2022-05-01"}]
+concern_priority_tier: C5
+disambiguation_peers: [sli-slo-design, dashboard-design, health-check-design]
+role: "Design actionable alerting, urgency routing, and escalation policies."
+fast_exit_criteria: ["Alerts bind objective/SLI breaches to urgency, owner, suppression, and action", "Deduplication, hysteresis, and missing-data rules in alerting-policy-spec.md"]
+negative_triggers: ["Defining SLIs, SLOs, or error budgets -> sli-slo-design, sla-design", "Visual dashboards or incident procedures -> dashboard-design, runbook-authoring"]
+standards_refs: ["OpenSLO 1.0", "ISO/IEC 20000-1:2018"]
+concerns: [Observability, Signal-to-Noise]
+compatible_domain_clusters: [08-quality-attribute, 09-delivery]
+procedure: ["Verify objectives, telemetry freshness, and on-call ownership", "Specify signals, urgency, dedup, and routing in owns[]", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [alerting-design], delta_only_topics: []}
+triggers: [requested work is Alerting Strategy Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/01-mechanisms/alerting-policy-spec.md]
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/alerting-policy-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [observability-architect, sre-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "SLI/impact objectives, telemetry, or responder missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: c54010f612d349f0fdc07022e97ca4f5b34a55841b40b0f671eb77155b22aa95
+    references/domain-rules.md: bc403a1055216ede09f2607fe289dfe528b39241a5a2d3c820f7f67a34057788
+    references/output-contract.md: ff066cefbd13b7ae5dbf955fa5a0ddc2527e185840c0acc88fc28f8ce9b85a57
+    references/research-basis.md: 1177ad4cece65ce7147de3c4140a53c6ac9d335509bbc39cef68ea7e61077a36
+    references/workflow-deep.md: 039c699a70e3dcfd3990847d4fec60d74474c5e511511836f4b469d3996c86ef
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: error-handling-design
+kind: task
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C4
+role: Standardize RFC 7807/9457 API error and retry rules.
+disambiguation_peers: [rest-api-design, idempotency-design]
+fast_exit_criteria: ["Each failure maps to status, type URI, and retry rule", Disclosure rules exclude stack traces and secrets]
+negative_triggers: [REST resource URI modeling -> rest-api-design, client retry backoff policy -> retry-design]
+standards_refs: [RFC 9457, RFC 7807, RFC 9110]
+concerns: [API Usability, Disclosure Safety]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify pack and accepted API failure modes, "Author RFC 7807/9457 error taxonomy in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [error-handling-design], delta_only_topics: []}
+triggers: [requested work is API Error Handling Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/02-domains/_shared-contracts/02-apis/rfc-7807-error-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/02-apis/rfc-7807-error-spec.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: accepted API operations or disclosure rules missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 788eed48af878c061630b5a5ab68ef8f38a7a528b688f1128839d88a4caf49d9
+    references/domain-rules.md: a6ff6b4dc09c55a7e56398d95f8e9d1058534958122d25963cd32fed25f252e3
+    references/output-contract.md: a45af4b6c97dfbebc5617dd3332be3a5429f3c265372ee92b2fbcedb07bde306
+    references/research-basis.md: 94d36f977be9cb3c3a2928e992f4cf72c5253ea44652ec6dff143de2e2389bfc
+    references/workflow-deep.md: 8b6910ef9055f84ac87ab86b73257127dbd6d3da8dfee2bc509f9aa323d3e9a1
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: SHARED-CORE-TYPES
+  band: 02-domains
+  path: _shared-contracts/00-core/core-types-and-error-envelope.md
+  page_class: data_entity
+  obligation: M
+  when: "evidence.has('domain_fact') or evidence.has('persistence_requirement')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-data-entity.md

@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: secret-management-architect
+cluster: 07-security
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/07-security/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: secret-vault-custody
+  basis: named-archetype
+  basis_note: secret-management-architect resolved against named archetype `secret-vault-custody` with 0 fallback.
+slots:
+  - slot_id: secret-management-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SCR
+    obligation: required
+    when: always
+    title: secret-management-architect Overview
+    authority_role: canonical
+  - slot_id: vault-namespaces
+    path: 11-vault-namespaces.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('vault_namespaces') or evidence.has('domain_fact')
+    title: Vault Namespaces
+    authority_role: canonical
+  - slot_id: lease-rotation
+    path: 12-lease-rotation.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('lease_rotation') or evidence.has('domain_fact')
+    title: Lease Rotation
+    authority_role: canonical
+  - slot_id: workload-attest
+    path: 13-workload-attest.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CTRL
+    obligation: conditional
+    when: evidence.has('workload_attest') or evidence.has('domain_fact')
+    title: Workload Attest
+    authority_role: canonical
+  - slot_id: secret-scan-gate
+    path: 20-secret-scan-gate.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('secret_scan_gate') or evidence.has('domain_fact')
+    title: Secret Scan Gate
+    authority_role: canonical
+  - slot_id: secret-management-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SCR-FIT
+    obligation: required
+    when: always
+    title: SCR-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: vault-namespaces
+    stem: vault-namespaces
+    path: 11-vault-namespaces.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: CRYPTO
+    obligation: conditional
+    when: evidence.has('vault_namespaces') or evidence.has('domain_fact')
+    title: Vault Namespaces
+    authority_role: canonical
+  - module_id: lease-rotation
+    stem: lease-rotation
+    path: 12-lease-rotation.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('lease_rotation') or evidence.has('domain_fact')
+    title: Lease Rotation
+    authority_role: canonical
+  - module_id: workload-attest
+    stem: workload-attest
+    path: 13-workload-attest.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CTRL
+    obligation: conditional
+    when: evidence.has('workload_attest') or evidence.has('domain_fact')
+    title: Workload Attest
+    authority_role: canonical
+  - module_id: secret-scan-gate
+    stem: secret-scan-gate
+    path: 20-secret-scan-gate.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: GATE
+    obligation: conditional
+    when: evidence.has('secret_scan_gate') or evidence.has('domain_fact')
+    title: Secret Scan Gate
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 07-security
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SCR-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

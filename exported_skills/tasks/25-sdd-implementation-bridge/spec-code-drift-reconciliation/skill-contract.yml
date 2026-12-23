@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: spec-code-drift-reconciliation
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [codebase-archaeology-discovery, arch-conformance-fitness-rules]
+family_id: 25-sdd-implementation-bridge
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: "Audit spec-vs-code drift, classify direction, and route remediation with closure oracles."
+fast_exit_criteria: [every AUDIT-NNN pins spec digest and commit_sha, spec-code-drift-report.md passes strict check]
+negative_triggers: [legacy discovery -> codebase-archaeology-discovery, CI fitness rules -> arch-conformance-fitness-rules]
+standards_refs: ["ISO/IEC/IEEE 12207:2017", "ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 29119-2:2021"]
+concerns: [Configuration Integrity, Conformance]
+compatible_domain_clusters: [01-business]
+procedure: [Pin canonical spec digests and repo commit_sha, Diff contracts/behavior and classify AUDIT-NNN findings, Route handoffs with closure oracles and verify strictly]
+ssot_authority: {canonical_topics: [spec-code-drift-reconciliation], delta_only_topics: []}
+triggers: [reconcile spec-code drift and route remediation]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/04-delivery/04-audit/spec-code-drift-report.md]
+required_outputs:
+- {path: architecture/04-delivery/04-audit/spec-code-drift-report.md, page_class: mechanism, diataxis_quadrant: how-to}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, sdd-brownfield-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, sdd-brownfield-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: canonical spec digest or repo commit_sha missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 07d8ef5a6277c94f5af609dedc81c817e29edb9711c055d51e55b7256c095da9
+  references/domain-rules.md: 93224f566c3fb9ed7e06994fb704f4867ba1cd376546be852bdc31f503b8558f
+  references/output-contract.md: a686a8797913c2bae281713c8f9bdf21fc9678769022ac2dc168e24cee51b1b6
+  references/research-basis.md: 12a9486924286f5f0b490417feef57e626cd0c5aecb747a59408548f040a727c
+  references/workflow-deep.md: 3249007bd8a4afc8f8da9459b242483fcba84409f6b001fcffb8d258f7620ed1
+evaluations: {tier: tier-2}
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

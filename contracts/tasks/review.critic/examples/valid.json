@@ -1,0 +1,12 @@
+{
+  "schema_version": "ReviewCriticResult/v1",
+  "status": "COMPLETED",
+  "target_page": "architecture/02-domains/01_business/overview.md",
+  "verdict": "PASS",
+  "findings": [],
+  "rubric_scores": {
+    "spine_compliance": 1.0,
+    "quote_anchoring": 1.0,
+    "mustache_free": 1.0
+  }
+}

@@ -1,0 +1,60 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "reference-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["enterprise-architect","solution-architect"]
+cluster_id: "01-business"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010,version_or_statute: "2022",effective_date: "2022-11-01"}]
+role: "Governs reference baselines, conformance, and REF-FIT seams."
+fitness_prefix: "REF-FIT"
+archetype: "reference-blueprint"
+concern_priority_tier: C4
+fast_exit_criteria: [recurring class verified across solutions,mandatory and deviation rules explicit]
+negative_triggers: ["single solution -> solution-architect","enterprise portfolio -> enterprise-architect"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: ["baseline-conformance","deviation-rules"]
+compatible_task_families: ["01-discovery"]
+ssot_authority: {canonical_topics: ["REF-FIT-seams"],delta_only_topics: []}
+triggers: [define reusable reference baseline seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/","architecture/02-domains/01-business/{submodule}/reference-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-ref-baseline.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "12-building-blocks.md",page_class: diagram,diataxis_quadrant: explanation}
+- {path: "13-conformance-chk.md",page_class: verification,diataxis_quadrant: reference}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+ produces:
+  - {type: "reference-baseline",to: ["solution-architect","review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Baseline owner or recurring class absent}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: 746c77e5d94c4c4c73f46d63d0ad00feb3bd98c21d3a10ed36174d448e937cfd
+  references/domain-rules.md: c12f6d10337e2fd24ff32636e14e339f5b1805f5a6152318d03145250d39b301
+  references/output-contract.md: 037324cac80dd0111d4ad377cb8069afe802677c1cfd61de5d0d241cad14ffcd
+  references/research-basis.md: 3db3040507bb61253ea739ba1ce1780831f84d3d8e51099b88c01414b3362c2f
+  references/workflow-deep.md: 0f4624800b108a1b45db54d6879d2ddc796ff476f639d3f430c60f9da13225f9
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: XCUT-REFERENCE-LIBRARY
+  band: 03-cross-cutting
+  path: "06-reference-library/{pattern}.md"
+  page_class: overview
+  obligation: C
+  when: "evidence.has('domain_fact')"
+  from_level: maximal
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+  cardinality: per_pattern

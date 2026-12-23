@@ -1,0 +1,25 @@
+schema_version: aaf-dp-contract/v16.4
+decision_point_id: DP-IMPACT
+slug: change_source_unit_impact_classification
+class: C
+stage: change_source_unit_impact_classification
+stage_code: change
+module: architect_framework/application/change/impact.py
+task_kind: change.unit_impact
+owner: change_impact
+description: Classify the impact of a changed source unit on a citing specification page as breaking, local, or none; deleted source units are breaking by rule.
+contract_hash: sha256:f5cffde02d8adc2da7814b4b
+min_confidence: 0.6
+abstain_option: abstain
+gold_path: evals/DP-IMPACT/cases
+rollout: primary
+on_unavailable: block
+options:
+- key: breaking
+  description: Breaking change to the contract, schema, or invariant cited by the page.
+- key: local
+  description: Localized update to the citing page without breaking external contracts or cross-page invariants.
+- key: none
+  description: Editorial or non-architectural update with no impact on the citing page.
+- key: abstain
+  description: Insufficient evidence to classify change impact; escalate to reviewer or person.

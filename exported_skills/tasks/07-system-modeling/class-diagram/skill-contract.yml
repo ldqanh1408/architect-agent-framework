@@ -1,0 +1,54 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: class-diagram
+kind: task
+routing_tier: leaf
+discovery_role: specialist_leaf
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-12-02"
+pinned_upstream_versions: [{name: OMG UML, version_or_statute: "2.5.1", effective_date: "2017-12-01"}]
+disambiguation_peers: [erd-diagram, component-diagram, activity-diagram]
+role: Render authoritative structural contracts as UML class views.
+fast_exit_criteria: ["classifiers and multiplicities map 1:1", "notation loss logged with zero invented types"]
+negative_triggers: ["relational ERD -> erd-diagram", "flows/components -> activity-diagram, component-diagram"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", OMG UML 2.5.1]
+concerns: [Structural Fidelity, Traceability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify type/domain contract inputs, "Render UML classifiers, ends, loss notes", Run strict check and hand off]
+ssot_authority: {canonical_topics: [class-diagram], delta_only_topics: []}
+triggers: [requested work is Class Diagram Modeling]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - "architecture/00-system-views/03-structure/classes/{context}/uml-class-diagram.md"
+required_outputs:
+  - {path: "architecture/00-system-views/03-structure/classes/{context}/uml-class-diagram.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [domain-model-architect, diagram-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [diagram-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: Structural or type contract missing}
+  - {code: STALE-UPSTREAM, when: Source contract changed after extraction}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: be2091e75806155fbbbacbd70ef7e4176fd134083200bbc6a0afbe4460ebfe29
+    references/domain-rules.md: 4689dddb0c33827e2cef90697e567e53efde55bc3ec94631daeb1b51c5127c6a
+    references/output-contract.md: 3adc076c75a925b32ebcee705c1a92c8e21c904911683053412e5322f09be5bc
+    references/research-basis.md: c89ab59fadb9ea79582d28eb899b372e13d2360a043d37485b812f74cb94055e
+    references/workflow-deep.md: ea4141db7d6960ccb1e07da2c77ff8286bfae23f364b9515cf2bb49093d81e2e
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-CLASS-PER-CONTEXT
+  band: 00-system-views
+  path: "03-structure/classes/{context}/uml-class-diagram.md"
+  page_class: diagram
+  obligation: C
+  when: "evidence.has('domain_fact')"
+  from_level: standard
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  cardinality: per_context

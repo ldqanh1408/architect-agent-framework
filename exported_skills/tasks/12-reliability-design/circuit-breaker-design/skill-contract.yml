@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: circuit-breaker-design
+kind: task
+routing_tier: leaf
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [bulkhead-design, retry-design, timeout-design]
+family_id: 12-reliability-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C5
+role: "Specify dependency circuit-breaker states, thresholds, and probes."
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+fast_exit_criteria: [Closed/open/half-open thresholds and predicates defined, Timeout/retry order and fallbacks pass --strict]
+negative_triggers: ["backoff retries -> retry-design", "bulkheads -> bulkhead-design", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Reliability, FaultIsolation]
+compatible_domain_clusters: [03-application, 08-quality-attribute]
+procedure: ["Verify pack, error taxonomy, and deadlines", "Set window, predicates, wait, probes", "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [circuit-breaker-design], delta_only_topics: []}
+triggers: [Circuit Breaker Design]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/05-exceptions/circuit-breaker-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/05-exceptions/circuit-breaker-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: error taxonomy or deadline absent}, {code: ASSUMPTION-LOAD-BEARING, when: "4xx counted as dependency failure"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 73ab70d05bc30b124620bc2674700601198ed8b12ce4bd6ab745247c512ded2d
+    references/domain-rules.md: f5abc7779902e1b9afaae27d0dd1ec44e1c91f027447a06a742b65d95ce2817d
+    references/output-contract.md: 7b2bfeebfcd8a3e15c3d70eeea57bae3ca3d4c37b59079dae9b01289f39172a1
+    references/research-basis.md: 4044d617d9c96d359aad8ecfa0f56f104f83dd427b321cde5fd02d5d419ee2ec
+    references/workflow-deep.md: d0bc99397e3e66548058834f4e4f1fa754f27b9b6bdd7b0c7c9221c8f156acb8
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: architecture-decision-architect
+kind: domain
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [documentation-architect,review-architect]
+cluster_id: 10-documentation
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42020,version_or_statute: "2019",effective_date: "2019-07-01"}]
+role: "Governs ADR lifecycles, authority, and ADA-FIT seams."
+fitness_prefix: ADA-FIT
+archetype: adr-governance
+concern_priority_tier: C5
+fast_exit_criteria: ["admission,status,deciders set",supersession/drift bound to ADA-FIT]
+negative_triggers: [single ADR -> adr-authoring,scoring -> decision-matrix]
+standards_refs: ["ISO/IEC/IEEE 42020:2019"]
+concerns: [decision-governance,supersession]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [ADA-FIT-seams],delta_only_topics: []}
+triggers: [govern ADR lifecycle and traceability]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/","architecture/02-domains/10-documentation/{submodule}/architecture-decision-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-adr-lifecycle.md,page_class: decision,diataxis_quadrant: reference}
+- {path: 12-adr-authority.md,page_class: decision,diataxis_quadrant: reference}
+- {path: 13-adr-supersede.md,page_class: decision,diataxis_quadrant: how-to}
+- {path: 20-adr-compliance.md,page_class: audit_report,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: decision-spec,to: [documentation-architect,review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Decision board or owner absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 15530cb4f2de6f0a2be9489fc30a63820b2fdc0c0d520fa6b4dc98d9c8606ab9
+  references/domain-rules.md: a24701d009f9304da9ab96f261c828e429b5410b235fba8982e2390e60fe21f1
+  references/output-contract.md: 7da7f0c4a72ae71aae9c4015278f276a92ba12263672263b7c87abf462de7354
+  references/research-basis.md: 3c7b2f313d1e61f8fc6e3b2af07ba69199caa376a2b329bfc64c1d185eaa4854
+  references/workflow-deep.md: 2a75a9b94f32e63272e9ba9bd8066983d3b9d270af43f743d83bf20901bf3693
+jurisdiction_overlay_binding: {required_when_regulated: true}

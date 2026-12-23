@@ -1,0 +1,54 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: retention-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [backup-design,data-encryption-design,data-migration-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 27001,version_or_statute: "2022",effective_date: "2022-10-25"}]
+concern_priority_tier: C3
+role: "Design data retention clocks, holds, and purge contracts."
+fast_exit_criteria: ["policy defines trigger clocks, holds, and purge rules",derived-copy cascades pass with zero unresolved holds]
+negative_triggers: [RPO/RTO backups -> backup-design,encryption keys -> data-encryption-design,statutory law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC 27001:2022","ISO/IEC/IEEE 42010:2022"]
+concerns: [Data Lifecycle,Disposition Integrity]
+compatible_domain_clusters: [02-domain]
+procedure: [Confirm data classes and retention authority,"Define clocks, hold overrides, purge cascades",Author retention policy and run strict check]
+ssot_authority: {canonical_topics: [retention-design],delta_only_topics: []}
+triggers: [design data retention and purge contracts]
+inputs: [{name: workspace,type: markdown_doc,required: true,source: workspace_or_user}]
+owns: [architecture/01-global-strategy/04-standards/data-retention-policy.md]
+required_outputs:
+- {path: architecture/01-global-strategy/04-standards/data-retention-policy.md,page_class: standard_entry,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [data-governance-architect,privacy-architect,data-lake-architect],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [storage-architect,review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: data inventory or retention authority missing},{code: ASSUMPTION-LOAD-BEARING,when: duration or hold precedence invented}]
+jurisdiction_overlay_binding: {required_when_regulated: true}
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: c3a49299f5b673b5083defe17d93c94c5fdc44d6a95f17f4839766604d94b848
+  references/domain-rules.md: 729d55aad5e9e716613eb714b89f463bca7f383784267a08d393a0be4a164e1e
+  references/output-contract.md: 581b912f141c58e156adf6cbb68d5bee2e3a59f29a28a0cc6079cac30849f837
+  references/research-basis.md: a730df2aeac4b65a4b550f26326da4e71febbe641f796afae427993507814438
+  references/workflow-deep.md: 31c50bdeb6d5782fe2684f8fe8988f0ce1123078d1765bfc30b4fa9e2a812ca5
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: XCUT-DATA-CLASSIFICATION
+  band: 03-cross-cutting
+  path: 02-security/data-classification-and-retention.md
+  page_class: data_classification
+  obligation: C
+  when: "evidence.has('authorization_rule') or evidence.has('derived_dataset')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-data-classification.md

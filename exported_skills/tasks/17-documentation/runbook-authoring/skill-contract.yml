@@ -1,0 +1,52 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: runbook-authoring
+kind: task
+discovery_role: specialist_leaf
+family_id: 17-documentation
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: "ISO/IEC/IEEE 26514", version_or_statute: "2022", effective_date: "2022-02-01"}]
+concern_priority_tier: C4
+disambiguation_peers: [playbook-authoring, postmortem-coe-authoring, migration-guide-authoring]
+role: "Author verifiable step-by-step operational and incident runbooks."
+fast_exit_criteria: ["Specifies version preconditions, diagnostics, checkpoints, and rollback", "Operator authority and blast-radius guards in operational-runbook-document.md"]
+negative_triggers: ["Multi-team incident playbooks -> playbook-authoring", "Postmortems/upgrades -> postmortem-coe-authoring, migration-guide-authoring"]
+standards_refs: ["ISO/IEC/IEEE 26514:2022", "ISO/IEC 20000-1:2018"]
+concerns: [Operability, "Safe Recovery"]
+compatible_domain_clusters: [09-delivery, 10-documentation]
+procedure: ["Verify system version, environment, and operator authority", "Author diagnostics, checkpoints, guards, and rollback", "Run check_output_docs.py --strict and emit handoff"]
+ssot_authority: {canonical_topics: [runbook-authoring], delta_only_topics: []}
+triggers: ["requested work is Operational Runbook Authoring"]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/04-delivery/03-ops/operational-runbook-document.md]
+required_outputs:
+  - {path: architecture/04-delivery/03-ops/operational-runbook-document.md, page_class: repository_documentation, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [sre-architect, documentation-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "System version, environment, or operator owner missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 817166635eee5a8f57c35d7868d00bbeadb9c19c2dceb48846e258f1d3dd8c15
+    references/domain-rules.md: 97c49b2c20206ef2d15ef5478a5b77ff751257e7621f60dd45960d281119527d
+    references/output-contract.md: 7b4960eae946da98cf70b66d1e1262dba5ee3967edfcce01ed6f42f08833ba23
+    references/research-basis.md: be858fe4fb5fbfe929da2fdba790691a1b2d80874d029da0bc9f496c67b375a1
+    references/workflow-deep.md: bed5f451feba46861f081068454418003846bcc5e2892d1161d0ee0358105b96
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: DELIV-OPERATIONS
+  band: 04-delivery
+  path: 02-operations/operational-runbook-and-dr.md
+  page_class: operations_runbook
+  obligation: M
+  when: "evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-operations-runbook.md
+  aliases:
+  - architecture/04-delivery/03-ops/operational-runbook-document.md

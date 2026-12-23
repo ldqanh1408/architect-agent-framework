@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: cache-architect
+cluster: 05-data
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/05-data/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: cache-search-store
+  basis: named-archetype
+  basis_note: cache-architect resolved against named archetype `cache-search-store` with 0 fallback.
+slots:
+  - slot_id: cache-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: CCH
+    obligation: required
+    when: always
+    title: cache-architect Overview
+    authority_role: canonical
+  - slot_id: cache-aside-pattern
+    path: 11-cache-aside-pattern.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CACHE
+    obligation: conditional
+    when: evidence.has('cache_aside_pattern') or evidence.has('domain_fact')
+    title: Cache Aside Pattern
+    authority_role: canonical
+  - slot_id: ttl-eviction-policy
+    path: 12-ttl-eviction-policy.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('ttl_eviction_policy') or evidence.has('domain_fact')
+    title: Ttl Eviction Policy
+    authority_role: canonical
+  - slot_id: stampede-mitigation
+    path: 13-stampede-mitigation.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('stampede_mitigation') or evidence.has('domain_fact')
+    title: Stampede Mitigation
+    authority_role: canonical
+  - slot_id: fulltext-shard-route
+    path: 20-fulltext-shard-route.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('fulltext_shard_route') or evidence.has('domain_fact')
+    title: Fulltext Shard Route
+    authority_role: canonical
+  - slot_id: invalidation-bus
+    path: 21-invalidation-bus.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('invalidation_bus') or evidence.has('domain_fact')
+    title: Invalidation Bus
+    authority_role: canonical
+  - slot_id: cache-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: CCH-FIT
+    obligation: required
+    when: always
+    title: CCH-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: cache-aside-pattern
+    stem: cache-aside-pattern
+    path: 11-cache-aside-pattern.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CACHE
+    obligation: conditional
+    when: evidence.has('cache_aside_pattern') or evidence.has('domain_fact')
+    title: Cache Aside Pattern
+    authority_role: canonical
+  - module_id: ttl-eviction-policy
+    stem: ttl-eviction-policy
+    path: 12-ttl-eviction-policy.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('ttl_eviction_policy') or evidence.has('domain_fact')
+    title: Ttl Eviction Policy
+    authority_role: canonical
+  - module_id: stampede-mitigation
+    stem: stampede-mitigation
+    path: 13-stampede-mitigation.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('stampede_mitigation') or evidence.has('domain_fact')
+    title: Stampede Mitigation
+    authority_role: canonical
+  - module_id: fulltext-shard-route
+    stem: fulltext-shard-route
+    path: 20-fulltext-shard-route.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DATA
+    obligation: conditional
+    when: evidence.has('fulltext_shard_route') or evidence.has('domain_fact')
+    title: Fulltext Shard Route
+    authority_role: canonical
+  - module_id: invalidation-bus
+    stem: invalidation-bus
+    path: 21-invalidation-bus.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('invalidation_bus') or evidence.has('domain_fact')
+    title: Invalidation Bus
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 05-data
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `CCH-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

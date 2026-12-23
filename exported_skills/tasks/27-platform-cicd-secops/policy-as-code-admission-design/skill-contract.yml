@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: policy-as-code-admission-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [cloud-landing-zone-guardrails, k8s-design, owasp-asvs-appsec-controls]
+family_id: 27-platform-cicd-secops
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Design declarative Rego/CEL admission policies across IaC plans, CI gates, and clusters.
+fast_exit_criteria: ["signed bundles, deadlock exclusion, <= 100ms P99, <= 90d waivers", "policy-as-code-admission-spec.md passes strict check"]
+negative_triggers: ["cloud org SCPs -> cloud-landing-zone-guardrails", "ASVS control matrix -> owasp-asvs-appsec-controls"]
+standards_refs: [NIST SP 800-204D, NIST SP 800-218, ISO/IEC 27001:2022, OASIS SARIF 2.1.0]
+concerns: [Policy Enforcement, Admission Resilience]
+compatible_domain_clusters: [03-application, 06-infrastructure, 07-security]
+procedure: [Verify active pack and policy signing authority, "Map IaC/CI/runtime parity, deadlock guards, <= 90d waivers", Author policy-as-code-admission-spec.md and run strict gate]
+ssot_authority: {canonical_topics: [policy-as-code-admission-design], delta_only_topics: []}
+triggers: [design policy-as-code and admission control architecture]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/02-security/policy-as-code-admission-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/policy-as-code-admission-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [cloud-security-architect, security-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, k8s-design, ci-build-artifact-pipeline-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: policy signing root or webhook owner absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 0a98d7f21e292766e5b50190e3e7de7cd92e36ace4e2c4841b50261eed13de6d
+    references/domain-rules.md: 6b4c699fa3955b0877de0300ae5832d7c054f30c6021ad6d294aa2dafab8e552
+    references/output-contract.md: e4a0dbd1dbfacd4494146cce781d7e7a87eb18a3a0223a388b752b054c0f558a
+    references/research-basis.md: 55083d9c2b9d854f442f4e07afa71c4e8ad6d4488b3b3787575c41073c193400
+    references/workflow-deep.md: 760899e273cc6e9eb16b02136fa19bf93c95d7eccd984eb5a21613dc003f91c0
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

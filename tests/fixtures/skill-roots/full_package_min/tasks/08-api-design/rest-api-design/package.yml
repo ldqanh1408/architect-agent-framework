@@ -1,0 +1,44 @@
+schema_version: '2026.11'
+skill: rest-api-design
+kind: task
+group: 08-api-design
+license_expression: MIT
+entrypoint: SKILL.md
+contract:
+  path: skill-contract.yml
+  sha256: d558634f2b1b39ea0ce639d99057323af28c788ef56bf42d83b73d84cd8a518f
+evaluations:
+- evaluations/golden.yml
+- evaluations/adversarial.yml
+validator_policy:
+  schema_version: '2026.07'
+  fail_closed: true
+files:
+- path: README.md
+  sha256: d2d085d31c20ba704a83bfa82e888afa3a5660fee870b96afffad260cdfed797
+  bytes: 1014
+- path: SKILL.md
+  sha256: c5c9c34fb62d1bb0dda4f46e76cfdf910c1ff9962e2e32f342765e12429b975f
+  bytes: 21849
+- path: agents/openai.yaml
+  sha256: 4f508be47c9f0b92e1ddae18738f7013787d19ae0bc2baf996dfcffd07a8765c
+  bytes: 191
+- path: evaluations/adversarial.yml
+  sha256: 5d5dd6a95370f217e2049c9efc9b6418268af0e262ee16071999809efd56d3c7
+  bytes: 1124
+- path: evaluations/golden.yml
+  sha256: b0fd381d8316f6a827ecb5d48804202e03c31dfaef6233d94b308f27c1c81b6a
+  bytes: 1014
+- path: references/domain-rules.md
+  sha256: bb2abbdbe20a9716e6953b7d93880cd9658babfb1740bfe255efe4520383b06d
+  bytes: 1080
+- path: references/output-contract.md
+  sha256: 577babc494afa5b4182c77f450aba1ec1e9707c3e1b18449a60110c32ef19e41
+  bytes: 1030
+- path: references/research-basis.md
+  sha256: cb5ce8ac26abfa8ec88ed63fc89ec92c231ed83eb72c841294c6f9fb0d48ce7f
+  bytes: 1699
+- path: skill-contract.yml
+  sha256: d558634f2b1b39ea0ce639d99057323af28c788ef56bf42d83b73d84cd8a518f
+  bytes: 4471
+profile_pack: core

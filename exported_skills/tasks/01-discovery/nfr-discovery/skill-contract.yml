@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: nfr-discovery
+kind: task
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: Formulate bounded NFR quality scenarios with owners.
+disambiguation_peers: [requirement-analysis, constraint-analysis]
+fast_exit_criteria: [Quality concerns are bounded 6-part scenarios, Every threshold traces to owner or gap]
+negative_triggers: ["functional reqs -> requirement-analysis", "external limits -> constraint-analysis"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Quality Attributes, Measurability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify pack and threshold owners, "Author quality scenarios in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [nfr-discovery], delta_only_topics: []}
+triggers: [requested work is NFR Discovery]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/02-requirements/iso-25010-nfr-specification.md
+  - architecture/01-global-strategy/02-requirements/slo-sli-definition-document.md
+required_outputs:
+  - {path: architecture/01-global-strategy/02-requirements/iso-25010-nfr-specification.md, page_class: requirement, diataxis_quadrant: reference}
+  - {path: architecture/01-global-strategy/02-requirements/slo-sli-definition-document.md, page_class: requirement, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: threshold owner or concern source missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: fdc7f1b04ce4e7eaf1dc33e046408ed42d1421a7ae3a51ae0f4148a64e4e17c8
+    references/domain-rules.md: 26d4703acc2ae2047c4dbfbed3dd5ceff27565701c0b6f16ec9b40b9a52e61c9
+    references/output-contract.md: 5190865026f02083a858857456da9a5bc98eb5bb24967d0e645545eabc05ab52
+    references/research-basis.md: e72943341e4963ac618a79dd46e810542b8db802ae115775b6b19f55c5ff565f
+    references/workflow-deep.md: f91588579c8353e5fb4e75eb8491c91269307f29255d7d5d3f0cf79aa4d6f6ea
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-QUALITY-ATTRIBUTES
+  band: 01-global-strategy
+  path: 01-requirements/quality-attributes.md
+  page_class: requirement
+  obligation: M
+  when: always
+  from_level: seed
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-requirement.md

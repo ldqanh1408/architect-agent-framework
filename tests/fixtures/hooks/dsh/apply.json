@@ -1,0 +1,30 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "apply",
+  "payload": {
+    "kind": "apply",
+    "step": 1,
+    "node": "v24.13.1",
+    "config": {},
+    "ctxKeys": [
+      [
+        "tools",
+        "object"
+      ],
+      [
+        "systemPrompt",
+        "object"
+      ],
+      [
+        "agents",
+        "object"
+      ],
+      [
+        "sessions",
+        "object"
+      ]
+    ]
+  }
+}

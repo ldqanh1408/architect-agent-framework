@@ -1,0 +1,45 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: load-testing-strategy
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [stress-testing-strategy, chaos-testing-strategy]
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C5
+role: "Design offered-load scenarios, k6 scripts, and verdicts."
+fast_exit_criteria: [Load profiles and SLO oracles trace to NFRs, "Scenario, k6 script, bottleneck report pass check"]
+negative_triggers: ["overload cliff -> stress-testing-strategy", "fault game days -> chaos-testing-strategy"]
+standards_refs: [ISO/IEC/IEEE 29119-2:2021]
+concerns: [Performance Verification]
+compatible_domain_clusters: [08-quality-attribute]
+procedure: [Verify pack and workload SLO targets, "Author scenario, k6, and report in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [ssot], delta_only_topics: []}
+triggers: [author load-testing-strategy]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/01-quality/load-test-scenario-spec.md
+  - architecture/04-delivery/01-quality/k6-test-script.md
+  - architecture/04-delivery/01-quality/bottleneck-analysis-report.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/load-test-scenario-spec.md, page_class: test_strategy, diataxis_quadrant: reference}
+  - {path: architecture/04-delivery/01-quality/k6-test-script.md, page_class: artifact, diataxis_quadrant: reference}
+  - {path: architecture/04-delivery/01-quality/bottleneck-analysis-report.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [sre-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: workload model or SLO target missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 5a2601cb8f6e58a884f3f733c4ae6a69603a57c16439e8d77358606da2c95db8
+    references/domain-rules.md: 7689c6a2ae31de809f01599004eba488fe1a02149a96fc4c02e6ca5c1d2387df
+    references/output-contract.md: 416f0b8e176cb101251e9091c7b1eb955cb5e12f0a644e77430530a23e4c41ca
+    references/research-basis.md: aff04f5aa59689d35d2cc9c157d5f6ed9b96f066ab6845ab07dd9032b3fa1448
+    references/workflow-deep.md: a710c61ced9dec5be46bce21e8517b55e31356aa66df8e756f537669af0dfdd0
+token_budget: {level1_max_tokens: 2200}

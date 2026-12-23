@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: desktop-architect
+kind: domain
+domain_role: umbrella
+discovery_role: specialist_leaf
+disambiguation_peers: [frontend-architect,mobile-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+role: "Desktop shells, IPC & DSK-FIT seams."
+fitness_prefix: DSK-FIT
+archetype: desktop-cli-client
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: [web -> frontend-architect,DSK-FIT pass]
+negative_triggers: [web -> frontend-architect,mobile -> mobile-architect]
+standards_refs: [WCAG-2.2,SLSA-1.0]
+concerns: [ipc-security]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [DSK-FIT],delta_only_topics: []}
+triggers: [desktop shell]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/","architecture/02-domains/03-application/{submodule}/desktop-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-desktop-ui-ipc.md,page_class: api_contract,diataxis_quadrant: reference}
+- {path: 12-local-storage-sync.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Owner missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 576a65004a1ef8c8ab315d1d04729d0a8a2139b5e3ea70036989269449cf72fc
+  references/domain-rules.md: c3d4879605153f8e565e120a55998d69c43325554aa4388bf6d55d486a78e32e
+  references/guide-1-desktop-ui-ipc.md: 1b697150c9c1f6277cd58921018a29ca7535ca758bee8cbc58ad1875b6293e24
+  references/guide-2-local-storage-sync.md: 965a8b6ef3e85c1b2fb1302ad7da29e4e2bd150eb90fae1d56367c20e3962c1f
+  references/guide-3-os-sandbox-perms.md: 112bbb585ca64748fca4bf2615daeee6de3feb198a9dccd1094b7b3bc5912d10
+  references/guide-4-signed-autoupdate.md: 92c53bdf4d0442e32c498f2f2f4309e3adf45919e9ac2396d26aab314a7acaa6
+  references/guide-5-crash-diagnostics.md: 01ba83d7babdc188339198c0cd457db4e043085368e7224e3267655a7b5b1069
+  references/output-contract.md: d1cb4471a18dde9105cd23592e592ac4d4b7b73298c44e6c748297bd67db0fb4
+  references/research-basis.md: 4ef45302fe732b356e869eb857b792d8882506a028045ddc48c513a3bf0f1162
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}

@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: platform-engineering-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: cluster_entrypoint
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: platform-eng-core
+  basis: named-archetype
+  basis_note: platform-engineering-architect resolved against named archetype `platform-eng-core` with 0 fallback.
+slots:
+  - slot_id: platform-engineering-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: PLT
+    obligation: required
+    when: always
+    title: platform-engineering-architect Overview
+    authority_role: canonical
+  - slot_id: selfsvc-api
+    path: 11-selfsvc-api.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('selfsvc_api') or evidence.has('domain_fact')
+    title: Selfsvc API
+    authority_role: canonical
+  - slot_id: golden-tmpl
+    path: 12-golden-tmpl.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-idp-golden-path.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('golden_tmpl') or evidence.has('domain_fact')
+    title: Golden Tmpl
+    authority_role: canonical
+  - slot_id: tenant-quota
+    path: 13-tenant-quota.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('tenant_quota') or evidence.has('domain_fact')
+    title: Tenant Quota
+    authority_role: canonical
+  - slot_id: devex-survey
+    path: 20-devex-survey.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-dora-dx.md
+    id_prefix: DX
+    obligation: conditional
+    when: evidence.has('devex_survey') or evidence.has('domain_fact')
+    title: Devex Survey
+    authority_role: canonical
+  - slot_id: platform-engineering-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: PLT-FIT
+    obligation: required
+    when: always
+    title: PLT-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: selfsvc-api
+    stem: selfsvc-api
+    path: 11-selfsvc-api.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('selfsvc_api') or evidence.has('domain_fact')
+    title: Selfsvc API
+    authority_role: canonical
+  - module_id: golden-tmpl
+    stem: golden-tmpl
+    path: 12-golden-tmpl.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-idp-golden-path.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('golden_tmpl') or evidence.has('domain_fact')
+    title: Golden Tmpl
+    authority_role: canonical
+  - module_id: tenant-quota
+    stem: tenant-quota
+    path: 13-tenant-quota.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('tenant_quota') or evidence.has('domain_fact')
+    title: Tenant Quota
+    authority_role: canonical
+  - module_id: devex-survey
+    stem: devex-survey
+    path: 20-devex-survey.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-dora-dx.md
+    id_prefix: DX
+    obligation: conditional
+    when: evidence.has('devex_survey') or evidence.has('domain_fact')
+    title: Devex Survey
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `PLT-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

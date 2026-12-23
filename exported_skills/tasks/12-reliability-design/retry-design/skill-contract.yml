@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: retry-design
+kind: task
+family_id: 12-reliability-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-31"
+pinned_upstream_versions: [{name: "IETF RFC 9110", version_or_statute: "RFC 9110", effective_date: "2022-06-01"}]
+concern_priority_tier: C5
+disambiguation_peers: [timeout-design, circuit-breaker-design, dlq-design]
+role: "Design bounded retry eligibility, backoff/jitter, and attempt budgets."
+fast_exit_criteria: ["Separates retryable vs terminal errors, enforces idempotency, and caps load", "Single-layer ownership prevents retry storms in retry-strategy-spec.md"]
+negative_triggers: ["Deadline budgets or circuit breaking -> timeout-design, circuit-breaker-design", "Dead-letter queues or fallbacks -> dlq-design, fallback-design, outbox-design"]
+standards_refs: ["ISO/IEC 25010:2023", "IETF RFC 9110"]
+concerns: [Resilience, Idempotency]
+compatible_domain_clusters: [03-application, 08-quality-attribute]
+procedure: ["Verify operation idempotency, error taxonomy, and deadline budgets", "Specify retry eligibility, jittered backoff, and layer ownership in owns[]", "Run check_output_docs.py --strict and emit idempotent_write handoff"]
+ssot_authority: {canonical_topics: [retry-design], delta_only_topics: []}
+triggers: ["requested work is Retry & Exponential Backoff Strategy"]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/05-exceptions/retry-strategy-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/05-exceptions/retry-strategy-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [reliability-architect, resilience-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [reliability-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Idempotency guarantee, error taxonomy, or deadline missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 31ca29a55c104616ba07a0047d42fcc1354f343361308c95af556303c6b86f6a
+    references/domain-rules.md: 1fe339e4992d765add936a9c85d4d39eb5f44786abce8243380585e506798c53
+    references/output-contract.md: 76c95e4bd6ab8025be412d3cd2d308d9bbced8ddddb6740711bd91660b459be3
+    references/research-basis.md: 4606ee8d7f09516a863c551c0b36e25b1ddfbbeb8b968e6e30425ea25a2c4b89
+    references/workflow-deep.md: b1e5b90ae92e15692c62e21aa6fc01947e0877b609c0865ca37d58ba4f18d16c
+token_budget: {level1_max_tokens: 2200}

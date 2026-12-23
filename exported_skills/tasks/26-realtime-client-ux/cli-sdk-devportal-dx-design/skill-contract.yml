@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cli-sdk-devportal-dx-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [rest-api-design, library-sdk-architect]
+family_id: 26-realtime-client-ux
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Design CLI ergonomics, SDK tutorials, and DevPortal API guides.
+fast_exit_criteria: ["guides trace APIs, CLI --json/exits, zero secrets", "tutorial and how-to pass check_output_docs --strict"]
+negative_triggers: ["OpenAPI authoring -> rest-api-design", "SDK internals -> library-sdk-architect"]
+standards_refs: ["OpenAPI 3.1.0", "RFC 9457:2023", "SemVer 2.0.0", "ISO/IEC/IEEE 26514:2022"]
+concerns: [Developer Experience]
+compatible_domain_clusters: [03-application]
+procedure: [Verify core pack and OpenAPI digests, "Split tutorial (<= 15 min) and how-to recipes", Author docs and run strict checks]
+ssot_authority: {canonical_topics: [cli-sdk-devportal-dx-design], delta_only_topics: []}
+triggers: [design CLI SDK tutorial and DevPortal API guide]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/_onboarding/tutorials/03-api-sdk-integration-tutorial.md
+  - architecture/_onboarding/how-to/devportal-api-guide.md
+required_outputs:
+  - {path: architecture/_onboarding/tutorials/03-api-sdk-integration-tutorial.md, page_class: overview, diataxis_quadrant: tutorial}
+  - {path: architecture/_onboarding/how-to/devportal-api-guide.md, page_class: api_contract, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, rest-api-design], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: OpenAPI or SDK owner missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: c01b44c60c4c08ad94f631cfe09ef4dcd73de976333dc7dfbc50c89fd42aefd1
+    references/domain-rules.md: 5363406f522c85660dafa61abe2fe3fcd8ac229ef62b9b111e18d0f293c59107
+    references/output-contract.md: 3ee5dd1a6d3becd37dac3bc587dd2cdaac948ae9bc94ea4f19030731f45878e9
+    references/research-basis.md: 3052f09830c8af49ac5a80d31aa6e099f25cc8e1a419f1eb7f9ecb2262b0d1b4
+    references/workflow-deep.md: 647d6e76051417b2f00c1278c69c3b9f4f9d62f52f47e1f5ef8cedd445574ace
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,82 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash|PowerShell|apply_patch|write_file|edit_file|shell|exec_command|local_shell|pwsh|bash|sh|write|edit|multiedit|create_file|replace_in_file|notebookedit|zsh|cmd|terminal|mcp__.*architect_job_complete",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${AAF_PYTHON:-python3} \"${CLAUDE_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook pre-tool-use --harness claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${AAF_PYTHON:-python3} \"${CLAUDE_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook session-start --harness claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${AAF_PYTHON:-python3} \"${CLAUDE_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook user-prompt-submit --harness claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${AAF_PYTHON:-python3} \"${CLAUDE_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook subagent-start --harness claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${AAF_PYTHON:-python3} \"${CLAUDE_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook subagent-stop --harness claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${AAF_PYTHON:-python3} \"${CLAUDE_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook pre-compact --harness claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "${AAF_PYTHON:-python3} \"${CLAUDE_PLUGIN_ROOT}/scripts/architect_runtime.py\" --bootstrap hook stop --harness claude",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

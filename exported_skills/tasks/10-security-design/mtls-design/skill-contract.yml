@@ -1,0 +1,45 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: mtls-design
+kind: task
+routing_tier: leaf
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 10-security-design
+profile_pack: core
+concern_priority_tier: C3
+required_capabilities: [fs.read,fs.write_workspace,exec.python_stdlib,net.none]
+disambiguation_peers: [pki-design,oauth-design]
+role: Specify service-to-service mutual TLS peer identity and validation.
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ietf-rfc-8446,version_or_statute: "TLS 1.3",effective_date: "2018-08-01"}]
+fast_exit_criteria: ["TLS 1.3 profile, SAN/SPIFFE identity mapping, and revocation rules are bound","Rotation cadence, trust-bundle pinning, and fail-closed errors pass checks"]
+negative_triggers: [enterprise root/intermediate CA hierarchy -> pki-design,delegated user authorization tokens -> oauth-design]
+standards_refs: [IETF RFC 8446,IETF RFC 5280,SPIFFE 1.0]
+concerns: [Transport Security,Workload Identity]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify active profile pack in workspace,"Author declared owns[] per assigned template",Run check_output_docs.py --strict and sync ledge]
+ssot_authority: {canonical_topics: [mtls-design],delta_only_topics: []}
+triggers: [requested work is mTLS Mutual Authentication]
+inputs: [{name: workspace,type: markdown_doc,required: true,source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/02-security/mtls-security-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/02-security/mtls-security-spec.md,page_class: mechanism,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [enterprise-architect,service-mesh-architect],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect,service-mesh-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: "trust domain, workload identity issuer, or TLS boundary is absent"}]
+jurisdiction_overlay_binding: {required_when_regulated: true}
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 43665504165e5eeb4dc9e457f4fbfa12a1bc452608c4c206682f02e73035c27c
+  references/domain-rules.md: 3680cb2c64fe6f3e577c9704e26a342a824d0cc490cc39ceaac384e962adfd99
+  references/output-contract.md: 82b8a3b76988c3cc03cf8c72a0c98420068a158ef6b8e32c8aac0b848907e6dd
+  references/research-basis.md: 150cd7b9c523093e093bd589718904d9cf40f9ed0f40a8aca9d4fbb41263fdfe
+  references/workflow-deep.md: 51039d5b8120d87247d39673fc67e78e7bc83de828d530ddd02185b5490993a6
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,7 @@
+{
+  "schema_version": "ReviewCriticResult/v1",
+  "status": "COMPLETED",
+  "target_page": "non-existent-file.md",
+  "verdict": "PASS",
+  "findings": []
+}

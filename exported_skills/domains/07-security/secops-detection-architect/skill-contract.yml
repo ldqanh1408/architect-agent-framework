@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: secops-detection-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [security-architect,anti-abuse-fraud-architect,supply-chain-security-architect,threat-modeling-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+concern_priority_tier: C2
+role: "Detection maps, SIEM/SOAR pipelines, abuse signals and SOD-FIT seams."
+fitness_prefix: SOD-FIT
+archetype: secops-anti-abuse
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO-27035-1,version_or_statute: "2023",effective_date: "2023-02-01"},{name: NIST-CSF,version_or_statute: "2.0",effective_date: "2024-02-26"}]
+fast_exit_criteria: [CI/CD SBOM -> supply-chain-security-architect,SOD-FIT pass]
+negative_triggers: [CI/CD SBOM -> supply-chain-security-architect,firewall -> network-security-architect]
+standards_refs: ["ISO-27035-1:2023","ISO-27001:2022","NIST-CSF:2.0"]
+concerns: [detection,siem-soar,abuse-signals]
+compatible_task_families: [00-workspace-spine]
+ssot_authority: {canonical_topics: [SOD-FIT],delta_only_topics: []}
+triggers: [secops detection and siem]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-detection-attack-map.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 12-siem-soar-pipelines.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-abuse-fraud-signals.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Log schema or owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 9dc0a99ab11bd6e61c087be6aaaeb2822dc2d770d32d51e3d300cb4920f1f32d
+  references/domain-rules.md: 51e525878988c3436493a22929deb7db8520becd1e7ca45f1b5dc978c2afbf7b
+  references/output-contract.md: 9b0bb2b61a5d70ea101d8470f02a5e3031df081bbe887478397e33e922ef2f68
+  references/research-basis.md: 7e54b5dc3043ae0fc2129a8481ac49d55e50aed781819629bae311ea29074db8
+  references/workflow-deep.md: 478b322e9f61f455b52c385b5d79909e9d97b6f106ced864b7004c6c62850915
+jurisdiction_overlay_binding: {required_when_regulated: true}

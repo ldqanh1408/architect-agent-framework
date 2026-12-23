@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: business-architect
+cluster: 01-business
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/01-business/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: business-motivation-model
+  basis: named-archetype
+  basis_note: business-architect resolved against named archetype `business-motivation-model` with 0 fallback.
+slots:
+  - slot_id: business-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: BIZ
+    obligation: required
+    when: always
+    title: business-architect Overview
+    authority_role: canonical
+  - slot_id: bmm-outcomes
+    path: 11-bmm-outcomes.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: GOAL
+    obligation: conditional
+    when: evidence.has('bmm_outcomes') or evidence.has('domain_fact')
+    title: BMM Outcomes
+    authority_role: canonical
+  - slot_id: biz-case-roi
+    path: 12-biz-case-roi.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-finops-unit.md
+    id_prefix: FIN
+    obligation: conditional
+    when: evidence.has('biz_case_roi') or evidence.has('domain_fact')
+    title: Biz Case ROI
+    authority_role: canonical
+  - slot_id: operating-model
+    path: 13-operating-model.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('operating_model') or evidence.has('domain_fact')
+    title: Operating Model
+    authority_role: canonical
+  - slot_id: kpi-scorecard
+    path: 20-kpi-scorecard.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: METRIC
+    obligation: conditional
+    when: evidence.has('kpi_scorecard') or evidence.has('domain_fact')
+    title: KPI Scorecard
+    authority_role: canonical
+  - slot_id: business-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: BIZ-FIT
+    obligation: required
+    when: always
+    title: BIZ-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: bmm-outcomes
+    stem: bmm-outcomes
+    path: 11-bmm-outcomes.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: GOAL
+    obligation: conditional
+    when: evidence.has('bmm_outcomes') or evidence.has('domain_fact')
+    title: BMM Outcomes
+    authority_role: canonical
+  - module_id: biz-case-roi
+    stem: biz-case-roi
+    path: 12-biz-case-roi.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-finops-unit.md
+    id_prefix: FIN
+    obligation: conditional
+    when: evidence.has('biz_case_roi') or evidence.has('domain_fact')
+    title: Biz Case ROI
+    authority_role: canonical
+  - module_id: operating-model
+    stem: operating-model
+    path: 13-operating-model.md
+    page_class: diagram
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-diagram.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('operating_model') or evidence.has('domain_fact')
+    title: Operating Model
+    authority_role: canonical
+  - module_id: kpi-scorecard
+    stem: kpi-scorecard
+    path: 20-kpi-scorecard.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: METRIC
+    obligation: conditional
+    when: evidence.has('kpi_scorecard') or evidence.has('domain_fact')
+    title: KPI Scorecard
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 01-business
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `BIZ-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

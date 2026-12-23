@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: devops-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-platform-architect, gitops-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: slsa,version_or_statute: "1.0",effective_date: "2023-04-19"}]
+role: Governs DVO-FIT CI/CD operating models and promotion seams.
+fitness_prefix: DVO-FIT
+archetype: devops-cicd-ops
+concern_priority_tier: C3
+fast_exit_criteria: [provenance signing and promo gates immutable, DVO-FIT runner isolation seams verified]
+negative_triggers: [Git cluster sync -> gitops-architect, release gates -> release-architect]
+standards_refs: [SLSA 1.0]
+concerns: [CI/CD Governance, Provenance]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [DVO-FIT-seams],delta_only_topics: []}
+triggers: [design DVO-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/", "architecture/02-domains/06-infrastructure/{submodule}/devops-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-ci-build-dag.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 12-runner-pool.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 13-dora-metrics.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 20-promo-gates.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}]
+ produces: [{type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Delivery owner or flow baseline absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: c7d773556e121376ca900b0036bec5533876af74fb25ff84ccfd98aa8687c8d3
+  references/domain-rules.md: ce09dd44f7203c43b91b752ddd987d931cc2c0cfcb4e3bfb49925543c4638706
+  references/output-contract.md: 8a12f2f9a76e68a5644320b3e66a5d66234db5d560d0f74df788cabc0bbe24c6
+  references/research-basis.md: d36cf46c190dc1f1a3bd1e14b7ec854ba932f5a21504f2ced2e57c95a48e9b6b
+  references/workflow-deep.md: 69bf1d08e56a7677e4977cc9e5e822e453cacfc0646c6262a5e8d064c80de625
+edition_tier: paid
+jurisdiction_overlay_binding: {required_when_regulated: true}

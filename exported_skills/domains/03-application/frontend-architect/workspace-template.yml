@@ -1,0 +1,158 @@
+schema_version: "2026.11"
+skill: frontend-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: frontend
+  basis: named-archetype
+  basis_note: frontend-architect resolved against named archetype `frontend` with 0 fallback.
+slots:
+  - slot_id: frontend-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: FA
+    obligation: required
+    when: always
+    title: frontend-architect Overview
+    authority_role: canonical
+  - slot_id: ui-surface
+    path: 11-ui-surface.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('ui_surface') or evidence.has('domain_fact')
+    title: Ui Surface
+    authority_role: canonical
+  - slot_id: state
+    path: 12-state.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('state') or evidence.has('domain_fact')
+    title: State
+    authority_role: canonical
+  - slot_id: api-consumption
+    path: 13-api-consumption.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('api_consumption') or evidence.has('domain_fact')
+    title: Api Consumption
+    authority_role: canonical
+  - slot_id: accessibility
+    path: 20-accessibility.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('accessibility') or evidence.has('domain_fact')
+    title: Accessibility
+    authority_role: canonical
+  - slot_id: ui-performance
+    path: 21-ui-performance.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('ui_performance') or evidence.has('domain_fact')
+    title: Ui Performance
+    authority_role: canonical
+  - slot_id: frontend-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: FA-FIT
+    obligation: required
+    when: always
+    title: FA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: ui-surface
+    stem: ui-surface
+    path: 11-ui-surface.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('ui_surface') or evidence.has('domain_fact')
+    title: Ui Surface
+    authority_role: canonical
+    guide_ref: references/guide-1-ui-surface.md
+  - module_id: state
+    stem: state
+    path: 12-state.md
+    page_class: artifact
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: ENTITY
+    obligation: conditional
+    when: evidence.has('state') or evidence.has('domain_fact')
+    title: State
+    authority_role: canonical
+    guide_ref: references/guide-2-state.md
+  - module_id: api-consumption
+    stem: api-consumption
+    path: 13-api-consumption.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('api_consumption') or evidence.has('domain_fact')
+    title: Api Consumption
+    authority_role: canonical
+    guide_ref: references/guide-3-api-consumption.md
+  - module_id: accessibility
+    stem: accessibility
+    path: 20-accessibility.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('accessibility') or evidence.has('domain_fact')
+    title: Accessibility
+    authority_role: canonical
+    guide_ref: references/guide-4-accessibility.md
+  - module_id: ui-performance
+    stem: ui-performance
+    path: 21-ui-performance.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('ui_performance') or evidence.has('domain_fact')
+    title: Ui Performance
+    authority_role: canonical
+    guide_ref: references/guide-4-accessibility.md
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `FA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

@@ -1,0 +1,260 @@
+schema_version: aaf-pipeline-fsm/v18.1
+description: Master Plan V32 Declarative 11-State Run FSM for Architect Agent Framework
+states:
+  - UNINITIALIZED
+  - STAGE0_PROBING
+  - STAGE0_AWAITING_CLARIFICATION
+  - STAGE1_HARVESTING
+  - STAGE2_TREE_PROPOSED
+  - STAGE2_AWAITING_TREE_APPROVAL
+  - STAGE3_WAVE_AUTHORING
+  - STAGE4_VERIFICATION_AND_JEV
+  - FINALIZED_DONE
+  - STOPPED_BY_USER
+  - BLOCKED_NEEDS_HUMAN
+
+allowed_transitions:
+  UNINITIALIZED:
+    - STAGE0_PROBING
+    - BLOCKED_NEEDS_HUMAN
+  STAGE0_PROBING:
+    - STAGE0_AWAITING_CLARIFICATION
+    - STAGE1_HARVESTING
+    - STOPPED_BY_USER
+    - BLOCKED_NEEDS_HUMAN
+  STAGE0_AWAITING_CLARIFICATION:
+    - STAGE0_PROBING
+    - STAGE1_HARVESTING
+    - STOPPED_BY_USER
+    - BLOCKED_NEEDS_HUMAN
+  STAGE1_HARVESTING:
+    - STAGE2_TREE_PROPOSED
+    - STOPPED_BY_USER
+    - BLOCKED_NEEDS_HUMAN
+  STAGE2_TREE_PROPOSED:
+    - STAGE2_AWAITING_TREE_APPROVAL
+    - STOPPED_BY_USER
+    - BLOCKED_NEEDS_HUMAN
+  STAGE2_AWAITING_TREE_APPROVAL:
+    - STAGE2_TREE_PROPOSED
+    - STAGE3_WAVE_AUTHORING
+    - STOPPED_BY_USER
+    - BLOCKED_NEEDS_HUMAN
+  STAGE3_WAVE_AUTHORING:
+    - STAGE4_VERIFICATION_AND_JEV
+    - STOPPED_BY_USER
+    - BLOCKED_NEEDS_HUMAN
+  STAGE4_VERIFICATION_AND_JEV:
+    - FINALIZED_DONE
+    - STAGE3_WAVE_AUTHORING
+    - STOPPED_BY_USER
+    - BLOCKED_NEEDS_HUMAN
+  FINALIZED_DONE:
+    - STAGE3_WAVE_AUTHORING
+    - STAGE1_HARVESTING
+  STOPPED_BY_USER:
+    - STAGE0_PROBING
+    - STAGE0_AWAITING_CLARIFICATION
+    - STAGE1_HARVESTING
+    - STAGE2_TREE_PROPOSED
+    - STAGE2_AWAITING_TREE_APPROVAL
+    - STAGE3_WAVE_AUTHORING
+    - STAGE4_VERIFICATION_AND_JEV
+  BLOCKED_NEEDS_HUMAN:
+    - STAGE0_PROBING
+    - STAGE0_AWAITING_CLARIFICATION
+    - STAGE1_HARVESTING
+    - STAGE2_TREE_PROPOSED
+    - STAGE2_AWAITING_TREE_APPROVAL
+    - STAGE3_WAVE_AUTHORING
+    - STAGE4_VERIFICATION_AND_JEV
+    - STOPPED_BY_USER
+
+# What the run asks the person, in one place (task M12-10). The leader reads these; no question is written in code.
+prompts:
+  clarify: Provide answers to clarify architecture requirements.
+  approve_tree: Review and approve architecture tree preview.
+  approve_tree_reason: A host-verified human attestation is required; caller booleans and action strings are not proof.
+
+# How many transitions pipeline-state.json keeps (task M12-09); the journal in events.jsonl keeps all of them.
+transition_log_max_entries: 200
+
+# What waits on the person in an awaiting state, and the command that resolves it (tasks M11-07, M12-10). The Console and
+# the observe tool show these rows; a state that is not listed waits on no one.
+pending:
+  STAGE0_AWAITING_CLARIFICATION:
+    kind: question
+    summary: The run needs your answer before it can continue.
+    command: answer the open request in the harness chat (architect_ask_user)
+    plain: I need an answer from you before I can go on.
+    why: The sources do not settle this, and a guess would change every page.
+    progress: "Step 1 of 5: reading your sources."
+    next: Answer the question above; free text is allowed.
+  STAGE2_AWAITING_TREE_APPROVAL:
+    kind: plan_approval
+    summary: The plan waits for your approval of its exact digest.
+    command: answer the open request in the harness chat (architect_ask_user)
+    plain: The plan of pages is ready for your approval.
+    why: Only you can approve what will be written.
+    progress: "Step 3 of 5: the plan of pages."
+    next: Look at the plan, then choose approve, reject or defer.
+  BLOCKED_NEEDS_HUMAN:
+    kind: blocked_recovery
+    summary: The run is blocked until a person recovers it.
+    command: architect-cli step --rerun
+    plain: The run cannot go on until a problem is fixed.
+    why: Something stopped the run that it cannot fix by itself.
+    progress: Stopped on a problem.
+    next: Ask what blocked it and what to fix; your pages are not touched.
+
+# What the person is told in every other state (S18.2): plain words, no state id. `slash` is the command that continues the run, if it needs one.
+plain_states:
+  UNINITIALIZED:
+    headline: No run has started in this folder yet.
+    progress: Not started.
+    next: Say what you want documented, or run /architect-design.
+    slash: /architect-design
+  STAGE0_PROBING:
+    headline: Reading your sources to understand the project.
+    progress: "Step 1 of 5: reading your sources."
+    next: Nothing needed from you; the run continues.
+  STAGE1_HARVESTING:
+    headline: Collecting the facts the pages will be based on.
+    progress: "Step 2 of 5: collecting facts."
+    next: Nothing needed from you; the run continues.
+  STAGE2_TREE_PROPOSED:
+    headline: Working out the list of pages to write.
+    progress: "Step 3 of 5: the plan of pages."
+    next: Nothing needed from you; the run continues.
+  STAGE3_WAVE_AUTHORING:
+    headline: Writing the pages.
+    progress: "Step 4 of 5: writing pages."
+    next: Nothing needed from you; the run continues.
+  STAGE4_VERIFICATION_AND_JEV:
+    headline: Checking the pages against your sources.
+    progress: "Step 5 of 5: checking pages."
+    next: Nothing needed from you; the run continues.
+  FINALIZED_DONE:
+    headline: The run is finished and checked.
+    progress: Finished.
+    next: Your pages are in architecture/. Run /architect-design again after you change a source.
+    slash: /architect-design
+  STOPPED_BY_USER:
+    headline: The run is stopped; your pages are not touched.
+    progress: Stopped.
+    next: Say resume to continue it.
+
+# The states in which a stage's producer runs when the run is stepped (task M12-02). The two awaiting states are owned
+# by their stage but have no producer: a person's answer or approval moves them.
+producer_states:
+  - STAGE0_PROBING
+  - STAGE1_HARVESTING
+  - STAGE2_TREE_PROPOSED
+  - STAGE3_WAVE_AUTHORING
+  - STAGE4_VERIFICATION_AND_JEV
+
+# Which stage handler owns a state (decision D-26, task M10-05). A state that is not listed has no stage work of its own.
+stage_of_state:
+  STAGE0_PROBING: stage0
+  STAGE0_AWAITING_CLARIFICATION: stage0
+  STAGE1_HARVESTING: stage1
+  STAGE2_TREE_PROPOSED: stage2
+  STAGE2_AWAITING_TREE_APPROVAL: stage2
+  STAGE3_WAVE_AUTHORING: stage3
+  STAGE4_VERIFICATION_AND_JEV: stage4
+
+# What moves a run from one state to the next. A key is a stage outcome (COMPLETED, NOOP, AWAITING.<party>, BLOCKED)
+# or one of advance_events: facts the run service learns from outside a stage (an answer, an approval, a finalize).
+# No entry means the run stays where it is and asks again. Every target is also a legal transition above.
+advance_events: [ANSWERED, APPROVED, REJECTED, DEFERRED, REWORK, FINALIZED, REOPENED, RESOLVED, RESUMED]
+advance:
+  UNINITIALIZED:
+    COMPLETED: STAGE0_PROBING
+  STAGE0_PROBING:
+    COMPLETED: STAGE1_HARVESTING
+    AWAITING.user: STAGE0_AWAITING_CLARIFICATION
+  STAGE0_AWAITING_CLARIFICATION:
+    ANSWERED: STAGE1_HARVESTING
+  STAGE1_HARVESTING:
+    COMPLETED: STAGE2_TREE_PROPOSED
+  STAGE2_TREE_PROPOSED:
+    COMPLETED: STAGE2_AWAITING_TREE_APPROVAL
+  STAGE2_AWAITING_TREE_APPROVAL:
+    APPROVED: STAGE3_WAVE_AUTHORING
+    REJECTED: STAGE2_TREE_PROPOSED
+    DEFERRED: STAGE2_AWAITING_TREE_APPROVAL
+  STAGE3_WAVE_AUTHORING:
+    COMPLETED: STAGE4_VERIFICATION_AND_JEV
+  STAGE4_VERIFICATION_AND_JEV:
+    REWORK: STAGE3_WAVE_AUTHORING
+    FINALIZED: FINALIZED_DONE
+  FINALIZED_DONE:
+    REOPENED: STAGE3_WAVE_AUTHORING
+  STOPPED_BY_USER:
+    RESUMED: resume_state
+  BLOCKED_NEEDS_HUMAN:
+    RESOLVED: resume_state
+
+# Moves that are not the outcome of a stage: any stage state may block or be stopped by the person, and a finalized
+# run reopens at the stage that rewrites pages when a source changes (task M7-01).
+control:
+  block: BLOCKED_NEEDS_HUMAN
+  stop: STOPPED_BY_USER
+  reopen:
+    FINALIZED_DONE: STAGE3_WAVE_AUTHORING
+
+# Worker jobs the leader hands out (task M1-09). Each job's prompt, result schema and description come from
+# contracts/tasks/<task_kind>/; write scopes are layout names ({jobs_dir}) or fixed roots; {job_dir} is the job ID
+# as a directory name. executed_by says who does the job: a worker returns a result under a lease the server
+# hands out; the runtime does its own jobs on the next step and the envelope only announces them. An entry with no task_kind is produced by the runtime itself and carries its own instruction.
+dispatch:
+  probe:
+    stage: stage0
+    task_kind: probe.initial
+    job_id: "probe:initial"
+    executed_by: runtime
+    owner: stage0_clarification
+    write_scopes: ["{jobs_dir}/{job_dir}/"]
+  harvest:
+    stage: stage1
+    task_kind: harvest.shard
+    job_id: "harvest:shard_0"
+    executed_by: runtime
+    owner: stage1_harvesting
+    write_scopes: ["{jobs_dir}/{job_dir}/"]
+  tree:
+    stage: stage2
+    task_kind: null
+    instruction: "The runtime solves the two-phase document tree into the memory preview; no worker result is expected. Review the preview and approve it."
+    job_id: "tree:preview"
+    executed_by: runtime
+    owner: stage2_tree_solving
+    write_scopes: ["{tree_preview}"]
+  wave:
+    stage: stage3
+    task_kind: wave.author
+    job_id: "wave:batch_1"
+    executed_by: worker
+    owner: stage3_wave_authoring
+    write_scopes: ["{target_paths}", "{job_file}"]
+    task_job_id: "wave--{wave_id}--job-{index:02d}"
+    charter: "Author specification page {path} according to template {template}."
+    task_graph:
+      wave_label: "Wave {wave}"
+      source_order: [skeleton, frame]
+      prerequisite_kinds: [overview]
+      audit_ignore: [".git"]
+  review:
+    stage: stage4
+    task_kind: review.critic
+    job_id: "review:critic"
+    executed_by: runtime
+    owner: stage4_verification
+    write_scopes: ["{reviews_dir}/", "{job_file}"]
+state_dispatch:
+  UNINITIALIZED: probe
+  STAGE0_PROBING: harvest
+  STAGE0_AWAITING_CLARIFICATION: harvest
+  STAGE1_HARVESTING: tree
+  STAGE2_AWAITING_TREE_APPROVAL: wave
+  STAGE3_WAVE_AUTHORING: review

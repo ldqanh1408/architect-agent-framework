@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: uat-acceptance-signoff
+kind: task
+domain_role: null
+disambiguation_peers: [chaos-testing-strategy, iso29119-test-lifecycle, tdm-tem-design]
+family_id: 16-testing-strategy
+profile_pack: core
+role: Audits UAT exit criteria, requirement traceability, defect burn-down, and sign-off.
+fast_exit_criteria: ["100% P0/P1 coverage with run digests", "0 Sev-1 and --strict passes"]
+negative_triggers: ["TDM masking -> tdm-tem-design", "law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 29119-2:2021", "ISO/IEC/IEEE 29119-3:2021"]
+pinned_upstream_versions: [{name: "ISO/IEC/IEEE 29119-3", version_or_statute: "2021", effective_date: "2021-10-01"}]
+concerns: [Correctness, Auditability]
+compatible_domain_clusters: [03-application, 04-ai, 08-quality-attribute, 09-delivery]
+procedure: [Verify pack and baseline digests, Audit P0/P1 logs and <=14d waivers, Author report and run --strict]
+ssot_authority: {canonical_topics: [uat-acceptance-signoff], delta_only_topics: []}
+triggers: [produce UAT acceptance sign-off report]
+inputs: [{name: acceptance_baseline, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/01-quality/uat-acceptance-report.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/uat-acceptance-report.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: uat_signoff_report, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Baseline/approver missing}, {code: OWNERSHIP-VIOLATION, when: Escape}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 2e87c7eb87f8da3bae309684c34e4dbd63ec8b8f1cef1595d809d77e710677ea
+    references/domain-rules.md: 6f6f295a0200e745c5e380ae6fccd7222f11f92cecd89cbf7db7bc4b4d60c53f
+    references/output-contract.md: ec039f109590c1b4c92cb67cf69b0cb3f10e71025d715fd2e7dab1ae359a57ef
+    references/research-basis.md: e21c74cb0815e01cf2f8535be454b64413a6954dd804ce797091fd1b985928af
+    references/workflow-deep.md: 35e3b0443f617a2c18ef6955cfe3ac86fcf56e15cd38d55f9542b92fc4d93326
+token_budget: {level1_max_tokens: 2200}
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+jurisdiction_overlay_binding: {required_when_regulated: true}

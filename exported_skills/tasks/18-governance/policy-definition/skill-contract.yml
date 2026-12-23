@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: policy-definition
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [standards-enforcement, compliance-review, quality-gate-enforcement]
+family_id: 18-governance
+profile_pack: core
+concern_priority_tier: C2
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-38500, version_or_statute: "2024", effective_date: "2024-02-01"}]
+role: "Formalize normative architecture policies, waivers, and enforcement."
+fast_exit_criteria: ["Each policy declares MUST/NEVER rule, scope, owner, and control", Waiver workflow and review cadence bound with zero hardcoded statutes]
+negative_triggers: ["CI standard checks -> standards-enforcement", "national statutes -> jurisdictional-regulatory-research"]
+standards_refs: [ISO/IEC 38500:2024, ISO/IEC/IEEE 42010:2022]
+concerns: [Architecture Governance, Policy Compliance]
+compatible_domain_clusters: [01-business]
+procedure: [Verify active pack and executive sponsor, "Author normative clauses and waivers in owns[]", Run check_output_docs.py --strict and sync ledger]
+ssot_authority: {canonical_topics: [policy-definition], delta_only_topics: []}
+triggers: [requested work is Architecture Policy Definition]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/07-governance/reviews/enterprise-architecture-policy.md
+required_outputs:
+  - {path: architecture/01-global-strategy/07-governance/reviews/enterprise-architecture-policy.md, page_class: standard_entry, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "policy sponsor, scope, or waiver approver absent"}]
+jurisdiction_overlay_binding: {required_when_regulated: true}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: f874e1653074a35d42a9199ac89990edf6f1f1e5286554e568424cfedd72822d
+    references/domain-rules.md: 8ef0880421845d670483b964a79bdcb50f5d65bf0d68583bffdbd2025f8b804e
+    references/output-contract.md: 90245c184681b62fd8438bb055689d844baca1ba6c7012d406a4f326bb7a077e
+    references/research-basis.md: 30c4bcd3ed7d31a2f70fd0a3d840a49fc8c4f6cca50f6263ae15891bbdbf2bd5
+    references/workflow-deep.md: a352150e7122b2ac81e152ad477e377c35129858505e4d354d905bd5de632e0f
+token_budget: {level1_max_tokens: 2200}

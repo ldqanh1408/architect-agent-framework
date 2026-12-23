@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: supply-chain-security-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [security-architect,application-security-architect,threat-modeling-architect,secops-detection-architect,compliance-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+concern_priority_tier: C2
+role: "ASVS v5.0, build threat trees, SLSA/SBOM/VEX and SCS-FIT seams."
+fitness_prefix: SCS-FIT
+archetype: appsec-supply-chain
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: OWASP-ASVS,version_or_statute: "5.0",effective_date: "2025-05-01"},{name: SLSA,version_or_statute: "1.2",effective_date: "2025-09-01"}]
+fast_exit_criteria: [runtime SIEM -> secops-detection-architect,SCS-FIT pass]
+negative_triggers: [runtime SIEM -> secops-detection-architect,network ACL -> network-security-architect]
+standards_refs: ["OWASP-ASVS:5.0","SLSA:1.2","ISO-5962:2021",NIST-SP-800-218]
+concerns: [asvs-controls,build-threats,slsa-provenance,sbom-vex]
+compatible_task_families: [00-workspace-spine]
+ssot_authority: {canonical_topics: [SCS-FIT-seams],delta_only_topics: []}
+triggers: [software supply chain provenance]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-asvs-controls.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 12-threat-attack-trees.md,page_class: mechanism,diataxis_quadrant: explanation}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Target ASVS level or pipeline digest missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: f2f451ab652ba4ccaf0c9fb7a9cb3f49c9c10592df02b045e5bfce0b84bc9fb5
+  references/domain-rules.md: 472e16db054fdcf6a37d6c0729caa8617371d0ef2da29bb5bbefbd39b7a26792
+  references/output-contract.md: 5bb8a82f15152b6d01908a12ab593fea726b18688ad8cc7055a1728aaf59d749
+  references/research-basis.md: 2fcb6eff580aefd2b3784af2f4a65d6b89e2a3372a18b575037685d119bdcc6a
+  references/workflow-deep.md: 7b222ff13188302c085d16700d8d519bbed3964b1134329d159588fa680aadd6
+jurisdiction_overlay_binding: {required_when_regulated: true}

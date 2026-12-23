@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: dlq-design
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [retry-design, bulkhead-design]
+family_id: 12-reliability-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: Define dead-letter custody envelopes, PII masking, and redrive rules.
+concern_priority_tier: C5
+fast_exit_criteria: ["Quarantine classes, metadata, PII masking, redrive gates set", Retention limits and dlq-management-spec.md pass strict checks]
+negative_triggers: ["Retry budgets and backoff rules -> retry-design", "Message broker selection -> queue-selection"]
+standards_refs: ["ISO/IEC 25010:2023"]
+concerns: [Reliability, Fault Quarantine]
+compatible_domain_clusters: [03-application]
+procedure: [Confirm message IDs and retry exhaustion, "Define sanitized custody, RBAC, redrive gates", Author dlq-management-spec.md and run strict check]
+ssot_authority: {canonical_topics: [dlq-design], delta_only_topics: []}
+triggers: [requested work is Dead Letter Queue (DLQ) Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/05-exceptions/dlq-management-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/05-exceptions/dlq-management-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: retry_contract, from: [retry-design], stale_policy: warn}]
+  produces: [{type: dlq_contract, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "message identity, retry exhaustion, or custody authority missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: c6efbe06d39dedfc836ec4800eb2c9d8916381c37f601c707b3c9c035f2eaef4
+    references/domain-rules.md: 7085f3a71b2e5c76ac1c15f08e628fe25a3e1d88751c4e9750eb1e463f3968ec
+    references/output-contract.md: 3e5263a6f7e438493ee9307828f5fef49a90a41e0f1d4da17f3d0aab2523d7ab
+    references/research-basis.md: 1d6f1165531bfee2c19640b05899e84b3d3f70ac99b489ca02bed8d944f6241d
+    references/workflow-deep.md: 4bc913a1da2c4528a27ba20b40470994ce0ca46082c498cfc5a049bd03f37f27
+token_budget: {level1_max_tokens: 2200}

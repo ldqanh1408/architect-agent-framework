@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: best-practice-audit
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [arch-review-task, compliance-review]
+family_id: 18-governance
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: ISO 19011, version_or_statute: "2018", effective_date: "2018-07-01"}]
+concern_priority_tier: C2
+role: Audit systems against well-architected pillars with scorecards.
+fast_exit_criteria: [pillar findings cite verified evidence and owner, well-architected-audit-scorecard.md passes --strict]
+negative_triggers: [statutory audit -> compliance-review, code smells -> arch-smell-detection, laws -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO 19011:2018"]
+concerns: [Architectural Maturity, Audit Evidence]
+compatible_domain_clusters: [01-business, 08-quality-attribute]
+procedure: [Confirm baseline pillars and evidence scope, Assess reliability security perf ops cost, Author scorecard and run --strict]
+ssot_authority: {canonical_topics: [best-practice-audit], delta_only_topics: []}
+triggers: [audit architecture against well-architected pillars]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/07-governance/reviews/well-architected-audit-scorecard.md]
+required_outputs:
+  - {path: architecture/01-global-strategy/07-governance/reviews/well-architected-audit-scorecard.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect, solution-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: audit baseline or evidence missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: ed303bdce5ad6702f46d750764616f6dd90a434f9b2eb104c5144049e83bdf45
+    references/domain-rules.md: b6192e6f1c79f33bc8aa4d7c922260e89a192dda8fe4979f7f33d28bcd9635fe
+    references/output-contract.md: dd07f379d6c83158eea450a9c19b88b1d8f860775d475ad094b35e045c0cf70d
+    references/research-basis.md: 5092c9f3f9ef7dc7ece2972982bb4864a617cc968d69a5dd44e41f6b8236bf02
+    references/workflow-deep.md: f533f0f04fd17e7571edf4af80c57d9a177e8edd0986e6284220436c41838c91
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,19 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: wave.author
+stage: 3
+contract_version: 1.0.0
+description: Stage 3 Wave Authoring of source-grounded, high-density specification pages into WaveAuthorResult/v1.
+output_schema_ref: contracts/schemas/tasks/wave.author.v1.json
+prompt_ref: contracts/tasks/wave.author/prompt.md
+required_fields:
+- schema_version
+- status
+- page_path
+- headings_authored
+- normative_ids_declared
+limits:
+  max_output_bytes: 262144
+examples:
+  valid: contracts/tasks/wave.author/examples/valid.json
+  invalid_schema: contracts/tasks/wave.author/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/wave.author/examples/invalid_anchoring.json

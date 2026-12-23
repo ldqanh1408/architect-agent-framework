@@ -1,0 +1,62 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: deprecation-sunset-policy
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [blue-green-design, release-checklist-gate]
+family_id: 15-deployment-design
+profile_pack: core
+role: Defines RFC 8594 deprecation lifecycle, SemVer windows, and traffic retirement gates.
+fast_exit_criteria: [all deprecations carry RFC 8594 Sunset UTC dates, traffic exit gates verified]
+negative_triggers: [blue-green cutover -> blue-green-design, release sign-off -> release-checklist-gate, law -> jurisdictional-regulatory-research]
+standards_refs: ["RFC 8594", "Semantic Versioning 2.0.0", "ISO/IEC/IEEE 12207:2017"]
+concerns: [Compatibility, Maintainability]
+compatible_domain_clusters: [06-infrastructure, 09-delivery]
+procedure: [Verify active core pack, Author deprecation-sunset-policy.md, Run check_output_docs --strict]
+ssot_authority:
+  canonical_topics: [deprecation-sunset-policy]
+  delta_only_topics: []
+triggers: [author API deprecation and sunset retirement policy]
+inputs:
+  - name: api_inventory_and_telemetry
+    type: markdown_doc
+    required: true
+    source: workspace_or_user
+owns:
+  - architecture/04-delivery/02-release/deprecation-sunset-policy.md
+required_outputs:
+  - path: architecture/04-delivery/02-release/deprecation-sunset-policy.md
+    page_class: artifact
+    diataxis_quadrant: reference
+required_capabilities: [fs.read, fs.write_workspace, exec.python_stdlib, net.none]
+pinned_upstream_versions: []
+typed_handoffs:
+  consumes:
+    - type: context
+      from: [enterprise-architect]
+      stale_policy: warn
+  produces:
+    - type: deliverable
+      to: [review-architect]
+      schema_ref: _shared/schemas/handoff-envelope.schema.json
+skill_blocking_conditions:
+  - code: MISSING-AUTHORITY
+    when: API catalog or telemetry baseline missing
+  - code: OWNERSHIP-VIOLATION
+    when: Write escapes deprecation-sunset-policy.md
+context_loading:
+  load_when:
+    deep_path: references/workflow-deep.md
+  content_sha256:
+    references/distinctions.md: 62a2c526d197dcde5639072769769ae38f22015ce90547ef1020be4c03057861
+    references/domain-rules.md: 87320a87ae90c543861e7e3486ebb41a8fc396a9e087283501d31c137a4ec158
+    references/output-contract.md: 9bc419c11e8d28f876ef0416c837a3c11d93173e3e0b78591221c7919b7b4708
+    references/research-basis.md: f9c18969e39962cc1d9574dba9149e36959bcaefb2a1e03ae1dc07d2ddaf9ed4
+    references/workflow-deep.md: bc97b55b2fb9dcebbd8e2da411d2a8f9d9061ef8ba8262a2172fdc1dfee19d0f
+token_budget:
+  level1_max_tokens: 2200
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"

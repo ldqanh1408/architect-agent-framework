@@ -1,0 +1,177 @@
+{
+  "schema_version": "aaf-dp-fixtures/v1",
+  "decision_points": {
+    "DP-01": {
+      "dp_id": "DP-01",
+      "contract_rel": "dp/DP-01.yml",
+      "stage_code": "stage0",
+      "expected_options": ["pass", "abstain"],
+      "positive_choice": "pass",
+      "sample_subject": {
+        "goal": "Design a REST API service with PostgreSQL",
+        "candidates": ["backend-service-architect"]
+      },
+      "abstain_subject": {
+        "goal": "Build software",
+        "candidates": ["backend-service-architect", "frontend-architect"]
+      }
+    },
+    "DP-05": {
+      "dp_id": "DP-05",
+      "contract_rel": "dp/DP-05.yml",
+      "stage_code": "stage2",
+      "expected_options": ["activate_plane", "omit_plane", "abstain"],
+      "positive_choice": "activate_plane",
+      "sample_subject": {
+        "planes": ["backend-service-architect"],
+        "evidence": ["src/api/orders.py"]
+      },
+      "abstain_subject": {
+        "planes": ["backend-service-architect"],
+        "evidence": []
+      }
+    },
+    "DP-TASK": {
+      "dp_id": "DP-TASK",
+      "contract_rel": "dp/DP-TASK.yml",
+      "stage_code": "stage2",
+      "expected_options": ["select_task", "omit_task", "abstain"],
+      "positive_choice": "select_task",
+      "sample_subject": {
+        "task_id": "api-design",
+        "evidence": ["openapi.yaml"]
+      },
+      "abstain_subject": {
+        "task_id": "api-design",
+        "evidence": []
+      }
+    },
+    "DP-CLASS": {
+      "dp_id": "DP-CLASS",
+      "contract_rel": "dp/DP-CLASS.yml",
+      "stage_code": "stage2",
+      "expected_options": ["select_class", "abstain"],
+      "positive_choice": "select_class",
+      "sample_subject": {
+        "slot_path": "architecture/02-domains/orders/api.md",
+        "role": "REST API specification",
+        "slot_checklist": "Document endpoints and payload schemas"
+      },
+      "abstain_subject": {
+        "slot_path": "architecture/02-domains/orders/notes.md",
+        "role": "",
+        "slot_checklist": ""
+      }
+    },
+    "DP-FORM": {
+      "dp_id": "DP-FORM",
+      "contract_rel": "dp/DP-FORM.yml",
+      "stage_code": "stage2",
+      "expected_options": ["select_form", "abstain"],
+      "positive_choice": "select_form",
+      "sample_subject": {
+        "page_class": "api_contract",
+        "page_title": "Orders API",
+        "slot_checklist": "REST OpenAPI endpoints",
+        "facts": [{"kind": "openapi", "file": "openapi.yaml", "line": 1}]
+      },
+      "abstain_subject": {
+        "page_class": "mechanism",
+        "page_title": "Core Mechanism",
+        "slot_checklist": "",
+        "facts": []
+      }
+    },
+    "DP-CLAUSE": {
+      "dp_id": "DP-CLAUSE",
+      "contract_rel": "dp/DP-CLAUSE.yml",
+      "stage_code": "stage1",
+      "expected_options": [
+        "functional",
+        "quality",
+        "decision",
+        "invariant",
+        "integration_event",
+        "data",
+        "abstain"
+      ],
+      "positive_choice": "functional",
+      "sample_subject": {
+        "clause_id": "FR-0001",
+        "text": "When an order is submitted, the service shall reserve inventory."
+      },
+      "abstain_subject": {
+        "clause_id": "CL-0001",
+        "text": "TBD"
+      }
+    },
+    "DP-CITE": {
+      "dp_id": "DP-CITE",
+      "contract_rel": "dp/DP-CITE.yml",
+      "stage_code": "stage4",
+      "expected_options": ["entails", "contradicts", "unrelated", "abstain"],
+      "positive_choice": "entails",
+      "sample_subject": {
+        "claim": "Orders API enforces idempotency keys on POST /orders.",
+        "quote": "Every POST /orders request requires an Idempotency-Key header.",
+        "doc_path": "docs/spec.md"
+      },
+      "abstain_subject": {
+        "claim": "Orders API enforces idempotency keys.",
+        "quote": "",
+        "doc_path": "docs/spec.md"
+      }
+    },
+    "DP-COHERE": {
+      "dp_id": "DP-COHERE",
+      "contract_rel": "dp/DP-COHERE.yml",
+      "stage_code": "stage4",
+      "expected_options": ["coherent", "drift", "abstain"],
+      "positive_choice": "coherent",
+      "sample_subject": {
+        "shared_id": "ENT-ORDER-01",
+        "page_a": {"path": "architecture/orders/entity.md", "excerpt": "Order id is UUIDv7"},
+        "page_b": {"path": "architecture/orders/api.md", "excerpt": "order_id is formatted as UUIDv7"}
+      },
+      "abstain_subject": {
+        "shared_id": "ENT-ORDER-01",
+        "page_a": {"path": "architecture/orders/entity.md", "excerpt": ""},
+        "page_b": {"path": "architecture/orders/api.md", "excerpt": ""}
+      }
+    },
+    "DP-IMPACT": {
+      "dp_id": "DP-IMPACT",
+      "contract_rel": "dp/DP-IMPACT.yml",
+      "stage_code": "change",
+      "expected_options": ["breaking", "local", "none", "abstain"],
+      "positive_choice": "breaking",
+      "sample_subject": {
+        "changed_unit": "API-001",
+        "change_kind": "removed_required_field",
+        "citing_page": "architecture/02-domains/orders/api.md"
+      },
+      "abstain_subject": {
+        "changed_unit": "NOTE-001",
+        "change_kind": "ambiguous_edit",
+        "citing_page": "architecture/02-domains/orders/overview.md"
+      }
+    },
+    "DP-07": {
+      "dp_id": "DP-07",
+      "contract_rel": "dp/DP-07.yml",
+      "stage_code": "stage4",
+      "expected_options": ["met", "not_met", "abstain"],
+      "positive_choice": "met",
+      "sample_subject": {
+        "page": "architecture/02-domains/orders/api.md",
+        "item_id": "chk_01",
+        "item": "Every endpoint declares request/response schemas and auth."
+      },
+      "abstain_subject": {
+        "page": "architecture/02-domains/orders/api.md",
+        "item_id": "chk_01",
+        "item": ""
+      }
+    }
+  }
+}

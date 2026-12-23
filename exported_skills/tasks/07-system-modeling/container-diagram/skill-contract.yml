@@ -1,0 +1,55 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: container-diagram
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 07-system-modeling
+profile_pack: core
+concern_priority_tier: C4
+disambiguation_peers: [context-diagram, component-diagram, deployment-diagram]
+role: Render traceable C4 Level 2 Container views of runtimes and datastores.
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-ieee-42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+fast_exit_criteria: ["Every container declares runtime technology, responsibility, and boundary", All edges state transport protocols and trace to supplied records]
+negative_triggers: ["C4 Level 1 actor/system boundary view -> context-diagram", "C4 Level 3 internal container modules -> component-diagram"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, C4 Model Level 2]
+concerns: [Structural Modeling, Traceability]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm accepted system boundary and container inventory, Map C4 Level 2 units and protocol edges, Render diagram/tables and run strict check]
+ssot_authority: {canonical_topics: [container-diagram], delta_only_topics: []}
+triggers: [requested work is C4 Container Diagram Modeling]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/00-system-views/03-structure/c4-container-diagram-mermaid-plantuml.md
+required_outputs:
+  - {path: architecture/00-system-views/03-structure/c4-container-diagram-mermaid-plantuml.md, page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: accepted software-system boundary or container inventory absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 9eead0a98d12eb0c74fd311fd5f6136ec59b3d6420e501229ba4e3871c704c42
+    references/domain-rules.md: 26e8e3e804798edb22fd77dab3ee02c6a6918254ef388aa8a6002b517635a294
+    references/output-contract.md: b849c1dee4b7fe84d35a0de0fc6d9864fb7ed9e47098c2fae1c04066cd955545
+    references/research-basis.md: 465640463c571281fe2b539fe93cfc72ac3e3577054749c1989bf4909cd4fcff
+    references/workflow-deep.md: 68db5c09d36dd882a387f11b32632f82696d82f904ffdf1636bc6029e62d73f4
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: VIEW-C2-CONTAINERS
+  band: 00-system-views
+  path: 03-structure/c2-container-view.md
+  page_class: diagram
+  obligation: M
+  when: always
+  from_level: minimal
+  wave: w6
+  owner: "{stage3_default_owner}"
+  template: output-template-diagram.md
+  aliases:
+  - architecture/00-system-views/03-structure/c2-container.md
+  - architecture/00-system-views/03-structure/c4-container-diagram-mermaid-plantuml.md

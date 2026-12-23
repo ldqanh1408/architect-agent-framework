@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: domain-event-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: CloudEvents, version_or_statute: "1.0.2", effective_date: "2022-01-20"}]
+concern_priority_tier: C3
+disambiguation_peers: [aggregate-design, saga-design, context-mapping]
+role: Design canonical domain event contracts for context transitions.
+fast_exit_criteria: ["Events bind identity, transition, time, payload", Facts split from wire in domain-event-schema.md]
+negative_triggers: ["Aggregates/sagas -> aggregate-design, saga-design", "Broker wire -> asyncapi-design, outbox-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", CloudEvents 1.0.2]
+concerns: [Domain Semantics, Schema Compatibility]
+compatible_domain_clusters: [02-domain, 03-application]
+procedure: [Verify transition authority and pack, "Specify identity, payload, time in owns[]", Run strict check and emit handoff]
+ssot_authority: {canonical_topics: [domain-event-design], delta_only_topics: []}
+triggers: [requested work is Domain Event Design]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/02-domains/_shared-contracts/domain-event-schema.md]
+required_outputs:
+- {path: architecture/02-domains/_shared-contracts/domain-event-schema.md, page_class: event_message, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [ddd-architect, domain-event-architect, streaming-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [event-driven-architect, review-architect, streaming-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Accepted context transition or aggregate authority missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 4828dacf6c3b69e4d114ee7c0a6e13e7acd5244d3645b804e5f90d015798ebb1
+  references/domain-rules.md: 051a97ff4167976695ab5dfed2adbf011efb326541f28cf6361a69fbef6f30a9
+  references/output-contract.md: 5996449e20642dbc24130b75819996a73e232f168a3ab75345a0221f2adcc841
+  references/research-basis.md: fca14429da2f02ef974bc7f76a101d2310b6708837df297c6261e6de1a78d9f0
+  references/workflow-deep.md: ebdc55631e54f74fa0059c44fd2e91d43847466d2544ba26d95061abf6abd28f
+token_budget: {level1_max_tokens: 2200}

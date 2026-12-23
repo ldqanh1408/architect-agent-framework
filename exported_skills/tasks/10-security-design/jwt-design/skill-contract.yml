@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: jwt-design
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [oauth-design,oidc-design]
+family_id: 10-security-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: IETF RFC 8725,version_or_statute: "RFC 8725",effective_date: "2020-02-01"}]
+role: "Specify JWT/JOSE claims, pinned signing algorithms, and expiry rules."
+concern_priority_tier: C3
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: ["Issuer, audience, minimal claims, pinned alg, and TTL are locked",Validation failure rules and jwt-security-spec.md pass checks]
+negative_triggers: [OAuth 2.0 authorization grant flows -> oauth-design,OpenID Connect login federation -> oidc-design]
+standards_refs: [RFC 7519,RFC 8725,OpenID FAPI 2.0]
+concerns: [Token Security,Authentication Integrity]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify active profile pack,Author declared outputs per template,Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [jwt-design],delta_only_topics: []}
+triggers: [requested work is JWT Token Architecture]
+inputs: [{name: workspace,type: markdown_doc,required: true,source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/02-security/jwt-security-spec.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/02-security/jwt-security-spec.md,page_class: mechanism,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: identity_mandate,from: [oauth-design],stale_policy: block}
+  - {type: context,from: [identity-access-architect],stale_policy: warn}
+ produces:
+  - {type: jwt_profile,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable,to: [identity-access-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: "authorized token purpose, issuer trust, or key policy missing"},{code: JUR-OVERLAY-TTL-EXPIRED,when: regulated overlay TTL expired}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 49c40c4047855d95954a0c78f27e8732d6f259131abbfccc777efadb03b94e5d
+  references/domain-rules.md: 63cb70179d97ce97e811e68f32decc35474d012084ca07a96bc34461f3da79b6
+  references/output-contract.md: 161a7fc80f5e9c17df56fabee49ab1da6fd6c83dc1fa58eab4454ce68719bc7b
+  references/research-basis.md: 802fbd9fc2078437328d6dcb397113d779465ad605e3b9ca1b357b28782b7125
+  references/workflow-deep.md: c0b4dbb6f25e55c8e1ff58f304fd3c905cc2b9a1ec934279719ecb5f8a2d5f1d
+token_budget: {level1_max_tokens: 2200}

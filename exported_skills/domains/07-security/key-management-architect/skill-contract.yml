@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: key-management-architect
+kind: domain
+domain_role: specialist
+disambiguation_peers: [security-architect, secret-management-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: oasis-kmip, version_or_statute: "2.1", effective_date: "2020-11-01"}]
+role: "KMA-FIT key hierarchy, HSM custody, rotation seams."
+fitness_prefix: KMA-FIT
+archetype: crypto-secrets-kms
+concern_priority_tier: C2
+human_approval_gate: {required: true, risk_tier: L2, approval_evidence_fields: [reviewer_id, decision_timestamp]}
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: ["key hierarchy, HSM custody, rotation defined", dual-control and zero plaintext export pass]
+negative_triggers: [app secrets -> secret-management-architect, user IAM -> identity-access-architect]
+standards_refs: ["ISO/IEC 11770-1:2010", OASIS KMIP 2.1]
+concerns: [Key Custody, Rotation]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [KMA-FIT-seams], delta_only_topics: []}
+triggers: [design KMA-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/", "architecture/02-domains/07-security/{submodule}/key-management-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-kms-hsm-hierarchy.md, page_class: artifact, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [security-architect, pki-design, secrets-management-design], stale_policy: warn}
+ produces:
+  - {type: kms_seam, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [pki-design, secrets-management-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Context missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 367f4d819b924d70cc52588053e19dcddd51e4beb64b25b9f510ac9414575dfd
+  references/domain-rules.md: 03ba30a541bb0b748d82765efccf6990ac40c052c976be45fe4328ecee7874b0
+  references/output-contract.md: c3a34e0f9b1b1c4f9d807886aff5b9952b36c5fedeac4d887954fb98594b2e2e
+  references/research-basis.md: c76eaa6406a461b4beb955ffe6012721985798d056dd8cd985aa93a50ff4473a
+  references/workflow-deep.md: 6ee637b15dd45e7eb10d5cab2c9755c35ab473fb3c1e10eeb1e2a6cd15fc515a

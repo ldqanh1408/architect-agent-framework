@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: rollback-design
+kind: task
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [canary-design, blue-green-design, release-checklist-gate]
+family_id: 15-deployment-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 25010", version_or_statute: "2023", effective_date: "2023-11-01"}]
+concern_priority_tier: C5
+role: Design automated deployment rollback triggers and recovery.
+fast_exit_criteria: ["spec defines metric triggers, abort gates, revert steps", schema and external side effects define reconciliation]
+negative_triggers: ["canary splits -> canary-design", "blue-green cutover -> blue-green-design", "DR failover -> disaster-recovery-architect"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Release Safety, Recovery Integrity]
+compatible_domain_clusters: [06-infrastructure]
+procedure: [Confirm release inventory and migrations, Define abort triggers and revert ordering, Author rollback spec and run strict check]
+ssot_authority: {canonical_topics: [rollback-design], delta_only_topics: []}
+triggers: [design automated deployment rollback]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/04-delivery/02-release/automated-rollback-spec.md
+required_outputs:
+  - {path: architecture/04-delivery/02-release/automated-rollback-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [release-architect, deployment-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: release inventory or schema compat missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: irreversible change lacks forward-fix plan}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 3891a4254f9bef5c23f4329962cb7a705f72a84752c4804ea8dd9764e54a108a
+    references/domain-rules.md: 41622eb97b9057adeec87e3c2ef8be0a003e9bd68ede622f27079cf10711d075
+    references/output-contract.md: 7a6f461ba374171691fed8843325b836fe8f85a3e56cba1f02f605ba78435d27
+    references/research-basis.md: 1526509267c92eb33aba17e43ea276bf090c889456be3cf9d1e648aa45914fe7
+    references/workflow-deep.md: 9b37861cd1dc8f2f7962292c9c6c6372d20ee672019f7db15c87d38f6d9a0e0e
+token_budget: {level1_max_tokens: 2200}

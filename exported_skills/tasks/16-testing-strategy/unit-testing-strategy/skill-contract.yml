@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: unit-testing-strategy
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [integration-testing-strategy, e2e-testing-strategy]
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC/IEEE 29119-1", version_or_statute: "2022", effective_date: "2022-01-01"}]
+role: "Define unit boundaries, behavior oracles, doubles, and coverage standards."
+concern_priority_tier: C4
+fast_exit_criteria: ["Unit boundaries, doubles, clock/RNG seams, gates bound", "unit-test-standard-spec.md passes --strict, 0 lock-in"]
+negative_triggers: ["DB/E2E -> integration-testing-strategy, e2e-testing-strategy", "Chaos/lifecycle -> chaos-testing-strategy, iso29119-test-lifecycle"]
+standards_refs: ["ISO/IEC/IEEE 29119-1:2022", "ISO/IEC/IEEE 29119-2:2021"]
+concerns: [BehavioralVerification, Determinism]
+compatible_domain_clusters: [03-application]
+procedure: ["Verify core pack, boundaries, and risk tiers", Author unit-test-standard-spec.md with oracles and seams, Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [unit-testing-strategy], delta_only_topics: []}
+triggers: ["define unit testing standards, oracles, and doubles"]
+inputs: [{name: behavior_risk_baseline, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/01-quality/unit-test-standard-spec.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/unit-test-standard-spec.md, page_class: test_strategy, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: testing_context, from: [testing-architect], stale_policy: warn}]
+  produces: [{type: unit_test_spec, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "Unit boundaries, invariants, or risk tiers absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: cc3740ca2145be81658333ec23a2a6a9f8f426839aeab1db3bd4bb95110bd941
+    references/domain-rules.md: ebb10465326b112c5cacc37573f26e84ed06cea8686861ce67dbe0e247563431
+    references/output-contract.md: 21247a927a64a94d9fe81fab4b012ca049a687d5d08d6a53f15dcc27f163419e
+    references/research-basis.md: 3ffc6dd1597ddb0199ec8d3133e7ffb8b7c94acc661f694e80b7c9959cb20f7b
+    references/workflow-deep.md: 51a172d993410e8700361bac5bfcc9aa36a39876522ccfe103a0183ce7a42fac
+token_budget: {level1_max_tokens: 2200}

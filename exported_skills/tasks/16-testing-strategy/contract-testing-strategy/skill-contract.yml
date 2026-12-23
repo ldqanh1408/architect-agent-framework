@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: contract-testing-strategy
+kind: task
+domain_role: null
+disambiguation_peers: [integration-testing-strategy, iso29119-test-lifecycle]
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+role: "Design Pact contract matrices, broker topology, and CI gates."
+pinned_upstream_versions: [{name: ISO 29119-2, version_or_statute: "2021", effective_date: "2021-10-01"}]
+fast_exit_criteria: [Pact matrix and broker rules set, can-i-deploy gate passes --strict]
+negative_triggers: ["integration tests -> integration-testing-strategy", "REST APIs -> rest-api-design"]
+standards_refs: ["ISO/IEC/IEEE 29119-2:2021"]
+concerns: [Compatibility, Testability]
+compatible_domain_clusters: [03-application, 09-delivery]
+procedure: [Verify pack and interface map, Specify Pact plan and CI gate, "Author outputs, run --strict"]
+ssot_authority: {canonical_topics: [contract-testing-strategy], delta_only_topics: []}
+triggers: [Contract Testing]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/01-quality/contract-test-plan.md
+  - architecture/04-delivery/01-quality/pact-broker-setup-guide.md
+  - architecture/04-delivery/01-quality/can-i-deploy-pipeline-integration.md
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/contract-test-plan.md, page_class: test_strategy, diataxis_quadrant: reference}
+  - {path: architecture/04-delivery/01-quality/pact-broker-setup-guide.md, page_class: repository_documentation, diataxis_quadrant: reference}
+  - {path: architecture/04-delivery/01-quality/can-i-deploy-pipeline-integration.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: interface owner absent}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 3b8002073f86d58992104d6810c62320cbcaadcd5ca12729f8b800e0dde8ab60
+    references/domain-rules.md: 585024adccf7be6af25fb68405cf14baade9b0a0de0999099c28666f54aad35b
+    references/output-contract.md: 37ae87906d8ee81c6b4661e9a042d42837234e562fcd45a12777b492ed26111c
+    references/research-basis.md: 62ca61cd0edc9fa41a233dafb1b7cb4cf6698d9889ceb4b590aff103f7097ede
+    references/workflow-deep.md: 0454e48965bf54f24bfeb5cb9311b627a3b8d6a9dfc4a233b1f4518866cc9e3b
+token_budget: {level1_max_tokens: 2200}

@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: stakeholder-mapping
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [organization-mapping, capability-mapping]
+family_id: 02-business-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+role: Project accepted stakeholder registers into influence-interest matrices.
+fast_exit_criteria: [placements trace to accepted register and scales, uncertainty bounds and matrix pass strict check]
+negative_triggers: ["discovering stakeholders -> stakeholder-analysis", "org reporting lines -> organization-mapping"]
+standards_refs: [ISO/IEC/IEEE 42010:2022]
+concerns: [Traceability, Stakeholder Alignment]
+compatible_domain_clusters: [01-business]
+procedure: [Freeze accepted register and authorized scales, Project evidence-backed placements and uncertainty, Author stakeholder-matrix.md and run --strict]
+ssot_authority: {canonical_topics: [stakeholder-mapping], delta_only_topics: []}
+triggers: [project accepted stakeholder matrix]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/00-system-views/00-viewpoints/stakeholder-matrix.md
+required_outputs:
+  - {path: architecture/00-system-views/00-viewpoints/stakeholder-matrix.md, page_class: viewpoint, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: stakeholder_register, from: [stakeholder-analysis], stale_policy: block}]
+  produces: [{type: stakeholder_matrix, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: accepted register or mapping model missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: b2db572b0a60164efe740a3d9333289e48bdb06e51d928209c63daae5ff99feb
+    references/domain-rules.md: a49afb3888605a4572c80ec087289cd22a36913b90187e3db56d65e69fa41a62
+    references/output-contract.md: af2c817047850a3cd355420df3bb66a104b1d3ebac414c75e6c113b3f81fd2c8
+    references/research-basis.md: 4151c1a1c4fdb6096daa06cec1a9878bb863f558fb9290ad0cbc3f9af7dadabc
+    references/workflow-deep.md: 8404bfa076cbe752917fdae24941a834ac52c8cb40e7e8b72fb996841814912a
+token_budget: {level1_max_tokens: 2200}

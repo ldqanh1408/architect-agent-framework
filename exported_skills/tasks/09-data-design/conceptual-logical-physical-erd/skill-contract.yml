@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: conceptual-logical-physical-erd
+kind: task
+discovery_role: specialist_leaf
+disambiguation_peers: [schema-design, normalization-design, dimensional-datavault-modeling]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: "ISO/IEC 9075", version_or_statute: "SQL:2023", effective_date: "2023-06-01"}]
+role: Trace conceptual, logical, and physical ERDs with diagram sync.
+concern_priority_tier: C3
+fast_exit_criteria: ["All 3 ERD layers trace 1:1 with Mermaid sync", "conceptual-logical-physical-erd.md passes --strict"]
+negative_triggers: ["DDL indexes -> schema-design", "3NF proofs -> normalization-design", "Data Vault -> dimensional-datavault-modeling"]
+standards_refs: ["ISO/IEC 9075:2023", "ISO/IEC 11179-3:2023", "ODCS v3.2.0"]
+concerns: [Data Modeling, Schema Traceability]
+compatible_domain_clusters: [02-domain, 05-data]
+procedure: ["Verify entities and target engine", "Map logical keys, physical types, and Mermaid sync", "Author ERD spec and run --strict"]
+ssot_authority: {canonical_topics: [conceptual-logical-physical-erd], delta_only_topics: []}
+triggers: [model conceptual logical and physical ERD]
+inputs: [{name: domain_model, type: md, required: true, source: workspace}]
+owns:
+  - architecture/00-system-views/05-information/conceptual-logical-physical-erd.md
+required_outputs:
+  - {path: architecture/00-system-views/05-information/conceptual-logical-physical-erd.md, page_class: data_entity, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, database-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [schema-design, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "entities or engine version absent"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: d888197b4e77a0ecfd12aa6f2f706e302cc925177982ff20d1a4139377e3ee36
+    references/domain-rules.md: dd5fc12b59da3f95e291053b3873069e04c703b4ab5d0f15464e524e4ae0522b
+    references/output-contract.md: 29361a355003f537861dd5ae105fda3bd1847ca5fe4e3a2163d31913ecfb2515
+    references/research-basis.md: 0f4b0f163cc0a51f54d8c27032d9a0aa12928b7b98e5cadd656b8b73403a29cc
+    references/workflow-deep.md: b4225c4d21468f8598ac1fbf73abc10d983a648bc7fbd7e28ba7f4a7cba4ab97
+jurisdiction_overlay_binding: {required_when_regulated: true}
+token_budget: {level1_max_tokens: 2200}

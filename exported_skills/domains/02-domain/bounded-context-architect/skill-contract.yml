@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "bounded-context-architect"
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: ["ddd-architect","context-mapping-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C3
+role: "Delineates bounded contexts, ubiquitous language, and BCX-FIT seams."
+fitness_prefix: "BCX-FIT"
+archetype: "bounded-context"
+fast_exit_criteria: [glossary isolates conflicting domain terms and invariants,context seams specify ownership and translation policy]
+negative_triggers: ["context map topology -> context-mapping-architect","aggregate internals -> aggregate-architect","service sizing -> microservice-architect"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022","ISO/IEC 25010:2023"]
+concerns: ["ubiquitous-language","model-isolation"]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["BCX-FIT-seams"],delta_only_topics: []}
+triggers: ["design BCX-FIT seams"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/bounded-context-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-ubiq-lexicon.md",page_class: standard_entry,diataxis_quadrant: reference}
+- {path: "12-ctx-boundaries.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "13-model-isolation.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: ["review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: a7dd69a349cc2657c108802f030bcab3a6c322f90524b45796fa1776db4b2f36
+  references/domain-rules.md: 5c9b05895483cfacd6c78f2812b33b165cef845a0eeed96c014bac404cbb1410
+  references/output-contract.md: c9aa6334a5a8dba83f10cbf56dbf285b310d97f997d9a432db62c4ea6bf21933
+  references/research-basis.md: f36ff9c9415ce58b0f34e43b71643fe19ce7c20ff5e446838a29a77b7f26d30c
+  references/workflow-deep.md: 0d4adac355eeb3b730505d62449698cbda2860fca3c76b1efdfc8b08c32d407c
+jurisdiction_overlay_binding: {required_when_regulated: true}

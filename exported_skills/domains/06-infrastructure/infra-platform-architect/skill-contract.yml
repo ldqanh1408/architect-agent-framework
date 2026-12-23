@@ -1,0 +1,62 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: infra-platform-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [cloud-architect,platform-engineering-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+role: IPA-FIT infra seams.
+fitness_prefix: IPA-FIT
+archetype: infra-platform
+concern_priority_tier: C3
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+fast_exit_criteria: [1 IaC -> iac-architect,IPA-FIT pass]
+negative_triggers: [cloud -> cloud-architect,DX -> platform-engineering-architect]
+standards_refs: ["ISO/IEC 22123-2:2023"]
+concerns: [tenancy]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [IPA-FIT],delta_only_topics: []}
+triggers: [infra platform]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/","architecture/02-domains/06-infrastructure/{submodule}/infra-platform-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-topology.md,page_class: diagram,diataxis_quadrant: explanation}
+- {path: 12-provisioning.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 13-networking.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 20-infra-secrets.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: [cloud-architect],stale_policy: warn}
+ produces:
+  - {type: seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Owner missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 89890d21ff2b1642148a374740a039601ef6f47139721154097caf21c5187516
+  references/domain-rules.md: 2e508d27d19eac7e515522e0e68a5f82fc3561478770a05c67f92f70e7f274ed
+  references/guide-1-topology.md: e81d593659641bd0ca40cdef1fe3e922f2b6125dcb379dee86f321ba96fa374d
+  references/guide-2-provisioning.md: b9fc6116b552b07b199ab6f1240b8fbada68b301e0f745f03da14d2d13b64006
+  references/guide-3-networking.md: 27c1bca381bc48628deb023c254bb59c6c5f4b42d44e07bdecfa33e96d38f503
+  references/guide-4-secrets.md: a77e24d00ae000aaee25d065b6e479b8526367beb3f718602fff22e69ce5fc91
+  references/output-contract.md: 656d2fc40d71f1a9e7c15b56005d53ff056464ded64cee2c5814e2eee902266c
+  references/research-basis.md: 5a9668c57a8c51d1cdf2227a9157fbf7089827e67b6dd21d8b9affb22c454076
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+document_tree_slots:
+- id: XCUT-INFRA
+  band: 03-cross-cutting
+  path: 03-infrastructure/runtime-and-network-baseline.md
+  page_class: infrastructure_topology
+  obligation: M
+  when: "evidence.has('managed_resource') or evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-infrastructure-topology.md

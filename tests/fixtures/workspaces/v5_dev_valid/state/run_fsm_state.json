@@ -1,0 +1,8 @@
+{
+  "current_state": "UNINITIALIZED",
+  "previous_state": "UNINITIALIZED",
+  "state_version": 1,
+  "reason": "5.0.0-dev fixture bootstrap",
+  "timestamp": "2026-01-01T00:00:00+00:00",
+  "projection_of": "pipeline-state.json"
+}

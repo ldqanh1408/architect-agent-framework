@@ -1,0 +1,38 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: complexity-analysis
+kind: task
+family_id: 06-tradeoff-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-12-02"
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+disambiguation_peers: [architecture-comparison, maintainability-analysis]
+role: "Trace structural, state, runtime, and operational complexity burden chains."
+fast_exit_criteria: ["Rating traces burden chains to boundary or state mechanisms", Distinct burden dimensions remain uncollapsed with zero indices]
+negative_triggers: ["Option scoring -> architecture-comparison, decision-matrix", "Change-cost analysis -> maintainability-analysis"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 25010:2023"]
+concerns: [Maintainability, Cognitive Load, Operability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify supplied architecture baseline and change scope, "Map structural, state, runtime, and cognitive burden chains", Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [complexity-analysis], delta_only_topics: []}
+triggers: ["requested work is Cognitive & Operational Complexity Analysis"]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/complexity-rating-spec.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/complexity-rating-spec.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Target architecture baseline or change scope unavailable}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 571dac1a4597743a4a73e60eca6aa56518269189af314e21b8c0c3815ee01243
+    references/domain-rules.md: 2c934e23a5bf2e212a9de9e1d05a447785117176868f137cbb21d9c52800e2f6
+    references/output-contract.md: 2580e32140cb65bbe7fd31b59a8e22201047677125a9e501bd1811a3edd417e6
+    references/research-basis.md: c04f5b7e5902dffe9132f4a355e4f4840ceb65159e5b39efd5a44b8e0331f1c6
+    references/workflow-deep.md: 35f1d16ae09c2808a13bc68fbfb3cfb8e0e92a9cdc4c151e9631783ab494922d
+token_budget: {level1_max_tokens: 2200}

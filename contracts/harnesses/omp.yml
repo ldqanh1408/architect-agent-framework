@@ -1,0 +1,90 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: omp
+display_name: Oh My Pi (omp.sh) CLI
+provenance: documented
+rationale: Declarative descriptor for omp (omp.sh / can1357/oh-my-pi) CLI agent (.omp/agent/config.yml, .omp/skills, .omp/commands, parallel task subagents).
+config_dirs:
+  - .omp
+workspace_doc_ignore_files: []
+plugin_root_env_vars:
+  - OMP_PLUGIN_ROOT
+project_dir_env_vars:
+  - OMP_PROJECT_DIR
+plugin_data_env_vars:
+  - OMP_AGENT_DIR
+detect_env_vars:
+  - OMP_PLUGIN_ROOT
+  - OMP_AGENT_DIR
+  - OMP_SESSION_ID
+subagent_hook_env:
+  session_id_var: OMP_SESSION_ID
+  parent_session_id_var: OMP_PARENT_SESSION_ID
+  subagent_flag_var: OMP_SUBAGENT
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: env
+    name: OMP_SUBAGENT
+  max_parallel: null
+skill_dirs:
+  workspace_relative:
+    - .omp/skills
+  home_relative:
+    - .omp/agent/skills
+  commands_home_relative:
+    - .omp/agent/commands
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: task
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no live run recorded"
+  call_shape: per_job
+  call_args: {"description": "{label}", "prompt": "{prompt}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In `omp` (Oh My Pi / `omp.sh`), spawn parallel `task` subagent calls as the host allows (`description: batch.batch_id`, `prompt: batch.subagent_prompt`, `run_in_background: false`) so each subagent executes its assigned `.aaf/waves/<batch_id>.json` packet."
+  wave_next_step_hint: "In `omp` (`omp.sh`), spawn parallel `task` calls (`prompt: batch.subagent_prompt`) or author batches directly via `architect_job_complete`."
+session_log:
+  home_glob_patterns:
+    - ".omp/agent/sessions/*/*.jsonl"
+    - ".omp/agent/sessions/*.jsonl"
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: toolName
+    tool_input: args
+    command: args.command
+    subagent_prompt: args.prompt
+mcp_profile:
+  home_patch_rel: ".omp/agent/config.yml"
+  client_plugin_key: "mcpServers.architect-runtime"
+mcp_install: home_patch
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O2
+- O3
+- O5
+- O6
+- O7
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Unverified on live host (no T3 run recorded): model presents user_view.needs_you options with option_id values in the chat turn and calls architect_ask_user; free text is never accepted as a product approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: OH MY PI (OMP.SH) ARCHITECT PROMPT
+    role: You are a Principal Software Architect running inside `omp` (`omp.sh`) at matrix coordinate **{matrix_id}**.
+    rules_heading: OMP EXECUTION RULES
+    rules: 'Dispatch parallel subagent `{tool_name}` calls (`run_in_background: false`) per wave and write specification pages via `architect_job_complete`.'

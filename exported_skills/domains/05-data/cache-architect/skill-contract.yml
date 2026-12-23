@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cache-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [data-platform-architect, database-architect]
+cluster_id: 05-data
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ietf-rfc-9111, version_or_statute: "9111", effective_date: "2022-06-01"}]
+role: Shared cache invalidation CCH-FIT seams.
+fitness_prefix: CCH-FIT
+archetype: cache-search-store
+concern_priority_tier: C3
+fast_exit_criteria: [local memoizer/TTL -> out of scope, "keys, invalidation, outage, CCH-FIT pass"]
+negative_triggers: [system-of-record DB -> database-architect, latency profiling -> performance-architect]
+standards_refs: [RFC 9111]
+concerns: [cache-keys, invalidation]
+compatible_task_families: [09-data-design]
+ssot_authority: {canonical_topics: [CCH-FIT-seams], delta_only_topics: []}
+triggers: [shared cache coherency]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/05-data/{submodule}/{module}/", "architecture/02-domains/05-data/{submodule}/cache-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-cache-aside-pattern.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 12-ttl-eviction-policy.md, page_class: requirement, diataxis_quadrant: reference}
+- {path: 13-stampede-mitigation.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 20-fulltext-shard-route.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Canonical owner or freshness SLA missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 0fad587379870ef5e1550e10c660888b7d51be242c676cef3c48420353b986fe
+  references/domain-rules.md: 020851692bd413a2ea54de6c59d49e61918a2e0b2bcd7de720893c6dae9b7844
+  references/output-contract.md: 49fb5cd5030652ff9011079616d9aebc20d457bccb1a7f8b022420f6a3e60c32
+  references/research-basis.md: aa22112b3380a721a432059fe2b9ff8dbc425e1874a8367dd745f6612d406794
+  references/workflow-deep.md: deaabc2e7b61e5881ce2de1f9838ea4a1fe9c8bcc704a65f5280a10c3fd3c3e3
+jurisdiction_overlay_binding: {required_when_regulated: true}

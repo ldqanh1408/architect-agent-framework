@@ -1,0 +1,35 @@
+{
+  "kind": "infra_only",
+  "primary_skill": "iac-architect",
+  "selected_domains": [
+    "iac-architect",
+    "cloud-architect",
+    "kubernetes-architect"
+  ],
+  "page_count": 59,
+  "page_counts_by_class": {
+    "adr": 1,
+    "artifact": 3,
+    "data_entity": 1,
+    "decision": 1,
+    "diagram": 7,
+    "glossary": 1,
+    "governance_record": 2,
+    "infrastructure_topology": 1,
+    "mechanism": 11,
+    "overview": 14,
+    "planning": 2,
+    "requirement": 6,
+    "standard_entry": 2,
+    "test_strategy": 1,
+    "verification": 3,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "1": 19,
+    "2": 3,
+    "4": 21,
+    "5": 3,
+    "6": 13
+  }
+}

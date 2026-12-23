@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: pros-cons-analysis
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [decision-matrix, architecture-comparison]
+family_id: 06-tradeoff-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+concern_priority_tier: C4
+role: "Catalog qualitative pros, cons, and shifted burdens."
+fast_exit_criteria: [alternatives have symmetric perspective-aware pros and cons, shifted burdens and unknowns logged without fake weights]
+negative_triggers: ["weighted numeric ranking -> decision-matrix", "likelihood-impact risks -> risk-analysis"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 42030:2019"]
+concerns: [Trade-Off Clarity, Traceability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify pack and freeze supplied alternatives, "Record symmetric pros, cons, and burdens in owns[]", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [pros-cons-analysis], delta_only_topics: []}
+triggers: [catalog qualitative architectural pros and cons]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/pros-cons-breakdown.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/pros-cons-breakdown.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: defined alternatives or perspectives missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 5894d708069ee033dc6495c8f020f29a460c76a972b13cd42d7a9acb2dce66ed
+    references/domain-rules.md: 578fb16fb413eaa4d73592ac35a5d800d11081ae7a01336ef0939c276d9cbe7b
+    references/output-contract.md: 7a3a86e6b904b8cc7df78d7cdd2f5c284953de1a274bb8410adc45a63304ac33
+    references/research-basis.md: 1b9f14d7e87a8d10cc6770a00e492952590fdb142bf6948be670c280731e5e95
+    references/workflow-deep.md: 44be537771ca01fde2c3e1ec1e32b970ec86f791461bd48d0d3459365faa1676
+token_budget: {level1_max_tokens: 2200}

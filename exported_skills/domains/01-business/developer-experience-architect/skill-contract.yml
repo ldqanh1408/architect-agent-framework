@@ -1,0 +1,57 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: developer-experience-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [enterprise-architect, organization-architect, product-architect, solution-architect, value-stream-architect]
+cluster_id: 01-business
+profile_pack: core
+edition_tier: paid
+role: "IDP golden paths, self-service catalog APIs, boundaries and DXA-FIT seams."
+fitness_prefix: DXA-FIT
+archetype: platform-idp-dx
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO-12207, version_or_statute: "2017", effective_date: "2017-11-01"}, {name: OpenAPI, version_or_statute: "3.1.0", effective_date: "2021-02-15"}]
+fast_exit_criteria: [customer product -> product-architect, DXA-FIT pass]
+negative_triggers: [customer product -> product-architect, org chart -> organization-architect]
+standards_refs: ["ISO-12207:2017", "ISO-42010:2022", "OpenAPI:3.1.0", RFC-9457]
+concerns: [golden-paths, self-service-catalog, idp-boundaries, dx-telemetry]
+compatible_task_families: [00-workspace-spine]
+ssot_authority: {canonical_topics: [DXA-FIT-seams], delta_only_topics: []}
+triggers: [internal developer platform golden paths]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-golden-paths.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 12-self-service-catalog.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Persona scope or platform owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 2fa56114331eb896a737af1c50d88d71d80f1e23ec008005e1072967bd4679d3
+  references/domain-rules.md: 28ad9ed2e70d4f3505f8b578f6628dce6de8157137a5a5c3a5a7d59960d8af60
+  references/output-contract.md: 6b01fb9af61e13286000ba646e8c4e2240739e1c743c6c5efbd812b40f29615b
+  references/research-basis.md: b2cc1b9fa44c44ffbc13c9659046ed62c4789eafbfb8f2c060570cd383bb2a3f
+  references/workflow-deep.md: e609901487419881fb11990b7f42f86a36112edbb4af70b5b80b5da5a1076905
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: SHARED-CLI-COMMANDS
+  band: 02-domains
+  path: _shared-contracts/02-apis/cli-commands.md
+  page_class: cli_command
+  obligation: C
+  when: "evidence.has('tool_surface')"
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-cli-command.md

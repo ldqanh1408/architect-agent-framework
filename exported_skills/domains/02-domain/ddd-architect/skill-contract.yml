@@ -1,0 +1,61 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "ddd-architect"
+kind: domain
+domain_role: specialist
+discovery_role: cluster_entrypoint
+disambiguation_peers: ["aggregate-architect","bounded-context-architect"]
+cluster_id: "02-domain"
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010,version_or_statute: "2022",effective_date: "2022-11-01"}]
+role: "Governs strategic DDD context maps and DDD-FIT seams."
+fitness_prefix: "DDD-FIT"
+archetype: "strategic-ddd"
+concern_priority_tier: C3
+fast_exit_criteria: ["single aggregate -> aggregate-architect","contexts and DDD-FIT bounds explicit"]
+negative_triggers: ["single aggregate -> aggregate-architect","isolated context -> bounded-context-architect"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: ["context-seams","invariant-integrity"]
+compatible_task_families: ["03-domain-modeling"]
+ssot_authority: {canonical_topics: ["DDD-FIT-seams"],delta_only_topics: []}
+triggers: [architect strategic and tactical DDD seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/02-domain/{submodule}/{module}/","architecture/02-domains/02-domain/{submodule}/ddd-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-subdomain-class.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "12-ctx-map-graph.md",page_class: diagram,diataxis_quadrant: explanation}
+- {path: "13-distillation.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+ produces:
+  - {type: "domain-seam-model",to: ["backend-service-architect","review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: Domain vocabulary or invariant owner absent}]
+context_loading:
+ load_when: {deep_path: "references/workflow-deep.md"}
+ content_sha256:
+  references/distinctions.md: aba5b21e668bcda8334ceccc8c4cf7c779e9bfa36cb86976c865008aeaaf762d
+  references/domain-rules.md: a4781493a8bf5d42cfefbe76e6ea1cfa0d6a63397f21727731da4631ffce17f1
+  references/output-contract.md: ae22a307666663c59b33240e9f18710c1c721c55194e337d6377be6512c698f0
+  references/research-basis.md: bfb8f49d354040cb4e332207ea1b938f68a38febd2686214b6803e5c832c0cd5
+  references/workflow-deep.md: 62da8f01bbd158a08c8791a8916cff6adfc8065a9e935171aaebfd904593ddb0
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: "tier-1"}
+document_tree_slots:
+- id: DOM-OVERVIEW
+  band: 02-domains
+  path: 00-overview/domain-landscape.md
+  page_class: overview
+  obligation: M
+  when: always
+  from_level: minimal
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md
+  aliases:
+  - architecture/02-domains/00-overview/domains-index.md

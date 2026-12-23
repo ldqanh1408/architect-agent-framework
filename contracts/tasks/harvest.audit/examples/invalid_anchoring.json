@@ -1,0 +1,15 @@
+{
+  "schema_version": "HarvestAuditReport/v1",
+  "status": "PASS",
+  "audit_sample_units": ["su-non-existent"],
+  "sampled_claims_count": 5,
+  "verified_claims_count": 0,
+  "disagreements": [
+    {
+      "claim_id": "CLM-UNKNOWN",
+      "reason": "Sampled unit does not match source digest"
+    }
+  ],
+  "precision": 0.0,
+  "recall": 0.0
+}

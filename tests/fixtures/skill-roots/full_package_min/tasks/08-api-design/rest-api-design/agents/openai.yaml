@@ -1,0 +1,9 @@
+name: rest-api-design
+description: Design RESTful HTTP endpoints and OpenAPI specs.
+system_prompt_path: ../SKILL.md
+temperature: 0.2
+tools:
+- read_file
+- search_files
+- write_file
+- terminal

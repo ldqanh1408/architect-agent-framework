@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: identity-access-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [security-architect,zero-trust-architect]
+cluster_id: 07-security
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C2
+role: "Architects identity federation."
+fitness_prefix: IAM-FIT
+archetype: iam-identity-federation
+fast_exit_criteria: ["principal lifecycle,trust,revocation authoritative",entitlements and session invariants pass checks]
+negative_triggers: [one OAuth client -> oauth-design,microsegmentation -> zero-trust-architect,broad security -> security-architect]
+standards_refs: [ISO/IEC 24760,OpenID Connect 1.0]
+concerns: [identity-federation,entitlements]
+compatible_task_families: [10-security-design]
+ssot_authority: {canonical_topics: [IAM-FIT-seams],delta_only_topics: []}
+triggers: [design IAM-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/07-security/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-oidc-saml-fed.md,page_class: api_contract,diataxis_quadrant: reference}
+- {path: 12-rebac-abac-pol.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-scim-iga-prov.md,page_class: mechanism,diataxis_quadrant: how-to}
+- {path: 20-pam-jit-grant.md,page_class: runtime_scenario,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [workspace-bootstrap-manifest,oauth-design,jwt-design],stale_policy: warn}
+ produces:
+  - {type: deliverable,to: [review-architect,oauth-design,jwt-design],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: e90e8f79b3e1101c52212991bcb9691af1e521fd6725a000ae47d47ec6e0280a
+  references/domain-rules.md: abbb0db6675be02c4903185502dbe530f702478fb5cd4ba2be0fdf806359aaf1
+  references/output-contract.md: 24496b9d735e47f36a5147cc44dae3c1921a444a8af386a97947ee16d8c3e137
+  references/research-basis.md: 0899d0e21833aa9756fe6b33b7e791bc63e61e0438f41c62aae52f72939e431f
+  references/workflow-deep.md: 827c151411cb5f75f19da521d896095cb1e10b5d04a6e647d736c3dbbd317981
+human_approval_gate: {required: true,risk_tier: L2,approval_evidence_fields: [reviewer_id,decision_timestamp]}
+jurisdiction_overlay_binding: {required_when_regulated: true}

@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: autoscaling-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [infra-autoscaling-design, capacity-planning-task, load-balancing-design]
+family_id: 11-performance-design
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+concern_priority_tier: C5
+role: Design workload-level replica autoscaling signals and safety bounds.
+pinned_upstream_versions: [{name: ISO/IEC 25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+fast_exit_criteria: ["SLI triggers, min/max replicas, cooldowns specified", Cold-start warmup reconciled with SLO and quotas]
+negative_triggers: ["node pool scaling -> infra-autoscaling-design", "capacity forecast -> capacity-planning-task", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC 25010:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Performance, Elasticity]
+compatible_domain_clusters: [03-application, 08-quality-attribute]
+procedure: [Verify pack and capacity/latency inputs, "Define HPA/KEDA signals, warmup, and caps", "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [autoscaling-design], delta_only_topics: []}
+triggers: [Workload Autoscaling Design]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/autoscaling-configuration-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/autoscaling-configuration-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: throughput benchmark or SLO missing}, {code: ASSUMPTION-LOAD-BEARING, when: max replicas saturate downstream DB}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: aa78ce852c8b64a83131125b97704b5c4ece6a2c02a272dd2e238975b65d5656
+    references/domain-rules.md: a0a9144670d773716aaf44d5a7196816b573884e0d5983f0126ccc1c60242d51
+    references/output-contract.md: a62cc5b2ae3b88ef94de62a06862a2fae5873fe018869b53318ae91fc8c8e3dc
+    references/research-basis.md: 3192e811b50ac1140b5f0fea02a1eea1f64499b62023c2d41a01973a3bfe31e1
+    references/workflow-deep.md: 5a968811e6fa9ae37f4acb3b5cb90364fc969b7357a805f749b3ece7169b846d
+token_budget: {level1_max_tokens: 2200}

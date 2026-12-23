@@ -1,0 +1,19 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: decision.review
+stage: 0
+contract_version: 1.0.0
+description: Rail B of the decision ladder. An independent reviewer reads the evidence for one decision point and returns a typed verdict contract, or abstains.
+output_schema_ref: contracts/schemas/jev_verdict_contract.schema.json
+prompt_ref: contracts/tasks/decision.review/prompt.md
+required_fields:
+- schema_version
+- dp_id
+- contract_hash
+- engine_kind
+- model_id
+- verdicts
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/decision.review/examples/valid.json
+  invalid_schema: contracts/tasks/decision.review/examples/invalid_schema.json

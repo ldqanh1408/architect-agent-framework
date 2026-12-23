@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: workflow-architect
+cluster: 02-domain
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/02-domain/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: workflow-state-saga
+  basis: named-archetype
+  basis_note: workflow-architect resolved against named archetype `workflow-state-saga` with 0 fallback.
+slots:
+  - slot_id: workflow-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: WA
+    obligation: required
+    when: always
+    title: workflow-architect Overview
+    authority_role: canonical
+  - slot_id: state-machine-fsm
+    path: 11-state-machine-fsm.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('state_machine_fsm') or evidence.has('domain_fact')
+    title: State Machine FSM
+    authority_role: canonical
+  - slot_id: saga-compensate
+    path: 12-saga-compensate.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('saga_compensate') or evidence.has('domain_fact')
+    title: Saga Compensate
+    authority_role: canonical
+  - slot_id: human-task-wait
+    path: 13-human-task-wait.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('human_task_wait') or evidence.has('domain_fact')
+    title: Human Task Wait
+    authority_role: canonical
+  - slot_id: workflow-timeout
+    path: 20-workflow-timeout.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: SLO
+    obligation: conditional
+    when: evidence.has('workflow_timeout') or evidence.has('domain_fact')
+    title: Workflow Timeout
+    authority_role: canonical
+  - slot_id: workflow-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: WA-FIT
+    obligation: required
+    when: always
+    title: WA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: state-machine-fsm
+    stem: state-machine-fsm
+    path: 11-state-machine-fsm.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('state_machine_fsm') or evidence.has('domain_fact')
+    title: State Machine FSM
+    authority_role: canonical
+  - module_id: saga-compensate
+    stem: saga-compensate
+    path: 12-saga-compensate.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('saga_compensate') or evidence.has('domain_fact')
+    title: Saga Compensate
+    authority_role: canonical
+  - module_id: human-task-wait
+    stem: human-task-wait
+    path: 13-human-task-wait.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('human_task_wait') or evidence.has('domain_fact')
+    title: Human Task Wait
+    authority_role: canonical
+  - module_id: workflow-timeout
+    stem: workflow-timeout
+    path: 20-workflow-timeout.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: SLO
+    obligation: conditional
+    when: evidence.has('workflow_timeout') or evidence.has('domain_fact')
+    title: Workflow Timeout
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 02-domain
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `WA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: canary-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 15-deployment-design
+profile_pack: core
+concern_priority_tier: C5
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+role: Design Argo Rollouts canary exposure, metrics, and aborts.
+disambiguation_peers: [blue-green-design, feature-flag-design]
+fast_exit_criteria: ["Step weights, soak windows, and SLO gates are explicit.", Abort triggers and compatibility cover all 3 outputs.]
+negative_triggers: ["instant cutover deployment -> blue-green-design", "runtime feature toggles -> feature-flag-design"]
+standards_refs: [OpenSLO v1.0]
+pinned_upstream_versions: [{name: OpenSLO, version_or_statute: v1.0, effective_date: "2023-05-01"}]
+concerns: [Progressive Exposure]
+compatible_domain_clusters: [06-infrastructure]
+procedure: [Verify core pack and SLO authority, "Author canary, Rollouts, and abort docs", Run check_output_docs.py --strict]
+ssot_authority: {canonical_topics: [canary-design], delta_only_topics: []}
+triggers: [Canary Deployment Design]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/02-release/canary-deployment-spec.md
+  - architecture/04-delivery/02-release/argo-rollouts-yaml.md
+  - architecture/04-delivery/02-release/rollback-trigger-conditions-doc.md
+required_outputs:
+  - {path: architecture/04-delivery/02-release/canary-deployment-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+  - {path: architecture/04-delivery/02-release/argo-rollouts-yaml.md, page_class: artifact, diataxis_quadrant: reference}
+  - {path: architecture/04-delivery/02-release/rollback-trigger-conditions-doc.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [deployment-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [release-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: SLO metrics or controller missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: cbb0a5ff56bfc8e7659841cb86f80524ca37c95ae97dd2f16ad9c64132fb7116
+    references/domain-rules.md: eaf6ee74e1fe1fe8cd52d96da599931479ef2f7a11345469f1b56e26da204944
+    references/output-contract.md: e20769480a4c3596da1f8a14e3062d62fe26eaa04d70c59131cb7fed73bcb15d
+    references/research-basis.md: ed52d00776129c03d7a0b97b3b85541d52bb51a94004f1ef10b7b9f4868491ea
+    references/workflow-deep.md: f92cda16678b814f79d445f0302e2e88ec6b8e8b98804bb940964c5498b257a4
+token_budget: {level1_max_tokens: 2200}

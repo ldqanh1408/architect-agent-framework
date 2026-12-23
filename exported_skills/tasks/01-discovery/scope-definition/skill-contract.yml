@@ -1,0 +1,52 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: scope-definition
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [assumption-discovery, constraint-analysis, context-discovery]
+family_id: 01-discovery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-11"}]
+role: Delineate system in-scope and out-of-scope boundaries.
+fast_exit_criteria: [scope pairs every inclusion with an exclusion, crossings and revision triggers have named owners]
+negative_triggers: ["untested beliefs -> assumption-discovery", "hard limits -> constraint-analysis", "actor diagram -> context-discovery"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC/IEEE 29148:2018"]
+concerns: [Traceability, Boundary Clarity]
+compatible_domain_clusters: [01-business]
+procedure: [Confirm subject ID and pack, "Pair inclusions, exclusions, crossings", Author scope spec and verify]
+ssot_authority: {canonical_topics: [scope-definition], delta_only_topics: []}
+triggers: [delineate system scope boundaries]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/00-context/system-scope-specification.md]
+required_outputs:
+  - {path: architecture/01-global-strategy/00-context/system-scope-specification.md, page_class: overview, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, business-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [solution-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: subject sponsor or scope source missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: unconfirmed boundary alters ownership}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 70ea4af9fd56923ec488d8b3370a144eb673809adf9b2bce7d4aed97bfae5c3a
+    references/domain-rules.md: 436cc2ccabf46e52ee1d2813a0d7d33d7e8419da4e1f847d2979733ebeb8f1f5
+    references/output-contract.md: a13116d9cc3e3b428e885e43900833e344251f763484df7f65c43cd856ec05d4
+    references/research-basis.md: 7e65d0637166988b8e7f5e0b8601a66cd87bf0a8f27ce90e01e2794d4fa49c4d
+    references/workflow-deep.md: 54055d4e1f09c12e1dc7aefcbce5260ef2cc74ce90e20700fca481b3c90cc488
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: STRAT-SCOPE
+  band: 01-global-strategy
+  path: 00-context/system-scope-specification.md
+  page_class: overview
+  obligation: M
+  when: always
+  from_level: minimal
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

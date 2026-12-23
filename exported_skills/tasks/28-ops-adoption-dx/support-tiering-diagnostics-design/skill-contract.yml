@@ -1,0 +1,40 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: support-tiering-diagnostics-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [incident-command-status-comms, health-check-design, logging-design]
+family_id: 28-ops-adoption-dx
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: []
+role: Design L1/L2/L3 support tiering, diagnostic bundles, and RBAC gates.
+fast_exit_criteria: [tier SLAs and redacted bundles bound, support plan passes strict check]
+negative_triggers: ["ICS war rooms -> incident-command-status-comms", "probes -> health-check-design", "log schemas -> logging-design"]
+standards_refs: [ISO/IEC 20000-1:2018, ISO/IEC 27035-1:2023, W3C Trace Context]
+concerns: [Operational Supportability]
+compatible_domain_clusters: [08-quality-attribute, 09-delivery]
+procedure: [Confirm tier rosters and IAM roles, Define SLAs and redacted bundles, Bind break-glass RBAC and verify]
+ssot_authority: {canonical_topics: [support-tiering-diagnostics-design], delta_only_topics: []}
+triggers: [design L1/L2/L3 support tiering and diagnostic triage plan]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/04-delivery/03-ops/support-tiering-diagnostics.md
+required_outputs:
+  - {path: architecture/04-delivery/03-ops/support-tiering-diagnostics.md, page_class: mechanism, diataxis_quadrant: how-to}
+typed_handoffs:
+  consumes: [{type: context, from: [operability-architect, logging-design], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: support owner or tier roster missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 4012af176797c0c1075af2067befbb22d584b6c70b8ccf0c7326866c029b638b
+    references/domain-rules.md: dcaf439d25bff3a61e68cfd19deb71d95df8a7c5f0aa3eeeeb9078155abfcc08
+    references/output-contract.md: 103960c14b6bafc7373804dbf0dda581fde38ff9070d8df3ee376c457e5035ad
+    references/research-basis.md: e6986cf7013ec58bf6926010c9b373243371dff58bf46ed0a0efffaaf2945073
+    references/workflow-deep.md: 194a1747a505a05019bced88b66ca18229503d7adb070946460152cb5a4a61f5
+token_budget: {level1_max_tokens: 2200}

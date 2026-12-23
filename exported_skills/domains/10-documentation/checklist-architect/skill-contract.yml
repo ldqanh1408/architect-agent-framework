@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: checklist-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [documentation-architect, specification-architect]
+cluster_id: 10-documentation
+profile_pack: core
+edition_tier: paid
+role: CHK-FIT readiness checklist seams.
+fitness_prefix: CHK-FIT
+archetype: readiness-checklist
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-15289, version_or_statute: "2019", effective_date: "2019-07-01"}]
+concern_priority_tier: C5
+fast_exit_criteria: ["items declare predicate, oracle, and TTL", CHK-FIT rollups trace to evidence artifacts]
+negative_triggers: [prose specs -> specification-architect, single check run -> checklist-validation]
+standards_refs: [ISO/IEC 15289]
+concerns: [Verification Gates, Waivers]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [CHK-FIT-seams], delta_only_topics: []}
+triggers: [design CHK-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/", "architecture/02-domains/10-documentation/{submodule}/checklist-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-gate-criteria.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 12-evidence-proof.md,page_class: audit_report,diataxis_quadrant: reference}
+- {path: 20-waiver-expiry.md,page_class: artifact,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 19dda0953d9ad16064af6ae3283f481ad52c156d9438347256eb5f5afda62aa7
+  references/domain-rules.md: 6e63aeb4162951ee6e63e001c0648335887fd268ab3fefdc0e8c06a94aaa4bd6
+  references/output-contract.md: 0ec8827d068c2d997603b04e305452a85e86b646f2253434d7aa87925f017f33
+  references/research-basis.md: dbe300c06f972727f16869e744ae253e1c6f7ae04e67fd2a062c84e3400f9cc3
+  references/workflow-deep.md: 175e2a31f9a2164fdc977fc1e4e154cceef3dd0001fea93a59cf247687ec3d52
+jurisdiction_overlay_binding: {required_when_regulated: true}

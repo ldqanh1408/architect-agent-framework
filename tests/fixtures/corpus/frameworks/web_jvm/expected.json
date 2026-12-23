@@ -1,0 +1,252 @@
+{
+  "NoSpring.java": {
+    "target_path": "src/main/java/com/example/plain/NoSpring.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "com.example.web.GetMapping",
+        "com.example.web.RequestMapping"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "spring.mapping",
+      "spring.request_mapping"
+    ]
+  },
+  "NoSpring.kt": {
+    "target_path": "src/main/kotlin/com/example/plain/NoSpring.kt",
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "io.ktor.server.routing.get"
+      ]
+    },
+    "items": [],
+    "negative_for": [
+      "spring.mapping.kotlin",
+      "spring.request_mapping.kotlin"
+    ]
+  },
+  "OrderController.java": {
+    "target_path": "src/main/java/com/example/orders/OrderController.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "org.springframework.web.bind.annotation"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /orders",
+        "line_start": 9,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /orders/{id}",
+        "line_start": 14,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /orders",
+        "line_start": 19,
+        "line_end": 22,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /orders/{id}",
+        "line_start": 24,
+        "line_end": 27,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /orders/{id}/replace",
+        "line_start": 24,
+        "line_end": 27,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "DELETE Paths.ONE",
+        "line_start": 29,
+        "line_end": 31,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /orders/{id}/status",
+        "line_start": 33,
+        "line_end": 33,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "HEAD /orders/{id}/status",
+        "line_start": 33,
+        "line_end": 33,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "ANY /orders/any",
+        "line_start": 38,
+        "line_end": 41,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PATCH /orders/{id}",
+        "line_start": 43,
+        "line_end": 43,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "spring.mapping.kotlin",
+      "spring.request_mapping.kotlin"
+    ]
+  },
+  "PayController.kt": {
+    "target_path": "src/main/kotlin/com/example/pay/PayController.kt",
+    "index": {
+      "language": "kotlin",
+      "imports": [
+        "org.springframework.web.bind.annotation.GetMapping",
+        "org.springframework.web.bind.annotation.PostMapping",
+        "org.springframework.web.bind.annotation.RequestMapping",
+        "org.springframework.web.bind.annotation.RequestMethod",
+        "org.springframework.web.bind.annotation.RestController"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "POST /pay/{orderId}",
+        "line_start": 13,
+        "line_end": 14,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /pay/receipts",
+        "line_start": 16,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /pay/receipts/latest",
+        "line_start": 16,
+        "line_end": 17,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /pay",
+        "line_start": 19,
+        "line_end": 20,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "POST /pay/refund",
+        "line_start": 22,
+        "line_end": 22,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "PUT /pay/refund",
+        "line_start": 22,
+        "line_end": 22,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /pay/ping",
+        "line_start": 25,
+        "line_end": 25,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": [
+      "spring.mapping",
+      "spring.request_mapping"
+    ]
+  }
+}

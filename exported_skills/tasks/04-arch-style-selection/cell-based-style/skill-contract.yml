@@ -1,0 +1,39 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cell-based-style
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+family_id: 04-arch-style-selection
+profile_pack: core
+disambiguation_peers: [microservice-style, mesh-style, eda-style]
+role: Evaluate fault-isolated cellular architecture fit and blast-radius bounds.
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+fast_exit_criteria: ["Cell boundary, partition key, router, and blast-radius cap cite workload evidence", Cross-cell state and operational cost tradeoffs yield an explicit fit verdict]
+negative_triggers: ["service decomposition evaluation -> microservice-style", "sidecar traffic control or mesh topology -> mesh-style"]
+standards_refs: [ISO/IEC/IEEE 42010:2022, ISO/IEC 25010:2023]
+concerns: [Fault Isolation, Scalability]
+compatible_domain_clusters: [01-business]
+procedure: [Verify active profile pack in workspace, "Author declared owns[] per assigned template", Run check_output_docs.py --strict and sync ledger]
+ssot_authority: {canonical_topics: [cell-based-style], delta_only_topics: []}
+triggers: [requested work is Cell-Based Architecture Evaluation]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/03-strategy/style-assessments/cell-based-architecture-spec.md]
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/cell-based-architecture-spec.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "workload isolation, partition key, or blast-radius targets missing"}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: b6b8c7c02975f5ee113470e47534341519369c41e2c7521f342db00b54a1072d
+    references/domain-rules.md: 7762413d03ff5fcfa0b8ee8ad249fb7e17dd9672d6d9ac7909fead28b97f183c
+    references/output-contract.md: c900b6ccda5378cc49df555c7f33d5cce979050f43fdb471ff3f532071741699
+    references/research-basis.md: 9282fd09f48b00094919896882c8e115e6282a4023503d2356cdb94efbc324d2
+    references/workflow-deep.md: 58a9b8ed3c5aeffb8b9f5f257dba2ea2e1a1c41826d6b20e8c16a266dc7606f0
+token_budget: {level1_max_tokens: 2200}

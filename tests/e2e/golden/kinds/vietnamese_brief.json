@@ -1,0 +1,28 @@
+{
+  "kind": "vietnamese_brief",
+  "primary_skill": "solution-architect",
+  "selected_domains": [
+    "solution-architect"
+  ],
+  "page_count": 39,
+  "page_counts_by_class": {
+    "adr": 1,
+    "decision": 1,
+    "diagram": 5,
+    "glossary": 1,
+    "governance_record": 2,
+    "overview": 14,
+    "planning": 1,
+    "requirement": 6,
+    "standard_entry": 2,
+    "verification": 3,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "1": 18,
+    "2": 2,
+    "4": 6,
+    "5": 1,
+    "6": 12
+  }
+}

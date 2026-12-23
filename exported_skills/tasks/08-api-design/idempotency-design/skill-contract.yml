@@ -1,0 +1,43 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: idempotency-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [retry-design, rest-api-design, webhook-design]
+family_id: 08-api-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: IETF RFC 9110, version_or_statute: HTTP Semantics, effective_date: "2022-06-01"}]
+concern_priority_tier: C3
+role: Design idempotency keys and replay contracts for write APIs.
+fast_exit_criteria: ["spec defines key scope, payload match, TTL, conflicts", concurrency and uncertain-outcome replay cover mutating ops]
+negative_triggers: ["retry backoff -> retry-design", "REST modeling -> rest-api-design", "outbound webhooks -> webhook-design"]
+standards_refs: [IETF RFC 9110, "ISO/IEC/IEEE 42010:2022"]
+concerns: [Write Safety, Data Integrity]
+compatible_domain_clusters: [02-domain]
+procedure: [Confirm mutating ops and equivalence rules, "Specify key scope, TTL, locks, replay codes", Author idempotency spec and run strict check]
+ssot_authority: {canonical_topics: [idempotency-design], delta_only_topics: []}
+triggers: [design API idempotency keys and replay]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/02-domains/_shared-contracts/02-apis/idempotency-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/02-apis/idempotency-spec.md, page_class: api_contract, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [api-architect, solution-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [backend-service-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: mutating ops or equivalence rules missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: key TTL conflicts with retry window}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: f24c9678e43b31c5b3c914ee23067460e8a6abfc99567152edc3f087944d0815
+    references/domain-rules.md: 36cce4c9c0110b1cab6f4487f6a9d4d74310bea356d110e47a26156fa6fa17eb
+    references/output-contract.md: 541e93d59a71eaba851fa352d896b686b0bc64c03f804af9552f6952b84dcd7b
+    references/research-basis.md: 783532d0215f174018d1b5278a2b155f78b6cc6c8e9495bf14ba11a619c92bdf
+    references/workflow-deep.md: 646684e66d5a1caba30afce56ae45e6f78a7dd5a72cf1ce2942302d16c090331
+token_budget: {level1_max_tokens: 2200}

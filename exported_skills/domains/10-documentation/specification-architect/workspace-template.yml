@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: specification-architect
+cluster: 10-documentation
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/10-documentation/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: normative-spec
+  basis: named-archetype
+  basis_note: specification-architect resolved against named archetype `normative-spec` with 0 fallback.
+slots:
+  - slot_id: specification-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: SPC
+    obligation: required
+    when: always
+    title: specification-architect Overview
+    authority_role: canonical
+  - slot_id: rfc2119-norm
+    path: 11-rfc2119-norm.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('rfc2119_norm') or evidence.has('domain_fact')
+    title: RFC 2119 Norm
+    authority_role: canonical
+  - slot_id: schema-binding
+    path: 12-schema-binding.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('schema_binding') or evidence.has('domain_fact')
+    title: Schema Binding
+    authority_role: canonical
+  - slot_id: conformance-id
+    path: 13-conformance-id.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('conformance_id') or evidence.has('domain_fact')
+    title: Conformance Id
+    authority_role: canonical
+  - slot_id: spec-semver
+    path: 20-spec-semver.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('spec_semver') or evidence.has('domain_fact')
+    title: Spec Semver
+    authority_role: canonical
+  - slot_id: specification-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: SPC-FIT
+    obligation: required
+    when: always
+    title: SPC-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: rfc2119-norm
+    stem: rfc2119-norm
+    path: 11-rfc2119-norm.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: REQ
+    obligation: conditional
+    when: evidence.has('rfc2119_norm') or evidence.has('domain_fact')
+    title: RFC 2119 Norm
+    authority_role: canonical
+  - module_id: schema-binding
+    stem: schema-binding
+    path: 12-schema-binding.md
+    page_class: api_contract
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-api-contract.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('schema_binding') or evidence.has('domain_fact')
+    title: Schema Binding
+    authority_role: canonical
+  - module_id: conformance-id
+    stem: conformance-id
+    path: 13-conformance-id.md
+    page_class: test_strategy
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-test-strategy.md
+    id_prefix: TEST
+    obligation: conditional
+    when: evidence.has('conformance_id') or evidence.has('domain_fact')
+    title: Conformance Id
+    authority_role: canonical
+  - module_id: spec-semver
+    stem: spec-semver
+    path: 20-spec-semver.md
+    page_class: standard_entry
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-doc-control.md
+    id_prefix: STD
+    obligation: conditional
+    when: evidence.has('spec_semver') or evidence.has('domain_fact')
+    title: Spec Semver
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 10-documentation
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `SPC-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

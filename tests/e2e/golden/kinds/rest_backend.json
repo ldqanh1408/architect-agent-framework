@@ -1,0 +1,37 @@
+{
+  "kind": "rest_backend",
+  "primary_skill": "backend-service-architect",
+  "selected_domains": [
+    "backend-service-architect",
+    "api-architect",
+    "database-architect"
+  ],
+  "page_count": 70,
+  "page_counts_by_class": {
+    "adr": 1,
+    "api_contract": 6,
+    "artifact": 1,
+    "data_entity": 8,
+    "decision": 2,
+    "diagram": 7,
+    "event_message": 1,
+    "glossary": 1,
+    "governance_record": 2,
+    "mechanism": 7,
+    "overview": 16,
+    "planning": 1,
+    "requirement": 8,
+    "standard_entry": 2,
+    "test_strategy": 1,
+    "verification": 3,
+    "viewpoint": 3
+  },
+  "page_counts_by_wave": {
+    "0": 5,
+    "1": 18,
+    "2": 5,
+    "4": 22,
+    "5": 2,
+    "6": 18
+  }
+}

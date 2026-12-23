@@ -1,0 +1,136 @@
+schema_version: "2026.11"
+skill: edge-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: umbrella
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: app-edge-routing
+  basis: named-archetype
+  basis_note: edge-architect resolved against named archetype `app-edge-routing` with 0 fallback.
+slots:
+  - slot_id: edge-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: EDG
+    obligation: required
+    when: always
+    title: edge-architect Overview
+    authority_role: canonical
+  - slot_id: edge-compute
+    path: 11-edge-compute.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('edge_compute') or evidence.has('domain_fact')
+    title: Edge Compute
+    authority_role: canonical
+  - slot_id: cdn-cache-rules
+    path: 12-cdn-cache-rules.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CACHE
+    obligation: conditional
+    when: evidence.has('cdn_cache_rules') or evidence.has('domain_fact')
+    title: CDN Cache Rules
+    authority_role: canonical
+  - slot_id: edge-auth-token
+    path: 13-edge-auth-token.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('edge_auth_token') or evidence.has('domain_fact')
+    title: Edge Auth Token
+    authority_role: canonical
+  - slot_id: edge-failover
+    path: 20-edge-failover.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('edge_failover') or evidence.has('domain_fact')
+    title: Edge Failover
+    authority_role: canonical
+  - slot_id: edge-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: EDG-FIT
+    obligation: required
+    when: always
+    title: EDG-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: edge-compute
+    stem: edge-compute
+    path: 11-edge-compute.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-overview.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('edge_compute') or evidence.has('domain_fact')
+    title: Edge Compute
+    authority_role: canonical
+    guide_ref: references/guide-1-edge-compute.md
+  - module_id: cdn-cache-rules
+    stem: cdn-cache-rules
+    path: 12-cdn-cache-rules.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CACHE
+    obligation: conditional
+    when: evidence.has('cdn_cache_rules') or evidence.has('domain_fact')
+    title: CDN Cache Rules
+    authority_role: canonical
+    guide_ref: references/guide-2-cdn-cache-rules.md
+  - module_id: edge-auth-token
+    stem: edge-auth-token
+    path: 13-edge-auth-token.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('edge_auth_token') or evidence.has('domain_fact')
+    title: Edge Auth Token
+    authority_role: canonical
+    guide_ref: references/guide-3-edge-auth-token.md
+  - module_id: edge-failover
+    stem: edge-failover
+    path: 20-edge-failover.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('edge_failover') or evidence.has('domain_fact')
+    title: Edge Failover
+    authority_role: canonical
+    guide_ref: references/guide-4-edge-failover.md
+forbidden_slots:
+  - domains outside 03-application
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `EDG-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: architecture-decision-architect
+cluster: 10-documentation
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/10-documentation/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: adr-governance
+  basis: named-archetype
+  basis_note: architecture-decision-architect resolved against named archetype `adr-governance` with 0 fallback.
+slots:
+  - slot_id: architecture-decision-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: ADA
+    obligation: required
+    when: always
+    title: architecture-decision-architect Overview
+    authority_role: canonical
+  - slot_id: adr-lifecycle
+    path: 11-adr-lifecycle.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('adr_lifecycle') or evidence.has('domain_fact')
+    title: ADR Lifecycle
+    authority_role: canonical
+  - slot_id: adr-authority
+    path: 12-adr-authority.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('adr_authority') or evidence.has('domain_fact')
+    title: ADR Authority
+    authority_role: canonical
+  - slot_id: adr-supersede
+    path: 13-adr-supersede.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: CR
+    obligation: conditional
+    when: evidence.has('adr_supersede') or evidence.has('domain_fact')
+    title: ADR Supersede
+    authority_role: canonical
+  - slot_id: adr-compliance
+    path: 20-adr-compliance.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('adr_compliance') or evidence.has('domain_fact')
+    title: ADR Compliance
+    authority_role: canonical
+  - slot_id: architecture-decision-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: ADA-FIT
+    obligation: required
+    when: always
+    title: ADA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: adr-lifecycle
+    stem: adr-lifecycle
+    path: 11-adr-lifecycle.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: ADR
+    obligation: conditional
+    when: evidence.has('adr_lifecycle') or evidence.has('domain_fact')
+    title: ADR Lifecycle
+    authority_role: canonical
+  - module_id: adr-authority
+    stem: adr-authority
+    path: 12-adr-authority.md
+    page_class: decision
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-decision.md
+    id_prefix: GOV
+    obligation: conditional
+    when: evidence.has('adr_authority') or evidence.has('domain_fact')
+    title: ADR Authority
+    authority_role: canonical
+  - module_id: adr-supersede
+    stem: adr-supersede
+    path: 13-adr-supersede.md
+    page_class: decision
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-decision.md
+    id_prefix: CR
+    obligation: conditional
+    when: evidence.has('adr_supersede') or evidence.has('domain_fact')
+    title: ADR Supersede
+    authority_role: canonical
+  - module_id: adr-compliance
+    stem: adr-compliance
+    path: 20-adr-compliance.md
+    page_class: audit_report
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-acceptance-report.md
+    id_prefix: AUDIT
+    obligation: conditional
+    when: evidence.has('adr_compliance') or evidence.has('domain_fact')
+    title: ADR Compliance
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 10-documentation
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `ADA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

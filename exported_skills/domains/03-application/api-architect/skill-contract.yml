@@ -1,0 +1,76 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: api-architect
+kind: domain
+routing_tier: leaf
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [backend-service-architect, gateway-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: OpenAPI, version_or_statute: "3.1.1", effective_date: "2024-10-24"}]
+role: "Governs API contracts, versioning, and API-FIT seams."
+fitness_prefix: API-FIT
+archetype: api-gateway-contract
+concern_priority_tier: C4
+fast_exit_criteria: ["resources, errors, versioning bound", sunset covers active consumers]
+negative_triggers: [single endpoint -> rest-api-design, edge rules -> gateway-architect]
+standards_refs: [OpenAPI 3.1.1, IETF RFC 9110, IETF RFC 9457]
+concerns: [api-compatibility, versioning]
+compatible_task_families: [04-arch-style-selection, 08-api-design]
+ssot_authority: {canonical_topics: [API-FIT-seams], delta_only_topics: []}
+triggers: [govern synchronous API contract seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/", "architecture/02-domains/03-application/{submodule}/api-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-openapi-contract.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 12-api-auth-scopes.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 13-rate-quota-burst.md, page_class: requirement, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: api-contract, to: [gateway-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: API owner or policy absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 542e67c5aa7124e2ff52b89b6b7d4592901a3e9154190e4506650a8bd1a1e682
+  references/domain-rules.md: 207e81073652a616aa24fceb0af1be1001ce3324d16097f42a944990887847cf
+  references/output-contract.md: 202eda484139157b3db0bb1bd0faf7507b576b7f853c40b7b32b8ef833e4c45e
+  references/research-basis.md: 89d52c6eb7291878192f8c774ac5ff6168538a99006d1391eca376438220ec02
+  references/workflow-deep.md: 0fb78f3689bbf6947b46b517610d3cc753edfcd84de186e8f36c7246841f8d0f
+jurisdiction_overlay_binding: {required_when_regulated: true}
+selection:
+  conditions:
+  - id: web-framework-dependency
+    kind: dependency
+    any_of:
+    - fastapi
+    - flask
+    - express
+    - django
+    - djangorestframework
+    - spring-boot-starter-web
+    - '@nestjs/core'
+    - koa
+    - hono
+    - aiohttp
+    - starlette
+  - id: web-framework-import
+    kind: import
+    any_of:
+    - fastapi
+    - flask
+    - express
+    - django
+    - rest_framework
+    - aiohttp
+    - starlette
+    - koa

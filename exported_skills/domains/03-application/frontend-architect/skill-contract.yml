@@ -1,0 +1,90 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: frontend-architect
+kind: domain
+domain_role: umbrella
+discovery_role: specialist_leaf
+disambiguation_peers: [backend-service-architect, bff-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+role: FA-FIT UI seams.
+fitness_prefix: FA-FIT
+archetype: frontend
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: [state bounded, WCAG/budgets pass]
+negative_triggers: [tokens->design-system-tokens, BFF->bff-architect]
+standards_refs: [WCAG 2.2]
+concerns: [state]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [FA-FIT], delta_only_topics: []}
+triggers: [web client]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/", "architecture/02-domains/03-application/{submodule}/frontend-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-ui-surface.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 12-state.md, page_class: artifact, diataxis_quadrant: how-to}
+- {path: 13-api-consumption.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 20-accessibility.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: seam, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: API/browser absent}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 51be56536aa918fb0d48fd2ec97fc8fe9c648fad46b7b12332d636632afa139f
+  references/domain-rules.md: c2721d079189eab938d86a44da3e4bdac84ae6b58409a300d18036ba8a74b712
+  references/guide-1-ui-surface.md: bc43634b43ff244cee03110dc4dc3bf3d993634ad665e9a1f096ce762cb974c9
+  references/guide-2-state.md: 540ae2369b68c7e7684eac7d4f7450b07ca7396f39035a639e2e76245bd1b74a
+  references/guide-3-api-consumption.md: 8058e840c3bc588e78c311b28d25c6b994796414e28069bb1e763db24231e879
+  references/guide-4-accessibility.md: 82a2fbcea6b3b294ff6e29ea67615dd32bc5d6ad0e1c5175b7007f33834edf11
+  references/output-contract.md: 5b35d0c563ca9028efba3445c68488f3e023c4fc745deb14083d6ad4d7c1b202
+  references/research-basis.md: 6a89235594325c3b46d2167cea4aca9497122b08b4efef5e71c1dbbe38e6cbbf
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}
+selection:
+  conditions:
+  - id: ui-framework-dependency
+    kind: dependency
+    any_of:
+    - react
+    - react-dom
+    - vue
+    - svelte
+    - '@angular/core'
+    - next
+    - solid-js
+    - preact
+  - id: ui-framework-import
+    kind: import
+    any_of:
+    - react
+    - react-dom
+    - vue
+    - svelte
+    - '@angular/core'
+    - next
+    - solid-js
+    - preact
+  - id: markup-file
+    kind: file_role
+    any_of:
+    - markup
+document_tree_slots:
+- id: VIEW-UI-SCREEN-FLOW
+  band: 00-system-views
+  path: 02-functional/ui-screen-flows.md
+  page_class: ui_screen_flow
+  obligation: C
+  when: "evidence.has('user_facing_view') or evidence.has('client_state') or evidence.has('backend_call')"
+  from_level: standard
+  wave: w3
+  owner: "{stage3_default_owner}"
+  template: output-template-ui-screen-flow.md

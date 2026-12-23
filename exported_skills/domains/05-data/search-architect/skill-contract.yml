@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: search-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [data-platform-architect, vector-search-architect]
+cluster_id: 05-data
+profile_pack: core
+edition_tier: paid
+role: Lexical full-text retrieval SE-FIT seams.
+fitness_prefix: SE-FIT
+archetype: lexical-search-engine
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions: [{name: unicode-uax-29,version_or_statute: "15.1.0",effective_date: "2023-09-12"}]
+concern_priority_tier: C3
+fast_exit_criteria: [vector ANN -> vector-search-architect, "corpus, analyzers, ACL, SE-FIT pass"]
+negative_triggers: [vector ANN -> vector-search-architect, LLM RAG -> rag-architect]
+standards_refs: ["Unicode UAX #29"]
+concerns: [lexical-analysis, query-acls]
+compatible_task_families: [09-data-design]
+ssot_authority: {canonical_topics: [SE-FIT-seams],delta_only_topics: []}
+triggers: [full-text corpus and cutover]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/05-data/{submodule}/{module}/", "architecture/02-domains/05-data/{submodule}/search-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-lexical-analyzers.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 12-bm25-relevance.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-query-acl-filter.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 20-search-index-swap.md,page_class: runtime_scenario,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: context,from: [workspace-bootstrap-manifest],stale_policy: warn}]
+ produces: [{type: deliverable,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Corpus source or ACL contract missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: d354316c52a07375a45103b32dc9ab4c6d2951d19a0d574b02c980777b2a4bfc
+  references/domain-rules.md: 25a5cab9288d6e6c4cbc34ea830d8636e1b58d39edb809641120dd930996b3e5
+  references/output-contract.md: 95a2816d715f3aa3bf317c36e4e1665b715cf8d2b942b49e5e94212295d84bfe
+  references/research-basis.md: a463cebd67716395efc040ccdb2a615b43f0bf9396bef71f47579217270c9c54
+  references/workflow-deep.md: e51254e33ad5b0f3a4bc7b9288b0ce6a23878d707627179077e11fe48b4de937
+jurisdiction_overlay_binding: {required_when_regulated: true}

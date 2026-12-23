@@ -1,0 +1,8 @@
+@startuml
+actor Buyer
+Buyer -> Shop : order
+@enduml
+@startuml
+package "Billing" {
+  component Invoicer
+@enduml

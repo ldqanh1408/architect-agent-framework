@@ -1,0 +1,44 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: rbac-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [abac-design, oauth-design, oidc-design]
+family_id: 10-security-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 24760-1, version_or_statute: "2019", effective_date: "2019-05-01"}]
+concern_priority_tier: C2
+role: "Design RBAC roles, permissions, and assignment matrices."
+fast_exit_criteria: [matrix binds roles to explicit actions and owners, SoD leaves zero orphan privileges]
+negative_triggers: ["attribute policies -> abac-design", "OAuth -> oauth-design", "IAM -> identity-access-architect"]
+standards_refs: ["ISO/IEC 24760-1:2019", "ISO/IEC 27001:2022"]
+concerns: [Access Control, Least Privilege]
+compatible_domain_clusters: [02-domain]
+procedure: ["Confirm principals, resources, actions", "Map roles, hierarchy, and SoD", Author RBAC matrix and run --strict]
+ssot_authority: {canonical_topics: [rbac-design], delta_only_topics: []}
+triggers: [design RBAC role and permission matrices]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/03-cross-cutting/02-security/rbac-permission-matrix.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/02-security/rbac-permission-matrix.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [security-architect, identity-access-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [application-security-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: action catalog or role owner missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: SoD rule unverified for privileged roles}
+jurisdiction_overlay_binding: {required_when_regulated: true}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 8ee668f0197546ce7445544b18425c94f5ce7b0ba93b7d7a5c8403637a63848d
+    references/domain-rules.md: f5fa306d77a9497873f1d3f296264015aa3dd97d11dfd18e559a5de02052c156
+    references/output-contract.md: 32f58ecfd37788280a1ee0bbdb04643788fac1f214bbd37b20635069bc277365
+    references/research-basis.md: 4c0a6ffedf6658d981fb940c5fdcaa37c8d3196d1f4507956bc7efd9920129c6
+    references/workflow-deep.md: 5be05e038681c7d865b9dadd8e498118a0393939f5644562008bd25d9e8c3ff8
+token_budget: {level1_max_tokens: 2200}

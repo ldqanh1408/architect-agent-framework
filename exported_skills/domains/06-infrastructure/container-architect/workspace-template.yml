@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: container-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: oci-containers
+  basis: named-archetype
+  basis_note: container-architect resolved against named archetype `oci-containers` with 0 fallback.
+slots:
+  - slot_id: container-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: CO
+    obligation: required
+    when: always
+    title: container-architect Overview
+    authority_role: canonical
+  - slot_id: oci-layers
+    path: 11-oci-layers.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('oci_layers') or evidence.has('domain_fact')
+    title: OCI Layers
+    authority_role: canonical
+  - slot_id: sbom-cosign
+    path: 12-sbom-cosign.md
+    page_class: supply_chain_dossier
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-slsa12-vex-attestation.md
+    id_prefix: VEX
+    obligation: conditional
+    when: evidence.has('sbom_cosign') or evidence.has('domain_fact')
+    title: SBOM Cosign
+    authority_role: canonical
+  - slot_id: seccomp-iso
+    path: 13-seccomp-iso.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('seccomp_iso') or evidence.has('domain_fact')
+    title: Seccomp Iso
+    authority_role: canonical
+  - slot_id: cve-rebuild
+    path: 20-cve-rebuild.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('cve_rebuild') or evidence.has('domain_fact')
+    title: CVE Rebuild
+    authority_role: canonical
+  - slot_id: container-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: CO-FIT
+    obligation: required
+    when: always
+    title: CO-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: oci-layers
+    stem: oci-layers
+    path: 11-oci-layers.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: DEP
+    obligation: conditional
+    when: evidence.has('oci_layers') or evidence.has('domain_fact')
+    title: OCI Layers
+    authority_role: canonical
+  - module_id: sbom-cosign
+    stem: sbom-cosign
+    path: 12-sbom-cosign.md
+    page_class: supply_chain_dossier
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-slsa12-vex-attestation.md
+    id_prefix: VEX
+    obligation: conditional
+    when: evidence.has('sbom_cosign') or evidence.has('domain_fact')
+    title: SBOM Cosign
+    authority_role: canonical
+  - module_id: seccomp-iso
+    stem: seccomp-iso
+    path: 13-seccomp-iso.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-control-soa.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('seccomp_iso') or evidence.has('domain_fact')
+    title: Seccomp Iso
+    authority_role: canonical
+  - module_id: cve-rebuild
+    stem: cve-rebuild
+    path: 20-cve-rebuild.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('cve_rebuild') or evidence.has('domain_fact')
+    title: CVE Rebuild
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `CO-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

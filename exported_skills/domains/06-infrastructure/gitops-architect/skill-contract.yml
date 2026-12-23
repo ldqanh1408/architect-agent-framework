@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: gitops-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [iac-architect,kubernetes-architect]
+cluster_id: 06-infrastructure
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: CNCF OpenGitOps,version_or_statute: "1.0.0",effective_date: "2021-10-14"}]
+role: Designs GitOps reconciliation and drift guards.
+fitness_prefix: GIT-FIT
+archetype: gitops-reconcile
+concern_priority_tier: C3
+fast_exit_criteria: [repos pin immutable digests/gates,controller/drift/prune bounds explicit]
+negative_triggers: [IaC state -> iac-architect,K8s cluster/CNI -> kubernetes-architect]
+standards_refs: [OpenGitOps-1.0,SLSA-1.0]
+concerns: [declarative-desired-state,drift-reconciliation]
+compatible_task_families: [13-infra-design]
+ssot_authority: {canonical_topics: [GIT-FIT-seams],delta_only_topics: []}
+triggers: [design GIT-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/06-infrastructure/{submodule}/{module}/","architecture/02-domains/06-infrastructure/{submodule}/gitops-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-desired-repo.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 12-sync-ctrl.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 13-drift-alert.md,page_class: runtime_scenario,diataxis_quadrant: how-to}
+- {path: 20-gitops-rbac.md,page_class: mechanism,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes: [{type: infra-context,from: [infra-platform-architect],stale_policy: warn}]
+ produces: [{type: gitops-spec,to: [deployment-architect,review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Promotion authority or desired-state repo scope missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 36a5a86b1845a3c8a4a2c2f2ca6fc18c729ac3b04ed1a8fb9461c5b905f367d6
+  references/domain-rules.md: 3fee7f443049e6654a83dc81864d5991070b01bb649b2e5cbd3ae389c7748695
+  references/output-contract.md: d32d8f01d775aaa31e4ac092a8d112156f9fcca27468b1890bde6adc0e215794
+  references/research-basis.md: cb62114877aa20debe9c9e3b98d5d0e40230d2682b73aba04bc194bf73653822
+  references/workflow-deep.md: df3e59251b2a61b0afa35100b9f49b2b7de8410a036a3773ea0006eb536cc8a4
+jurisdiction_overlay_binding: {required_when_regulated: true}

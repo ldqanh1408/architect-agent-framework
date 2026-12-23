@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: sre-architect
+kind: domain
+domain_role: specialist
+discovery_role: cluster_entrypoint
+disambiguation_peers: [operability-architect,reliability-architect]
+cluster_id: 09-delivery
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: OpenSLO,version_or_statute: "v1.0.0",effective_date: "2022-05-01"}]
+role: "Establishes SRE contracts, SLO policy, and toil caps."
+fitness_prefix: SRE-FIT
+archetype: sre-reliability
+concern_priority_tier: C5
+fast_exit_criteria: [SLIs/SLOs/freeze policies signed,on-call/toil/learning bounded]
+negative_triggers: [telemetry -> observability-architect,failover/MTTR -> reliability-architect]
+standards_refs: [OpenSLO-1.0,ISO/IEC-20000-1-2018]
+concerns: [slo-error-budgets,toil-ceilings]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [SRE-FIT-seams],delta_only_topics: []}
+triggers: [design SRE-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/09-delivery/{submodule}/{module}/","architecture/02-domains/09-delivery/{submodule}/sre-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-openslo-budgets.md,page_class: reliability_slo_policy,diataxis_quadrant: how-to}
+- {path: 12-toil-ceilings.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 13-incident-coe.md,page_class: audit_report,diataxis_quadrant: reference}
+- {path: 20-orr-readiness.md,page_class: verification,diataxis_quadrant: how-to}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: reliability-context,from: [reliability-architect],stale_policy: warn}
+ produces:
+  - {type: sre-policy,to: [operability-architect,review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Product reliability intent or escalation owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 83abeb8ce6fa7f8d7dae60bda366fc9e0d0879a1a702e954bc4e0b0643ea4e34
+  references/domain-rules.md: 977186f0d97d1aadf0e2976412446f8e9553926d8abcade50f3bb1ad19ec1351
+  references/output-contract.md: e7d2fa89ffe682fbcc481ca306ea7ae15602b3509f00a7698b2eaf08a7e0eb01
+  references/research-basis.md: 8349e7ac28dde486f4141d1ed25475860800c0a6aa56bfdc9a14f95b6c42e11e
+  references/workflow-deep.md: 2551988c6abc3f0978d74811d261d65b22070cba51470dce7314220f1cce2bfb
+jurisdiction_overlay_binding: {required_when_regulated: true}

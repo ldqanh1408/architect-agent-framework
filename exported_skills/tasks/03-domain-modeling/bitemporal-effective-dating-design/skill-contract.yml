@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: bitemporal-effective-dating-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Specify bitemporal valid-time and transaction-time state-machine contracts.
+fast_exit_criteria: ["valid/recorded half-open [from, to) invariants bound", "bitemporal-effective-dating-spec.md passes strict checks"]
+negative_triggers: ["aggregate roots -> aggregate-design", "retention statutes -> jurisdictional-regulatory-research"]
+standards_refs: [ISO/IEC 9075-2:2023, ISO 8601-1:2019, ISO/IEC/IEEE 42010:2022]
+concerns: [Data Integrity, Correctness]
+compatible_domain_clusters: [02-domain]
+procedure: [Confirm temporal entities and clock authority, "Specify half-open dual-axis and slice-splitting rules", Author bitemporal mechanism spec and verify]
+ssot_authority: {canonical_topics: [bitemporal-effective-dating-design], delta_only_topics: []}
+triggers: [design bitemporal effective-dating state machine]
+inputs: [{name: target_task_scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/02-domains/_shared-contracts/05-state-machines/bitemporal-effective-dating-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/05-state-machines/bitemporal-effective-dating-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, aggregate-design], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Entity temporal authority or clock cutover missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 73f1167947a1d314c43a63ed9d43e4074b1ef1e69c3d3cffc0733d75124e74de
+    references/domain-rules.md: 3b4e262f51f79103d23c492ed49446b4178bcf28892be725581c22f1f109b896
+    references/output-contract.md: 89ae8c0ad67aef0131c7fb098822051c0ecac559823eee33e526711e673ea1ad
+    references/research-basis.md: 39bcec3e509663e767fc51a4dbc245a317aea0bb23b3bb3226dc0d5d0f3a85a2
+    references/workflow-deep.md: 458e9e30bb42ee9aa317e523e77c8212fd823b2e9e88c0174f0368eda557f703
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding:
+  required_when_regulated: true

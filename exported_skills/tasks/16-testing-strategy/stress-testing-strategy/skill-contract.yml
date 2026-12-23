@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: stress-testing-strategy
+kind: task
+domain_role: specialist
+disambiguation_peers: [load-testing-strategy, chaos-testing-strategy, iso29119-test-lifecycle]
+family_id: 16-testing-strategy
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 29119-2, version_or_statute: "2021", effective_date: "2021-10-01"}]
+concern_priority_tier: C5
+role: Design beyond-envelope stress and endurance test specs.
+fast_exit_criteria: ["spec bounds overload ramps, aborts, recovery", soak leak gates trace to envelope limits]
+negative_triggers: ["nominal load -> load-testing-strategy", "chaos faults -> chaos-testing-strategy", "game days -> chaos-engineering-task"]
+standards_refs: ["ISO/IEC/IEEE 29119-2:2021", "ISO/IEC 25010:2023"]
+concerns: [Overload Resilience, Recovery Verification]
+compatible_domain_clusters: [03-application]
+procedure: [Confirm envelope limits and safety gates, "Specify overload ramps, soak, recovery", Author stress spec and run strict check]
+ssot_authority: {canonical_topics: [stress-testing-strategy], delta_only_topics: []}
+triggers: [design stress and endurance test strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/04-delivery/01-quality/stress-test-spec.md]
+required_outputs:
+  - {path: architecture/04-delivery/01-quality/stress-test-spec.md, page_class: test_strategy, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [testing-architect, resilience-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [performance-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: operating envelope or abort gate missing}
+  - {code: ASSUMPTION-LOAD-BEARING, when: overload target lacks abort stop-line}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 7766c13526833be623a51ec1a223e54868ec0f52ec73200bde5312f5a4c7f498
+    references/domain-rules.md: 551099ebd29089084743ce567f0d00667aba1d7de34ca49f0a5410a2b4ec9ea7
+    references/output-contract.md: 1f3ec3d5127bdf2b06d4071730a74a3720df2e993f666a04ec9da1d7424967a5
+    references/research-basis.md: d2504cb53de1a2db76056201818e0eac2239e9c9f05bb8c2b463e7b0a3b109f0
+    references/workflow-deep.md: f50c4f1b4e2da7af9eeecf43cba01c3244685f95922187ca3b2bdffd3b2db2b5
+token_budget: {level1_max_tokens: 2200}

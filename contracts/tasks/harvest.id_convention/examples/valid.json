@@ -1,0 +1,18 @@
+{
+  "task_id": "ex-harvest.id_convention-valid",
+  "contract_hash": "sha256:77bb3ed9fea8811a03de6f2d",
+  "payload": {
+    "conventions": "PostgreSQL 16 normative clause",
+    "min_anchor_recall": "sample_min_anchor_recall_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.conventions",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "PostgreSQL 16 normative clause"
+    }
+  ],
+  "unknowns": []
+}

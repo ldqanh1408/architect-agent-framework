@@ -1,0 +1,10 @@
+{
+  "name": "polyglot-cf-e2e-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "express": "^4.21.0",
+    "pinia": "^2.2.0",
+    "react-router-dom": "^6.26.0"
+  }
+}

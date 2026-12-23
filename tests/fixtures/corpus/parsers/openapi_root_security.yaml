@@ -1,0 +1,24 @@
+openapi: 3.1.0
+info: {title: Guarded, version: "1.0"}
+security:
+  - bearer: []
+paths:
+  /a:
+    get:
+      summary: inherits the root security
+  /b:
+    get:
+      security: []
+  /c:
+    get:
+      security:
+        - {}
+        - bearer: []
+  /d:
+    get:
+      security:
+        - apiKey: []
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+    apiKey: {type: apiKey, in: header, name: X-Key}

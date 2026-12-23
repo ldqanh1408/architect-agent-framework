@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: vendor-rfp-exit-analysis
+kind: task
+domain_role: null
+disambiguation_peers: [delivery-roadmap-planning, transition-migration-planning, work-breakdown-decomposition]
+family_id: 21-delivery-planning
+profile_pack: core
+concern_priority_tier: C6
+role: "Evaluates vendor RFP weighted scorecards, multi-year switching TCO, and lock-in exit plans."
+fast_exit_criteria: [Weights sum to 100% and claims tagged provided, TCO doc passes --strict]
+negative_triggers: [plateaus -> transition-migration-planning, law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC 19941:2017", "ISO/IEC/IEEE 12207:2017"]
+pinned_upstream_versions: [{name: ISO/IEC 19941, version_or_statute: "2017", effective_date: "2017-12-01"}]
+concerns: [Cost, Portability]
+compatible_domain_clusters: [01-business, 09-delivery]
+procedure: [Verify pack and 100% weights, Model 5-bucket TCO and exit portability, Author doc and run --strict]
+ssot_authority: {canonical_topics: [vendor-rfp-exit-analysis], delta_only_topics: []}
+triggers: [evaluate vendor RFP scorecard and exit TCO]
+inputs: [{name: rfp_quotes, type: md, required: true, source: workspace_or_user}]
+owns: [architecture/01-global-strategy/05-economics/vendor-rfp-exit-tco.md]
+required_outputs:
+- {path: architecture/01-global-strategy/05-economics/vendor-rfp-exit-tco.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, industry-architect], stale_policy: warn}
+ produces:
+  - {type: vendor_rfp_decision, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [industry-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Weights/quotes missing}, {code: OWNERSHIP-VIOLATION, when: Escape}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: e483b9a7e2e9c4b21a562a9355ccf5d43b899f0a1cccd5a1ee00a8edae53def1
+  references/domain-rules.md: fa26587c6c981bf9be276531840f889d0dfc85ee39b8476c00c9b92c2a190a6c
+  references/output-contract.md: aa4a3feecb018f6405d59980bd8f1cb694867c42453d325b2e21092bde11fcf4
+  references/research-basis.md: 73f9d8eb14678d8269b726bae7b85491ac0b1536ba26aa3d70fc63b3d4e7cfd1
+  references/workflow-deep.md: 9980017c51e8d0157b6835d2e59b1da2c47830bf73e67568b8489dc903b1218e
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

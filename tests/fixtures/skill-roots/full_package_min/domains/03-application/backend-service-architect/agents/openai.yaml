@@ -1,0 +1,9 @@
+name: backend-service-architect
+description: Designs backend service layers, business logic, and API controllers.
+system_prompt_path: ../SKILL.md
+temperature: 0.2
+tools:
+- read_file
+- search_files
+- write_file
+- terminal

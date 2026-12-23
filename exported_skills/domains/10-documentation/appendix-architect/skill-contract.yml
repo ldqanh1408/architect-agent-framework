@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: appendix-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [documentation-architect,specification-architect]
+cluster_id: 10-documentation
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-26514,version_or_statute: "2022",effective_date: "2022-01-01"}]
+role: "APX-FIT appendix, glossary, reference-index seams."
+fitness_prefix: APX-FIT
+archetype: appendix-glossary
+concern_priority_tier: C5
+fast_exit_criteria: [normative vs informative provenance separated,glossary and citations resolve without drift]
+negative_triggers: [docs portal pipeline -> documentation-architect,schema contract specs -> specification-architect]
+standards_refs: ["ISO/IEC/IEEE 26514:2022"]
+concerns: [Provenance,Freshness Index]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [APX-FIT-seams],delta_only_topics: []}
+triggers: [design APX-FIT seams]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/10-documentation/{submodule}/{module}/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-term-glossary.md,page_class: standard_entry,diataxis_quadrant: reference}
+- {path: 12-ref-index-map.md,page_class: diagram,diataxis_quadrant: explanation}
+- {path: 20-term-freshness.md,page_class: audit_report,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context,from: [documentation-architect,cross-cutting-catalog-index],stale_policy: warn}
+ produces:
+  - {type: appendix_seam,to: [review-architect],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable,to: [cross-cutting-catalog-index],schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY,when: Context missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: e7a410db3e2241f1410fc57bec74e06bc7d02536261c243b4e2c1119d12d1536
+  references/domain-rules.md: fa42518c18f6392b48e747d25a1c125385cc685c6fdcf0322b63dcd1ae6431d4
+  references/output-contract.md: 9921539fea4afa4dcab437bf8e67947fbd2da5b6cfcff444f04d2f4878ce3643
+  references/research-basis.md: 75b6a14046a589386556b6dc5215dd1cfb8dd68bf834d473cff129f457e75dab
+  references/workflow-deep.md: e9e05d522984092d70f20e85ed6961c8a9dd5f728a0a35805d87bb8d6cebff44
+jurisdiction_overlay_binding: {required_when_regulated: true}

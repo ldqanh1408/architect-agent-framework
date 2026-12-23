@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: terraform-design
+kind: task
+discovery_role: specialist_leaf
+family_id: 13-infra-design
+profile_pack: core
+concern_priority_tier: C4
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+role: "Design modular Terraform/OpenTofu IaC layout, state isolation, and locks."
+disambiguation_peers: [helm-design, argocd-design, k8s-design]
+fast_exit_criteria: ["Module interfaces, provider pins, and blast-radius explicit", "Backend locking, secret hygiene, and plan gates verified"]
+negative_triggers: [Helm chart packaging -> helm-design, ArgoCD GitOps sync waves -> argocd-design]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", OpenTofu v1.8]
+pinned_upstream_versions: [{name: OpenTofu, version_or_statute: "v1.8", effective_date: "2024-07-29"}]
+concerns: [State Isolation, IaC Modularity]
+compatible_domain_clusters: [06-infrastructure]
+procedure: [Verify infra ownership and backend policy, Specify module contracts in terraform-module-manifests.md, Run check_output_docs.py --strict and emit handoff]
+ssot_authority: {canonical_topics: [terraform-design], delta_only_topics: []}
+triggers: [requested work is Terraform Module Architecture]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/03-cross-cutting/03-infrastructure/terraform-module-manifests.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/03-infrastructure/terraform-module-manifests.md, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [iac-architect, cloud-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [iac-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Provider ownership or remote state backend missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: f52697b6e976c8422b3284e1402c95e2683f531eb69d61c1c8395ec700b904f3
+  references/domain-rules.md: 542e74813218e936efdc7f166eaf1ca5c034579989c8961cf282b3fa9bbfc1d1
+  references/output-contract.md: 68e8fc03b5e6e4b0f24379a0ccfeddd1c61aac7c604eb9d8c5d04e9a9aac974b
+  references/research-basis.md: 2925a445d5afca2cdb86c13271c05114cf06717fe742c200035baf36c87e5f9c
+  references/workflow-deep.md: 9cfabb652317410aeac76230588da8ced9ffe0bed3e46ab5bf26b5c1b9d8118b
+token_budget: {level1_max_tokens: 2200}

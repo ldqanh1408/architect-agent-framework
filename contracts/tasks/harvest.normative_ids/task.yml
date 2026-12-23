@@ -1,0 +1,18 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: harvest.normative_ids
+stage: 1B
+contract_version: 1.0.0
+contract_hash: sha256:22f3f9c8d59e9463290888bc
+description: Enumerate all normative IDs in the source corpus with verbatim evidence
+  spans for two-way V3 set-equality.
+output_schema_ref: contracts/schemas/tasks/harvest.normative_ids.v1.json
+prompt_ref: contracts/tasks/harvest.normative_ids/prompt.md
+required_fields:
+- ids
+- clause_map
+limits:
+  max_output_bytes: 65536
+examples:
+  valid: contracts/tasks/harvest.normative_ids/examples/valid.json
+  invalid_schema: contracts/tasks/harvest.normative_ids/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/harvest.normative_ids/examples/invalid_anchoring.json

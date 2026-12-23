@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: backup-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [retention-design, replication-design, data-encryption-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC 27040, version_or_statute: "2024", effective_date: "2024-02-01"}]
+concern_priority_tier: C3
+role: "Design automated backup snapshots, PITR logs, and restore drills."
+fast_exit_criteria: [RPO/RTO snapshots and PITR LSN chains verified, WORM key escrow and restore drill pass --strict]
+negative_triggers: [live replica -> replication-design, archival purge -> retention-design, national law -> jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC 27040:2024", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Durability, Recoverability]
+compatible_domain_clusters: [02-domain, 05-data]
+procedure: [Verify pack and approved RPO/RTO bounds, Specify snapshots PITR WORM and restore drills, Author db-backup-plan.md and run --strict]
+ssot_authority: {canonical_topics: [backup-design], delta_only_topics: []}
+triggers: [design datastore backup and PITR plan]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns: [architecture/03-cross-cutting/01-mechanisms/db-backup-plan.md]
+required_outputs:
+- {path: architecture/03-cross-cutting/01-mechanisms/db-backup-plan.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, disaster-recovery-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, disaster-recovery-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: RPO/RTO targets or datasets missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 70e7c506659f7563ae8c7625e8b2b6f8c76bdfc21233e2abfa8e191d03994eca
+  references/domain-rules.md: 314a8fb96221c5a168acd3886996d288da9f905d9aec32542596e2304054e69a
+  references/output-contract.md: 85aad2652e05dfa8f4eb07375753e37ac38f944ac90f9f7c1de7b6adc582d8bf
+  references/research-basis.md: 4afd3c3597d42f7df70467926c707a3b878d835b2343ceeaa5fd18186d715283
+  references/workflow-deep.md: a3eda4b6c9c37fa94035b48d3a7c6b88c5b54e955e6c4ed0bc132101f2b04f0f
+token_budget: {level1_max_tokens: 2200}

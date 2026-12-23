@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: business-process-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [enterprise-architect, business-capability-architect]
+cluster_id: 01-business
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: omg-bpmn, version_or_statute: "2.0.2", effective_date: "2013-12-01"}]
+role: "Governs BPA-FIT business workflows, controls, and automation seams."
+fitness_prefix: BPA-FIT
+archetype: business-process-ops
+concern_priority_tier: C4
+fast_exit_criteria: [variants map to single owners and seams, BPA-FIT controls trace to policy evidence]
+negative_triggers: [BPMN drawing -> business-process-modeling, capability map -> business-capability-architect]
+standards_refs: [OMG BPMN 2.0.2, "ISO/IEC/IEEE 42010:2022"]
+concerns: [Process Flow, Automation]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [BPA-FIT-seams], delta_only_topics: []}
+triggers: [design BPA-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/01-business/{submodule}/{module}/", "architecture/02-domains/01-business/{submodule}/business-process-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-bpmn-process-flow.md, page_class: diagram, diataxis_quadrant: explanation}
+- {path: 12-dmn-biz-rules.md, page_class: mechanism, diataxis_quadrant: reference}
+- {path: 13-pcf-proc-taxonomy.md, page_class: standard_entry, diataxis_quadrant: reference}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Process owner or policy evidence absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 000fbd0cf09839e91d84c1229994eb74892c13512a4c2e49ddb1a1c6b9865350
+  references/domain-rules.md: b121bdfee075b4efee8418df56f57dbcf850f0bd5c41f270945c2848e1ba5c27
+  references/output-contract.md: e6f304cc05597914fad83c4ad8bd24fa5ad55ca889f20f1c97300aa47ccb56f1
+  references/research-basis.md: c41b2b05a874785ddc173b11adeb67d09b0dc2b8a1b4e81477c5816a69d17be9
+  references/workflow-deep.md: 04a4f081faf13ecc0764f1ac655f18922ec020ab634859567b6c71a3d8f791c3
+jurisdiction_overlay_binding: {required_when_regulated: true}

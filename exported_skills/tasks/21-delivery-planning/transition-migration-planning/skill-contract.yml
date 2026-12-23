@@ -1,0 +1,51 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: transition-migration-planning
+kind: task
+disambiguation_peers: [delivery-roadmap-planning, vendor-rfp-exit-analysis]
+family_id: 21-delivery-planning
+profile_pack: core
+role: "Plans plateaus, waves, contracts."
+fast_exit_criteria: [Specs ok, 4 slots --strict]
+negative_triggers: [RFP->vendor-rfp-exit-analysis, law->jurisdictional-regulatory-research]
+standards_refs: ["ISO/IEC/IEEE 12207:2017"]
+concerns: [Evolvability]
+compatible_domain_clusters: [01-business, 09-delivery]
+procedure: [Check, Write 4 slots, Verify]
+ssot_authority: {canonical_topics: [transition-arch], delta_only_topics: []}
+triggers: [plan migration]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: [architecture/01-global-strategy/03-strategy/transition-architecture/baseline-target-gap-analysis.md, architecture/01-global-strategy/03-strategy/transition-architecture/intermediate-transition-states.md, architecture/01-global-strategy/03-strategy/transition-architecture/transition-roadmap.md, architecture/01-global-strategy/03-strategy/transition-architecture/architecture-contracts-register.md]
+required_outputs:
+- {path: architecture/01-global-strategy/03-strategy/transition-architecture/baseline-target-gap-analysis.md, page_class: decision, diataxis_quadrant: explanation}
+- {path: architecture/01-global-strategy/03-strategy/transition-architecture/architecture-contracts-register.md, page_class: artifact, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [enterprise-architect], stale_policy: warn}
+  - {type: context, from: [roi-analysis, migration-architect], stale_policy: warn}
+ produces:
+  - {type: tr, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [roi-analysis, migration-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Target baseline or owner missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 1ccb23208855f296e34526f242a32197ad92f90633079183f5002b8c72a931f9
+  references/domain-rules.md: 0e4941e85d31478ec9a56a5693451d5f6195c2496b1bdd1b087c4839aecc030a
+  references/output-contract.md: 4404bfe865c1ff0f2e02318479b6c79a868df54b49178eb6fee5d11049009c53
+  references/research-basis.md: 1af9edc934b8b6324353d4d389cbf2a8ab64d6673cae39cfb62daf589ce28a23
+  references/workflow-deep.md: 89fe9f4d5d5ee6b27ce15778861a5f351c8a7e3dc9b1e7f6f618dbbd3b9aed23
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: STRAT-GAP-REGISTER
+  band: 01-global-strategy
+  path: "05-governance/gap-register/{gap}.md"
+  page_class: blocked_seam
+  obligation: D
+  when: always
+  from_level: standard
+  wave: w1
+  owner: "{stage3_default_owner}"
+  template: output-template-blocked-seam.md

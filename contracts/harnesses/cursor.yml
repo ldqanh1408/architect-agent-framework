@@ -1,0 +1,68 @@
+schema_version: aaf-harness-descriptor/v18.1
+id: cursor
+display_name: Cursor Agent Host
+provenance: documented
+rationale: Declarative descriptor for Cursor skill discovery paths.
+config_dirs:
+  - .cursor
+workspace_doc_ignore_files: []
+plugin_root_env_vars:
+  - CURSOR_PLUGIN_ROOT
+project_dir_env_vars: []
+plugin_data_env_vars: []
+detect_env_vars:
+  - CURSOR_PLUGIN_ROOT
+subagents:
+  dispatch: native_parallel
+  named_agents: false
+  marker:
+    kind: none
+  max_parallel: null
+skill_dirs:
+  workspace_relative:
+    - .cursor/skills
+  home_relative:
+    - .cursor/skills
+  commands_home_relative: []
+dispatch_strategy:
+  kind: native_parallel
+  tool_name: Task
+  conformance: supported_unverified
+  conformance_note: "call shape checked by contract test; no live run recorded"
+  call_shape: per_job
+  call_args: {"subagent_type": "general-purpose", "description": "{label}", "prompt": "{prompt}"}
+  run_in_background: false
+  max_parallel: null
+  instruction_summary: "In Cursor, spawn parallel subagent Task calls (`run_in_background: false`)."
+session_log:
+  home_glob_patterns: []
+  compression: none
+  field_paths:
+    event_type: type
+    tool_name: tool_name
+    tool_input: tool_input
+mcp_install: manual
+enforcement_tier: server
+hook_events:
+  PreToolUse: none
+  Stop: none
+  SessionStart: none
+  UserPromptSubmit: none
+observability:
+- O1
+- O3
+host_verified: false
+evidence_ref: null
+evidence: []
+interaction:
+  mode: chat_turn
+  notes: "Unverified descriptor (no stored T3 run). Cursor has no measured structured option-id ask tool contract; list options with their option_id in chat and relay the chosen option_id to architect_ask_user. Free text is never accepted as an approval."
+# Host adapter metadata (the runtime sends no generation parameters to the host).
+model_adapter:
+  formatter: host_prompt
+  provider: host
+  prompt:
+    title: CURSOR ARCHITECT PROMPT
+    role: You are a Principal Software Architect running inside {display_name} at matrix coordinate **{matrix_id}**.
+    rules_heading: CURSOR EXECUTION RULES
+    rules: '{instruction_summary}'

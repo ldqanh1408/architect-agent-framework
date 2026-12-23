@@ -1,0 +1,132 @@
+schema_version: "2026.11"
+skill: observability-architect
+cluster: 08-quality-attribute
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/08-quality-attribute/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: observability
+  basis: named-archetype
+  basis_note: observability-architect resolved against named archetype `observability` with 0 fallback.
+slots:
+  - slot_id: observability-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: OBS
+    obligation: required
+    when: always
+    title: observability-architect Overview
+    authority_role: canonical
+  - slot_id: signals
+    path: 11-signals.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('signals') or evidence.has('domain_fact')
+    title: Signals
+    authority_role: canonical
+  - slot_id: slo
+    path: 12-slo.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('slo') or evidence.has('domain_fact')
+    title: Slo
+    authority_role: canonical
+  - slot_id: alerting
+    path: 20-alerting.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('alerting') or evidence.has('domain_fact')
+    title: Alerting
+    authority_role: canonical
+  - slot_id: telemetry-retention
+    path: 21-telemetry-retention.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('telemetry_retention') or evidence.has('domain_fact')
+    title: Telemetry Retention
+    authority_role: canonical
+  - slot_id: observability-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: OBS-FIT
+    obligation: required
+    when: always
+    title: OBS-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: signals
+    stem: signals
+    path: 11-signals.md
+    page_class: event_message
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-event-message.md
+    id_prefix: OBS
+    obligation: conditional
+    when: evidence.has('signals') or evidence.has('domain_fact')
+    title: Signals
+    authority_role: canonical
+  - module_id: slo
+    stem: slo
+    path: 12-slo.md
+    page_class: requirement
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-requirement.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('slo') or evidence.has('domain_fact')
+    title: Slo
+    authority_role: canonical
+  - module_id: alerting
+    stem: alerting
+    path: 20-alerting.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: MSG
+    obligation: conditional
+    when: evidence.has('alerting') or evidence.has('domain_fact')
+    title: Alerting
+    authority_role: canonical
+  - module_id: telemetry-retention
+    stem: telemetry-retention
+    path: 21-telemetry-retention.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('telemetry_retention') or evidence.has('domain_fact')
+    title: Telemetry Retention
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 08-quality-attribute
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `OBS-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

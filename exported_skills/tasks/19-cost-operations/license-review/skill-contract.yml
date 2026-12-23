@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: license-review
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [tco-analysis, sbom-vex-slsa-contract]
+family_id: 19-cost-operations
+profile_pack: core
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+pinned_upstream_versions:
+  - {name: SPDX, version_or_statute: "3.0.1", effective_date: "2024-09-01"}
+concern_priority_tier: C2
+role: Audit open-source SPDX license compatibility and copyleft duties.
+fast_exit_criteria: [components resolve to SPDX ID with linking/distribution verdict, license-audit-report.md flags copyleft conflicts and escalations]
+negative_triggers: [SBOM/OpenVEX/SLSA policy -> sbom-vex-slsa-contract, cloud cost estimation -> cost-estimation-task, national IP statutes -> jurisdictional-regulatory-research]
+standards_refs: [SPDX 3.0.1, ISO/IEC 5230:2020]
+concerns: [License Compatibility, Supply-Chain Governance]
+compatible_domain_clusters: [01-business]
+procedure: [Load SPDX inventory and distribution/linking model, Evaluate permissive and copyleft obligations, Author license-audit-report.md and run strict check]
+ssot_authority: {canonical_topics: [license-review], delta_only_topics: []}
+triggers: [audit open-source SPDX license compatibility]
+inputs:
+  - {name: workspace, type: markdown_doc, required: true, source: workspace_or_user}
+owns:
+  - architecture/01-global-strategy/06-risks/license-audit-report.md
+required_outputs:
+  - {path: architecture/01-global-strategy/06-risks/license-audit-report.md, page_class: audit_report, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes:
+    - {type: context, from: [enterprise-architect, release-architect], stale_policy: warn}
+  produces:
+    - {type: deliverable, to: [review-architect, release-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions:
+  - {code: MISSING-AUTHORITY, when: SPDX inventory or distribution model missing}
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: a491af2c3474aa0212331def6b7d94c635bee95269fbf6a0da310a151c81889d
+    references/domain-rules.md: 508f9e0caea975bf46388857f504e6fac3012840c85a452fa7687001b8a4cfbb
+    references/output-contract.md: 47e59786a737f1035a5fcb0a138e4c4d6f1e0d67ed0fc466db18afffb3dd0347
+    references/research-basis.md: 883b20f5662fd0d2a2ac7e472168443a5be7d6212409daa65fa4ede4f15f5e32
+    references/workflow-deep.md: fdf5033955833e74260e2c58aa7b0fd37df78acb36d7eaf121a8fe2059ef110f
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

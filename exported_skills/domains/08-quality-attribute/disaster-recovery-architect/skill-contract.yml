@@ -1,0 +1,47 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: disaster-recovery-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [availability-architect, reliability-architect]
+cluster_id: 08-quality-attribute
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO 22301, version_or_statute: "2019", effective_date: "2019-10-01"}]
+role: "Architects DR restoration order, RTO/RPO chains, and failback."
+fitness_prefix: DRA-FIT
+archetype: bcp-dr-recovery
+concern_priority_tier: C3
+jurisdiction_overlay_binding: {required_when_regulated: true}
+fast_exit_criteria: ["RTO/RPO chains bind IAM, keys, DNS, data", "declaration, restore, and failback pass"]
+negative_triggers: [active-active HA -> availability-architect, circuit breakers -> resilience-architect]
+standards_refs: [ISO/IEC-27031-2025, ISO-22301-2019]
+concerns: [rto-rpo-budgets, restoration-sequencing]
+compatible_task_families: [11-performance-design]
+ssot_authority: {canonical_topics: [DRA-FIT-seams], delta_only_topics: []}
+triggers: [design DRA-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/08-quality-attribute/{submodule}/{module}/", "architecture/02-domains/08-quality-attribute/{submodule}/disaster-recovery-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: continuity-req, from: [database-architect], stale_policy: warn}
+  - {type: context, from: [bcp-bia-drp-drill, backup-design], stale_policy: warn}
+ produces:
+  - {type: dr-spec, to: [sre-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+  - {type: deliverable, to: [bcp-bia-drp-drill, backup-design], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: RTO/RPO tiers or declarer missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: ff70ade7bc88dcf3a3ad6d9de7beed861872712e63e37c060ee63f5af69fd357
+  references/domain-rules.md: d46b688fe967fd81996b30ffced9099815fd9d8f4ef4d17004e794ccbd8e19e6
+  references/output-contract.md: def27996a90929e1d9650f20aa8b00b61ea0886f96ccd084246477a77fc8ebf6
+  references/research-basis.md: e62774ee7ff86d776cc78e716e8445f61906f4abc8c0043a21f42c90a5e57689
+  references/workflow-deep.md: 1a8e3f3dfa7d990b2be391f7c0cd5bd0449e5c0a7b7c913bec3d985603b961d7

@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: secure-file-upload-dam-pipeline
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [content-media-asset-architect, application-security-architect]
+family_id: 26-realtime-client-ux
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Design quarantine file upload leases, ASVS V12 scanning, and DAM delivery.
+fast_exit_criteria: ["<= 900 s leases, ASVS V12 magic-byte/CDR, cookieless CDN", "file-upload-dam-pipeline-spec.md passes strict check"]
+negative_triggers: ["CMS taxonomy -> content-media-asset-architect", "enterprise IAM -> application-security-architect"]
+standards_refs: ["OWASP ASVS 4.0.3", "ISO/IEC 27001:2022", "ISO/IEC 27040:2024", "C2PA v2.5"]
+concerns: [Upload Security]
+compatible_domain_clusters: [03-application]
+procedure: [Verify core pack and MIME/AppSec owners, "Bind leases, ASVS V12, CDR, and cookieless CDN", Author spec and run strict checks]
+ssot_authority: {canonical_topics: [secure-file-upload-dam-pipeline], delta_only_topics: []}
+triggers: [design secure file upload quarantine and DAM pipeline]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns:
+  - architecture/03-cross-cutting/01-mechanisms/file-upload-dam-pipeline-spec.md
+required_outputs:
+  - {path: architecture/03-cross-cutting/01-mechanisms/file-upload-dam-pipeline-spec.md, page_class: mechanism, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect, content-media-asset-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: MIME matrix or KMS owner missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: cc86e2842b7b317a834ad78fcee793e70f823b27d6b9b477f79c6c280e13cdc8
+    references/domain-rules.md: 81bc2c53319e92881c5c87efcd81fd39b2ba80c537e376e9d472af3b9b454503
+    references/output-contract.md: 03588e55a30fd23520398534ee5fa2d03d2c6375e26716637ec379e679f71038
+    references/research-basis.md: 3b04f4491095de48eb29f4dc10d4ebbe3b530c32f68fc6d8d44bfe73ada21dc4
+    references/workflow-deep.md: 8deedc6a40323a9fc69c1bbacc3ec7ed141f77bb21599a2653a08d255ea320b6
+token_budget: {level1_max_tokens: 2200}
+jurisdiction_overlay_binding: {required_when_regulated: true}

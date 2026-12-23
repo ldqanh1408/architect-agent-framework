@@ -1,0 +1,35 @@
+name: Harness support
+description: Request support or report integration behaviour for a coding harness
+title: "[Harness] "
+labels: ["enhancement"]
+body:
+  - type: input
+    id: harness
+    attributes:
+      label: Harness name and version
+      description: Which coding host or agent harness are you reporting on?
+      placeholder: "e.g. Claude Code, DSH, Codex CLI"
+    validations:
+      required: true
+  - type: textarea
+    id: plugin_mechanism
+    attributes:
+      label: How the harness runs plugins
+      description: Describe how this harness discovers plugins, launches MCP stdio servers, and triggers lifecycle hooks.
+    validations:
+      required: true
+  - type: textarea
+    id: install_output
+    attributes:
+      label: Output of `architect-runtime doctor --harness <id>` (and `install --harness dsh` if reporting DSH)
+      description: Paste what `architect-runtime doctor --harness <id>` printed (or `architect-runtime install --harness dsh --dry-run` for DeepSeek Harness).
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: Additional context
+      description: Any relevant harness capabilities, environment variables, or constraints.
+    validations:
+      required: false

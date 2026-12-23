@@ -1,0 +1,129 @@
+schema_version: "2026.11"
+skill: job-scheduling-architect
+cluster: 03-application
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/03-application/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: job-scheduler
+  basis: named-archetype
+  basis_note: job-scheduling-architect resolved against named archetype `job-scheduler` with 0 fallback.
+slots:
+  - slot_id: job-scheduling-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: JSA
+    obligation: required
+    when: always
+    title: job-scheduling-architect Overview
+    authority_role: canonical
+  - slot_id: cron-calendars
+    path: 11-cron-calendars.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('cron_calendars') or evidence.has('domain_fact')
+    title: Cron Calendars
+    authority_role: canonical
+  - slot_id: lease-fencing
+    path: 12-lease-fencing.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('lease_fencing') or evidence.has('domain_fact')
+    title: Lease Fencing
+    authority_role: canonical
+  - slot_id: misfire-policy
+    path: 13-misfire-policy.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('misfire_policy') or evidence.has('domain_fact')
+    title: Misfire Policy
+    authority_role: canonical
+  - slot_id: dlq-job-replay
+    path: 20-dlq-job-replay.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('dlq_job_replay') or evidence.has('domain_fact')
+    title: DLQ Job Replay
+    authority_role: canonical
+  - slot_id: job-scheduling-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: JSA-FIT
+    obligation: required
+    when: always
+    title: JSA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: cron-calendars
+    stem: cron-calendars
+    path: 11-cron-calendars.md
+    page_class: artifact
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-artifact.md
+    id_prefix: STAGE
+    obligation: conditional
+    when: evidence.has('cron_calendars') or evidence.has('domain_fact')
+    title: Cron Calendars
+    authority_role: canonical
+  - module_id: lease-fencing
+    stem: lease-fencing
+    path: 12-lease-fencing.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RES
+    obligation: conditional
+    when: evidence.has('lease_fencing') or evidence.has('domain_fact')
+    title: Lease Fencing
+    authority_role: canonical
+  - module_id: misfire-policy
+    stem: misfire-policy
+    path: 13-misfire-policy.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: RULE
+    obligation: conditional
+    when: evidence.has('misfire_policy') or evidence.has('domain_fact')
+    title: Misfire Policy
+    authority_role: canonical
+  - module_id: dlq-job-replay
+    stem: dlq-job-replay
+    path: 20-dlq-job-replay.md
+    page_class: runtime_scenario
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-runtime-scenario.md
+    id_prefix: OPS
+    obligation: conditional
+    when: evidence.has('dlq_job_replay') or evidence.has('domain_fact')
+    title: DLQ Job Replay
+    authority_role: canonical
+forbidden_slots:
+  - domains outside assigned owns_root
+  - hardcoded regional statutory law
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `JSA-FIT`
+    severity: error

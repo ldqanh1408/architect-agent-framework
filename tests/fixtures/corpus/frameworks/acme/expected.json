@@ -1,0 +1,496 @@
+{
+  "Inherited.java": {
+    "target_path": "src/Inherited.java",
+    "index": {
+      "language": "java",
+      "refs": [
+        [
+          "AcmeController",
+          "extends",
+          3
+        ]
+      ],
+      "symbols": [
+        [
+          "Orders",
+          "class",
+          3,
+          6
+        ],
+        [
+          "x",
+          "method",
+          4,
+          5
+        ],
+        [
+          "Other",
+          "class",
+          8,
+          11
+        ],
+        [
+          "y",
+          "method",
+          9,
+          10
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /x",
+        "line_start": 4,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "Plain.java": {
+    "target_path": "src/Plain.java",
+    "index": {
+      "language": "java",
+      "symbols": [
+        [
+          "Plain",
+          "class",
+          3,
+          8
+        ],
+        [
+          "x",
+          "method",
+          5,
+          7
+        ]
+      ]
+    },
+    "negative_for": [
+      "acme.route.java",
+      "acme.auth.java",
+      "acme.public.java"
+    ],
+    "items": []
+  },
+  "Prefix.java": {
+    "target_path": "src/Prefix.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "com.acme.web.Get"
+      ],
+      "symbols": [
+        [
+          "Orders",
+          "class",
+          5,
+          12
+        ],
+        [
+          "x",
+          "method",
+          7,
+          8
+        ],
+        [
+          "health",
+          "method",
+          10,
+          11
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /api/x",
+        "line_start": 7,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /health",
+        "line_start": 10,
+        "line_end": 11,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "Secured.java": {
+    "target_path": "src/Secured.java",
+    "index": {
+      "language": "java",
+      "imports": [
+        "com.acme.web.Get"
+      ],
+      "symbols": [
+        [
+          "Secured",
+          "class",
+          5,
+          13
+        ],
+        [
+          "s",
+          "method",
+          7,
+          8
+        ],
+        [
+          "p",
+          "method",
+          10,
+          12
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /s",
+        "line_start": 7,
+        "line_end": 8,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /p",
+        "line_start": 10,
+        "line_end": 12,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "chain.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "acme"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /s",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port",
+          "authorization_rule"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /p",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "client.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "acme"
+      ]
+    },
+    "items": [
+      {
+        "kind": "client_call",
+        "name": "/orders",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "client_call",
+        "name": "https://api.example.com/o",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "outbound_call"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "client_call",
+        "name": "`${base}/o`",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "outbound_call",
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "client_call",
+        "name": "/o/{id}",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "backend_call"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "dynamic.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "acme"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET base + \"/z\"",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /a/b",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET Paths.ORDERS",
+        "line_start": 5,
+        "line_end": 5,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": []
+  },
+  "engine.go": {
+    "index": {
+      "language": "go",
+      "imports": [
+        "github.com/acme/acme"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /x",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "lib_route.ts": {
+    "target_path": "lib/route.ts",
+    "index": {
+      "language": "typescript",
+      "symbols": [
+        [
+          "GET",
+          "function",
+          1,
+          3
+        ]
+      ]
+    },
+    "negative_for": [
+      "acme.file_route"
+    ],
+    "items": []
+  },
+  "lookalike.go": {
+    "index": {
+      "language": "go",
+      "imports": [
+        "github.com/acme/acmex"
+      ]
+    },
+    "negative_for": [
+      "acme.route.go"
+    ],
+    "items": []
+  },
+  "msw.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "msw",
+        "express"
+      ]
+    },
+    "negative_for": [
+      "acme.route.js",
+      "acme.client.js",
+      "acme.auth_chain.js"
+    ],
+    "items": []
+  },
+  "prefix.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "acme"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /api/x",
+        "line_start": 4,
+        "line_end": 4,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      },
+      {
+        "kind": "endpoint",
+        "name": "GET /g/y",
+        "line_start": 6,
+        "line_end": 6,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "route.ts": {
+    "target_path": "app/x/route.ts",
+    "index": {
+      "language": "typescript",
+      "symbols": [
+        [
+          "GET",
+          "function",
+          1,
+          3
+        ]
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /x",
+        "line_start": 1,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "routes.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "acme"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /x",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": false
+      }
+    ],
+    "negative_for": []
+  },
+  "unbound.js": {
+    "index": {
+      "language": "javascript",
+      "imports": [
+        "acme"
+      ]
+    },
+    "items": [
+      {
+        "kind": "endpoint",
+        "name": "GET /y",
+        "line_start": 3,
+        "line_end": 3,
+        "tokens": [
+          "inbound_port"
+        ],
+        "members": [],
+        "undecided": true
+      }
+    ],
+    "negative_for": []
+  }
+}

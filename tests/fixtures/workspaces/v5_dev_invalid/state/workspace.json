@@ -1,0 +1,7 @@
+{
+  "schema_version": "aaf-workspace/v0-dev",
+  "project_slug": "v5-dev-invalid",
+  "plugin_version": "5.0.0-dev",
+  "harness": "claude-code",
+  "created_at": "2025-12-01T00:00:00+00:00"
+}

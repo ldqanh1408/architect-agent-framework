@@ -1,0 +1,42 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: data-migration-design
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [schema-design, backup-design, replication-design]
+family_id: 09-data-design
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-iec-9075, version_or_statute: "SQL-2023", effective_date: "2023-06-01"}]
+role: "Design zero-downtime schema migrations, backfills, and cutovers."
+concern_priority_tier: C4
+fast_exit_criteria: ["Expand-contract phases, backfill batching, and parity checks specified", "Rollback triggers, lock bounds, and dual-write windows cite evidence"]
+negative_triggers: [greenfield table modeling -> schema-design, RPO/RTO backup schedules -> backup-design]
+standards_refs: ["ISO/IEC 9075:2023", "ISO/IEC/IEEE 42010:2022"]
+concerns: [Data Integrity, Zero-Downtime]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify active pack in workspace, "Author declared owns[] per template", Run check_output_docs.py --strict and sync ledger]
+ssot_authority: {canonical_topics: [data-migration-design], delta_only_topics: []}
+triggers: [requested work is Schema Migration Strategy]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns: [architecture/04-delivery/00-planning/schema-migration-plan.md]
+required_outputs:
+- {path: architecture/04-delivery/00-planning/schema-migration-plan.md, page_class: planning, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [enterprise-architect, migration-architect], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect, migration-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: "source/target schemas, active writers, or downtime budget absent"}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 38dde5e01633715902d597dfbaa4d38cab6003ed4053095f0637ff4923f4ef41
+  references/domain-rules.md: 9be583ef23243bc25a7ce935c4a46bd6f65ab386424a2876dfb9f24e8501b10e
+  references/output-contract.md: 4c0d9ac9a06f2f1e82637754635151aef34d988120bb6f4cadf2fbd0823d36d7
+  references/research-basis.md: 61bea9f860e9aa3d090d8607adadf15a5ae4f41a8663fca2e0b849559ac2372b
+  references/workflow-deep.md: a527cc3676f840c894a0c7447a61453836cc7408052bac9f37232b834585bc90
+token_budget: {level1_max_tokens: 2200}

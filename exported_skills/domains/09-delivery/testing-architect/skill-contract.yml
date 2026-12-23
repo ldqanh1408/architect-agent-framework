@@ -1,0 +1,57 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: testing-architect
+kind: domain
+domain_role: specialist
+disambiguation_peers: [sre-architect, review-architect]
+cluster_id: 09-delivery
+profile_pack: core
+edition_tier: paid
+freshness_tier: standard_180d
+next_review_date: "2027-05-30"
+role: Architects cross-system verification strategies and TST-FIT seams.
+fitness_prefix: TST-FIT
+archetype: verification-strategy
+fast_exit_criteria: ["product risks map to deterministic oracles, environments, and test data", "verification tiers bound flakiness, isolation, and release-gate evidence"]
+negative_triggers: [unit test cases -> unit-testing-strategy, ISO 29119 task -> iso29119-test-lifecycle, production ops -> sre-architect]
+standards_refs: [ISO/IEC/IEEE 29119-1, ISO/IEC 25010]
+concerns: [risk-coverage, test-oracles]
+compatible_task_families: [01-discovery]
+ssot_authority: {canonical_topics: [TST-FIT-seams], delta_only_topics: []}
+triggers: [design TST-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/09-delivery/{submodule}/{module}/", "architecture/02-domains/09-delivery/{submodule}/testing-architect/"]
+required_outputs:
+- {path: 00-overview.md,page_class: overview,diataxis_quadrant: explanation}
+- {path: 11-iso29119-strat.md,page_class: test_strategy,diataxis_quadrant: reference}
+- {path: 12-contract-tests.md,page_class: test_strategy,diataxis_quadrant: how-to}
+- {path: 13-synth-test-data.md,page_class: artifact,diataxis_quadrant: reference}
+- {path: 20-flake-oracle.md,page_class: verification,diataxis_quadrant: reference}
+- {path: 99-fitness.md,page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Required context missing or stale}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: 1b323dbeaf673f0dfe63d228a09d8a6f47bfb061a7b036bed65b94c38b5eab11
+  references/domain-rules.md: 804df2cbe888459c82bbbff4fb52da1f59e4d7406f4996318aa6649b2dfe8863
+  references/output-contract.md: 6a583914b9e48224210a577a7475d9d45780a2c19b5af47dd21688d0e75eabf2
+  references/research-basis.md: a5429c189b0dcf2e6b7130e8c959a295ab859a1c673d393d13b19eb2e87db8f5
+  references/workflow-deep.md: 94dad667dc2de2cb4099a3b64475333e8a834c95eb9757e99c309eba216a3b2a
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: DELIV-QUALITY
+  band: 04-delivery
+  path: 01-quality/verification-and-acceptance-gates.md
+  page_class: test_strategy
+  obligation: M
+  when: "evidence.has('deployable_unit')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-test-strategy.md

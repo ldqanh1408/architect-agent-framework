@@ -1,0 +1,52 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: context-mapping
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [aggregate-design, domain-event-design, entity-discovery]
+family_id: 03-domain-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "42010:2022", effective_date: "2022-11-01"}]
+role: Map upstream-downstream relationships and translation seams.
+concern_priority_tier: C4
+fast_exit_criteria: [context pairs declare DDD pattern and direction, ACL seams trace to accepted contracts]
+negative_triggers: ["aggregate invariants -> aggregate-design", "domain event schema -> domain-event-design"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [Bounded Context Coupling, Semantic Translation]
+compatible_domain_clusters: [02-domain]
+procedure: [Verify accepted bounded-context inventory, Classify DDD patterns in context-map-diagram.md, Run check_output_docs.py --strict and hand off]
+ssot_authority: {canonical_topics: [context-mapping], delta_only_topics: []}
+triggers: [requested work is Context Mapping]
+inputs: [{name: workspace, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/02-domains/00-overview/context-map-diagram.md
+required_outputs:
+  - {path: architecture/02-domains/00-overview/context-map-diagram.md, page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [ddd-architect, bounded-context-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [context-mapping-architect, review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Bounded context owners unconfirmed}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: d0f7eb79ea6a48713a47609c10cb62dcca302416f23a782ae574d880b203c878
+    references/domain-rules.md: 7c67f2001a3868fa46ccb5312d0ec8658ae885bb1d2e8dd77928d03ce2eb524b
+    references/output-contract.md: d12fe358d2edf60547b461e847c8acb0ece1299c86109ac9b1ff43efd7184b17
+    references/research-basis.md: 1f42e2f5792d9b72ef2107c7a334d3190fa65260f338676b726447ff06fc03a2
+    references/workflow-deep.md: 9bfc5ff05041571585b38dccf91725f79f9feee0670feb066752515fc37b5294
+token_budget: {level1_max_tokens: 2200}
+document_tree_slots:
+- id: DOM-CONTEXT-MAP
+  band: 02-domains
+  path: 00-overview/context-map.md
+  page_class: overview
+  obligation: M
+  when: always
+  from_level: standard
+  wave: w2
+  owner: "{stage3_default_owner}"
+  template: output-template-overview.md

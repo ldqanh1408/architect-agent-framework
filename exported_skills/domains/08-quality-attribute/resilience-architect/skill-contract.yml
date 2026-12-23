@@ -1,0 +1,60 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: resilience-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [reliability-architect, disaster-recovery-architect]
+cluster_id: 08-quality-attribute
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: iso-25010, version_or_statute: "2023", effective_date: "2023-11-01"}]
+role: Governs RES-FIT fault isolation and degradation seams.
+fitness_prefix: RES-FIT
+archetype: resilience-availability
+concern_priority_tier: C3
+fast_exit_criteria: [bulkheads and call bounds explicit, RES-FIT shedding stops cascades]
+negative_triggers: [DR RPO/RTO -> disaster-recovery-architect, breaker -> circuit-breaker-design]
+standards_refs: ["ISO/IEC 25010:2023"]
+concerns: [Fault Isolation, Degradation]
+compatible_task_families: [11-performance-design]
+ssot_authority: {canonical_topics: [RES-FIT-seams], delta_only_topics: []}
+triggers: [design RES-FIT seams]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/08-quality-attribute/{submodule}/{module}/", "architecture/02-domains/08-quality-attribute/{submodule}/resilience-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-quorum-spec.md, page_class: requirement, diataxis_quadrant: reference}
+- {path: 12-cell-split.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 13-load-shed.md, page_class: runtime_scenario, diataxis_quadrant: how-to}
+- {path: 20-chaos-plan.md, page_class: test_strategy, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Minimum outcome owner absent}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: dcca122d3e120f3b8bbc1fde898272e6301205bf00950baf00c9bfbc48d65829
+  references/domain-rules.md: c50d3d6da96e1978e2cbf218ebd949867764fa9f0ccf04eb9e6b3dbd10f62010
+  references/output-contract.md: f39bf748d9482a66649d030c6725014ff1428e158aeebb39831983f807afabec
+  references/research-basis.md: a750bceb3cb76f9161739f8df92ef06735b2f212cb117f0a3e1d0fff18a5c9ac
+  references/workflow-deep.md: ad495b8966b3fcac59fed2abc180250b37e50fccdfc5d618545c6fda40713916
+jurisdiction_overlay_binding: {required_when_regulated: true}
+document_tree_slots:
+- id: XCUT-MECHANISMS
+  band: 03-cross-cutting
+  path: 01-mechanisms/resilience-and-idempotency.md
+  page_class: mechanism
+  obligation: M
+  when: "evidence.has('outbound_call')"
+  from_level: standard
+  wave: w5
+  owner: "{stage3_default_owner}"
+  template: output-template-mechanism.md

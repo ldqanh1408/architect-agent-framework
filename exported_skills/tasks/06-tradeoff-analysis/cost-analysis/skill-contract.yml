@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: cost-analysis
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [architecture-comparison, roi-analysis, tco-analysis]
+family_id: 06-tradeoff-analysis
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C6
+role: "Quantify comparative build, run, and migration costs across options."
+pinned_upstream_versions: [{name: ISO/IEC/IEEE 42010, version_or_statute: "2022", effective_date: "2022-11-01"}]
+fast_exit_criteria: ["CapEx, OpEx, and migration drivers quantified per option", Unit economics and sensitivity pass --strict]
+negative_triggers: ["NPV investment case -> roi-analysis", "cloud spend tuning -> finops-optimization", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022"]
+concerns: [CostEfficiency, Traceability]
+compatible_domain_clusters: [01-business, 06-infrastructure]
+procedure: ["Verify pack, pricing, workload, and horizon", "Model CapEx, OpEx, migration, unit sensitivity", "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [cost-analysis], delta_only_topics: []}
+triggers: [Cost Analysis]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - architecture/01-global-strategy/03-strategy/style-assessments/tco-cost-model.md
+required_outputs:
+  - {path: architecture/01-global-strategy/03-strategy/style-assessments/tco-cost-model.md, page_class: decision, diataxis_quadrant: explanation}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: pricing basis or horizon absent}, {code: STALE-UPSTREAM, when: rate card digest changed}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: 72f7cab8fdf68878e511ad516c1f198cb8fee29314ff700f8dc1fcb7879215d0
+    references/domain-rules.md: a6d24a29d713871ccc0cfe64fe2fa6e5a9f61c1cd1878ff7ba01dbbf50581c86
+    references/output-contract.md: 89f5d5029a19458bb00453f5a818c9784110f415c82673037a36cefe21154cb4
+    references/research-basis.md: a2c70e87ec78240eef4130eacb1a3a12298a98e24e6294d19b298b0e87ba1c7b
+    references/workflow-deep.md: cb1160095d27d4bf19083ff93ceab20a2c1cb6ff86f339efaaee6685cb2e0729
+token_budget: {level1_max_tokens: 2200}

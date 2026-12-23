@@ -1,0 +1,50 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: "_shared/contracts/base-skill-contract.yml"
+skill: "edge-architect"
+kind: domain
+domain_role: umbrella
+disambiguation_peers: ["backend-service-architect","gateway-architect"]
+cluster_id: "03-application"
+profile_pack: core
+edition_tier: paid
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+role: "Edge placement & EDG-FIT."
+fitness_prefix: "EDG-FIT"
+archetype: "app-edge-routing"
+fast_exit_criteria: ["ingress->gateway-architect","EDG-FIT"]
+negative_triggers: ["ingress->gateway-architect","cache->cache-architect"]
+standards_refs: ["ISO-42010:2022",RFC 9110]
+concerns: [edge]
+compatible_task_families: ["04-arch-style-selection"]
+ssot_authority: {canonical_topics: ["EDG-FIT"],delta_only_topics: []}
+triggers: ["EDG-FIT"]
+inputs: [{name: scope,type: md,required: true,source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/","architecture/02-domains/03-application/{submodule}/edge-architect/"]
+required_outputs:
+- {path: "00-overview.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "11-edge-compute.md",page_class: overview,diataxis_quadrant: explanation}
+- {path: "12-cdn-cache-rules.md",page_class: mechanism,diataxis_quadrant: "how-to"}
+- {path: "13-edge-auth-token.md",page_class: mechanism,diataxis_quadrant: reference}
+- {path: "20-edge-failover.md",page_class: runtime_scenario,diataxis_quadrant: "how-to"}
+- {path: "99-fitness.md",page_class: verification,diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx,from: ["workspace-bootstrap-manifest"],stale_policy: warn}
+ produces:
+  - {type: seam,to: ["review-architect"],schema_ref: "_shared/schemas/handoff-envelope.schema.json"}
+skill_blocking_conditions: [{code: "MISSING-AUTHORITY",when: No owner}]
+context_loading:
+ load_when: {deep: "references/guide-*.md"}
+ content_sha256:
+  references/distinctions.md: 79b02955af99cd5ba849dbd39c55e66f61db4a2811b131689e4f908d597de5d2
+  references/domain-rules.md: 5df48a42a798938496089fdd24798fdc73a698951d53dcd454288b5488403858
+  references/guide-1-edge-compute.md: c5b10bdf22e8ed7fc33b386cbd2bf24cd84253e558091121818da5f1ef1974b1
+  references/guide-2-cdn-cache-rules.md: a05976b5043616c1e9e39ee8082f7436ee2c2f322aca2951f3ea61bab49b3cf4
+  references/guide-3-edge-auth-token.md: 15a0f33e0f750d14e7c6860db8708525e3db7de9410fa5df907fafd1fecea96e
+  references/guide-4-edge-failover.md: b5f8f9d74a1b80d272c3d96783448fd16357430635b660de97247687581ab28a
+  references/output-contract.md: 43029b36b43ba25ee904441647b5c9bf4e752c710e6d689c4c33dda37133b83b
+  references/research-basis.md: 362b52401ddd07c83f097ccf4973dab240a18f27cba303dffbc86e4eedc369f3
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: "tier-1"}

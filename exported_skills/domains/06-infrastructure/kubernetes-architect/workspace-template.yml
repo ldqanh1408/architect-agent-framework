@@ -1,0 +1,153 @@
+schema_version: "2026.11"
+skill: kubernetes-architect
+cluster: 06-infrastructure
+kind: domain
+profile_pack: core
+domain_role: specialist
+discovery_role: specialist_leaf
+owns_root: "architecture/02-domains/06-infrastructure/{submodule}/{module}/"
+jurisdiction_overlay_binding:
+  required_when_regulated: true
+  overlay_schema: _shared/schemas/jurisdiction-overlay.schema.json
+  provider_skill: jurisdictional-regulatory-research
+output_module_resolution:
+  archetype: kubernetes-containers
+  basis: named-archetype
+  basis_note: kubernetes-architect resolved against named archetype `kubernetes-containers` with 0 fallback.
+slots:
+  - slot_id: kubernetes-architect-overview
+    path: 00-overview.md
+    page_class: overview
+    diataxis_quadrant: explanation
+    template: _shared/assets/output-template-domain.md
+    id_prefix: KA
+    obligation: required
+    when: always
+    title: kubernetes-architect Overview
+    authority_role: canonical
+  - slot_id: cluster-tenancy
+    path: 11-cluster-tenancy.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('cluster_tenancy') or evidence.has('domain_fact')
+    title: Cluster Tenancy
+    authority_role: canonical
+  - slot_id: workload-scale
+    path: 12-workload-scale.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('workload_scale') or evidence.has('domain_fact')
+    title: Workload Scale
+    authority_role: canonical
+  - slot_id: cni-csi-net
+    path: 13-cni-csi-net.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('cni_csi_net') or evidence.has('domain_fact')
+    title: Cni Csi Net
+    authority_role: canonical
+  - slot_id: pod-sec-admit
+    path: 20-pod-sec-admit.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('pod_sec_admit') or evidence.has('domain_fact')
+    title: Pod Sec Admit
+    authority_role: canonical
+  - slot_id: upgrade-etcd-dr
+    path: 21-upgrade-etcd-dr.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DR
+    obligation: conditional
+    when: evidence.has('upgrade_etcd_dr') or evidence.has('domain_fact')
+    title: Upgrade Etcd Dr
+    authority_role: canonical
+  - slot_id: kubernetes-architect-fitness
+    path: 99-fitness.md
+    page_class: verification
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-fitness.md
+    id_prefix: KA-FIT
+    obligation: required
+    when: always
+    title: KA-FIT Fitness Self-Check
+    authority_role: canonical
+output_modules:
+  - module_id: cluster-tenancy
+    stem: cluster-tenancy
+    path: 11-cluster-tenancy.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('cluster_tenancy') or evidence.has('domain_fact')
+    title: Cluster Tenancy
+    authority_role: canonical
+  - module_id: workload-scale
+    stem: workload-scale
+    path: 12-workload-scale.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: CAPA
+    obligation: conditional
+    when: evidence.has('workload_scale') or evidence.has('domain_fact')
+    title: Workload Scale
+    authority_role: canonical
+  - module_id: cni-csi-net
+    stem: cni-csi-net
+    path: 13-cni-csi-net.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: API
+    obligation: conditional
+    when: evidence.has('cni_csi_net') or evidence.has('domain_fact')
+    title: Cni Csi Net
+    authority_role: canonical
+  - module_id: pod-sec-admit
+    stem: pod-sec-admit
+    path: 20-pod-sec-admit.md
+    page_class: mechanism
+    diataxis_quadrant: reference
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: SEC
+    obligation: conditional
+    when: evidence.has('pod_sec_admit') or evidence.has('domain_fact')
+    title: Pod Sec Admit
+    authority_role: canonical
+  - module_id: upgrade-etcd-dr
+    stem: upgrade-etcd-dr
+    path: 21-upgrade-etcd-dr.md
+    page_class: mechanism
+    diataxis_quadrant: how-to
+    template: _shared/assets/output-template-mechanism.md
+    id_prefix: DR
+    obligation: conditional
+    when: evidence.has('upgrade_etcd_dr') or evidence.has('domain_fact')
+    title: Upgrade Etcd Dr
+    authority_role: canonical
+forbidden_slots:
+  - domains outside 06-infrastructure
+  - hardcoded territory statutory timelines (use jurisdictional-regulatory-research)
+checklist_gates:
+  - gate: FIT-PREFIX-CHECK
+    check: Every FIT row uses `KA-FIT`
+    severity: error
+  - gate: PROVENANCE-10-KEYS
+    check: All 10 provenance frontmatter keys and H2 anchors present
+    severity: error

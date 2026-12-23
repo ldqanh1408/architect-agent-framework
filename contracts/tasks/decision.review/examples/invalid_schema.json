@@ -1,0 +1,5 @@
+{
+  "schema_version": "jev-verdict-contract/v16.4",
+  "dp_id": "DP-01",
+  "verdicts": {"DP-01": {"choice": "candidate-key"}}
+}

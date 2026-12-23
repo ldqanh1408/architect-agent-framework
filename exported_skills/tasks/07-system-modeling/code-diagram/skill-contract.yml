@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: code-diagram
+kind: task
+domain_role: null
+discovery_role: specialist_leaf
+disambiguation_peers: [class-diagram, component-diagram, container-diagram]
+family_id: 07-system-modeling
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+concern_priority_tier: C4
+role: Generate revision-pinned C4 Level 4 class/interface diagrams.
+pinned_upstream_versions: [{name: ISO/IEC 19505-2, version_or_statute: "2012", effective_date: "2012-04-01"}]
+fast_exit_criteria: [All classes and interfaces pinned to exact source SHA, Mermaid/PlantUML syntax and scope pass --strict]
+negative_triggers: ["C4 Level 3 components -> component-diagram", "conceptual UML classes -> class-diagram", "national law -> jurisdictional-regulatory-research"]
+standards_refs: ["ISO/IEC/IEEE 42010:2022", "ISO/IEC 19505-2:2012"]
+concerns: [Traceability, Comprehension]
+compatible_domain_clusters: [03-application]
+procedure: ["Verify pack, package scope, and source SHA", Extract bounded types into Mermaid/PlantUML, "Author owns[], run --strict, sync ledger"]
+ssot_authority: {canonical_topics: [code-diagram], delta_only_topics: []}
+triggers: [C4 Code Diagram Modeling]
+inputs: [{name: workspace, type: md, required: true, source: workspace}]
+owns:
+  - "architecture/tasks/{run-id}/code-diagram/c4-code-diagram-mermaid-plantuml.md"
+required_outputs:
+  - {path: "architecture/tasks/{run-id}/code-diagram/c4-code-diagram-mermaid-plantuml.md", page_class: diagram, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [enterprise-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: source revision or scope missing}, {code: STALE-UPSTREAM, when: source tree changed after extraction}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: c777f674f5e7a3837a3319f095b71825a4e730849a50facd8de4dee8e0722773
+    references/domain-rules.md: 7acf74d67d598a527b3131e895b3ffe8be231b272f3cd2430e76bb49386068a1
+    references/output-contract.md: 1eb01198ca985accab09f5bcd9d28f73c2ca73037c6079c60fd752ed0ffc7db9
+    references/research-basis.md: d44a017ccea0b255ab83d6e5d238ffd23a390840ee503380bcd0f87f42976955
+    references/workflow-deep.md: 90868599275f884430a511231a954e4a237854be6879efea9b155b766c74dcb7
+token_budget: {level1_max_tokens: 2200}

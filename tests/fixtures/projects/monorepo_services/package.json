@@ -1,0 +1,8 @@
+{
+  "name": "commerce-monorepo",
+  "private": true,
+  "workspaces": [
+    "services/*",
+    "packages/*"
+  ]
+}

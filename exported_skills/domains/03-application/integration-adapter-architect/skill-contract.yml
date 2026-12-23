@@ -1,0 +1,49 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: integration-adapter-architect
+kind: domain
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [backend-service-architect, context-mapping-architect]
+cluster_id: 03-application
+profile_pack: core
+edition_tier: paid
+role: Cross-system mediation INT-FIT seams.
+fitness_prefix: INT-FIT
+archetype: integration-adapter
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: [{name: ietf-rfc-9110, version_or_statute: "9110", effective_date: "2022-06-01"}]
+concern_priority_tier: C4
+fast_exit_criteria: [contracts align -> no adapter needed, "mapping, idempotency, INT-FIT pass"]
+negative_triggers: [canonical API -> api-architect, context map -> context-mapping-architect]
+standards_refs: [RFC 9110]
+concerns: [translation, failure-isolation]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [INT-FIT-seams], delta_only_topics: []}
+triggers: [cross-system contract mismatch]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/", "architecture/02-domains/03-application/{submodule}/integration-adapter-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-provider-contract.md, page_class: api_contract, diataxis_quadrant: reference}
+- {path: 12-translation.md, page_class: artifact, diataxis_quadrant: how-to}
+- {path: 13-failure-mapping.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 20-credentials.md, page_class: mechanism, diataxis_quadrant: how-to}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: context, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Source/target contract version missing}]
+context_loading:
+ load_when: {deep_path: references/workflow-deep.md}
+ content_sha256:
+  references/distinctions.md: e18114d8f467bf3e2ab70f5ec8a2cd057857a028bffad82ed67e5c0db2a235f2
+  references/domain-rules.md: 257f30a4875ee23510190affc44688bea60f5ab5819fb8724e8c962a25885c07
+  references/output-contract.md: 2d8fa257a85545692243dc597d34d881bbd2a19315e495ab7706840d4540b13f
+  references/research-basis.md: 206440b56257e275fc6c57ded38b02ef9674ac72631ce2bce034030165f672a3
+  references/workflow-deep.md: 25d2f3b68b2a9e77b59400d48c785e70d1d0d682b126c2a0e779c2d2c6352494
+jurisdiction_overlay_binding: {required_when_regulated: true}

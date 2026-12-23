@@ -1,0 +1,48 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: microservice-architect
+kind: domain
+domain_role: umbrella
+discovery_role: cluster_entrypoint
+disambiguation_peers: [backend-service-architect, modular-monolith-architect]
+cluster_id: 03-application
+profile_pack: core
+role: Microservices & MS-FIT seams.
+fitness_prefix: MS-FIT
+archetype: microservice-topology
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+fast_exit_criteria: [monolith -> modular-monolith-architect, MS-FIT]
+negative_triggers: [mod -> modular-monolith-architect, svc -> backend-service-architect]
+standards_refs: ["ISO-42010:2022"]
+concerns: [service-autonomy]
+compatible_task_families: [04-arch-style-selection]
+ssot_authority: {canonical_topics: [MS-FIT], delta_only_topics: []}
+triggers: [microservices]
+inputs: [{name: scope, type: md, required: true, source: workspace}]
+owns: ["architecture/02-domains/03-application/{submodule}/{module}/", "architecture/02-domains/03-application/{submodule}/microservice-architect/"]
+required_outputs:
+- {path: 00-overview.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 11-bounded-ctx-map.md, page_class: overview, diataxis_quadrant: explanation}
+- {path: 99-fitness.md, page_class: verification, diataxis_quadrant: reference}
+typed_handoffs:
+ consumes:
+  - {type: ctx, from: [workspace-bootstrap-manifest], stale_policy: warn}
+ produces:
+  - {type: seam, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: Owner missing}]
+context_loading:
+ load_when: {deep: references/guide-*.md}
+ content_sha256:
+  references/distinctions.md: 2537e0b34cb2ce5bb430f02058e535ed2b2497d34803e767fcb79bc54cd73347
+  references/domain-rules.md: bcddb4628610a93628ec0f7da4e8d0ebe75434bcd5c1e3ce4a51d12328489314
+  references/guide-1-bounded-ctx-map.md: 5b6ff2894a3d11417e6bf95417c351ab72a66f8edd5211d212f3b933a9001d7a
+  references/guide-2-sync-async-split.md: 2141e673b1cee0ddb5d649e2d3ab3dd1e50cfa29fb99ae3be5dd3c42a0415b45
+  references/guide-3-service-data-owner.md: b4ab03774ba0bd551cefa9413d7c857dd20ea4ed427617fdcdb330f40888f2bb
+  references/guide-4-dist-tx-seam.md: 3c55061e1e98a58dc148ce002a46aaf1a253461c4aa0965a342e3bd552e2e01d
+  references/guide-5-sidecar-proxy-mesh.md: 3951e6e4fdc6f613894a7a0febd936096c4f1e732a566bbebb44af8fd52b7d64
+  references/output-contract.md: 046b6c0c3e2011cec4d1800d7a262039ba452c5e082bde44c8ebafd947df52b6
+  references/research-basis.md: 95617dea3c5aed663a7ff165b8764906d6edd10c96c57b477428e8a58295b158
+jurisdiction_overlay_binding: {required_when_regulated: true}
+evaluations: {tier: tier-1}

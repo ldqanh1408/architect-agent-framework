@@ -1,0 +1,41 @@
+schema_version: "2026.11"
+contract_version: "2.2"
+extends: _shared/contracts/base-skill-contract.yml
+skill: websocket-sse-realtime-design
+kind: task
+domain_role: specialist
+discovery_role: specialist_leaf
+disambiguation_peers: [cli-sdk-devportal-dx-design, asyncapi-design, webhook-design]
+family_id: 26-realtime-client-ux
+profile_pack: core
+freshness_tier: evergreen_365d
+next_review_date: "2027-11-30"
+pinned_upstream_versions: []
+role: Design RFC 6455/9220 WebSocket and SSE client wire contracts.
+fast_exit_criteria: ["channels pin heartbeats, Last-Event-ID, caps", "spec passes check_output_docs --strict"]
+negative_triggers: ["Kafka topics -> asyncapi-design", "HTTP webhooks -> webhook-design", "laws -> jurisdictional-regulatory-research"]
+standards_refs: [IETF RFC 6455, IETF RFC 9220, WHATWG SSE, AsyncAPI 3.0.0]
+concerns: [Realtime Wire Interoperability]
+compatible_domain_clusters: [03-application]
+procedure: [Verify topology and auth bounds, "Map WebSocket/SSE framing, heartbeats, caps", Author spec and verify]
+ssot_authority: {canonical_topics: [websocket-sse-realtime-design], delta_only_topics: []}
+triggers: [design WebSocket SSE wire contract]
+inputs: [{name: target_task_scope, type: markdown_doc, required: true, source: workspace_or_user}]
+owns:
+  - architecture/02-domains/_shared-contracts/03-messages/realtime-websocket-sse-spec.md
+required_outputs:
+  - {path: architecture/02-domains/_shared-contracts/03-messages/realtime-websocket-sse-spec.md, page_class: event_message, diataxis_quadrant: reference}
+typed_handoffs:
+  consumes: [{type: context, from: [realtime-communication-architect, api-architect], stale_policy: warn}]
+  produces: [{type: deliverable, to: [review-architect], schema_ref: _shared/schemas/handoff-envelope.schema.json}]
+skill_blocking_conditions: [{code: MISSING-AUTHORITY, when: realtime topology or auth missing}]
+context_loading:
+  load_when: {deep_path: references/workflow-deep.md}
+  content_sha256:
+    references/distinctions.md: a2f479bc7296883418773d8b5e6ed373223c53b47ecff697420a7d65cc932000
+    references/domain-rules.md: 9ed92e4bd1e11f4ba735990fd6ed7beb3b20f942a902e9522def3c0e603d5b3d
+    references/output-contract.md: ff3676802fd5cc2ebc9bf3921667e36314fe7f61c722d7f3c0d22ef0d68c52e6
+    references/research-basis.md: 9848160a07a3acf70ba13104129fc8bd006a0bad599c60b96ac0dad9f869ee0b
+    references/workflow-deep.md: 7d7b8a05a8438303a83025aebb14b21dd9d00ddb35eabc8fc4f92ae12a5caa64
+jurisdiction_overlay_binding: {required_when_regulated: true}
+token_budget: {level1_max_tokens: 2200}

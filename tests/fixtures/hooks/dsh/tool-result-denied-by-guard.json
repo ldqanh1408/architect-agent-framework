@@ -1,0 +1,23 @@
+{
+  "dsh_version": "0.2.1-rc.4",
+  "recorded_on": "2026-11-21",
+  "recorded_by": "integrations/dsh spike plugin (records what the extension points hand it; arguments are kept as key names only)",
+  "event": "tool-result-denied-by-guard",
+  "payload": {
+    "kind": null,
+    "step": 3,
+    "label": "killed",
+    "file_exists": false,
+    "result": {
+      "isError": "boolean",
+      "error": {
+        "message": "string"
+      },
+      "content": {
+        "0": "object"
+      }
+    },
+    "reason": "AAF-SPIKE-GUARD: no decision stored for this write-class call (fail closed)",
+    "resultText": "{\"isError\":true,\"error\":{\"message\":\"AAF-SPIKE-GUARD: no decision stored for this write-class call (fail closed)\"},\"content\":[{\"type\":\"text\",\"text\":\"Error: AAF-SPIKE-GUARD: no decision stored for this write-class call (fail closed)\"}]}"
+  }
+}

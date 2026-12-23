@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "WaveAuthorResult",
+  "description": "Stage 3 Wave Authoring task output schema (WaveAuthorResult/v1)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "status",
+    "page_path",
+    "headings_authored",
+    "normative_ids_declared"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "WaveAuthorResult/v1"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["SUCCESS", "FAILED"]
+    },
+    "page_path": {
+      "type": "string"
+    },
+    "headings_authored": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "injected_skill_id": {
+      "type": ["string", "null"]
+    },
+    "word_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "normative_ids_declared": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fitness_rows_declared": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

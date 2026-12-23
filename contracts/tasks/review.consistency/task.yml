@@ -1,0 +1,20 @@
+schema_version: aaf-task-contract/v16.4
+task_kind: review.consistency
+stage: 4
+contract_version: 1.0.0
+description: Stage 4 Cross-domain boundary, seam, and shared model consistency audit into ReviewConsistencyResult/v1.
+output_schema_ref: contracts/schemas/tasks/review.consistency.v1.json
+prompt_ref: contracts/tasks/review.consistency/prompt.md
+required_fields:
+- schema_version
+- status
+- seam_id
+- participating_contexts
+- conflicts_detected
+- consistency_verdict
+limits:
+  max_output_bytes: 131072
+examples:
+  valid: contracts/tasks/review.consistency/examples/valid.json
+  invalid_schema: contracts/tasks/review.consistency/examples/invalid_schema.json
+  invalid_anchoring: contracts/tasks/review.consistency/examples/invalid_anchoring.json

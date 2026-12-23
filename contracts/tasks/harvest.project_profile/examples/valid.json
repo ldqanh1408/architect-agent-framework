@@ -1,0 +1,20 @@
+{
+  "task_id": "ex-harvest.project_profile-valid",
+  "contract_hash": "sha256:7ec21fb5e17170f406b0bb5d",
+  "payload": {
+    "stack": "PostgreSQL 16 normative clause",
+    "primary_datastore": "sample_primary_datastore_value",
+    "wire_protocol": "sample_wire_protocol_value",
+    "deployment_topology": "sample_deployment_topology_value"
+  },
+  "evidence": [
+    {
+      "claim_path": "$.stack",
+      "source_ref": "src://spec.md",
+      "start": 0,
+      "end": 30,
+      "quote": "PostgreSQL 16 normative clause"
+    }
+  ],
+  "unknowns": []
+}
