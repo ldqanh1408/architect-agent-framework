@@ -34,7 +34,7 @@ from scripts.record_jev_answers import record_dp_cassette
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_EVAL_DIR = ROOT / "tests" / "eval" / "dp"
-BLANK_KEYS = {"JEV_API_KEY": "", "AAF_DECISION_API_KEY": "", "SDD_JUDGE_API_KEY": "", "JEV_KEY": ""}
+BLANK_KEYS = {"AAF_DECISION_API_KEY": ""}
 
 
 def _expected_v4_order(question_id: str, options: list[str], *, seed: int = 0) -> list[str]:

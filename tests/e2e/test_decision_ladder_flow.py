@@ -24,9 +24,6 @@ from tests.e2e.host_driver import HostDriver, ToolError, WorkerResult
 from tests.corpus import load_corpus, materialize as corpus_materialize
 
 _BLANK_RAIL_ENV = {
-    "JEV_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_API_KEY": "",
     "AAF_DECISION_RAIL": "",
     "AAF_DECISION_MODEL": "",

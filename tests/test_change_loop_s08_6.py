@@ -38,9 +38,6 @@ from tests.e2e_support import materialize_valid_pipeline_evidence, pass_critic
 
 ROOT = Path(__file__).resolve().parent.parent
 BLANK_JEV_ENV = {
-    "JEV_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_API_KEY": "",
     "AAF_DECISION_RAIL": "",
 }

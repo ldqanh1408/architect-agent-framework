@@ -25,9 +25,6 @@ from tests.e2e.test_gj1_fresh_project_to_finalized import WORKERS
 ROOT = Path(__file__).resolve().parents[2]
 CONTEXTS = scripted_contexts(next(p for p in load_corpus() if p.id == "rest_backend"))
 BLANK_JEV_ENV = {
-    "JEV_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_API_KEY": "",
     "AAF_DECISION_RAIL": "",
 }

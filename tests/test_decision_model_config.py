@@ -31,7 +31,7 @@ from architect_framework.infrastructure.llm.jev_transport import JevTransportErr
 from architect_framework.infrastructure.llm.key_store import KeyStore
 from architect_framework.interfaces.bootstrap import build_jev_gateway
 
-NO_KEYS = {name: "" for name in ("JEV_API_KEY", "SDD_JUDGE_API_KEY", "JEV_KEY", "AAF_DECISION_API_KEY", "AAF_DECISION_RAIL", "AAF_DECISION_MODEL", "AAF_DECISION_BASE_URL", "AAF_DECISION_MODEL_ID")}
+NO_KEYS = {name: "" for name in ("AAF_DECISION_API_KEY", "AAF_DECISION_RAIL", "AAF_DECISION_MODEL", "AAF_DECISION_BASE_URL", "AAF_DECISION_MODEL_ID")}
 FAKE = "FAKE" + "-decision-key-" + "Q" * 16
 
 

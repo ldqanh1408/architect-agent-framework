@@ -55,7 +55,7 @@ from scripts.record_jev_answers import record_dp_cassette
 ROOT = Path(__file__).resolve().parents[1]
 REPO_EVAL_DIR = ROOT / "tests" / "eval" / "dp"
 CONTRACTS = ContractRepository(ROOT)
-BLANK_KEYS = {"JEV_API_KEY": "", "AAF_DECISION_API_KEY": "", "SDD_JUDGE_API_KEY": "", "JEV_KEY": ""}
+BLANK_KEYS = {"AAF_DECISION_API_KEY": ""}
 
 
 def _write_cassette_from_cases(
@@ -195,7 +195,7 @@ class JevGateTests(unittest.TestCase):
             with self.assertRaises(CassetteMissError):
                 evaluate_dp_gate("DP-07", eval_dir=self.tmp)
 
-            # CLI refuses cleanly without JEV_API_KEY
+            # CLI refuses cleanly without AAF_DECISION_API_KEY
             self.assertEqual(record_cli_main(["--dp", "DP-07", "--eval-dir", str(self.tmp)]), 2)
 
     def test_runtime_gate_skips_unmeasured_jev_allows_measured_and_allows_non_jev(self) -> None:

@@ -40,7 +40,7 @@ STATE_ORDER = [
     "STAGE3_WAVE_AUTHORING",
     "STAGE4_VERIFICATION_AND_JEV",
 ]
-_BLANK_JEV_VARS = ("JEV_API_KEY", "AAF_DECISION_API_KEY", "SDD_JUDGE_API_KEY", "JEV_KEY")
+_BLANK_JEV_VARS = ("AAF_DECISION_API_KEY",)
 
 
 def claude_environment(key_store: Path, project: Path) -> dict[str, str]:

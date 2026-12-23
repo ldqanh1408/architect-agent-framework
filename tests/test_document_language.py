@@ -33,9 +33,6 @@ from architect_framework.interfaces.mcp.server import ArchitectMcpServer
 
 ROOT = Path(__file__).resolve().parents[1]
 CLEAN_ENV = {
-    "JEV_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_API_KEY": "",
     "AAF_DECISION_RAIL": "",
 }

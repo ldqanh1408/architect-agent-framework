@@ -86,7 +86,7 @@ def resolve_commands(install_kind: str, package_root: Path) -> tuple[list[str], 
 
 def isolated_env(home: Path, key_store: Path, install_kind: str, package_root: Path) -> dict[str, str]:
     """Scratch environment with no Claude signals, no workspace pin, and no leaked judge keys."""
-    stripped = {"AAF_WORKSPACE", "DSH_SESSION_ID", "JEV_API_KEY", "AAF_DECISION_API_KEY", "SDD_JUDGE_API_KEY", "JEV_KEY", "PYTHONPATH"}
+    stripped = {"AAF_WORKSPACE", "DSH_SESSION_ID", "AAF_DECISION_API_KEY", "PYTHONPATH"}
     env = {k: v for k, v in os.environ.items() if not k.startswith("CLAUDE") and k not in stripped}
     env.update(
         {

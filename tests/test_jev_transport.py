@@ -2,7 +2,7 @@
 
 The transport is the piece that was missing: ``UnifiedJevGateway`` could only reach Rail A
 when handed a ``transport_call``, and no shipped composition root passed one, so every
-decision point abstained no matter what ``JEV_API_KEY`` said. These tests pin the wire
+decision point abstained no matter what ``AAF_DECISION_API_KEY`` said. These tests pin the wire
 format, the failure policy and the wiring, without needing the network.
 
 Nothing here calls typesafe.ai. The one test that would (``test_live_judge_round_trip``)

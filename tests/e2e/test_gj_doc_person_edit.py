@@ -37,10 +37,7 @@ def _clean_subprocess_env(key_store: Path, harness: str) -> dict[str, str]:
             "PYTHONIOENCODING": "utf-8",
             "PYTHONPATH": str(ROOT),
             "AAF_KEY_STORE": str(key_store),
-            "JEV_API_KEY": "",
             "AAF_DECISION_API_KEY": "",
-            "SDD_JUDGE_API_KEY": "",
-            "JEV_KEY": "",
         }
     )
     if harness == "dsh":

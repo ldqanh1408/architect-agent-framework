@@ -43,9 +43,6 @@ from tests.test_user_view import forbidden
 ROOT = Path(__file__).resolve().parents[1]
 REPO = ContractRepository(ROOT)
 BLANK_JEV_ENV = {
-    "JEV_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_API_KEY": "",
     "AAF_DECISION_RAIL": "",
 }

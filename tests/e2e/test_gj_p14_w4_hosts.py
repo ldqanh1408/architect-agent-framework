@@ -49,9 +49,6 @@ HARNESS_DIR = ROOT / "contracts" / "harnesses"
 SCHEMA = json.loads((ROOT / "contracts" / "schemas" / "harness_descriptor.schema.json").read_text(encoding="utf-8"))
 CONTEXTS = scripted_contexts(next(p for p in load_corpus() if p.id == "rest_backend"))
 BLANK_JEV_ENV = {
-    "JEV_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_API_KEY": "",
     "AAF_DECISION_RAIL": "",
 }

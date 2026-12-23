@@ -2,7 +2,7 @@
 
 Every leg runs in a fresh Python subprocess with an isolated temp HOME/USERPROFILE and blanked unrelated keys:
 1. Rail `b` (workspace config) with sockets blocked -> FINALIZED_DONE, zero socket attempts.
-2. Rail `auto` (default) with no JEV_API_KEY -> every decision Rail B with `rail_fallback_reason` in the receipt.
+2. Rail `auto` (default) with no AAF_DECISION_API_KEY -> every decision Rail B with `rail_fallback_reason` in the receipt.
 3. Rail `a` (env) with stub JEV transport -> DP-01 decided by Rail A.
 4. Key only in `~/.aaf/secrets.json` -> Rail A, doctor reports `key: set (user file)`.
 5. `decision_model` `openai-compatible` against a local stub -> DP-01 decided by it, receipt `decision_model`
@@ -46,10 +46,7 @@ ROOT = Path(__file__).resolve().parents[2]
 CONTEXTS = scripted_contexts(next(p for p in load_corpus() if p.id == "rest_backend"))
 
 BLANK_RAIL_ENV: dict[str, str] = {
-    "JEV_API_KEY": "",
     "AAF_DECISION_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_RAIL": "",
     "AAF_DECISION_MODEL": "",
     "AAF_DECISION_BASE_URL": "",
@@ -259,7 +256,7 @@ class GjRailModesTests(unittest.TestCase):
         self.assertEqual(out["dp01"]["decision_source"], "rail_b")
 
     def test_leg2_rail_auto_without_key_uses_rail_b_and_records_fallback_reason_in_receipt(self) -> None:
-        """Leg 2: rail auto with no JEV_API_KEY -> every decision Rail B with rail_fallback_reason in the receipt."""
+        """Leg 2: rail auto with no AAF_DECISION_API_KEY -> every decision Rail B with rail_fallback_reason in the receipt."""
         project, home, key_store = self._new_leg_dirs("leg2-auto")
 
         out = self._run_fresh_leg(project, home, key_store)

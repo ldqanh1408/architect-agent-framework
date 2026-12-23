@@ -317,7 +317,7 @@ class DoctorAndConfigTests(RailCase):
     def doctor(self, **extra: str) -> dict[str, Any]:
         from architect_framework.interfaces.mcp.server import ArchitectMcpServer
 
-        clean = {k: "" for k in ("AAF_DECISION_API_KEY", "JEV_API_KEY", "SDD_JUDGE_API_KEY", "JEV_KEY", "AAF_DECISION_RAIL")}
+        clean = {k: "" for k in ("AAF_DECISION_API_KEY", "AAF_DECISION_RAIL")}
         with bundled_skill_fixture(), self.env(**{**clean, **extra}):
             return ArchitectMcpServer(self.workspace).architect_doctor()["decision_rail"]
 

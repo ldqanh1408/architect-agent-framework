@@ -30,7 +30,7 @@ CONTEXTS = scripted_contexts(next(p for p in load_corpus() if p.id == "rest_back
 ANSWERS = {"approve_tree": "approve", "contexts": CONTEXTS}
 HOST_PREFIXES = ("CLAUDE", "DSH_", "CODEX", "HERMES", "OPENCODE", "CURSOR", "GEMINI", "AGY_", "ANTIGRAVITY_", "OPENAI_")
 HOST_DROP_KEYS = frozenset({"AAF_WORKSPACE", "PLUGIN_ROOT", "PLUGIN_DATA"})
-BLANK_KEYS = ("JEV_API_KEY", "AAF_DECISION_API_KEY", "SDD_JUDGE_API_KEY", "JEV_KEY", "AAF_DECISION_RAIL")
+BLANK_KEYS = ("AAF_DECISION_API_KEY", "AAF_DECISION_RAIL")
 
 
 def host_env(harness: str, project: Path, key_store: Path) -> dict[str, str]:

@@ -86,10 +86,7 @@ def shared_full_package_workspace(tmp_path_factory: pytest.TempPathFactory) -> t
     shutil.copytree(FULL_PACKAGE_MIN, skill_root)
     env_patch = {
         "AAF_SKILL_ROOTS": str(skill_root),
-        "JEV_API_KEY": "",
         "AAF_DECISION_API_KEY": "",
-        "SDD_JUDGE_API_KEY": "",
-        "JEV_KEY": "",
     }
     with mock.patch.dict(os.environ, env_patch):
         repo = ContractRepository(ROOT)
@@ -262,10 +259,7 @@ def test_job_file_context_injection_and_pinning_isolation(
 
     env_patch = {
         "AAF_SKILL_ROOTS": str(skill_root),
-        "JEV_API_KEY": "",
         "AAF_DECISION_API_KEY": "",
-        "SDD_JUDGE_API_KEY": "",
-        "JEV_KEY": "",
     }
     with mock.patch.dict(os.environ, env_patch):
         repo = ContractRepository(ROOT)

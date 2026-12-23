@@ -55,9 +55,6 @@ HOST_SIGNAL_PREFIXES = (
     "GEMINI",
 )
 BLANK_JEV_ENV = {
-    "JEV_API_KEY": "",
-    "SDD_JUDGE_API_KEY": "",
-    "JEV_KEY": "",
     "AAF_DECISION_API_KEY": "",
     "AAF_DECISION_RAIL": "",
 }

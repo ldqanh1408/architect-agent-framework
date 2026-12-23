@@ -28,7 +28,7 @@ List the exact commands run and their tier (T1 unit/integration, T2 hermetic E2E
 - [ ] User-facing text checked (`tests/test_user_view.py`, `tests/test_command_prompts.py`): no internal state paths, FSM state ids, DP ids, job ids, or raw JSON leak to user text.
 - [ ] Release notes / Compatibility notes updated if any public surface changed (see `docs/reference/COMPATIBILITY.md`).
 - [ ] For a frame or skill root change: pasted `architect-runtime skills list` output before and after below.
-- [ ] All tests pass with no repository secrets or API keys (`JEV_API_KEY=""`).
+- [ ] All tests pass with no repository secrets or API keys (`AAF_DECISION_API_KEY=""`).
 - [ ] No `except Exception` that swallows errors; docstrings and type hints on new public functions.
 
 ### Frame change output (`architect-runtime skills list` before and after, if applicable)

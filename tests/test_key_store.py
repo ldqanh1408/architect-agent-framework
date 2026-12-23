@@ -24,7 +24,7 @@ from tests.frame_support import bundled_skill_fixture, pipeline_skill_fixture
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE = ROOT / "architect_framework"
-NO_KEYS = {name: "" for name in ("JEV_API_KEY", "SDD_JUDGE_API_KEY", "JEV_KEY", "AAF_DECISION_API_KEY")}  # the machine may have real ones
+NO_KEYS = {"AAF_DECISION_API_KEY": ""}  # the machine may have real ones
 FAKE = "FAKE" + "-key-" + "Z" * 20  # a value no scanner pattern knows, so only an exact search finds it
 
 

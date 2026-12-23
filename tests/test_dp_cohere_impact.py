@@ -36,7 +36,7 @@ from architect_framework.infrastructure.skills.frame_catalog import FrameCatalog
 from tests.e2e_support import materialize_valid_pipeline_evidence, pass_critic
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-BLANK_JEV_ENV = {"JEV_API_KEY": "", "SDD_JUDGE_API_KEY": "", "JEV_KEY": "", "AAF_DECISION_API_KEY": "", "AAF_DECISION_RAIL": ""}
+BLANK_JEV_ENV = {"AAF_DECISION_API_KEY": "", "AAF_DECISION_RAIL": ""}
 
 
 def _ten_section_page(title: str, body_lines: list[str]) -> str:

@@ -55,7 +55,7 @@ _FAKE_KEY = "egress-test-" + "0" * 24
 _BLANK_ENV: dict[str, str] = {
     k: ""
     for k in (
-        "JEV_API_KEY", "AAF_DECISION_API_KEY", "SDD_JUDGE_API_KEY", "JEV_KEY",
+        "AAF_DECISION_API_KEY",
         "AAF_DECISION_RAIL", "AAF_DECISION_MODEL", "AAF_DECISION_BASE_URL",
         "AAF_DECISION_MODEL_ID", "AAF_JEV_ENDPOINT", "AAF_JEV_MODEL", "AAF_JEV_TIMEOUT",
     )
